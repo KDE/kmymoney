@@ -70,6 +70,34 @@ bool matchNotEmpty(const QString& l, const QString& r)
     return !l.isEmpty() && QString::compare(l, r, Qt::CaseInsensitive) == 0;
 }
 
+/**
+ * Returns true if @a matchedTransaction and @a importedTransaction are both
+ * transfers between the same two accounts.
+ */
+static bool isMatchedTransfer(const MyMoneyTransaction& importedTransaction,
+                              const MyMoneySplit& importedSplit,
+                              const MyMoneyTransaction& matchedTransaction,
+                              const MyMoneySplit& matchedSplit)
+{
+    if (importedTransaction.splitCount() != 2 || matchedTransaction.splitCount() != 2) {
+        return false;
+    }
+
+    QString importedOtherAccountId;
+    for (const auto& split : importedTransaction.splits()) {
+        if (split.accountId() != importedSplit.accountId()) {
+            importedOtherAccountId = split.accountId();
+        }
+    }
+    QString matchedOtherAccountId;
+    for (const auto& split : matchedTransaction.splits()) {
+        if (split.accountId() != matchedSplit.accountId()) {
+            matchedOtherAccountId = split.accountId();
+        }
+    }
+    return !importedOtherAccountId.isEmpty() && (importedOtherAccountId == matchedOtherAccountId);
+}
+
 Q_GLOBAL_STATIC_WITH_ARGS(StatementModel, globalStatementModel, (nullptr, nullptr));
 
 class MyMoneyStatementReader::Private
@@ -1434,9 +1462,12 @@ void MyMoneyStatementReader::processTransactionEntry(const MyMoneyStatement::Tra
         result = existingTrMatchFinder.findMatch(transactionUnderImport, s1);
         if (result != TransactionMatchFinder::MatchNotFound) {
             MyMoneyTransaction matchedTransaction = existingTrMatchFinder.getMatchedTransaction();
-            if (result == TransactionMatchFinder::MatchDuplicate || !matchedTransaction.isImported()
-                || result == TransactionMatchFinder::MatchPrecise) { // don't match with just imported transaction
-                MyMoneySplit matchedSplit = existingTrMatchFinder.getMatchedSplit();
+            MyMoneySplit matchedSplit = existingTrMatchFinder.getMatchedSplit();
+            // don't match with just imported transaction, unless it is the other half of this transfer
+            // Quicken can give slightly different dates to either split in a transfer and we still want
+            // to match those.
+            if (result == TransactionMatchFinder::MatchDuplicate || !matchedTransaction.isImported() || result == TransactionMatchFinder::MatchPrecise
+                || isMatchedTransfer(transactionUnderImport, s1, matchedTransaction, matchedSplit)) {
                 handleMatchingOfExistingTransaction(matchedTransaction, matchedSplit, transactionUnderImport, s1, result);
                 return;
             }
