@@ -245,6 +245,14 @@ int KEnterScheduleDlg::exec()
     return QDialog::exec();
 }
 
+void KEnterScheduleDlg::accept()
+{
+    if (auto* fw = focusWidget()) {
+        fw->clearFocus();
+    }
+    QDialog::accept();
+}
+
 bool KEnterScheduleDlg::focusNextPrevChild(bool next)
 {
     Q_D(KEnterScheduleDlg);
