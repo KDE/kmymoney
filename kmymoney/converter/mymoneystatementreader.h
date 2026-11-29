@@ -132,10 +132,13 @@ private:
                                              const MyMoneySplit& importedSplit,
                                              const TransactionMatchFinder::MatchResult& matchResult);
 
-    void handleMatchingOfScheduledTransaction(MyMoneySchedule matchedSchedule,
-                                              MyMoneySplit matchedSplit,
-                                              const MyMoneyTransaction& importedTransaction,
-                                              const MyMoneySplit& importedSplit);
+    /** Prompts for a scheduled match and attempts to enter it if accepted.
+     * @return true once the user accepts the proposal, or false to try the next candidate.
+     */
+    bool confirmAndMatchScheduledTransaction(MyMoneySchedule matchedSchedule,
+                                             MyMoneySplit matchedSplit,
+                                             const MyMoneyTransaction& importedTransaction,
+                                             const MyMoneySplit& importedSplit);
     void addTransaction(MyMoneyTransaction & transaction);
 
     /** Asks the user whether to enter a schedule transaction to match it with imported one

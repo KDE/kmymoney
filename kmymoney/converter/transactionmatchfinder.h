@@ -75,6 +75,9 @@ protected:
     QScopedPointer<MyMoneySchedule>    matchedSchedule;        //!< the schedule that matches the imported transaction
     QScopedPointer<MyMoneySplit>       matchedSplit;           //!< the split that matches the imported one
 
+    /** Clears the current match while retaining the imported transaction and split. */
+    void resetMatch();
+
     /** Prepares a list of match candidates for further processing, must be implemented in subclass
      */
     virtual void createListOfMatchCandidates() = 0;

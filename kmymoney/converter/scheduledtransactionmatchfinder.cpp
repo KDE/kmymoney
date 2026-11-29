@@ -20,15 +20,26 @@ ScheduledTransactionMatchFinder::ScheduledTransactionMatchFinder(const MyMoneyAc
 {
 }
 
+TransactionMatchFinder::MatchResult ScheduledTransactionMatchFinder::findNextMatch()
+{
+    // Discard the previous match so exhaustion leaves no result to retrieve.
+    resetMatch();
+    findMatchInMatchCandidatesList();
+    return matchResult;
+}
+
 void ScheduledTransactionMatchFinder::createListOfMatchCandidates()
 {
     listOfMatchCandidates = MyMoneyFile::instance()->scheduleList(m_account.id());
+    m_nextCandidate = 0;
     qDebug() << "Considering" << listOfMatchCandidates.size() << "schedule(s) for matching the transaction";
 }
 
 void ScheduledTransactionMatchFinder::findMatchInMatchCandidatesList()
 {
-    for (const MyMoneySchedule& schedule : std::as_const(listOfMatchCandidates)) {
+    while (m_nextCandidate < listOfMatchCandidates.size()) {
+        // Advance before checking the candidate so the next search starts after it.
+        const auto& schedule = listOfMatchCandidates.at(m_nextCandidate++);
         if (schedule.isFinished()) {
             continue;
         }

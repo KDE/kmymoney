@@ -434,6 +434,47 @@ void MatchFinderTest::testScheduleMatch_amountWithinAllowedVariation()
     expectMatchWithScheduledTransaction(TransactionMatchFinder::MatchPrecise);
 }
 
+void MatchFinderTest::testScheduleMatch_remainingCandidates()
+{
+    // The estimate matches within tolerance. The fixed payment at the same amount does not.
+    auto transaction = m_schedule.transaction();
+    transaction.splits().first().setShares(MyMoneyMoney(-50, 1));
+    m_schedule.setName(QStringLiteral("Estimated transfer"));
+    m_schedule.setTransaction(transaction);
+    addSchedule(m_schedule);
+
+    auto exactSchedule = m_schedule;
+    exactSchedule.setFixed(true);
+    exactSchedule.setName(QStringLiteral("Other payment"));
+    addSchedule(exactSchedule);
+
+    const MyMoneyMoney exactAmount(-5360, 100);
+    transaction.splits().first().setShares(exactAmount);
+    exactSchedule.setName(QStringLiteral("Exact payment"));
+    exactSchedule.setTransaction(transaction);
+    addSchedule(exactSchedule);
+
+    importTransaction.setPostDate(transaction.postDate());
+    importTransaction.splits().first().setShares(exactAmount);
+
+    expectMatchWithScheduledTransaction(TransactionMatchFinder::MatchPrecise);
+    QCOMPARE(scheduledTrFinder->getMatchedSchedule().name(), m_schedule.name());
+    QCOMPARE(scheduledTrFinder->getMatchedSplit().shares(), MyMoneyMoney(-50, 1));
+
+    // Reject the estimate and skip the ineligible payment to find the exact amount.
+    QCOMPARE(scheduledTrFinder->findNextMatch(), TransactionMatchFinder::MatchPrecise);
+    QCOMPARE(scheduledTrFinder->getMatchedSchedule().name(), exactSchedule.name());
+    QCOMPARE(scheduledTrFinder->getMatchedSplit().shares(), exactAmount);
+
+    // Repeated calls after exhaustion must not return a previous candidate.
+    QCOMPARE(scheduledTrFinder->findNextMatch(), TransactionMatchFinder::MatchNotFound);
+    QCOMPARE(scheduledTrFinder->findNextMatch(), TransactionMatchFinder::MatchNotFound);
+
+    // Starting a new search returns the first candidate again.
+    expectMatchWithScheduledTransaction(TransactionMatchFinder::MatchPrecise);
+    QCOMPARE(scheduledTrFinder->getMatchedSchedule().name(), m_schedule.name());
+}
+
 void MatchFinderTest::testScheduleMatch_overdue()
 {
     m_schedule.setNextDueDate(QDate::currentDate().addDays(-MATCH_WINDOW - 1));

@@ -1438,13 +1438,15 @@ void MyMoneyStatementReader::processTransactionEntry(const MyMoneyStatement::Tra
 
         addTransaction(transactionUnderImport);
         ScheduledTransactionMatchFinder scheduledTrMatchFinder(thisaccount, KMyMoneySettings::matchInterval());
-        result = scheduledTrMatchFinder.findMatch(transactionUnderImport, s1);
-        if (result != TransactionMatchFinder::MatchNotFound) {
-            MyMoneySplit matchedSplit = scheduledTrMatchFinder.getMatchedSplit();
-            MyMoneySchedule matchedSchedule = scheduledTrMatchFinder.getMatchedSchedule();
-
-            handleMatchingOfScheduledTransaction(matchedSchedule, matchedSplit, transactionUnderImport, s1);
-            return;
+        auto scheduleMatch = scheduledTrMatchFinder.findMatch(transactionUnderImport, s1);
+        // After a rejection, continue with the remaining candidates until the search returns MatchNotFound.
+        while (scheduleMatch != TransactionMatchFinder::MatchNotFound) {
+            const auto schedule = scheduledTrMatchFinder.getMatchedSchedule();
+            const auto split = scheduledTrMatchFinder.getMatchedSplit();
+            if (confirmAndMatchScheduledTransaction(schedule, split, transactionUnderImport, s1)) {
+                break;
+            }
+            scheduleMatch = scheduledTrMatchFinder.findNextMatch();
         }
 
     } catch (const MyMoneyException& e) {
@@ -1631,10 +1633,10 @@ void MyMoneyStatementReader::handleMatchingOfExistingTransaction(MyMoneyTransact
     }
 }
 
-void MyMoneyStatementReader::handleMatchingOfScheduledTransaction(MyMoneySchedule schedule,
-                                                                  MyMoneySplit matchedSplit,
-                                                                  const MyMoneyTransaction& importedTransaction,
-                                                                  const MyMoneySplit& importedSplit)
+bool MyMoneyStatementReader::confirmAndMatchScheduledTransaction(MyMoneySchedule schedule,
+                                                                 MyMoneySplit matchedSplit,
+                                                                 const MyMoneyTransaction& importedTransaction,
+                                                                 const MyMoneySplit& importedSplit)
 {
     const auto file = MyMoneyFile::instance();
 
@@ -1703,7 +1705,11 @@ void MyMoneyStatementReader::handleMatchingOfScheduledTransaction(MyMoneySchedul
             QWidget* parent = QApplication::activeWindow();
             KMessageBox::detailedError(parent, i18n("Unable to enter scheduled transaction '%1'", schedule.name()), e.what());
         }
+
+        // The user accepted this proposal, even if entering it failed.
+        return true;
     }
+    return false;
 }
 
 void MyMoneyStatementReader::addTransaction(MyMoneyTransaction& transaction)

@@ -32,10 +32,7 @@ TransactionMatchFinder::MatchResult TransactionMatchFinder::findMatch(const MyMo
 {
     importedTransaction = transactionToMatch;
     m_importedSplit = splitToMatch;
-    matchResult = MatchNotFound;
-    matchedTransaction.reset();
-    matchedSplit.reset();
-    matchedSchedule.reset();
+    resetMatch();
 
     QString date = importedTransaction.postDate().toString(Qt::ISODate);
     QString payeeName = MyMoneyFile::instance()->payee(m_importedSplit.payeeId()).name();
@@ -46,6 +43,15 @@ TransactionMatchFinder::MatchResult TransactionMatchFinder::findMatch(const MyMo
     createListOfMatchCandidates();
     findMatchInMatchCandidatesList();
     return matchResult;
+}
+
+void TransactionMatchFinder::resetMatch()
+{
+    // Invalidate both the result and the objects returned by the match getters.
+    matchResult = MatchNotFound;
+    matchedTransaction.reset();
+    matchedSplit.reset();
+    matchedSchedule.reset();
 }
 
 MyMoneySplit TransactionMatchFinder::getMatchedSplit() const

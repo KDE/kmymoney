@@ -90,6 +90,8 @@ private Q_SLOTS:
     void testScheduleMatch_allMatch();
     void testScheduleMatch_dueDateWithinMatchWindow();
     void testScheduleMatch_amountWithinAllowedVariation();
+    // Covers advancing, exhausting and restarting the schedule search.
+    void testScheduleMatch_remainingCandidates();
     void testScheduleMatch_overdue();
     void testScheduleMismatch_finished();
     void testScheduleMismatch_dueDate();

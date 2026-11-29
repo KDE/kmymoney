@@ -24,15 +24,21 @@ public:
      */
     ScheduledTransactionMatchFinder(const MyMoneyAccount& m_account, int m_matchWindow);
 
+    /** Continues the search started by findMatch() with the remaining candidates.
+     * @return MatchNotFound when there are no more matching schedules.
+     */
+    MatchResult findNextMatch();
+
 private:
     MyMoneyAccount          m_account;
     QList<MyMoneySchedule>  listOfMatchCandidates;
+    qsizetype m_nextCandidate = 0; ///< Index of the next schedule to inspect.
 
-    /** Fills @ref listOfSchedules member with list of scheduled transactions for the @ref account
+    /** Prepares the account's schedules and resets the search for a new imported transaction.
      */
     void createListOfMatchCandidates() final override;
 
-    /** Searches for a matching transaction in the scheduled transactions
+    /** Searches for a matching transaction in the remaining scheduled transactions
      *
      * The search result can be set to any value except @ref MatchDuplicate as described in
      * @ref TransactionMatchFinder::findMatch().
