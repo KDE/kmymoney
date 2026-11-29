@@ -78,6 +78,7 @@ protected:
 
 public Q_SLOTS:
     int exec() override;
+    void accept() override;
 
 private:
     KEnterScheduleDlgPrivate* const d_ptr;
