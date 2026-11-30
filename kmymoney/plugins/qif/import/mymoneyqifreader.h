@@ -281,6 +281,12 @@ private:
     // void processQifLine();
     void createOpeningBalance(eMyMoney::Account::Type accType = eMyMoney::Account::Type::Checkings);
 
+    /**
+     * Returns @a true if the current entry with payee @a payee is an opening
+     * balance that should be created with createOpeningBalance().
+     */
+    bool isOpeningBalance(const QString& payee);
+
     std::tuple<QString, QString> extractCategoryAndTags(const QString& txt) const;
     void createTags(const QString& tags) const;
 

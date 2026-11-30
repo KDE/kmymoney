@@ -951,6 +951,12 @@ void MyMoneyStatementReader::processTransactionEntry(const MyMoneyStatement::Tra
             } else {
                 s1.setShares(-(statementTransactionUnderImport.m_shares.abs()));
             }
+        } else if (statementTransactionUnderImport.m_eAction == eMyMoney::Transaction::Action::Stksplit) {
+            // For a stock split, m_shares holds the split ratio
+            s1.setAction(MyMoneySplit::actionName(eMyMoney::Split::Action::SplitShares));
+            s1.setShares(statementTransactionUnderImport.m_shares);
+            s1.setValue(MyMoneyMoney());
+            s1.setPrice(MyMoneyMoney());
         } else if (statementTransactionUnderImport.m_eAction == eMyMoney::Transaction::Action::None) {
             // User is attempting to import a non-investment transaction into this
             // investment account.  This is not supportable the way KMyMoney is
