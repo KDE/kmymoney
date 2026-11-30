@@ -205,6 +205,9 @@ const QString MyMoneyQifReader::Private::typeToAccountName(const QString& type) 
     if (type == "miscexp")
         return i18nc("Category name", "Miscellaneous expense");
 
+    if (type == "margint")
+        return i18nc("Category name", "Margin interest");
+
     if (type == "sell" || type == "buy")
         return i18nc("Category name", "Investment fees");
 
@@ -539,6 +542,7 @@ void MyMoneyQifReader::processQifSpecial(const QString& _line)
 
         } else if (line.toLower() == "invst" || line.toLower() == i18nc("QIF tag for investment account", "Invst").toLower()) {
             d->accountType = eMyMoney::Account::Type::Investment;
+            d->firstTransaction = true;
             d->transactionType = m_entryType = EntryInvestmentTransaction;
 
         } else if (line.toLower() == "invoice" || KMyMoneySettings::qifInvoice().toLower().contains(line.toLower())) {
@@ -1021,6 +1025,33 @@ void MyMoneyQifReader::createOpeningBalance(eMyMoney::Account::Type accType)
     }
 }
 
+bool MyMoneyQifReader::isOpeningBalance(const QString& payee)
+{
+    // Quicken handles opening balances by using a transaction with "opening balance" as the payee
+    const bool isOpeningBalancePayee = (payee.toLower() == "opening balance") || KMyMoneySettings::qifOpeningBalance().toLower().contains(payee.toLower());
+    if (payee.isEmpty() || !isOpeningBalancePayee) {
+        return false;
+    }
+
+    // Quicken's opening balances are usually transfers to the account itself,
+    // for instance L[Checking] in the account named "Checking". In this case,
+    // we need to treat the transaction as an opening balance and not just
+    // another normal transaction. This is the normal case.
+    // But it's also possible that the opening balance was created by a
+    // transfer from a different account. In that case we treat it like a
+    // regular transaction and not as a special "opening balance".
+
+    // If this is a transfer, the "category" is the transfer account name.
+    QString cat;
+    std::tie(cat, std::ignore) = extractCategoryAndTags(extractLine('L'));
+    if (d->isTransfer(cat, m_qifProfile.accountDelimiter().at(0), m_qifProfile.accountDelimiter().mid(1, 1))) {
+        if (!cat.isEmpty() && !m_account.name().isEmpty() && (cat != m_account.name())) {
+            return false;
+        }
+    }
+    return true;
+}
+
 void MyMoneyQifReader::processTransactionEntry()
 {
     ++m_transactionsProcessed;
@@ -1060,7 +1091,7 @@ void MyMoneyQifReader::processTransactionEntry()
 
     if (d->firstTransaction) {
         // check if this is an opening balance transaction and process it out of the statement
-        if (!payee.isEmpty() && ((payee.toLower() == "opening balance") || KMyMoneySettings::qifOpeningBalance().toLower().contains(payee.toLower()))) {
+        if (isOpeningBalance(payee)) {
             createOpeningBalance(d->accountType);
             d->firstTransaction = false;
             return;
@@ -1319,6 +1350,10 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
 
     */
 
+    // Remember if this is the first transaction (so might be the opening balance)
+    const bool firstTransaction = d->firstTransaction;
+    d->firstTransaction = false;
+
     MyMoneyStatement::Transaction tr;
     d->st.m_eType = eMyMoney::Statement::Type::Investment;
 
@@ -1503,7 +1538,12 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
     } else {
         tr.m_strInterestCategory = tmp;
         tr.m_strBrokerageAccount = m_account.brokerageName();
+        transferAccount(m_account.brokerageName()); // make sure the account exists
     }
+
+    // Interest that is not associated with a security, i.e. interest on the
+    // cash in the account.
+    const bool cashInterest = (action == "intinc") && tr.m_strSecurity.isEmpty();
 
     // Whether to create a cash split for the other side of the value
     QString accountname; //= extractLine('L');
@@ -1537,7 +1577,7 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
         s2.m_amount = MyMoneyMoney();
         s2.m_strCategoryName = extractLine('Y');
         tr.m_listSplits.append(s2);
-    } else if (action == "intinc" || action == "miscinc" || action == "miscexp") {
+    } else if ((action == "intinc" && !cashInterest) || action == "miscinc" || action == "miscexp") {
         tr.m_eAction = (eMyMoney::Transaction::Action::Interest);
         if (action == "miscexp")
             tr.m_eAction = (eMyMoney::Transaction::Action::Fees);
@@ -1562,8 +1602,7 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
         if (tr.m_strMemo.isEmpty())
             tr.m_strMemo = (QString("%1 %2").arg(extractLine('Y'), d->typeToAccountName(action))).trimmed();
     } else if (action == "xin" || action == "xout") {
-        QString payee = extractLine('P');
-        if (!payee.isEmpty() && ((payee.toLower() == "opening balance") || KMyMoneySettings::qifOpeningBalance().toLower().contains(payee.toLower()))) {
+        if (isOpeningBalance(extractLine('P'))) {
             createOpeningBalance(eMyMoney::Account::Type::Investment);
             return;
         }
@@ -1586,6 +1625,54 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
 
         s2.m_amount = -tr.m_amount;
         tr.m_listSplits.append(s2);
+    } else if (action == "cash" || action == "margint" || cashInterest) {
+        // A "Cash" transaction is a transaction in an investment account that
+        // doesn't involve a security. It's just like a regular bank account
+        // transaction with a signed amount that has an L-record category.
+        //
+        // "MargInt" (margin interest paid) is a "Cash" withdrawal, but its
+        // amount is positive, like other investment actions.
+        //
+        // "IntInc" without a security is a "Cash" deposit.
+        tr.m_eAction = eMyMoney::Transaction::Action::None;
+        tr.m_strPayee = extractLine('P');
+        if (action == "margint") {
+            tr.m_amount = -tr.m_amount;
+        }
+
+        MyMoneyStatement::Split s2;
+        s2.m_reconcile = tr.m_reconcile;
+        s2.m_strMemo = tr.m_strMemo;
+        s2.m_amount = -tr.m_amount;
+
+        QString cat;
+        std::tie(cat, s2.m_tags) = extractCategoryAndTags(extractLine('L'));
+        if (d->isTransfer(cat, m_qifProfile.accountDelimiter().at(0), m_qifProfile.accountDelimiter().mid(1, 1))) {
+            if (!m_account.name().isEmpty() && (cat == m_account.name())) {
+                // Quicken writes the opening balance of an investment account
+                // as a transfer from the account to itself, for instance
+                // L[Brokerage] in the account named "Brokerage".
+                if (firstTransaction && (action == "cash")) {
+                    createOpeningBalance(eMyMoney::Account::Type::Investment);
+                    return;
+                }
+            } else {
+                s2.m_accountId = transferAccount(cat);
+            }
+        } else {
+            cat = cat.trimmed();
+            if (cat.isEmpty() && (action == "margint" || action == "intinc")) {
+                cat = d->typeToAccountName(action);
+            }
+            if (!cat.isEmpty()) {
+                s2.m_accountId = MyMoneyFile::instance()->checkCategory(cat, tr.m_amount, s2.m_amount);
+            }
+        }
+
+        if (!s2.m_accountId.isEmpty()) {
+            s2.m_strCategoryName = cat;
+            tr.m_listSplits.append(s2);
+        }
     } else if (action == "buy") {
         d->st.m_listPrices += price;
         tr.m_price = m_qifProfile.value('I', extractLine('I'));
@@ -1605,17 +1692,15 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
         tr.m_shares = -quantity;
         tr.m_eAction = (eMyMoney::Transaction::Action::Shrsout);
     } else if (action == "stksplit") {
-        MyMoneyMoney splitfactor = (quantity / MyMoneyMoney(10, 1)).reduce();
-
-        // Stock splits not supported
-        //     qDebug() << "Line " << m_linenumber << ": Stock split not supported (date=" << date << " security=" << securityname << " factor=" <<
-        //     splitfactor.toString() << ")";
-
-        //    s1.setShares(splitfactor);
-        //    s1.setValue(0);
-        //   s1.setAction(MyMoneySplit::actionName(eMyMoney::Split::Action::SplitShares));
-
-        //     return;
+        // The Q-record is the split ratio times 10:
+        // a 2:1 split is written as Q20.
+        if (quantity.isZero()) {
+            qDebug() << "Line " << m_linenumber << ": Stock split without a ratio. Transaction ignored.";
+            return;
+        }
+        tr.m_eAction = eMyMoney::Transaction::Action::Stksplit;
+        tr.m_shares = (quantity / MyMoneyMoney(10, 1)).reduce();
+        tr.m_amount = MyMoneyMoney();
     } else {
         // Unsupported action type
         qDebug() << "Line " << m_linenumber << ": Unsupported transaction action (" << action << ")";
@@ -1948,7 +2033,7 @@ const QString MyMoneyQifReader::processAccountEntry(bool resetAccountId)
         account.setAccountType(eMyMoney::Account::Type::Asset);
     } else if (type == "othl") {
         account.setAccountType(eMyMoney::Account::Type::Liability);
-    } else if (type == "invst" || type == "port") {
+    } else if (type == "invst" || type == "port" || type == "401(k)/403(b)") {
         account.setAccountType(eMyMoney::Account::Type::Investment);
         transactionType = EntryInvestmentTransaction;
     } else if (type == "mutual") { // stock account w/o umbrella investment account
