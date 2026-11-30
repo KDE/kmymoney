@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: en_GB\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-23 01:03+0000\n"
+"POT-Creation-Date: 2026-11-30 01:00+0000\n"
 "PO-Revision-Date: 2024-11-23 12:50+0000\n"
 "Last-Translator: Steve Allewell <steve.allewell@gmail.com>\n"
 "Language-Team: British English\n"
@@ -204,39 +204,39 @@ msgstr "Abort"
 msgid "Unable to add payee/receiver"
 msgstr "Unable to add payee/receiver"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1451
+#: kmymoney/converter/mymoneystatementreader.cpp:1453
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr "Problem adding or matching imported transaction with ID '%1': %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1506
+#: kmymoney/converter/mymoneystatementreader.cpp:1508
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1507
+#: kmymoney/converter/mymoneystatementreader.cpp:1509
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - Account Name: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1508
+#: kmymoney/converter/mymoneystatementreader.cpp:1510
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - Account Type: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1509
+#: kmymoney/converter/mymoneystatementreader.cpp:1511
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - Account Number: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1514
+#: kmymoney/converter/mymoneystatementreader.cpp:1516
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Do you want to import transactions to this account?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1518
+#: kmymoney/converter/mymoneystatementreader.cpp:1520
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -247,7 +247,7 @@ msgstr ""
 "new account by pressing the <b>Create</b> button or select another one "
 "manually from the selection box below."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1523
+#: kmymoney/converter/mymoneystatementreader.cpp:1525
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -258,12 +258,12 @@ msgstr ""
 "select an account using the selection box in the dialogue or create a new "
 "account by pressing the <b>Create</b> button."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1552
+#: kmymoney/converter/mymoneystatementreader.cpp:1554
 #, kde-format
 msgid "Import transactions"
 msgstr "Import transactions"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1595
+#: kmymoney/converter/mymoneystatementreader.cpp:1597
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -272,14 +272,14 @@ msgstr ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
 "button."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1704
+#: kmymoney/converter/mymoneystatementreader.cpp:1706
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Unable to enter scheduled transaction '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1727
+#: kmymoney/converter/mymoneystatementreader.cpp:1733
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -292,7 +292,7 @@ msgstr ""
 ">Do you want KMyMoney to enter this schedule now so that the transaction can "
 "be matched?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1739
+#: kmymoney/converter/mymoneystatementreader.cpp:1745
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -315,7 +315,7 @@ msgstr[1] ""
 ">The transaction dates are %1 days apart.<br/>Do you want KMyMoney to enter "
 "this schedule now so that the transaction can be matched?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1756
+#: kmymoney/converter/mymoneystatementreader.cpp:1762
 #, kde-format
 msgid "Schedule found"
 msgstr "Schedule found"

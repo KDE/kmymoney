@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-23 01:03+0000\n"
+"POT-Creation-Date: 2026-11-30 01:00+0000\n"
 "PO-Revision-Date: 2026-04-22 16:00+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish <http://weblate.amgelocalnet.duckdns.org/projects/kde-"
@@ -199,40 +199,40 @@ msgstr "Tobscoir"
 msgid "Unable to add payee/receiver"
 msgstr "Ní féidir íocaí/faighteoir a chur leis"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1451
+#: kmymoney/converter/mymoneystatementreader.cpp:1453
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr ""
 "Fadhb ag cur nó ag meaitseáil idirbheart allmhairithe leis an aitheantas "
 "'%1': %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1506
+#: kmymoney/converter/mymoneystatementreader.cpp:1508
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Tá ráiteas íoslódáilte agat don chuntas seo a leanas:</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1507
+#: kmymoney/converter/mymoneystatementreader.cpp:1509
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - Ainm an Chuntais: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1508
+#: kmymoney/converter/mymoneystatementreader.cpp:1510
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - Cineál Cuntais: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1509
+#: kmymoney/converter/mymoneystatementreader.cpp:1511
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - Uimhir Chuntais: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1514
+#: kmymoney/converter/mymoneystatementreader.cpp:1516
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Ar mhaith leat idirbhearta a allmhairiú chuig an gcuntas seo?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1518
+#: kmymoney/converter/mymoneystatementreader.cpp:1520
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -243,7 +243,7 @@ msgstr ""
 "féidir leat cuntas nua a chruthú tríd an gcnaipe <b>Cruthaigh</b> a bhrú nó "
 "ceann eile a roghnú de láimh ón mbosca roghnúcháin thíos."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1523
+#: kmymoney/converter/mymoneystatementreader.cpp:1525
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -254,12 +254,12 @@ msgstr ""
 "cuntas ag baint úsáide as an mbosca roghnúcháin sa dialóg nó cruthaigh "
 "cuntas nua tríd an gcnaipe <b>Cruthaigh</b> a bhrú."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1552
+#: kmymoney/converter/mymoneystatementreader.cpp:1554
 #, kde-format
 msgid "Import transactions"
 msgstr "Idirbhearta allmhairithe"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1595
+#: kmymoney/converter/mymoneystatementreader.cpp:1597
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -268,14 +268,14 @@ msgstr ""
 "Ní mór duit cuntas a roghnú, ceann nua a chruthú, nó an cnaipe <b>Cealaigh</"
 "b> a bhrú."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1704
+#: kmymoney/converter/mymoneystatementreader.cpp:1706
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Ní féidir dul isteach san idirbheart sceidealaithe '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1727
+#: kmymoney/converter/mymoneystatementreader.cpp:1733
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -288,7 +288,7 @@ msgstr ""
 ">Ar mhaith leat go n-iontrálfaidh KMyMoney an sceideal seo anois ionas gur "
 "féidir an t-idirbheart a mheaitseáil?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1739
+#: kmymoney/converter/mymoneystatementreader.cpp:1745
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -331,7 +331,7 @@ msgstr[4] ""
 "iontrálfaidh KMyMoney an sceideal seo anois ionas gur féidir an t-idirbheart "
 "a mheaitseáil?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1756
+#: kmymoney/converter/mymoneystatementreader.cpp:1762
 #, kde-format
 msgid "Schedule found"
 msgstr "Fuarthas an sceideal"

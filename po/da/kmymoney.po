@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-23 01:03+0000\n"
+"POT-Creation-Date: 2026-11-30 01:00+0000\n"
 "PO-Revision-Date: 2015-02-19 20:48+0100\n"
 "Last-Translator: Martin Schlander <mschlander@opensuse.org>\n"
 "Language-Team: Danish <kde-i18n-doc@kde.org>\n"
@@ -196,40 +196,40 @@ msgstr "Luk"
 msgid "Unable to add payee/receiver"
 msgstr "Kan ikke tilføje (betalings)modtager"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1451
+#: kmymoney/converter/mymoneystatementreader.cpp:1453
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr ""
 "Problem ved at tilføje eller matche importeret transaktion med id'et \"%1\": "
 "%2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1506
+#: kmymoney/converter/mymoneystatementreader.cpp:1508
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Du har downloadet en opgørelse for følgende konto:</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1507
+#: kmymoney/converter/mymoneystatementreader.cpp:1509
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - Kontonavn: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1508
+#: kmymoney/converter/mymoneystatementreader.cpp:1510
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - Konto type: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1509
+#: kmymoney/converter/mymoneystatementreader.cpp:1511
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - Kontonummer: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1514
+#: kmymoney/converter/mymoneystatementreader.cpp:1516
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Vil du importere transaktioner til denne konto?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1518
+#: kmymoney/converter/mymoneystatementreader.cpp:1520
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -240,7 +240,7 @@ msgstr ""
 "oprette en ny konto ved at trykke på knappen <b>Opret</b> eller vælge en "
 "anden manuelt fra udvælgelsesfeltet nedenfor."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1523
+#: kmymoney/converter/mymoneystatementreader.cpp:1525
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -251,12 +251,12 @@ msgstr ""
 "venligst en konto med udvælgelsesfeltet i dialogen eller opret en ny konto "
 "ved at trykke på knappen <b>Opret</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1552
+#: kmymoney/converter/mymoneystatementreader.cpp:1554
 #, kde-format
 msgid "Import transactions"
 msgstr "Importér transaktioner"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1595
+#: kmymoney/converter/mymoneystatementreader.cpp:1597
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -264,14 +264,14 @@ msgid ""
 msgstr ""
 "Du skal vælge en konto, oprette en ny, eller trykke på knappen <b>Afbryd</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1704
+#: kmymoney/converter/mymoneystatementreader.cpp:1706
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Kan ikke gå ind i skemalagt transaktion \"%1\""
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1727
+#: kmymoney/converter/mymoneystatementreader.cpp:1733
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMyMoney has found a scheduled transaction which matches an imported "
@@ -288,7 +288,7 @@ msgstr ""
 "transaktion.<br/> Skemanavn: <b>%1</b><br/>Transaktion: <i>%2 %3</i><br/>Vil "
 "du at KMyMoney skal gå ind i dette skema nu så transaktionen kan matches? "
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1739
+#: kmymoney/converter/mymoneystatementreader.cpp:1745
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMyMoney has found a scheduled transaction which matches an imported "
@@ -314,7 +314,7 @@ msgstr[1] ""
 "transaktion.<br/> Skemanavn: <b>%1</b><br/>Transaktion: <i>%2 %3</i><br/>Vil "
 "du at KMyMoney skal gå ind i dette skema nu så transaktionen kan matches? "
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1756
+#: kmymoney/converter/mymoneystatementreader.cpp:1762
 #, kde-format
 msgid "Schedule found"
 msgstr "Skema fundet"

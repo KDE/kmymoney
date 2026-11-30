@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cs\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-23 01:03+0000\n"
+"POT-Creation-Date: 2026-11-30 01:00+0000\n"
 "PO-Revision-Date: 2026-11-28 12:18+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -198,40 +198,40 @@ msgstr "Přerušit"
 msgid "Unable to add payee/receiver"
 msgstr "Nelze přidat příjemce"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1451
+#: kmymoney/converter/mymoneystatementreader.cpp:1453
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr ""
 "Při přidání nebo spárování importované transakce s číslem '%1' nastal "
 "problém: %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1506
+#: kmymoney/converter/mymoneystatementreader.cpp:1508
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Musíte stáhnout výpis pro následující účet:</b><br/> <br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1507
+#: kmymoney/converter/mymoneystatementreader.cpp:1509
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - Název účtu: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1508
+#: kmymoney/converter/mymoneystatementreader.cpp:1510
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - Druh účtu: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1509
+#: kmymoney/converter/mymoneystatementreader.cpp:1511
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - Číslo účtu: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1514
+#: kmymoney/converter/mymoneystatementreader.cpp:1516
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Přejete si importovat transakce do toho účtu?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1518
+#: kmymoney/converter/mymoneystatementreader.cpp:1520
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -242,7 +242,7 @@ msgstr ""
 "vytvořit nový účet stisknutím tlačítka <b>Vytvořit</b>, nebo vyberte jiný "
 "účet ručně ze seznamu níže."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1523
+#: kmymoney/converter/mymoneystatementreader.cpp:1525
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -253,12 +253,12 @@ msgstr ""
 "existující účet ze seznamu nebo vytvořte nový účet stisknutím tlačítka "
 "<b>Vytvořit</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1552
+#: kmymoney/converter/mymoneystatementreader.cpp:1554
 #, kde-format
 msgid "Import transactions"
 msgstr "Importovat transakce"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1595
+#: kmymoney/converter/mymoneystatementreader.cpp:1597
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -266,14 +266,14 @@ msgid ""
 msgstr ""
 "Musíte vybrat nebo vytvořit účet, nebo stisknout tlačítko <b>Přerušit</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1704
+#: kmymoney/converter/mymoneystatementreader.cpp:1706
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Nelze odstranit naplánovanou transakci \"%1\""
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1727
+#: kmymoney/converter/mymoneystatementreader.cpp:1733
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -286,7 +286,7 @@ msgstr ""
 ">Chcete, aby program KMyMoney tento plán zadal hned teď, aby bylo možné "
 "transakci přiřadit?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1739
+#: kmymoney/converter/mymoneystatementreader.cpp:1745
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -314,7 +314,7 @@ msgstr[2] ""
 "transakcí se liší o %1 dnů.<br/>Chcete, aby program KMyMoney tento plán "
 "zadal hned, aby bylo možné transakce přiřadit?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1756
+#: kmymoney/converter/mymoneystatementreader.cpp:1762
 #, kde-format
 msgid "Schedule found"
 msgstr "Finanční plán nalezen"
