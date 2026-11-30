@@ -1016,7 +1016,7 @@ InvestTransactionEditor::InvestTransactionEditor(QWidget* parent, const QString&
     connect(d->ui->totalAmountEdit, &AmountEdit::amountChanged, this, [&]() {
         if (!d->ui->totalAmountEdit->shares().isZero()) {
             const auto rate = d->ui->totalAmountEdit->value() / d->ui->totalAmountEdit->shares();
-            d->assetPrice = MyMoneyPrice(d->transactionCurrency.id(), d->assetAccount.currencyId(), d->transaction.postDate(), rate, QLatin1String("KMyMoney"));
+            d->assetPrice = MyMoneyPrice(d->transactionCurrency.id(), d->assetAccount.currencyId(), d->ui->dateEdit->date(), rate, QLatin1String("KMyMoney"));
             updateTotalAmount();
         }
     });
@@ -1053,12 +1053,17 @@ void InvestTransactionEditor::updateTotalAmount()
                 d->ui->totalAmountEdit->setDisplayState(AmountEdit::DisplayValue);
                 updateConversionRate(d->ui->totalAmountEdit);
 
-                // since the total amount is kept as a positive number, we may
-                // need to adjust the sign of the shares. The value nevertheless
-                // has the correct sign. So if the sign does not match, we
-                // simply revert the sign of the shares.
-                if (d->assetSplit.shares().isNegative() != d->assetSplit.value().isNegative()) {
-                    d->assetSplit.setShares(-d->assetSplit.shares());
+                // The converter updates the total field only. Copy that brokerage
+                // amount onto the asset split and keep a valid price so the
+                // next recalculation does not put the security total back.
+                if (!d->ui->totalAmountEdit->shares().isZero()) {
+                    const auto rate = d->ui->totalAmountEdit->value().abs() / d->ui->totalAmountEdit->shares().abs();
+                    d->assetPrice = MyMoneyPrice(d->transactionCurrency.id(), d->assetAccount.currencyId(), d->ui->dateEdit->date(), rate, QLatin1String("KMyMoney"));
+                    auto shares = d->ui->totalAmountEdit->shares().abs();
+                    if (d->assetSplit.value().isNegative()) {
+                        shares = -shares;
+                    }
+                    d->assetSplit.setShares(shares);
                 }
             }
         }
