@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-30 01:00+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2026-11-26 18:14+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -30,40 +30,40 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "tulliana@gmail.com, volkangezer@gmail.com, emir_sari@icloud.com"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:131
+#: kmymoney/converter/mymoneystatementreader.cpp:159
 #, kde-format
 msgid "_Fees"
 msgstr "Ü_cretler"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:137
+#: kmymoney/converter/mymoneystatementreader.cpp:165
 #, kde-format
 msgid "_Dividend"
 msgstr "_Temettü"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:376
+#: kmymoney/converter/mymoneystatementreader.cpp:404
 #, kde-format
 msgid "Error importing %1: This file is not a valid KMM statement file."
 msgstr ""
 "%1 içe aktarılırken hata: BU dosya, geçerli bir KMM hesap özeti dosyası "
 "değil."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:376
+#: kmymoney/converter/mymoneystatementreader.cpp:404
 #, kde-format
 msgid "Invalid Statement"
 msgstr "Geçersiz Hesap Özeti"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:488
+#: kmymoney/converter/mymoneystatementreader.cpp:516
 #, kde-format
 msgctxt "@info Group name for accounts with no assigned institution"
 msgid "No institution"
 msgstr "Kurum yok"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:642
+#: kmymoney/converter/mymoneystatementreader.cpp:670
 #, kde-format
 msgid "Error creating security record: %1"
 msgstr "Menkul kıymet kaydı oluşturulurken hata: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:642
+#: kmymoney/converter/mymoneystatementreader.cpp:670
 #: kmymoney/plugins/kbanking/kbanking.cpp:597
 #: kmymoney/plugins/kbanking/kbanking.cpp:619
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:59
@@ -71,7 +71,7 @@ msgstr "Menkul kıymet kaydı oluşturulurken hata: %1"
 msgid "Error"
 msgstr "Hata"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:750
+#: kmymoney/converter/mymoneystatementreader.cpp:778
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no security.  "
@@ -80,20 +80,20 @@ msgstr ""
 "İçe aktarılan bu hesap özeti, menkul kıymetsiz yatırım işlemleri içeriyor. "
 "Bu işlemler dikkate alınmayacak."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:751
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1466
+#: kmymoney/converter/mymoneystatementreader.cpp:779
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1501
 #, kde-format
 msgid "Security not found"
 msgstr "Menkul kıymet bulunamadı"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:804
-#: kmymoney/converter/mymoneystatementreader.cpp:810
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1450
+#: kmymoney/converter/mymoneystatementreader.cpp:832
+#: kmymoney/converter/mymoneystatementreader.cpp:838
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1485
 #, kde-format
 msgid "Statement Importer"
 msgstr "Hesap Özeti İçe Aktarıcısı"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:844
+#: kmymoney/converter/mymoneystatementreader.cpp:872
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no share "
@@ -102,17 +102,17 @@ msgstr ""
 "İçe aktarılan bu hesap özeti, hisse senedi tutarı olmayan yatırım işlemleri "
 "içeriyor. Bu işlemler dikkate alınmayacak."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:845
+#: kmymoney/converter/mymoneystatementreader.cpp:873
 #, kde-format
 msgid "No share amount provided"
 msgstr "Bir hisse senedi tutarı sağlanmadı"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:975
+#: kmymoney/converter/mymoneystatementreader.cpp:1009
 #, kde-format
 msgid "(Fees) %1"
 msgstr "(Ücretler) %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1072
+#: kmymoney/converter/mymoneystatementreader.cpp:1106
 #, kde-format
 msgctxt "Append name of payee (%1) to original memo (%2)"
 msgid ""
@@ -122,7 +122,7 @@ msgstr ""
 "%2\n"
 "Özgün alacaklı: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1075
+#: kmymoney/converter/mymoneystatementreader.cpp:1109
 #, kde-format
 msgctxt "Prepend name of payee (%1) to original memo (%2)"
 msgid ""
@@ -132,7 +132,7 @@ msgstr ""
 "Özgün alacaklı: %1\n"
 "%2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1085
+#: kmymoney/converter/mymoneystatementreader.cpp:1119
 #, kde-format
 msgid ""
 "Do you want to add \"%1\" as payee/receiver?\n"
@@ -141,7 +141,7 @@ msgstr ""
 "“%1” kişisini alacaklı/alıcı olarak eklemek istiyor musunuz?\n"
 "\n"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1087
+#: kmymoney/converter/mymoneystatementreader.cpp:1121
 #, kde-format
 msgid ""
 "Selecting \"Yes\" will create the payee, \"No\" will skip creation of a "
@@ -159,78 +159,78 @@ msgstr ""
 "Burada “Hayır”ı seçer ve “Bir daha sorma” onay kutusunu işaretlerseniz takip "
 "eden tüm işlemler için “%1” referanslı alacaklı bilgileri kaldırılır."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1101
+#: kmymoney/converter/mymoneystatementreader.cpp:1135
 #: kmymoney/kmymoneyutils.cpp:532
 #, kde-format
 msgid "New payee/receiver"
 msgstr "Yeni alacaklı/alıcı"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1132
+#: kmymoney/converter/mymoneystatementreader.cpp:1166
 #, kde-format
 msgid "Default Category for Payee"
 msgstr "Varsayılan Alacaklı Kategorisi"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1139
+#: kmymoney/converter/mymoneystatementreader.cpp:1173
 #, kde-format
 msgid "Please select a default category for payee '%1'"
 msgstr "Lütfen “%1” alacaklısı için varsayılan bir kategori seçin"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1166
+#: kmymoney/converter/mymoneystatementreader.cpp:1200
 #, kde-format
 msgid "Save Category"
 msgstr "Kategoriyi Kaydet"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1167
+#: kmymoney/converter/mymoneystatementreader.cpp:1201
 #, kde-format
 msgid "No Category"
 msgstr "Kategori Yok"
 
 #. i18n: ectx: property (text), widget (QPushButton, buttonAbort)
 #. i18n: ectx: property (text), widget (QPushButton, abortButton)
-#: kmymoney/converter/mymoneystatementreader.cpp:1168
+#: kmymoney/converter/mymoneystatementreader.cpp:1202
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:132
 #: kmymoney/plugins/views/onlinejoboutbox/konlinetransferform.ui:257
 #, kde-format
 msgid "Abort"
 msgstr "İptal Et"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1194
+#: kmymoney/converter/mymoneystatementreader.cpp:1228
 #, kde-format
 msgid "Unable to add payee/receiver"
 msgstr "Alacaklı/alıcı eklenemedi"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1453
+#: kmymoney/converter/mymoneystatementreader.cpp:1490
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr "İçe aktarılan “%1” numaralı işlemi ekleme veya eşleme sorunu: %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1508
+#: kmymoney/converter/mymoneystatementreader.cpp:1545
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Aşağıdaki hesap için bir hesap özeti indirdiniz:</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1509
+#: kmymoney/converter/mymoneystatementreader.cpp:1546
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " — Hesap adı: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1510
+#: kmymoney/converter/mymoneystatementreader.cpp:1547
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " — Hesap türü: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1511
+#: kmymoney/converter/mymoneystatementreader.cpp:1548
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " — Hesap numarası: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1516
+#: kmymoney/converter/mymoneystatementreader.cpp:1553
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "İşlemleri bu hesaba aktarmak istiyor musunuz?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1520
+#: kmymoney/converter/mymoneystatementreader.cpp:1557
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -241,7 +241,7 @@ msgstr ""
 "düğmesine basarak yeni bir hesap oluşturabilir veya aşağıdaki seçim "
 "kutusundan elle başka bir hesap seçebilirsiniz."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1525
+#: kmymoney/converter/mymoneystatementreader.cpp:1562
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -252,12 +252,12 @@ msgstr ""
 "kutusundaki seçim kutusunu kullanarak bir hesap seçin veya <b>Oluştur</b> "
 "düğmesine basarak yeni bir hesap oluşturun."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1554
+#: kmymoney/converter/mymoneystatementreader.cpp:1591
 #, kde-format
 msgid "Import transactions"
 msgstr "İşlemleri içeri aktar"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1597
+#: kmymoney/converter/mymoneystatementreader.cpp:1634
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -266,14 +266,14 @@ msgstr ""
 "Bir hesap seçmeli, yeni bir tane oluşturmalı veya <b>İptal Et</b> düğmesine "
 "basmalısınız."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1706
+#: kmymoney/converter/mymoneystatementreader.cpp:1743
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Planlı “%1” işlemi girilemedi"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1733
+#: kmymoney/converter/mymoneystatementreader.cpp:1770
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -285,7 +285,7 @@ msgstr ""
 "adı: <b>%1</b><br/>İşlem: <i>%2 %3</i><br/>İşlemin eşleştirilebilmesi için K "
 "Param’ın bu planı şimdi girmesini istiyor musunuz?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1745
+#: kmymoney/converter/mymoneystatementreader.cpp:1782
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -308,7 +308,7 @@ msgstr[1] ""
 "<br/>İşlemin eşleştirilebilmesi için KMyMoney’nin bu planı şimdi girmesini "
 "istiyor musunuz?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1762
+#: kmymoney/converter/mymoneystatementreader.cpp:1799
 #, kde-format
 msgid "Schedule found"
 msgstr "Plan bulundu"
@@ -6400,7 +6400,7 @@ msgstr "Fiyatları sil"
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:449
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:452
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -6408,8 +6408,8 @@ msgstr "“%1” dosyası yüklenirken hata."
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:449
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1020
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:452
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1024
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -14615,83 +14615,90 @@ msgid "Miscellaneous expense"
 msgstr "Diğer harcamalar"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#, fuzzy, kde-format
+#| msgid "Variable interest rate"
+msgctxt "Category name"
+msgid "Margin interest"
+msgstr "Değişken faiz oranı"
+
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "Yatırım ücretleri"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:211
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:214
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "Bilinmeyen QIF türü %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:368
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:371
 #, kde-format
 msgid "Date format selection"
 msgstr "Tarih biçimi seçimi"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:368
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:371
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr "Girdi dosyanıza uygun tarih biçimini seçin"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:397
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:400
 #, kde-format
 msgid "Importing QIF..."
 msgstr "QIF içe aktarılıyor…"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:496
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
 #, kde-format
 msgid "Reading QIF..."
 msgstr "QIF okunuyor…"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:501
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:504
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr "“%1” süzgeci çalıştırılırken hata."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:501
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:504
 #, kde-format
 msgid "Filter error"
 msgstr "Süzgeç hatası"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:538
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "Diğ Y"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:540
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:543
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "Yatrm"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:554
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:558
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "Ktgri"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:557
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:561
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "Menkul Kıymet"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:560
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:564
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "Fiyatlar"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:573
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Sınıf"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:750
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:754
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -14702,29 +14709,29 @@ msgstr ""
 "bildiriyor. QIF dosyasındaki açılış bakiyesini var olanın üzerine yazmak "
 "ister misiniz?"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:751
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:755
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "Açılış bakiyesinin üzerine yaz"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:918
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:922
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "Hesap bulunamadı: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:932
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:942
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:967
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:936
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:946
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:971
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "QIF içe aktarıcısı tarafından kendiliğinden oluşturuldu"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:959
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:963
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "QIF içe aktarıldı, hiçbir hesap adı bulunamadı"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:995
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:999
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -14735,18 +14742,18 @@ msgstr ""
 "bakiye işlemi dosyada bulunan bir işlemden farklı. Lütfen içe aktarımı elle "
 "düzeltin."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:998
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1002
 #, kde-format
 msgid "Opening balance problem"
 msgstr "Açılış bakiyesi sorunu"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1020
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1024
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "Açılış bilançosu işlemi oluşturulurken hata oluştu"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1097
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1332
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1128
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1367
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -14763,13 +14770,13 @@ msgstr ""
 "işlemini iptal eder. Daha sonra içe aktarmayı yeniden başlatabilir ve farklı "
 "bir QIF profili seçebilir veya yeni bir profil oluşturabilirsiniz."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1104
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1339
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1135
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1374
 #, kde-format
 msgid "Invalid date format"
 msgstr "Geçersiz tarih biçimi"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1464
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1499
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
@@ -14778,12 +14785,12 @@ msgstr ""
 "Bu yatırım hesabı, “%1” menkul kıymetini içermiyor. Bu menkul kıymeti içeren "
 "işlemler yok sayılacaktır."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1977
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2062
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (Yatırım)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1978
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2063
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr ""

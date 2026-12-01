@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-30 01:00+0000\n"
+"POT-Creation-Date: 2026-12-01 01:00+0000\n"
 "PO-Revision-Date: 2025-12-07 00:37+0700\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <kde-i18n-doc@kde.org>\n"
@@ -29,38 +29,38 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr ""
 
-#: kmymoney/converter/mymoneystatementreader.cpp:131
+#: kmymoney/converter/mymoneystatementreader.cpp:159
 #, kde-format
 msgid "_Fees"
 msgstr "_ຄ່າທຳນຽມ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:137
+#: kmymoney/converter/mymoneystatementreader.cpp:165
 #, kde-format
 msgid "_Dividend"
 msgstr "_ເງິນປັນຜົນ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:376
+#: kmymoney/converter/mymoneystatementreader.cpp:404
 #, kde-format
 msgid "Error importing %1: This file is not a valid KMM statement file."
 msgstr "ເກີດຂໍ້ຜິດພາດໃນການນຳເຂົ້າ %1: ໄຟລ໌ນີ້ບໍ່ແມ່ນໄຟລ໌ໃບແຈ້ງຍອດ KMM ທີ່ຖືກຕ້ອງ."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:376
+#: kmymoney/converter/mymoneystatementreader.cpp:404
 #, kde-format
 msgid "Invalid Statement"
 msgstr "ໃບແຈ້ງຍອດບໍ່ຖືກຕ້ອງ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:488
+#: kmymoney/converter/mymoneystatementreader.cpp:516
 #, kde-format
 msgctxt "@info Group name for accounts with no assigned institution"
 msgid "No institution"
 msgstr "ບໍ່ມີສະຖາບັນ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:642
+#: kmymoney/converter/mymoneystatementreader.cpp:670
 #, kde-format
 msgid "Error creating security record: %1"
 msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງບັນທຶກຫຼັກຊັບ: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:642
+#: kmymoney/converter/mymoneystatementreader.cpp:670
 #: kmymoney/plugins/kbanking/kbanking.cpp:597
 #: kmymoney/plugins/kbanking/kbanking.cpp:619
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:59
@@ -68,44 +68,44 @@ msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງບັ
 msgid "Error"
 msgstr "ຂໍ້ຜິດພາດ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:750
+#: kmymoney/converter/mymoneystatementreader.cpp:778
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no security.  "
 "These transactions will be ignored."
 msgstr "ໃບແຈ້ງຍອດທີ່ນຳເຂົ້ານີ້ ມີລາຍການເຄື່ອນໄຫວການລົງທຶນທີ່ບໍ່ມີຫຼັກຊັບ.  ລາຍການເຫຼົ່ານີ້ຈະຖືກລະເລີຍ."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:751
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1466
+#: kmymoney/converter/mymoneystatementreader.cpp:779
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1501
 #, kde-format
 msgid "Security not found"
 msgstr "ບໍ່ພົບຫຼັກຊັບ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:804
-#: kmymoney/converter/mymoneystatementreader.cpp:810
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1450
+#: kmymoney/converter/mymoneystatementreader.cpp:832
+#: kmymoney/converter/mymoneystatementreader.cpp:838
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1485
 #, kde-format
 msgid "Statement Importer"
 msgstr "ຕົວນຳເຂົ້າໃບແຈ້ງຍອດ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:844
+#: kmymoney/converter/mymoneystatementreader.cpp:872
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no share "
 "amount.  These transactions will be ignored."
 msgstr "ໃບແຈ້ງຍອດທີ່ນຳເຂົ້ານີ້ ມີລາຍການເຄື່ອນໄຫວການລົງທຶນທີ່ບໍ່ມີຈຳນວນຮຸ້ນ.  ລາຍການເຫຼົ່ານີ້ຈະຖືກລະເລີຍ."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:845
+#: kmymoney/converter/mymoneystatementreader.cpp:873
 #, kde-format
 msgid "No share amount provided"
 msgstr "ບໍ່ໄດ້ລະບຸຈຳນວນຮຸ້ນ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:975
+#: kmymoney/converter/mymoneystatementreader.cpp:1009
 #, kde-format
 msgid "(Fees) %1"
 msgstr "(ຄ່າທຳນຽມ) %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1072
+#: kmymoney/converter/mymoneystatementreader.cpp:1106
 #, kde-format
 msgctxt "Append name of payee (%1) to original memo (%2)"
 msgid ""
@@ -115,7 +115,7 @@ msgstr ""
 "%2\n"
 "ຜູ້ຮັບເງິນເດີມ: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1075
+#: kmymoney/converter/mymoneystatementreader.cpp:1109
 #, kde-format
 msgctxt "Prepend name of payee (%1) to original memo (%2)"
 msgid ""
@@ -125,7 +125,7 @@ msgstr ""
 "ຜູ້ຮັບເງິນເດີມ: %1\n"
 "%2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1085
+#: kmymoney/converter/mymoneystatementreader.cpp:1119
 #, kde-format
 msgid ""
 "Do you want to add \"%1\" as payee/receiver?\n"
@@ -134,7 +134,7 @@ msgstr ""
 "ເຈົ້າຕ້ອງການເພີ່ມ \"%1\" ເປັນ ຜູ້ຮັບເງິນ/ຜູ້ຮັບ ຫຼືບໍ່?\n"
 "\n"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1087
+#: kmymoney/converter/mymoneystatementreader.cpp:1121
 #, kde-format
 msgid ""
 "Selecting \"Yes\" will create the payee, \"No\" will skip creation of a "
@@ -151,78 +151,78 @@ msgstr ""
 "ຖ້າເຈົ້າເລືອກ \"ບໍ່\" ຢູ່ບ່ອນນີ້ ແລະ ໝາຍເອົາຫ້ອງ \"ບໍ່ຕ້ອງຖາມອີກ\", "
 "ຂໍ້ມູນຜູ້ຮັບເງິນສຳລັບທຸກໆລາຍການເຄື່ອນໄຫວຕໍ່ໄປທີ່ອ້າງອີງເຖິງ \"%1\" ຈະຖືກລຶບອອກ."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1101
+#: kmymoney/converter/mymoneystatementreader.cpp:1135
 #: kmymoney/kmymoneyutils.cpp:532
 #, kde-format
 msgid "New payee/receiver"
 msgstr "ຜູ້ຮັບເງິນ/ຜູ້ຮັບ ໃໝ່"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1132
+#: kmymoney/converter/mymoneystatementreader.cpp:1166
 #, kde-format
 msgid "Default Category for Payee"
 msgstr "ປະເພດເລີ່ມຕົ້ນສຳລັບຜູ້ຮັບເງິນ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1139
+#: kmymoney/converter/mymoneystatementreader.cpp:1173
 #, kde-format
 msgid "Please select a default category for payee '%1'"
 msgstr "ກະລຸນາເລືອກປະເພດເລີ່ມຕົ້ນສຳລັບຜູ້ຮັບເງິນ '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1166
+#: kmymoney/converter/mymoneystatementreader.cpp:1200
 #, kde-format
 msgid "Save Category"
 msgstr "ບັນທຶກປະເພດ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1167
+#: kmymoney/converter/mymoneystatementreader.cpp:1201
 #, kde-format
 msgid "No Category"
 msgstr "ບໍ່ມີປະເພດ"
 
 #. i18n: ectx: property (text), widget (QPushButton, buttonAbort)
 #. i18n: ectx: property (text), widget (QPushButton, abortButton)
-#: kmymoney/converter/mymoneystatementreader.cpp:1168
+#: kmymoney/converter/mymoneystatementreader.cpp:1202
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:132
 #: kmymoney/plugins/views/onlinejoboutbox/konlinetransferform.ui:257
 #, kde-format
 msgid "Abort"
 msgstr "ຢຸດຕິ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1194
+#: kmymoney/converter/mymoneystatementreader.cpp:1228
 #, kde-format
 msgid "Unable to add payee/receiver"
 msgstr "ບໍ່ສາມາດເພີ່ມ ຜູ້ຮັບເງິນ/ຜູ້ຮັບ ໄດ້"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1453
+#: kmymoney/converter/mymoneystatementreader.cpp:1490
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr "ມີບັນຫາໃນການເພີ່ມ ຫຼື ຈັບຄູ່ລາຍການເຄື່ອນໄຫວທີ່ນຳເຂົ້າທີ່ມີໄອດີ '%1': %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1508
+#: kmymoney/converter/mymoneystatementreader.cpp:1545
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>ເຈົ້າໄດ້ດາວໂຫຼດໃບແຈ້ງຍອດສຳລັບບັນຊີດັ່ງຕໍ່ໄປນີ້:</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1509
+#: kmymoney/converter/mymoneystatementreader.cpp:1546
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - ຊື່ບັນຊີ: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1510
+#: kmymoney/converter/mymoneystatementreader.cpp:1547
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - ປະເພດບັນຊີ: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1511
+#: kmymoney/converter/mymoneystatementreader.cpp:1548
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - ເລກບັນຊີ: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1516
+#: kmymoney/converter/mymoneystatementreader.cpp:1553
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "ເຈົ້າຕ້ອງການນຳເຂົ້າລາຍການເຄື່ອນໄຫວໃສ່ໃນບັນຊີນີ້ບໍ່?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1520
+#: kmymoney/converter/mymoneystatementreader.cpp:1557
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -232,7 +232,7 @@ msgstr ""
 "KMyMoney ບໍ່ສາມາດກຳນົດໄດ້ວ່າຈະໃຊ້ບັນຊີໃດຂອງເຈົ້າ. ເຈົ້າສາມາດສ້າງບັນຊີໃໝ່ໄດ້ ໂດຍການກົດປຸ່ມ "
 "<b>ສ້າງ</b> ຫຼື ເລືອກບັນຊີອື່ນດ້ວຍຕົນເອງຈາກກ່ອງເລືອກທາງລຸ່ມ."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1525
+#: kmymoney/converter/mymoneystatementreader.cpp:1562
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -242,26 +242,26 @@ msgstr ""
 "ບໍ່ພົບຂໍ້ມູນບັນຊີໃນໄຟລ໌ໃບແຈ້ງຍອດທີ່ເລືອກ. ກະລຸນາເລືອກບັນຊີໂດຍໃຊ້ກ່ອງເລືອກໃນໜ້າຕ່າງ ຫຼື "
 "ສ້າງບັນຊີໃໝ່ໂດຍການກົດປຸ່ມ <b>ສ້າງ</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1554
+#: kmymoney/converter/mymoneystatementreader.cpp:1591
 #, kde-format
 msgid "Import transactions"
 msgstr "ນຳເຂົ້າລາຍການເຄື່ອນໄຫວ"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1597
+#: kmymoney/converter/mymoneystatementreader.cpp:1634
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
 "button."
 msgstr "ເຈົ້າຕ້ອງເລືອກບັນຊີ, ສ້າງບັນຊີໃໝ່, ຫຼື ກົດປຸ່ມ <b>ຢຸດຕິ</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1706
+#: kmymoney/converter/mymoneystatementreader.cpp:1743
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "ບໍ່ສາມາດປ້ອນລາຍການເຄື່ອນໄຫວຕາມຕາຕະລາງ '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1733
+#: kmymoney/converter/mymoneystatementreader.cpp:1770
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -273,7 +273,7 @@ msgstr ""
 "%1</b><br/>ລາຍການເຄື່ອນໄຫວ: <i>%2 %3</i><br/>ເຈົ້າຕ້ອງການໃຫ້ KMyMoney "
 "ປ້ອນຕາຕະລາງນີ້ດຽວນີ້ເລີຍບໍ່ ເພື່ອໃຫ້ລາຍການສາມາດຈັບຄູ່ກັນໄດ້?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1745
+#: kmymoney/converter/mymoneystatementreader.cpp:1782
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -290,7 +290,7 @@ msgstr[0] ""
 "%2</b><br/>ລາຍການເຄື່ອນໄຫວ: <i>%3 %4</i><br/>ວັນທີຂອງລາຍການເຄື່ອນໄຫວຫ່າງກັນ %1 ມື້.<br/"
 ">ເຈົ້າຕ້ອງການໃຫ້ KMyMoney ປ້ອນຕາຕະລາງນີ້ດຽວນີ້ເລີຍບໍ່ ເພື່ອໃຫ້ລາຍການສາມາດຈັບຄູ່ກັນໄດ້?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1762
+#: kmymoney/converter/mymoneystatementreader.cpp:1799
 #, kde-format
 msgid "Schedule found"
 msgstr "ພົບຕາຕະລາງ"
@@ -6277,7 +6277,7 @@ msgstr "ລຶບລາຄາ"
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:449
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:452
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -6285,8 +6285,8 @@ msgstr "ເກີດຂໍ້ຜິດພາດຂະນະໂຫຼດໄຟລ
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:449
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1020
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:452
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1024
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -14394,83 +14394,90 @@ msgid "Miscellaneous expense"
 msgstr "ລາຍຈ່າຍເບັດເຕລັດ"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#, fuzzy, kde-format
+#| msgid "Variable interest rate"
+msgctxt "Category name"
+msgid "Margin interest"
+msgstr "ອັດຕາດອກເບ້ຍແບບປ່ຽນແປງໄດ້"
+
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "ຄ່າທຳນຽມການລົງທຶນ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:211
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:214
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "ບໍ່ຮູ້ຈັກປະເພດ QIF %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:368
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:371
 #, kde-format
 msgid "Date format selection"
 msgstr "ການເລືອກຮູບແບບວັນທີ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:368
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:371
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr "ເລືອກຮູບແບບວັນທີທີ່ເໝາະສົມກັບໄຟລ໌ປ້ອນເຂົ້າຂອງທ່ານ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:397
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:400
 #, kde-format
 msgid "Importing QIF..."
 msgstr "ກຳລັງນຳເຂົ້າ QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:496
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
 #, kde-format
 msgid "Reading QIF..."
 msgstr "ກຳລັງອ່ານ QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:501
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:504
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr "ເກີດຂໍ້ຜິດພາດຂະນະແລ່ນຟິວເຕີ '%1'."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:501
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:504
 #, kde-format
 msgid "Filter error"
 msgstr "ຟິວເຕີຜິດພາດ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:538
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "Oth L"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:540
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:543
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "Invst"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:554
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:558
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "Cat"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:557
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:561
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "Security"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:560
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:564
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "Prices"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:573
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Class"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:750
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:754
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -14480,29 +14487,29 @@ msgstr ""
 "ບັນຊີ %1 ປະຈຸບັນມຍອດຍົກມາແມ່ນ %2. ໄຟລ໌ QIF ນີ້ລາຍງານຍອດຍົກມາແມ່ນ %3. "
 "ທ່ານຕ້ອງການຂຽນທັບຍອດເງິນປະຈຸບັນດ້ວຍຍອດເງິນຈາກໄຟລ໌ QIF ບໍ່?"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:751
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:755
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "ຂຽນທັບຍອດຍົກມາ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:918
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:922
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "ບໍ່ພົບບັນຊີ: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:932
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:942
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:967
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:936
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:946
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:971
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "ສ້າງອັດຕະໂນມັດໂດຍຕົວນຳເຂົ້າ QIF"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:959
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:963
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "ນຳເຂົ້າ QIF ແລ້ວ, ບໍ່ມີຊື່ບັນຊີ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:995
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:999
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -14512,18 +14519,18 @@ msgstr ""
 "KMyMoney ໄດ້ນຳເຂົ້າທຸລະກຳຍອດຍົກມາທີສອງເຂົ້າໃນບັນຊີ <b>%1</b> "
 "ເຊິ່ງແຕກຕ່າງຈາກອັນທີ່ມີຢູ່ໃນໄຟລ໌ແລ້ວ. ກະລຸນາແກ້ໄຂດ້ວຍຕົນເອງເມື່ອການນຳເຂົ້າສຳເລັດ."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:998
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1002
 #, kde-format
 msgid "Opening balance problem"
 msgstr "ບັນຫາຍອດຍົກມາ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1020
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1024
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "ເກີດຂໍ້ຜິດພາດຂະນະສ້າງທຸລະກຳຍອດຍົກມາ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1097
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1332
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1128
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1367
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -14539,25 +14546,25 @@ msgstr ""
 "ການກົດ \"ສືບຕໍ່\" ຈະກຳນົດວັນທີມື້ນີ້ໃຫ້ກັບທຸລະກຳ. ການກົດ \"ຍົກເລີກ\" ຈະຍົກເລີກການນຳເຂົ້າ. "
 "ທ່ານສາມາດເລີ່ມການນຳເຂົ້າໃໝ່ ແລະ ເລືອກໂປຣໄຟລ໌ QIF ອື່ນ ຫຼື ສ້າງອັນໃໝ່."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1104
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1339
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1135
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1374
 #, kde-format
 msgid "Invalid date format"
 msgstr "ຮູບແບບວັນທີບໍ່ຖືກຕ້ອງ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1464
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1499
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
 "involving this security will be ignored."
 msgstr "ບັນຊີການລົງທຶນນີ້ບໍ່ມີຫຼັກຊັບ \"%1\". ທຸລະກຳທີ່ກ່ຽວຂ້ອງກັບຫຼັກຊັບນີ້ຈະຖືກບໍ່ສົນໃຈ."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1977
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2062
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (ການລົງທຶນ)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1978
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2063
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr "ສ້າງອັດຕະໂນມັດໂດຍຕົວນຳເຂົ້າ QIF ຈາກລາຍການປະເພດບັນຊີກອງທຶນລວມ"
