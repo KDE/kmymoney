@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-23 05:03+0000\n"
+"POT-Creation-Date: 2026-12-01 04:15+0000\n"
 "PO-Revision-Date: 2024-03-30 19:46\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -27,39 +27,39 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "kde-china@kde.org"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:131
+#: kmymoney/converter/mymoneystatementreader.cpp:159
 #, kde-format
 msgid "_Fees"
 msgstr "费用"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:137
+#: kmymoney/converter/mymoneystatementreader.cpp:165
 #, kde-format
 msgid "_Dividend"
 msgstr "红利"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:376
+#: kmymoney/converter/mymoneystatementreader.cpp:404
 #, kde-format
 msgid "Error importing %1: This file is not a valid KMM statement file."
 msgstr "对账单 %1 导入失败：此文件不是一个有效的 KMM 对账单文件。"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:376
+#: kmymoney/converter/mymoneystatementreader.cpp:404
 #, kde-format
 msgid "Invalid Statement"
 msgstr "无效的对账单"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:488
+#: kmymoney/converter/mymoneystatementreader.cpp:516
 #, fuzzy, kde-format
 #| msgid "No Institution"
 msgctxt "@info Group name for accounts with no assigned institution"
 msgid "No institution"
 msgstr "未指定金融机构"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:642
+#: kmymoney/converter/mymoneystatementreader.cpp:670
 #, kde-format
 msgid "Error creating security record: %1"
 msgstr "创建证券记录时出错：%1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:642
+#: kmymoney/converter/mymoneystatementreader.cpp:670
 #: kmymoney/plugins/kbanking/kbanking.cpp:597
 #: kmymoney/plugins/kbanking/kbanking.cpp:619
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:59
@@ -67,44 +67,44 @@ msgstr "创建证券记录时出错：%1"
 msgid "Error"
 msgstr "错误"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:750
+#: kmymoney/converter/mymoneystatementreader.cpp:778
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no security.  "
 "These transactions will be ignored."
 msgstr "导入的报表中包含没有证券的投资交易。这些交易将被忽略。"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:751
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1466
+#: kmymoney/converter/mymoneystatementreader.cpp:779
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1501
 #, kde-format
 msgid "Security not found"
 msgstr "未找到证券。"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:804
-#: kmymoney/converter/mymoneystatementreader.cpp:810
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1450
+#: kmymoney/converter/mymoneystatementreader.cpp:832
+#: kmymoney/converter/mymoneystatementreader.cpp:838
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1485
 #, kde-format
 msgid "Statement Importer"
 msgstr "对账单导入程序"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:844
+#: kmymoney/converter/mymoneystatementreader.cpp:872
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no share "
 "amount.  These transactions will be ignored."
 msgstr "导入的报表中包含没有证券的投资交易。这些交易将被忽略。"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:845
+#: kmymoney/converter/mymoneystatementreader.cpp:873
 #, kde-format
 msgid "No share amount provided"
 msgstr "未提供股份金额"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:975
+#: kmymoney/converter/mymoneystatementreader.cpp:1009
 #, kde-format
 msgid "(Fees) %1"
 msgstr "(费用) %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1068
+#: kmymoney/converter/mymoneystatementreader.cpp:1102
 #, fuzzy, kde-format
 #| msgid "Additional Fees: %1"
 msgctxt "Prepend name of payee (%1) to original memo (%2)"
@@ -113,14 +113,14 @@ msgid ""
 "%2"
 msgstr "附加费用: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1076
+#: kmymoney/converter/mymoneystatementreader.cpp:1110
 #, kde-format
 msgid ""
 "Do you want to add \"%1\" as payee/receiver?\n"
 "\n"
 msgstr "您想将“%1”添加为收款人吗？\n"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1078
+#: kmymoney/converter/mymoneystatementreader.cpp:1112
 #, kde-format
 msgid ""
 "Selecting \"Yes\" will create the payee, \"No\" will skip creation of a "
@@ -138,78 +138,78 @@ msgstr ""
 "如果您选择“否”并且选中了“不再提问”复选框，接下来所有使用“%1”作为收款人的交易"
 "记录，它们的收款人信息都会被删除。"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1092
+#: kmymoney/converter/mymoneystatementreader.cpp:1126
 #: kmymoney/kmymoneyutils.cpp:531
 #, kde-format
 msgid "New payee/receiver"
 msgstr "新建收款人"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1123
+#: kmymoney/converter/mymoneystatementreader.cpp:1157
 #, kde-format
 msgid "Default Category for Payee"
 msgstr "收款人默认类别"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1130
+#: kmymoney/converter/mymoneystatementreader.cpp:1164
 #, kde-format
 msgid "Please select a default category for payee '%1'"
 msgstr "请为收款人 ‘%1’ 选择一个默认分类"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1157
+#: kmymoney/converter/mymoneystatementreader.cpp:1191
 #, kde-format
 msgid "Save Category"
 msgstr "保存分类"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1158
+#: kmymoney/converter/mymoneystatementreader.cpp:1192
 #, kde-format
 msgid "No Category"
 msgstr "无类别"
 
 #. i18n: ectx: property (text), widget (QPushButton, buttonAbort)
 #. i18n: ectx: property (text), widget (QPushButton, abortButton)
-#: kmymoney/converter/mymoneystatementreader.cpp:1159
+#: kmymoney/converter/mymoneystatementreader.cpp:1193
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:132
 #: kmymoney/plugins/views/onlinejoboutbox/konlinetransferform.ui:257
 #, kde-format
 msgid "Abort"
 msgstr "中止"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1185
+#: kmymoney/converter/mymoneystatementreader.cpp:1219
 #, kde-format
 msgid "Unable to add payee/receiver"
 msgstr "无法添加收款人"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1442
+#: kmymoney/converter/mymoneystatementreader.cpp:1479
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr "添加或匹配导入的id为“%1”的交易时出错：%2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1497
+#: kmymoney/converter/mymoneystatementreader.cpp:1534
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b> 您为下列账户下载了对账单：</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1498
+#: kmymoney/converter/mymoneystatementreader.cpp:1535
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - 账户名称：%1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1499
+#: kmymoney/converter/mymoneystatementreader.cpp:1536
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - 账户类型：%1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1500
+#: kmymoney/converter/mymoneystatementreader.cpp:1537
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - 账户号码：%1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1505
+#: kmymoney/converter/mymoneystatementreader.cpp:1542
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "您要将交易导入此账户吗？"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1509
+#: kmymoney/converter/mymoneystatementreader.cpp:1546
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -219,7 +219,7 @@ msgstr ""
 "KMyMoney无法判断应该使用哪个账户。您可以点击“新建”按钮创建一个新账户，或者从"
 "下面的选择框中手工选择要用的账户。"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1514
+#: kmymoney/converter/mymoneystatementreader.cpp:1551
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -229,26 +229,26 @@ msgstr ""
 "在选中的对账单文件中找不到账户信息。请从下面的选择框中手动选择要使用的账户，"
 "或者点击<b>新建</b>按钮创建一个新账户。"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1543
+#: kmymoney/converter/mymoneystatementreader.cpp:1580
 #, kde-format
 msgid "Import transactions"
 msgstr "导入交易"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1586
+#: kmymoney/converter/mymoneystatementreader.cpp:1623
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
 "button."
 msgstr "您必须选中一个账户，或者新建一个账户，或者点击“终止”键终止操作。"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1695
+#: kmymoney/converter/mymoneystatementreader.cpp:1732
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "无法输入计划交易“%1”的信息"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1718
+#: kmymoney/converter/mymoneystatementreader.cpp:1755
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -259,7 +259,7 @@ msgstr ""
 "KMyMoney 找到了一笔与导入的交易相同的计划交易。<br/>计划名称：<b>%1</b><br/>"
 "交易：<i>%2 %3</i><br/>您想要让 KMyMoney 输入此计划以便匹配交易吗？"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1730
+#: kmymoney/converter/mymoneystatementreader.cpp:1767
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -276,7 +276,7 @@ msgstr[0] ""
 "交易：<i>%3 %4</i><br/>交易日期相隔 %1 天。<br/>您想要让 KMyMoney 输入此计划"
 "以便匹配交易吗？"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1747
+#: kmymoney/converter/mymoneystatementreader.cpp:1784
 #, kde-format
 msgid "Schedule found"
 msgstr "已找到交易计划"
@@ -6177,7 +6177,7 @@ msgstr "删除价格"
 
 #: kmymoney/kmymoneyutils.cpp:506
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:449
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:452
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -6185,8 +6185,8 @@ msgstr "加载文件“%1”时出错。"
 
 #: kmymoney/kmymoneyutils.cpp:506
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:449
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1020
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:452
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1024
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -14319,83 +14319,90 @@ msgid "Miscellaneous expense"
 msgstr ""
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#, fuzzy, kde-format
+#| msgid "Variable interest rate"
+msgctxt "Category name"
+msgid "Margin interest"
+msgstr "变化利率"
+
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "投资费用"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:211
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:214
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "未知 QIF 类型 %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:368
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:371
 #, kde-format
 msgid "Date format selection"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:368
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:371
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:397
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:400
 #, kde-format
 msgid "Importing QIF..."
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:496
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
 #, kde-format
 msgid "Reading QIF..."
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:501
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:504
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:501
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:504
 #, kde-format
 msgid "Filter error"
 msgstr "过滤器错误"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:538
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "其他"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:540
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:543
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "投资账户"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:554
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:558
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "种类"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:557
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:561
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "证券"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:560
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:564
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "价格"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:573
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "分类"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:750
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:754
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -14405,29 +14412,29 @@ msgstr ""
 "账户%1当前余额为%2。而此QIF文件中的余额为%3.您想用QIF中的金额覆盖当前账户余额"
 "吗？"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:751
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:755
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "覆盖账户余额"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:918
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:922
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "无法找到账户：%1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:932
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:942
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:967
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:936
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:946
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:971
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:959
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:963
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:995
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:999
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -14435,18 +14442,18 @@ msgid ""
 "manually once the import is done."
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:998
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1002
 #, kde-format
 msgid "Opening balance problem"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1020
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1024
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1097
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1332
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1128
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1367
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -14461,25 +14468,25 @@ msgstr ""
 "按“继续”键，将交易日期修改为今天的日期;\n"
 "按“取消”键会终止导入操作。 您可以用其他 QIF 配置或者新建一个配置来重新导入。"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1104
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1339
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1135
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1374
 #, kde-format
 msgid "Invalid date format"
 msgstr "非法日期格式"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1464
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1499
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
 "involving this security will be ignored."
 msgstr "此投资账户内未包含证券“%1”。关于此证券的交易将被忽略。"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1977
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2062
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (投资)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1978
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2063
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr ""
