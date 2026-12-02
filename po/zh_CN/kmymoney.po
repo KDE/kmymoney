@@ -14225,11 +14225,10 @@ msgid "Miscellaneous expense"
 msgstr ""
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
-#, fuzzy, kde-format
-#| msgid "Variable interest rate"
+#, kde-format
 msgctxt "Category name"
 msgid "Margin interest"
-msgstr "变化利率"
+msgstr ""
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
 #, kde-format

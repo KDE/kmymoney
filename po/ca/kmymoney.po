@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 01:00+0000\n"
-"PO-Revision-Date: 2026-11-20 13:00+0100\n"
+"PO-Revision-Date: 2026-12-01 09:09+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -14761,11 +14761,10 @@ msgid "Miscellaneous expense"
 msgstr "Despeses diverses"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
-#, fuzzy, kde-format
-#| msgid "Variable interest rate"
+#, kde-format
 msgctxt "Category name"
 msgid "Margin interest"
-msgstr "Tipus d'interès variable"
+msgstr "Interès d'intermediació"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
 #, kde-format
