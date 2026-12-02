@@ -129,6 +129,33 @@ void MyMoneySecurity::setTradingSymbol(const QString& str)
     d->m_tradingSymbol = str;
 }
 
+QString
+MyMoneySecurity::defaultOnlineQuoteId(AlkOnlineQuoteSource::IdSelector idBy, const QString& symbol, const QString& identification, const QString& name) const
+{
+    switch (idBy) {
+    case AlkOnlineQuoteSource::IdentificationNumber:
+        return identification;
+    case AlkOnlineQuoteSource::Name:
+        return name;
+    default:
+        return symbol;
+    }
+}
+
+QString MyMoneySecurity::defaultOnlineQuoteId(AlkOnlineQuoteSource::IdSelector idBy) const
+{
+    return defaultOnlineQuoteId(idBy, tradingSymbol(), value(QLatin1String("kmm-security-id")), name());
+}
+
+QString MyMoneySecurity::onlineQuoteId(AlkOnlineQuoteSource::IdSelector idBy) const
+{
+    const auto id = value(QLatin1String("kmm-online-id"));
+    if (!id.isEmpty()) {
+        return id;
+    }
+    return defaultOnlineQuoteId(idBy);
+}
+
 QString MyMoneySecurity::tradingMarket() const
 {
     Q_D(const MyMoneySecurity);

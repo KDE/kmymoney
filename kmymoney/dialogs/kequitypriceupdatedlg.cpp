@@ -365,20 +365,9 @@ public:
             }
             // if it is in use, it_a is not equal to list.end()
             if (it_a != list.cend()) {
-                QString webID;
                 AlkOnlineQuoteSource alkOnlineSource(inv.value(QLatin1String("kmm-online-source")),
                                                      quoteProfile(inv.value(QLatin1String("kmm-online-quote-system"))));
-                switch (alkOnlineSource.idSelector()) {
-                case AlkOnlineQuoteSource::IdentificationNumber:
-                    webID = inv.value("kmm-security-id"); // insert ISIN number...
-                    break;
-                case AlkOnlineQuoteSource::Name:
-                    webID = inv.name(); // ...or name...
-                    break;
-                default:
-                    webID = inv.tradingSymbol(); // ...or symbol
-                    break;
-                }
+                QString webID = inv.onlineQuoteId(alkOnlineSource.idSelector());
                 if (webID.isEmpty()) {
                     webID = i18n("[No identifier]");
                 }

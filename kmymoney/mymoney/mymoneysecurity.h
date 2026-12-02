@@ -20,9 +20,10 @@
 // ----------------------------------------------------------------------------
 // Project Includes
 
-#include <alkimia/alkvalue.h>
-#include "mymoneyobject.h"
 #include "mymoneykeyvaluecontainer.h"
+#include "mymoneyobject.h"
+#include <alkimia/alkonlinequotesource.h>
+#include <alkimia/alkvalue.h>
 
 class QString;
 
@@ -90,6 +91,30 @@ public:
 
     QString tradingSymbol() const;
     void setTradingSymbol(const QString& str);
+
+    /**
+     * Returns the default symbol to use for online quotes when a security
+     * has no @c kmm-online-id override.
+     * @sa onlineQuoteId()
+     */
+    QString defaultOnlineQuoteId(AlkOnlineQuoteSource::IdSelector idBy, const QString& symbol, const QString& identification, const QString& name) const;
+
+    /**
+     * Returns the default symbol to use for online quotes when this security
+     * has no @c kmm-online-id override. For instance, when @a idBy is
+     * @a Symbol, then this method would return "AAPL" for Apple Inc.
+     *
+     * @sa onlineQuoteId()
+     */
+    QString defaultOnlineQuoteId(AlkOnlineQuoteSource::IdSelector idBy) const;
+
+    /**
+     * Returns the actual symbol to use for online quotes. For instance, when
+     * @a idBy is @a Symbol, then this method could return "BRK-B" for
+     * Berkshire Hathaway Class B shares even though the brokerage refers to
+     * it as "BRKB", by setting @c kmm-online-id.
+     */
+    QString onlineQuoteId(AlkOnlineQuoteSource::IdSelector idBy) const;
 
     eMyMoney::Security::Type securityType() const;
     void setSecurityType(const eMyMoney::Security::Type s);

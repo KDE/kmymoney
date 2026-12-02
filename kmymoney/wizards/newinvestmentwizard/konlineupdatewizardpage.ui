@@ -113,6 +113,33 @@
          </item>
         </layout>
        </item>
+       <item>
+        <layout class="QHBoxLayout">
+         <item>
+          <widget class="QLabel" name="m_onlineQuoteIdLabel">
+           <property name="text">
+            <string>Online Quote Identifier</string>
+           </property>
+           <property name="buddy">
+            <cstring>m_onlineQuoteId</cstring>
+           </property>
+           <property name="wordWrap">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="m_onlineQuoteId">
+           <property name="toolTip">
+            <string>The symbol to use for online quotes, if it's different from the security default. For instance "BRK-B" for "BRKB". Leave empty to use the default.</string>
+           </property>
+           <property name="clearButtonEnabled">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
       </layout>
      </item>
      <item>
@@ -173,6 +200,7 @@
   <tabstop>m_useFinanceQuote</tabstop>
   <tabstop>m_onlineSourceCombo</tabstop>
   <tabstop>m_onlineFactor</tabstop>
+  <tabstop>m_onlineQuoteId</tabstop>
  </tabstops>
  <resources/>
  <connections/>

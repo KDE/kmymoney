@@ -37,6 +37,14 @@ public:
     bool isComplete() const final override;
     void init(const MyMoneySecurity& security);
 
+    /**
+     * Returns the symbol to use for online prices
+     */
+    QString onlineQuoteId() const;
+
+protected:
+    void showEvent(QShowEvent* event) override;
+
 private:
     class Private;
     Private* const d;

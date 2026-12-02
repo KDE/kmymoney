@@ -121,12 +121,16 @@ public:
             newSecurity.deletePair("kmm-online-source");
             newSecurity.deletePair("kmm-online-quote-system");
             newSecurity.deletePair("kmm-online-factor");
+            newSecurity.deletePair("kmm-online-id");
 
             if (!q->field("onlineSourceCombo").toString().isEmpty()) {
                 if (q->field("useFinanceQuote").toBool()) {
                     newSecurity.setValue("kmm-online-quote-system", "Finance::Quote");
                 }
                 newSecurity.setValue("kmm-online-source", q->field("onlineSourceCombo").toString());
+
+                const auto onlineQuoteId = ui->m_onlineUpdatePage->onlineQuoteId();
+                newSecurity.setValue("kmm-online-id", onlineQuoteId, QString());
             }
             if (!q->field("onlineSourceCombo").toString().isEmpty() && (q->field("onlineFactor").value<MyMoneyMoney>() != MyMoneyMoney::ONE))
                 newSecurity.setValue("kmm-online-factor", q->field("onlineFactor").value<MyMoneyMoney>().toString());

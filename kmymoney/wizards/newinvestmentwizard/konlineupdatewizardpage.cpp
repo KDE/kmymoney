@@ -21,6 +21,7 @@
 
 #include "ui_konlineupdatewizardpage.h"
 
+#include <alkimia/alkonlinequotesource.h>
 #include <alkimia/alkonlinequotesprofile.h>
 
 #include "kmmonlinequotesprofilemanager.h"
@@ -58,6 +59,7 @@ public:
 
         q->connect(ui->m_onlineSourceCombo, &QComboBox::currentIndexChanged, q, [&](int idx) {
             setFactorEnabled(ui->m_onlineSourceCombo->itemText(idx));
+            ui->m_onlineQuoteId->setPlaceholderText(defaultOnlineQuoteId());
         });
         q->connect(ui->m_onlineSourceCombo, &QComboBox::activated, q, &QWizardPage::completeChanged);
 
@@ -72,6 +74,32 @@ public:
     void setFactorEnabled(const QString& txt)
     {
         ui->m_onlineFactor->setEnabled(!txt.isEmpty());
+        ui->m_onlineQuoteId->setEnabled(!txt.isEmpty());
+    }
+
+    /**
+     * The name of the online quotes profile: Finance::Quote's
+     * if @a useFQ is true, otherwise KMyMoney's own
+     */
+    QString quoteProfileName(bool useFQ) const
+    {
+        return useFQ ? QLatin1String("Finance::Quote") : QLatin1String("kmymoney5");
+    }
+
+    /**
+     * Returns the default symbol to use for online quotes
+     */
+    QString defaultOnlineQuoteId() const
+    {
+        if (!q->wizard()) {
+            return QString();
+        }
+        auto& manager = KMMOnlineQuotesProfileManager::instance();
+        const AlkOnlineQuoteSource source(ui->m_onlineSourceCombo->currentText(), manager.profile(quoteProfileName(ui->m_useFinanceQuote->isChecked())));
+        return MyMoneySecurity().defaultOnlineQuoteId(source.idSelector(),
+                                                      q->field("investmentSymbol").toString(),
+                                                      q->field("investmentIdentification").toString(),
+                                                      q->field("investmentName").toString());
     }
 
     void slotSourceChanged(bool useFQ)
@@ -79,7 +107,7 @@ public:
         ui->m_onlineSourceCombo->clear();
         ui->m_onlineSourceCombo->insertItem(0, QString());
 
-        const QString profileName = useFQ ? QLatin1String("Finance::Quote") : QLatin1String("kmymoney5");
+        const QString profileName = quoteProfileName(useFQ);
         QWidget* widget = useFQ ? ui->m_useFinanceQuote : nullptr;
 
         KMMOnlineQuotesProfileManager& manager = KMMOnlineQuotesProfileManager::instance();
@@ -152,6 +180,24 @@ void KOnlineUpdateWizardPage::init(const MyMoneySecurity& security)
     if (!security.value("kmm-online-factor").isEmpty()) {
         d->ui->m_onlineFactor->setValue(MyMoneyMoney(security.value("kmm-online-factor")));
     }
+
+    d->ui->m_onlineQuoteId->setText(security.value("kmm-online-id"));
+}
+
+QString KOnlineUpdateWizardPage::onlineQuoteId() const
+{
+    const auto id = d->ui->m_onlineQuoteId->text().trimmed();
+    if (id == d->defaultOnlineQuoteId()) {
+        return QString();
+    }
+    return id;
+}
+
+void KOnlineUpdateWizardPage::showEvent(QShowEvent* event)
+{
+    // the symbol, name and identification number may have changed on the details page
+    d->ui->m_onlineQuoteId->setPlaceholderText(d->defaultOnlineQuoteId());
+    QWizardPage::showEvent(event);
 }
 
 /**
