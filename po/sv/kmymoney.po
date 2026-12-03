@@ -12,14 +12,14 @@ msgstr ""
 "Project-Id-Version: kmymoney2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 04:15+0000\n"
-"PO-Revision-Date: 2026-09-27 10:38+0200\n"
+"PO-Revision-Date: 2026-12-02 23:44+0100\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #, kde-format
@@ -14303,12 +14303,10 @@ msgid "Miscellaneous expense"
 msgstr "Diverse utgifter"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
-#, fuzzy, kde-format
-#| msgctxt "%1"
-#| msgid "interest"
+#, kde-format
 msgctxt "Category name"
 msgid "Margin interest"
-msgstr "ränta"
+msgstr "Marginalränta"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
 #, kde-format
