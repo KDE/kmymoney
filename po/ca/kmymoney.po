@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:00+0000\n"
+"POT-Creation-Date: 2026-12-03 01:02+0000\n"
 "PO-Revision-Date: 2026-12-01 09:09+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -1467,35 +1467,35 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:135
-#: kmymoney/mymoney/mymoneysecurity.cpp:249
+#: kmymoney/mymoney/mymoneysecurity.cpp:276
 #, kde-format
 msgid "Never"
 msgstr "Mai"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:140
-#: kmymoney/mymoney/mymoneysecurity.cpp:251
+#: kmymoney/mymoney/mymoneysecurity.cpp:278
 #, kde-format
 msgid "Floor"
 msgstr "Terra"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:145
-#: kmymoney/mymoney/mymoneysecurity.cpp:253
+#: kmymoney/mymoney/mymoneysecurity.cpp:280
 #, kde-format
 msgid "Ceil"
 msgstr "Sostre"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:150
-#: kmymoney/mymoney/mymoneysecurity.cpp:255
+#: kmymoney/mymoney/mymoneysecurity.cpp:282
 #, kde-format
 msgid "Truncate"
 msgstr "Trunca"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:155
-#: kmymoney/mymoney/mymoneysecurity.cpp:257
+#: kmymoney/mymoney/mymoneysecurity.cpp:284
 #, kde-format
 msgid "Promote"
 msgstr "Promociona"
@@ -1514,7 +1514,7 @@ msgstr "Meitat amunt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:170
-#: kmymoney/mymoney/mymoneysecurity.cpp:263
+#: kmymoney/mymoney/mymoneysecurity.cpp:290
 #, kde-format
 msgid "Round"
 msgstr "Arrodonit"
@@ -1688,24 +1688,24 @@ msgstr "Configura"
 msgid "%1 units for one %2"
 msgstr "%1 unitats per un %2"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:383
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:372
 #, kde-format
 msgid "[No identifier]"
 msgstr "[Sense identificador]"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:499
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:488
 #, kde-format
 msgctxt "@info online update price info"
 msgid "No security selected."
 msgstr "No s'ha seleccionat cap títol."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:509
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:498
 #, kde-format
 msgctxt "@info online update price info"
 msgid "No Security to be updated."
 msgstr "No hi ha cap títol a actualitzar."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:533
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:522
 #, kde-format
 msgid ""
 "Failed to retrieve an exchange rate for %1 from %2. It will be skipped this "
@@ -1714,14 +1714,14 @@ msgstr ""
 "No s'ha pogut obtenir el tipus de canvi de %1 des de %2. S'ha omès per "
 "aquesta vegada."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:534
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:544
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:567
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:523
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:533
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:556
 #, kde-format
 msgid "Price Update Failed"
 msgstr "Ha fallat l'actualització de les cotitzacions"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:540
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:529
 #, kde-format
 msgid ""
 "Failed to retrieve a quote for %1 from %2.  Press <b>No</b> to remove the "
@@ -1735,25 +1735,25 @@ msgstr ""
 "actualitzacions de cotització o <b>Cancel·la</b> per a aturar l'operació "
 "d'actualització en curs."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:566
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:555
 #, kde-format
 msgid "Cannot update security <b>%1</b>: %2"
 msgstr "No s'ha pogut actualitzar el títol <b>%1</b>: %2"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:632
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:621
 #, kde-format
 msgctxt ""
 "@info Online price update %1 online id, %2 internal id, %3 price, %4 date"
 msgid "Price for %1 updated to %3 for %4 (id %2)"
 msgstr "S'ha actualitzat la cotització de %1 a %3 el %4 (ID %2)"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:638
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:627
 #, kde-format
 msgctxt "@info Online price update %1 online id"
 msgid "Received an invalid price for %1, unable to update."
 msgstr "S'ha rebut una cotització no vàlida per a %1; no es pot actualitzar."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:698
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:687
 #: kmymoney/dialogs/settings/ksettingsgeneral.cpp:62
 #: kmymoney/plugins/kbanking/dialogs/kbpickstartdate.cpp:37
 #: kmymoney/widgets/daterangedlg.cpp:64 kmymoney/widgets/daterangedlg.cpp:67
@@ -1764,7 +1764,7 @@ msgctxt "@info:tooltip"
 msgid "The date is invalid."
 msgstr "La data no és vàlida."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:736
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:725
 #, kde-format
 msgctxt "@info Persistence of price source"
 msgid ""
@@ -4888,7 +4888,7 @@ msgstr "Desenvolupador, reestructuració del codi"
 #: kmymoney/kcreditswindow.cpp:106 kmymoney/kcreditswindow.cpp:113
 #: kmymoney/kcreditswindow.cpp:119 kmymoney/kcreditswindow.cpp:124
 #: kmymoney/kcreditswindow.cpp:131 kmymoney/kcreditswindow.cpp:138
-#: kmymoney/mymoney/mymoneysecurity.cpp:265
+#: kmymoney/mymoney/mymoneysecurity.cpp:292
 #, kde-format
 msgid "Unknown"
 msgstr "Desconegut"
@@ -8661,50 +8661,50 @@ msgstr "Canvia la data al dia hàbil següent"
 msgid "Do not change the date"
 msgstr "No canviïs la data"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:231
+#: kmymoney/mymoney/mymoneysecurity.cpp:258
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.cpp:31
 #, kde-format
 msgctxt "Security type"
 msgid "Stock"
 msgstr "Valor"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:233
+#: kmymoney/mymoney/mymoneysecurity.cpp:260
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.cpp:32
 #, kde-format
 msgctxt "Security type"
 msgid "Mutual Fund"
 msgstr "Fons d'inversió"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:235
+#: kmymoney/mymoney/mymoneysecurity.cpp:262
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.cpp:33
 #, kde-format
 msgctxt "Security type"
 msgid "Bond"
 msgstr "Bo"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:237
+#: kmymoney/mymoney/mymoneysecurity.cpp:264
 #, kde-format
 msgctxt "Security type"
 msgid "Currency"
 msgstr "Divisa"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:239
+#: kmymoney/mymoney/mymoneysecurity.cpp:266
 #, kde-format
 msgctxt "Security type"
 msgid "None"
 msgstr "Cap"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:241
+#: kmymoney/mymoney/mymoneysecurity.cpp:268
 #, kde-format
 msgctxt "Security type"
 msgid "Unknown"
 msgstr "Desconegut"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:259
+#: kmymoney/mymoney/mymoneysecurity.cpp:286
 msgid "HalfDown"
 msgstr "MeitatAvall"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:261
+#: kmymoney/mymoney/mymoneysecurity.cpp:288
 msgid "HalfUp"
 msgstr "MeitatAmunt"
 
@@ -25285,30 +25285,30 @@ msgstr "Tipus d'inversió"
 msgid "This wizard allows you to modify the selected investment."
 msgstr "Aquest assistent permet modificar la inversió seleccionada."
 
-#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:170
+#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:174
 #, kde-format
 msgid "Unexpected error occurred while adding new investment"
 msgstr "Hi ha hagut un error inesperat en afegir una inversió nova"
 
-#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:198
+#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:202
 #, kde-format
 msgctxt "@info:window"
 msgid "Investment detail wizard"
 msgstr "Assistent de detalls de la inversió"
 
-#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:214
+#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:218
 #, kde-format
 msgctxt "@info:window"
 msgid "Security detail wizard"
 msgstr "Assistent de detalls del títol"
 
-#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:217
+#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:221
 #, kde-format
 msgctxt "@info:tab Security edit wizard detail page"
 msgid "Security details"
 msgstr "Assistent de detalls del títol"
 
-#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:250
+#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:254
 #, kde-format
 msgid ""
 "<qt>The security <b>%1</b> currently does not exist as sub-account of <b>%2</"
@@ -25317,7 +25317,7 @@ msgstr ""
 "<qt>El títol <b>%1</b> actualment no existeix com a un subcompte de <b>%2</"
 "b>. Voleu crear-lo?</qt>"
 
-#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:254
+#: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:258
 #, kde-format
 msgid "Create security"
 msgstr "Crea el títol"
@@ -25362,6 +25362,21 @@ msgstr "Font en línia"
 #, kde-format
 msgid "Factor"
 msgstr "Factor"
+
+#. i18n: ectx: property (text), widget (QLabel, m_onlineQuoteIdLabel)
+#: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:121
+#, fuzzy, kde-format
+#| msgid "Online Quotes"
+msgid "Online Quote Identifier"
+msgstr "Cotitzacions en línia"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, m_onlineQuoteId)
+#: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:134
+#, kde-format
+msgid ""
+"The symbol to use for online quotes, if it's different from the security "
+"default. For instance \"BRK-B\" for \"BRKB\". Leave empty to use the default."
+msgstr ""
 
 #: kmymoney/wizards/newloanwizard/additionalfeeswizardpage.cpp:42
 #, kde-format
