@@ -13,14 +13,14 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 12:22+0100\n"
-"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
+"PO-Revision-Date: 2026-12-03 17:15+0100\n"
+"Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.04.1\n"
 "X-Poedit-Language: Dutch\n"
 "X-Poedit-Country: NETHERLANDS\n"
 "X-Poedit-SourceCharset: utf-8\n"
@@ -25296,10 +25296,9 @@ msgstr "Factor"
 
 #. i18n: ectx: property (text), widget (QLabel, m_onlineQuoteIdLabel)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:121
-#, fuzzy, kde-format
-#| msgid "Online Quote Configuration"
+#, kde-format
 msgid "Online Quote Identifier"
-msgstr "Online koersen configuratie"
+msgstr "Identifier van online koers"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_onlineQuoteId)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:134
@@ -25308,6 +25307,9 @@ msgid ""
 "The symbol to use for online quotes, if it's different from the security "
 "default. For instance \"BRK-B\" for \"BRKB\". Leave empty to use the default."
 msgstr ""
+"Het symbool dat moet worden gebruikt voor online koersen, indien dit afwijkt "
+"van het standaard-symbool voor het effect. Bijvoorbeeld \"BRK-B\" in plaats "
+"van \"BRKB\". Laat dit veld leeg om de standaardwaarde te gebruiken."
 
 #: kmymoney/wizards/newloanwizard/additionalfeeswizardpage.cpp:42
 #, kde-format

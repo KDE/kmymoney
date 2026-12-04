@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 06:26+0100\n"
+"PO-Revision-Date: 2026-12-03 05:46+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -24311,10 +24311,9 @@ msgstr "ფაქტორი"
 
 #. i18n: ectx: property (text), widget (QLabel, m_onlineQuoteIdLabel)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:121
-#, fuzzy, kde-format
-#| msgid "Online Quotes"
+#, kde-format
 msgid "Online Quote Identifier"
-msgstr "ონლაინ კოტები"
+msgstr "ონლაინ კოტების იდენტიფიკატორი"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_onlineQuoteId)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:134

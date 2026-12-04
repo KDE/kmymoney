@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-01 07:53+0200\n"
+"PO-Revision-Date: 2026-12-03 07:53+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -25264,10 +25264,9 @@ msgstr "Коэффициент"
 
 #. i18n: ectx: property (text), widget (QLabel, m_onlineQuoteIdLabel)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:121
-#, fuzzy, kde-format
-#| msgid "Online Quote Configuration"
+#, kde-format
 msgid "Online Quote Identifier"
-msgstr "Настройка онлайнового обновления курсов"
+msgstr "Идентификатор для онлайн-котировок"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_onlineQuoteId)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:134
@@ -25276,6 +25275,9 @@ msgid ""
 "The symbol to use for online quotes, if it's different from the security "
 "default. For instance \"BRK-B\" for \"BRKB\". Leave empty to use the default."
 msgstr ""
+"Символ, используемый для онлайн-котировок, если он отличается от символа "
+"ценной бумаги. Например, «BRK-B» вместо «BRKB». Оставьте поле пустым, чтобы "
+"использовать символ по умолчанию."
 
 #: kmymoney/wizards/newloanwizard/additionalfeeswizardpage.cpp:42
 #, kde-format
