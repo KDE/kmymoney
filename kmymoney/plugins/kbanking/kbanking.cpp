@@ -63,6 +63,7 @@
 #include "aqbankingkmmoperators.h"
 #include "gwenhywfarqtoperators.h"
 #include "gwenkdegui.h"
+#include "icons/icons.h"
 #include "kbaccountsettings.h"
 #include "kbankingsettings.h"
 #include "kbmapaccount.h"
@@ -332,6 +333,7 @@ void KBanking::createActions()
 {
     QAction* settings_aqbanking = actionCollection()->addAction("settings_aqbanking");
     settings_aqbanking->setText(i18n("Configure Aq&Banking..."));
+    settings_aqbanking->setIcon(Icons::get(Icons::Icon::Configure));
     // make sure that AqBanking shows up as a separate item in the “Settings" menu on MacOS
     settings_aqbanking->setMenuRole(QAction::NoRole);
     connect(settings_aqbanking, &QAction::triggered, this, &KBanking::slotSettings);
