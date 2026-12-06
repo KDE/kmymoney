@@ -7,6 +7,8 @@
 
 #include "pivottable.h"
 
+#include <algorithm>
+
 // ----------------------------------------------------------------------------
 // QT Includes
 #include <QFile>
@@ -245,8 +247,14 @@ void PivotTable::init()
         QList<MyMoneyTransaction> transactions;
         m_config.setReportAllSplits(false);
         m_config.setConsiderCategory(true);
+        const bool filterCategoryTags = m_config.rowType() == eMyMoney::Report::RowType::ExpenseIncome
+            && m_config.filterSet().testFlag(MyMoneyTransactionFilter::tagFilterActive);
+        MyMoneyTransactionFilter transactionFilter(m_config);
+        // Defer the tag check so that a payment tagged only on a category split reaches the report.
+        if (filterCategoryTags)
+            transactionFilter.clearTagFilter();
         try {
-            file->transactionList(transactions, m_config);
+            file->transactionList(transactions, transactionFilter);
         } catch (const MyMoneyException& e) {
             qDebug("ERR: %s", e.what());
             throw;
@@ -255,9 +263,8 @@ void PivotTable::init()
 
         // Include scheduled transactions if required
         if (m_config.isIncludingSchedules()) {
-            // Create a custom version of the report filter, excluding date
-            // We'll use this to compare the transaction against
-            MyMoneyTransactionFilter schedulefilter(m_config);
+            // Ignore the template date here so that each payment can be checked against the report dates.
+            MyMoneyTransactionFilter schedulefilter(transactionFilter);
             schedulefilter.setDateFilter(QDate(), QDate());
 
             // Get the real dates from the config filter
@@ -316,18 +323,13 @@ void PivotTable::init()
         // this is to store balance for loan accounts when not included in the report
         QMap<QString, MyMoneyMoney> loanBalances;
 
-        QList<MyMoneyTransaction>::const_iterator it_transaction = transactions.cbegin();
         int colofs = columnValue(m_beginDate) - m_startColumn;
-        while (it_transaction != transactions.cend()) {
-            MyMoneyTransaction tx(*it_transaction);
-            if (m_openingBalanceTransactions.contains(tx.id())) {
-                ++it_transaction;
+        for (auto tx : std::as_const(transactions)) {
+            if (m_openingBalanceTransactions.contains(tx.id()))
                 continue;
-            }
             QDate postdate = tx.postDate();
             if (postdate < m_beginDate) {
                 qDebug("MyMoneyFile::transactionList returned a transaction that is outside the date filter, skipping it");
-                ++it_transaction;
                 continue;
             }
             int column = columnValue(postdate) - colofs;
@@ -371,14 +373,25 @@ void PivotTable::init()
                 }
             }
 
-            QList<MyMoneySplit> splits = tx.splits();
-            QList<MyMoneySplit>::const_iterator it_split = splits.cbegin();
-            while (it_split != splits.cend()) {
-                ReportAccount splitAccount((*it_split).accountId());
+            const auto splits = tx.splits();
+            bool checkTagsPerSplit = false;
+            if (filterCategoryTags) {
+                checkTagsPerSplit = std::any_of(splits.cbegin(), splits.cend(), [file](const MyMoneySplit& split) {
+                    return !split.tagIdList().isEmpty() && file->account(split.accountId()).isIncomeExpense();
+                });
+                // If no category split has tags, check the whole transaction so that a tag
+                // stored on the bank split can still match, as it did in older files.
+                if (!checkTagsPerSplit && !m_config.match(tx))
+                    continue;
+            }
 
-                // Each split must be further filtered, because if even one split matches,
-                // the ENTIRE transaction is returned with all splits (even non-matching ones)
-                if (m_config.includes(splitAccount) && m_config.match((*it_split))) {
+            for (const auto& split : splits) {
+                // Filter each split so that only matching amounts contribute to the report.
+                if (checkTagsPerSplit && !m_config.matchTags(split))
+                    continue;
+
+                ReportAccount splitAccount(split.accountId());
+                if (m_config.includes(splitAccount) && m_config.match(split)) {
                     // reverse sign to match common notation for cash flow direction, only for expense/income splits
                     MyMoneyMoney reverse(splitAccount.isIncomeExpense() ? -1 : 1, 1);
 
@@ -395,7 +408,7 @@ void PivotTable::init()
                     }
                     QString outergroup = MyMoneyAccount::accountTypeToString(type);
 
-                    value = (*it_split).shares();
+                    value = split.shares();
                     bool stockSplit = tx.isStockSplit();
                     if (!stockSplit) {
                         // retrieve the value in the account's underlying currency
@@ -415,10 +428,7 @@ void PivotTable::init()
                     // add the value to its correct position in the pivot table
                     assignCell(outergroup, splitAccount, column, value, false, stockSplit);
                 }
-                ++it_split;
             }
-
-            ++it_transaction;
         }
     }
 

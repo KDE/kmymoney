@@ -116,6 +116,9 @@ public:
      */
     void clearCategoryFilter();
 
+    /** Clear only the tag filter. */
+    void clearTagFilter();
+
     /**
      * This method is used to set the regular expression filter to the value specified
      * as parameter @p exp. The following text based fields are searched:
@@ -271,6 +274,9 @@ public:
       *               the filters in the filter set
       */
     bool matchAmount(const MyMoneySplit& s) const;
+
+    /** If the tag filter is active but no tags are selected, only untagged splits match. */
+    bool matchTags(const MyMoneySplit& split) const;
 
     /**
      * Convenience method which actually returns matchText(sp) && matchAmount(sp).

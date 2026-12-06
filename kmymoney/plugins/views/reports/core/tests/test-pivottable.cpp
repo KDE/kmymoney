@@ -26,10 +26,12 @@
 #include "mymoneypayee.h"
 #include "mymoneyprice.h"
 #include "mymoneyreport.h"
+#include "mymoneyschedule.h"
 #include "mymoneysecurity.h"
 #include "mymoneysplit.h"
 #include "mymoneystatement.h"
 #include "mymoneystoragedump.h"
+#include "mymoneytag.h"
 
 #include "kmymoneysettings.h"
 #include "pivottable.h"
@@ -867,6 +869,266 @@ void PivotTableTest::testAdvancedFilter()
         QVERIFY(spending_f2.m_grid.m_total[eActual].m_total
                 == -moSolo - moParent1 - moParent2 - moSolo - moParent1 - moParent2 - moSolo - moParent1 - moParent2);
     }
+}
+
+void PivotTableTest::testCategoryTagFilter_data()
+{
+    QTest::addColumn<int>("tagSelection");
+    QTest::addColumn<int>("firstYear");
+    QTest::addColumn<int>("secondYear");
+
+    QTest::newRow("Summer holidays") << 1 << 62 << 65;
+    QTest::newRow("School") << 2 << 73 << 65;
+    QTest::newRow("both-tags") << 3 << 128 << 130;
+    QTest::newRow("without-tags") << 4 << 33 << 30;
+    QTest::newRow("no-tag-filter") << 0 << 161 << 160;
+    QTest::newRow("unused-tag") << 5 << 0 << 0;
+}
+
+void PivotTableTest::testCategoryTagFilter()
+{
+    QFETCH(int, tagSelection);
+    QFETCH(int, firstYear);
+    QFETCH(int, secondYear);
+
+    MyMoneyTag summerHolidays;
+    summerHolidays.setName(QStringLiteral("Summer holidays"));
+    MyMoneyTag school;
+    school.setName(QStringLiteral("School"));
+    MyMoneyTag unused;
+    unused.setName(QStringLiteral("Unused"));
+    {
+        MyMoneyFileTransaction ft;
+        file->addTag(summerHolidays);
+        file->addTag(school);
+        file->addTag(unused);
+        ft.commit();
+    }
+
+    auto addExpense = [&](const QDate& date, const QList<int>& amounts, const QList<QStringList>& tags, const QStringList& categories, bool accountTag = false) {
+        MyMoneyFileTransaction ft;
+        MyMoneyTransaction transaction;
+        transaction.setPostDate(date);
+        transaction.setCommodity(file->baseCurrency().id());
+        MyMoneyMoney total;
+        for (int i = 0; i < amounts.size(); ++i) {
+            MyMoneySplit split;
+            split.setAccountId(categories.at(i));
+            split.setValue(MyMoneyMoney(amounts.at(i)));
+            split.setShares(split.value());
+            if (!accountTag)
+                split.setTagIdList(tags.at(i));
+            transaction.addSplit(split);
+            total += split.value();
+        }
+        MyMoneySplit bank;
+        bank.setAccountId(acChecking);
+        bank.setValue(-total);
+        bank.setShares(-total);
+        if (accountTag)
+            bank.setTagIdList(tags.first());
+        transaction.addSplit(bank);
+        file->addTransaction(transaction);
+        ft.commit();
+    };
+
+    addExpense(QDate(2004, 8, 7), {38}, {{summerHolidays.id()}}, {acSolo});
+    addExpense(QDate(2005, 8, 7), {42}, {{summerHolidays.id()}}, {acSolo});
+    addExpense(QDate(2004, 8, 8), {55}, {{school.id()}}, {acSolo});
+    addExpense(QDate(2005, 8, 8), {65}, {{school.id()}}, {acSolo});
+    addExpense(QDate(2004, 8, 9), {20}, {{}}, {acSolo});
+    addExpense(QDate(2005, 8, 9), {30}, {{}}, {acSolo});
+    // When the report includes only acSolo, "School" counts 7 + 11 and "Summer holidays" counts 7.
+    addExpense(QDate(2004, 8, 10), {7, 11, 13, 29}, {{summerHolidays.id(), school.id()}, {school.id()}, {}, {summerHolidays.id()}},
+               {acSolo, acSolo, acSolo, acParent});
+    // If only the bank split has the holiday tag, the full expense should count.
+    addExpense(QDate(2004, 8, 11), {17}, {{summerHolidays.id()}}, {acSolo}, true);
+    addExpense(QDate(2005, 8, 11), {23}, {{summerHolidays.id()}}, {acSolo}, true);
+
+    MyMoneyReport filter(QLatin1String("fake-id"));
+    filter.setRowType(eMyMoney::Report::RowType::ExpenseIncome);
+    filter.setColumnType(eMyMoney::Report::ColumnType::Years);
+    filter.setDateFilter(QDate(2004, 1, 1), QDate(2005, 12, 31));
+    filter.addCategory(acSolo);
+    filter.addAccount(acChecking);
+    if (tagSelection == 1 || tagSelection == 3)
+        filter.addTag(summerHolidays.id());
+    if (tagSelection == 2 || tagSelection == 3)
+        filter.addTag(school.id());
+    if (tagSelection == 4)
+        filter.addTag(QString());
+    if (tagSelection == 5)
+        filter.addTag(unused.id());
+    XMLandback(filter);
+
+    PivotTable table(filter);
+    const auto& totals = table.m_grid.m_total[eActual];
+    QCOMPARE(totals[0], MyMoneyMoney(-firstYear));
+    QCOMPARE(totals[1], MyMoneyMoney(-secondYear));
+    QCOMPARE(totals.m_total, MyMoneyMoney(-firstYear - secondYear));
+}
+
+void PivotTableTest::testCategoryTagFilterIsolation_data()
+{
+    QTest::addColumn<int>("filters");
+    QTest::addColumn<bool>("withTags");
+    QTest::addColumn<int>("expected");
+
+    for (bool withTags : {false, true}) {
+        const auto prefix = withTags ? "tag-" : "no-tag-";
+        const int total = withTags ? 55 : 110;
+        QTest::addRow("%spayee-bank", prefix) << 1 << withTags << total;
+        QTest::addRow("%spayee-category", prefix) << 2 << withTags << 0;
+        QTest::addRow("%sreconciled-bank", prefix) << 4 << withTags << total;
+        QTest::addRow("%sunreconciled-category", prefix) << 8 << withTags << 0;
+        QTest::addRow("%snumber-bank", prefix) << 16 << withTags << total;
+        QTest::addRow("%snumber-category", prefix) << 32 << withTags << 0;
+        QTest::addRow("%spayments", prefix) << 64 << withTags << total;
+        QTest::addRow("%sdeposits", prefix) << 128 << withTags << 0;
+        QTest::addRow("%scombined-bank", prefix) << (1 | 4 | 16 | 64) << withTags << total;
+        QTest::addRow("%scombined-mismatch", prefix) << (2 | 4) << withTags << 0;
+    }
+}
+
+void PivotTableTest::testCategoryTagFilterIsolation()
+{
+    QFETCH(int, filters);
+    QFETCH(bool, withTags);
+    QFETCH(int, expected);
+
+    const auto bankPayee = file->payeeByName(QStringLiteral("Test Payee")).id();
+    const auto categoryPayee = file->payeeByName(QStringLiteral("Thomas Baumgart")).id();
+    MyMoneyTag summerHolidays, school;
+    summerHolidays.setName(QStringLiteral("Summer holidays"));
+    school.setName(QStringLiteral("School"));
+    {
+        MyMoneyFileTransaction ft;
+        file->addTag(summerHolidays);
+        file->addTag(school);
+        // Give the two splits different payees, states and numbers so the test can tell which split matched.
+        for (int amount : {38, 17, 55}) {
+            MyMoneyTransaction transaction;
+            transaction.setPostDate(QDate(2004, 8, 7));
+            transaction.setCommodity(file->baseCurrency().id());
+            MyMoneySplit bank, category;
+            bank.setAccountId(acChecking);
+            bank.setValue(MyMoneyMoney(-amount));
+            bank.setShares(bank.value());
+            bank.setPayeeId(bankPayee);
+            bank.setReconcileFlag(eMyMoney::Split::State::Reconciled);
+            bank.setReconcileDate(transaction.postDate());
+            bank.setNumber(QStringLiteral("123"));
+            category.setAccountId(acSolo);
+            category.setValue(MyMoneyMoney(amount));
+            category.setShares(category.value());
+            category.setPayeeId(categoryPayee);
+            category.setNumber(QStringLiteral("456"));
+            if (amount == 17)
+                bank.setTagIdList({summerHolidays.id()});
+            else
+                category.setTagIdList({amount == 38 ? summerHolidays.id() : school.id()});
+            transaction.addSplit(bank);
+            transaction.addSplit(category);
+            file->addTransaction(transaction);
+        }
+        ft.commit();
+    }
+
+    MyMoneyReport filter(QLatin1String("fake-id"));
+    filter.setRowType(eMyMoney::Report::RowType::ExpenseIncome);
+    filter.setDateFilter(QDate(2004, 1, 1), QDate(2004, 12, 31));
+    filter.addAccount(acChecking);
+    filter.addCategory(acSolo);
+    if (withTags)
+        filter.addTag(summerHolidays.id());
+    if (filters & 3)
+        filter.addPayee(filters & 1 ? bankPayee : categoryPayee);
+    if (filters & 12)
+        filter.addState(static_cast<int>(filters & 4 ? eMyMoney::TransactionFilter::State::Reconciled : eMyMoney::TransactionFilter::State::NotReconciled));
+    if (filters & 48) {
+        const auto number = filters & 16 ? QStringLiteral("123") : QStringLiteral("456");
+        filter.setNumberFilter(number, number);
+    }
+    if (filters & 192)
+        filter.addType(static_cast<int>(filters & 64 ? eMyMoney::TransactionFilter::Type::Payments : eMyMoney::TransactionFilter::Type::Deposits));
+    XMLandback(filter);
+    PivotTable table(filter);
+    QCOMPARE(table.m_grid.m_total[eActual].m_total, MyMoneyMoney(-expected));
+}
+
+void PivotTableTest::testCategoryTagFilterSchedulesAndTransfers_data()
+{
+    QTest::addColumn<bool>("scheduled");
+    QTest::addColumn<int>("tagSelection");
+    QTest::addColumn<int>("expected");
+    for (bool scheduled : {false, true}) {
+        const auto prefix = scheduled ? "schedule-" : "transfer-";
+        QTest::addRow("%sno-filter", prefix) << scheduled << 0 << 113;
+        QTest::addRow("%sSummer holidays", prefix) << scheduled << 1 << 38;
+        QTest::addRow("%swithout-tags", prefix) << scheduled << 2 << 20;
+    }
+}
+
+void PivotTableTest::testCategoryTagFilterSchedulesAndTransfers()
+{
+    QFETCH(bool, scheduled);
+    QFETCH(int, tagSelection);
+    QFETCH(int, expected);
+
+    const auto date = QDate::currentDate().addDays(30);
+    const auto payee = file->payeeByName(QStringLiteral("Test Payee")).id();
+    MyMoneyTag summerHolidays, school;
+    summerHolidays.setName(QStringLiteral("Summer holidays"));
+    school.setName(QStringLiteral("School"));
+    {
+        MyMoneyFileTransaction ft;
+        file->addTag(summerHolidays);
+        file->addTag(school);
+        for (int amount : {38, 55, 20}) {
+            MyMoneyTransaction transaction;
+            transaction.setPostDate(date);
+            transaction.setCommodity(file->baseCurrency().id());
+            MyMoneySplit bank, counter;
+            bank.setAccountId(acChecking);
+            bank.setValue(MyMoneyMoney(-amount));
+            bank.setShares(bank.value());
+            bank.setPayeeId(payee);
+            counter.setAccountId(scheduled ? acSolo : acCredit);
+            counter.setValue(MyMoneyMoney(amount));
+            counter.setShares(counter.value());
+            if (amount != 20)
+                (scheduled ? counter : bank).setTagIdList({amount == 38 ? summerHolidays.id() : school.id()});
+            transaction.addSplit(bank);
+            transaction.addSplit(counter);
+            if (scheduled) {
+                MyMoneySchedule schedule(QString::number(amount), eMyMoney::Schedule::Type::Bill,
+                                         eMyMoney::Schedule::Occurrence::Once, 1, eMyMoney::Schedule::PaymentType::Other,
+                                         date, QDate(), true, false);
+                schedule.setTransaction(transaction);
+                file->addSchedule(schedule);
+            } else {
+                file->addTransaction(transaction);
+            }
+        }
+        ft.commit();
+    }
+
+    MyMoneyReport filter(QLatin1String("fake-id"));
+    filter.setRowType(eMyMoney::Report::RowType::ExpenseIncome);
+    filter.setDateFilter(date, date);
+    filter.addAccount(acChecking);
+    filter.addPayee(payee);
+    filter.setIncludingSchedules(scheduled);
+    filter.setIncludingTransfers(!scheduled);
+    if (scheduled)
+        filter.addCategory(acSolo);
+    if (tagSelection == 1)
+        filter.addTag(summerHolidays.id());
+    if (tagSelection == 2)
+        filter.addTag(QString());
+    XMLandback(filter);
+    PivotTable table(filter);
+    QCOMPARE(table.m_grid.m_total[eActual].m_total, MyMoneyMoney(-expected));
 }
 
 void PivotTableTest::testColumnType()
