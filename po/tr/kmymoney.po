@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 01:02+0000\n"
-"PO-Revision-Date: 2026-12-03 20:13+0300\n"
+"PO-Revision-Date: 2026-12-05 21:40+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -3272,7 +3272,7 @@ msgstr "Yedekleme Seçenekleri"
 msgid ""
 "Enter a character or string that will be added to backup files. Default is ~"
 msgstr ""
-"Yedek dosyalarına eklenecek bir karakter veya dizi girin. Varsayılan "
+"Yedek dosyalarına eklenecek bir karakter veya dizge girin. Varsayılan "
 "karakter: ~"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_AutoBackupCopies)
@@ -4301,7 +4301,7 @@ msgid ""
 "start. If unset, any substring is matched."
 msgstr ""
 "Başlangıçtan itibaren adları her zaman eşleştirmek istiyorsanız (örn. "
-"alacaklıların) bu seçeneği işaretleyin. Ayarlanmazsa herhangi bir alt dizi "
+"alacaklıların) bu seçeneği işaretleyin. Ayarlanmazsa herhangi bir alt dizge "
 "eşleştirilir."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_stringMatchFromStart)
@@ -18984,7 +18984,7 @@ msgstr "Tutulacak yedek dosyalarının sayısı"
 #: kmymoney/settings/kmymoney.kcfg:43
 #, kde-format
 msgid "Character or string appended to backup filename"
-msgstr "Yedek dosyası adına iliştirilen karakter veya dizi"
+msgstr "Yedek dosyası adına iliştirilen karakter veya dizge"
 
 #. i18n: ectx: label, entry (AutoSavePeriod), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:47
@@ -19107,8 +19107,8 @@ msgid ""
 "Match strings in auto-completion only from the first letter on. A substring "
 "behind the first letter is not found."
 msgstr ""
-"Dizileri yalnızca ilk harften itibaren kendiliğinden tamamlamada eşleştirin. "
-"İlk harfin arkasında bir alt dizi bulunamadı."
+"Dizgeleri yalnızca ilk harften itibaren kendiliğinden tamamlamada "
+"eşleştirin. İlk harfin arkasında bir alt dizge bulunamadı."
 
 #. i18n: ectx: label, entry (stdTransactionFormTabOrder), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:154
