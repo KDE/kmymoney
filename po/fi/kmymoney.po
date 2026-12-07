@@ -3,7 +3,7 @@
 # KDE Finnish translation sprint participants:
 # Author: Artnay
 # Author: Lliehu
-# SPDX-FileCopyrightText: 2019, 2020, 2021, 2022, 2023, 2024, 2025 Tommi Nieminen <translator@legisign.org>
+# SPDX-FileCopyrightText: 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026 Tommi Nieminen <translator@legisign.org>
 # Mikael Kujanpää <mikael.kujanpaa@iki.fi>, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2020, 2021.
 # Raimo Ikonen <raimo.ikonen@innotronics.fi>, 2008, 2009, 2010.
 # Marko Suvila <marko.suvila@gmail.com>, 2008, 2009.
@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 04:15+0000\n"
-"PO-Revision-Date: 2025-07-11 11:56+0300\n"
+"PO-Revision-Date: 2026-11-24 13:56+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 25.04.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -312,13 +312,12 @@ msgctxt "@info %1 selected parent, %2 top level account"
 msgid ""
 "The selected parent account <b>%1</b> does not exist in the <b>%2</b> "
 "hierarchy."
-msgstr ""
+msgstr "Valittua emotiliä <b>%1</b> ei löydy <b>%2</b>-hierarkiasta."
 
 #: kmymoney/dialogs/accountcreator.cpp:98
-#, fuzzy, kde-format
-#| msgid "Category creation"
+#, kde-format
 msgid "Account/category creation problem"
-msgstr "Luokan luonti"
+msgstr "Ongelma luotaessa tiliä tai luokkaa"
 
 #: kmymoney/dialogs/accountcreator.cpp:109
 #, kde-format
@@ -445,9 +444,7 @@ msgstr[1] "%1 tiliotetta on käsitelty seuraavin tuloksin:"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, ImportSummaryDialog)
 #: kmymoney/dialogs/importsummarydlg.ui:14
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Import summary"
+#, kde-format
 msgctxt "@title:window, this is a compound word (one noun)"
 msgid "Import summary"
 msgstr "Tuonnin yhteenveto"
@@ -1936,10 +1933,9 @@ msgstr "A&rvopaperin hinta"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel20)
 #: kmymoney/dialogs/kmymoneyfileinfodlg.ui:228
-#, fuzzy, kde-format
-#| msgid "Exchange &rate / Price"
+#, kde-format
 msgid "Exchange rates"
-msgstr "Vaihtokurssi/hinta"
+msgstr "Vaihtokurssit"
 
 #. i18n: ectx: attribute (title), widget (QWidget, m_securitiesTab)
 #. i18n: ectx: property (text), widget (QLabel, textLabel11)
@@ -4591,10 +4587,9 @@ msgstr ""
 "parannusehdotuksia."
 
 #: kmymoney/kcreditswindow.cpp:46
-#, fuzzy, kde-format
-#| msgid "(c) 2000-2025 The KMyMoney development team"
+#, kde-format
 msgid "(c) 2000-2026 The KMyMoney development team"
-msgstr "© 2000–2025 KMyMoney-kehitysryhmä"
+msgstr "© 2000–2026 KMyMoney-kehitysryhmä"
 
 #: kmymoney/kcreditswindow.cpp:50
 #, kde-format
@@ -4705,7 +4700,7 @@ msgstr "%1 (koostettu kirjastolla %2)"
 #: kmymoney/kcreditswindow.cpp:86
 #, kde-format
 msgid "Financial framework"
-msgstr ""
+msgstr "Talouskehys"
 
 #: kmymoney/kcreditswindow.cpp:106
 #, kde-format
@@ -5215,10 +5210,9 @@ msgid "Copy splits"
 msgstr "Kopioi jaottelut"
 
 #: kmymoney/kmymoney.cpp:1482
-#, fuzzy, kde-format
-#| msgid "Delete transaction"
+#, kde-format
 msgid "Copy selected transactions"
-msgstr "Poista tapahtuma"
+msgstr "Kopioi valitut tapahtumat"
 
 #: kmymoney/kmymoney.cpp:1483
 #, kde-format
@@ -6951,7 +6945,7 @@ msgstr "Sijoitustapahtuma"
 #: kmymoney/mymoney/mymoneyfile.cpp:3538
 #, kde-format
 msgid "    Please fix manually."
-msgstr ""
+msgstr "    Korjaa käsin."
 
 #: kmymoney/mymoney/mymoneyfile.cpp:3551
 #, kde-format
@@ -8422,8 +8416,7 @@ msgid "ATM"
 msgstr "Pankkiautomaatti"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:485
-#, fuzzy, kde-format
-#| msgid "Add shares"
+#, kde-format
 msgctxt "Investment action"
 msgid "Add shares"
 msgstr "Lisää osakkeita"
@@ -8436,8 +8429,7 @@ msgid "Amortization"
 msgstr "Lyhennyserä"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:493
-#, fuzzy, kde-format
-#| msgid "Buy shares"
+#, kde-format
 msgctxt "Investment action"
 msgid "Buy shares"
 msgstr "Osta osakkeita"
@@ -8451,39 +8443,34 @@ msgid "Check"
 msgstr "sekki"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:501
-#, fuzzy, kde-format
-#| msgid "Deposit"
+#, kde-format
 msgctxt "Investment action"
 msgid "Deposit"
 msgstr "Pano"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:505
-#, fuzzy, kde-format
-#| msgid "Dividend"
+#, kde-format
 msgctxt "Investment action"
 msgid "Dividend"
 msgstr "Osinko"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:509
-#, fuzzy, kde-format
-#| msgid "Interest"
+#, kde-format
 msgctxt "Investment action"
 msgid "Interest"
 msgstr "Korko"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:513
-#, fuzzy, kde-format
-#| msgid "Interest Income"
+#, kde-format
 msgctxt "Investment action"
 msgid "Interest income"
-msgstr "Korkotulot"
+msgstr "Korkotulo"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:517
-#, fuzzy, kde-format
-#| msgid "Reinvest dividend"
+#, kde-format
 msgctxt "Investment action"
 msgid "Reinvest dividends"
-msgstr "Uudelleensijoituksen osinko"
+msgstr "Uudelleensijoituksen osingot"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:522
 #, fuzzy, kde-format
@@ -8493,15 +8480,13 @@ msgid "Split shares"
 msgstr "Osakkeiden tuplaus"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:526
-#, fuzzy, kde-format
-#| msgid "Transfer"
+#, kde-format
 msgctxt "Investment action"
 msgid "Transfer"
 msgstr "Tilisiirto"
 
 #: kmymoney/mymoney/mymoneysplit.cpp:530
-#, fuzzy, kde-format
-#| msgid "Withdrawal"
+#, kde-format
 msgctxt "Investment action"
 msgid "Withdrawal"
 msgstr "Nosto"
@@ -8784,17 +8769,16 @@ msgid "SWIFT/BIC"
 msgstr "SWIFT/BIC"
 
 #: kmymoney/mymoney/storage/accountsmodel.cpp:494
-#, fuzzy, kde-format
-#| msgid "Currency"
+#, kde-format
 msgctxt "@title:column Shows Currency"
 msgid "Currency"
-msgstr "Rahayksikkö"
+msgstr "Valuutta"
 
 #: kmymoney/mymoney/storage/accountsmodel.cpp:533
 #, kde-format
 msgctxt "@info:tooltip for 'Currency' column"
 msgid "The currency assigned to the account"
-msgstr ""
+msgstr "Tiliin kytketty valuutta"
 
 #: kmymoney/mymoney/storage/budgetsmodel.cpp:74
 #, kde-format
@@ -8813,11 +8797,10 @@ msgid "Accounts with no institution assigned"
 msgstr "Tilit ilman rahalaitosta"
 
 #: kmymoney/mymoney/storage/institutionsmodel.cpp:333
-#, fuzzy, kde-format
-#| msgid "Cannot add institution: %1"
+#, kde-format
 msgctxt "@info Name for recreated missing but referenced institution"
 msgid "Unknown institution '%1'"
-msgstr "Rahalaitosta ei voida lisätä: %1"
+msgstr "Tuntematon rahalaitos ”%1”"
 
 #: kmymoney/mymoney/storage/journalmodel.cpp:56
 #, kde-format
@@ -9202,11 +9185,10 @@ msgid "Payee"
 msgstr "Maksunsaaja"
 
 #: kmymoney/mymoney/storage/payeesmodel.cpp:267
-#, fuzzy, kde-format
-#| msgid "Unknown payee"
+#, kde-format
 msgctxt "@info Name for recreated missing but referenced payee"
 msgid "Unknown payee '%1'"
-msgstr "Tuntematon maksaja"
+msgstr "Tuntematon maksansaaja ”%1”"
 
 #: kmymoney/mymoney/storage/pricemodel.cpp:36
 #, kde-format
@@ -9230,46 +9212,40 @@ msgid "Name"
 msgstr "Nimi"
 
 #: kmymoney/mymoney/storage/reportsmodel.cpp:61
-#, fuzzy, kde-format
-#| msgid "Comment"
+#, kde-format
 msgctxt "Report comment"
 msgid "Comment"
 msgstr "Kommentti"
 
 #: kmymoney/mymoney/storage/reportsmodel.cpp:64
-#, fuzzy, kde-format
-#| msgid "Start Date"
+#, kde-format
 msgctxt "Report date range"
 msgid "Start Date"
 msgstr "Aloituspäivä"
 
 #: kmymoney/mymoney/storage/reportsmodel.cpp:67
-#, fuzzy, kde-format
-#| msgid "Date"
+#, kde-format
 msgctxt "Report date range"
 msgid "End Date"
-msgstr "Päivämäärä"
+msgstr "Päättymispäivä"
 
 #: kmymoney/mymoney/storage/reportsmodel.cpp:70
-#, fuzzy, kde-format
-#| msgid "Favorite"
+#, kde-format
 msgctxt "Report favorite"
 msgid "Favorite"
 msgstr "Suosikki"
 
 #: kmymoney/mymoney/storage/reportsmodel.cpp:73
-#, fuzzy, kde-format
-#| msgid "Groups"
+#, kde-format
 msgctxt "Report group"
 msgid "Group"
-msgstr "Ryhmät"
+msgstr "Ryhmä"
 
 #: kmymoney/mymoney/storage/reportsmodel.cpp:76
-#, fuzzy, kde-format
-#| msgid "Modify"
+#, kde-format
 msgctxt "Report state"
 msgid "Modified"
-msgstr "Muuta"
+msgstr "Muutettu"
 
 #: kmymoney/mymoney/storage/schedulesmodel.cpp:147
 #, kde-format
@@ -9754,7 +9730,7 @@ msgstr "Sarkain (\\t)"
 #, kde-format
 msgctxt "@item:inlistbox CSV separator"
 msgid "Pipe (|)"
-msgstr ""
+msgstr "Putki (|)"
 
 #: kmymoney/plugins/csv/export/csvexportdlg.cpp:95
 #: kmymoney/plugins/qif/export/kexportdlg.cpp:60
@@ -11391,7 +11367,7 @@ msgstr "sarkain (\\t)"
 #: kmymoney/plugins/csv/import/separatorwizardpage.ui:144
 #, kde-format
 msgid "pipe (|)"
-msgstr ""
+msgstr "putki (|)"
 
 #. i18n: ectx: property (text), widget (QLabel, labelSet_textDelim)
 #: kmymoney/plugins/csv/import/separatorwizardpage.ui:155
@@ -12207,6 +12183,12 @@ msgid ""
 "href=\"https://icalendar.org/iCalendar-RFC-5545/3-6-1-event-component.html"
 "\">VEVENT</a> are needed.</p></body></html>"
 msgstr ""
+"<html><head/><body><p>Kirjoita iCalendar-tiedosto niin, että Googlen "
+"kalenteri tunnistaa merkinnät. Oletus on kirjoittaa iCalendar-tiedostoon <a "
+"href=\"https://icalendar.org/iCalendar-RFC-5545/3-6-2-to-do-component.html"
+"\">VTODO</a>-merkintöjä, mutta Googlen kalenteri vaatii <a href=\"https://"
+"icalendar.org/iCalendar-RFC-5545/3-6-1-event-component.html\">VEVENT</a>-"
+"tyyppisiä merkintöjä.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_createAlarm)
 #: kmymoney/plugins/icalendar/export/icalendarsettingsdecl.ui:47
@@ -13288,19 +13270,16 @@ msgstr "&Valitse päivämäärä"
 #. i18n: ectx: property (text), item, widget (QComboBox, m_preferredPrice)
 #: kmymoney/plugins/ofx/import/dialogs/konlinebankingstatusdecl.ui:398
 #: kmymoney/plugins/ofx/import/importoption.ui:174
-#, fuzzy, kde-format
-#| msgid "File Information"
+#, kde-format
 msgid "Price information"
-msgstr "Tiedoston tiedot"
+msgstr "Hintatiedot"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, m_preferredPrice)
 #: kmymoney/plugins/ofx/import/dialogs/konlinebankingstatusdecl.ui:403
 #: kmymoney/plugins/ofx/import/importoption.ui:179
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Number of shares"
+#, kde-format
 msgid "Value and number of shares"
-msgstr "Osuuksien määrä"
+msgstr "Arvo ja osakkeiden määrä"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel3_2)
 #: kmymoney/plugins/ofx/import/dialogs/konlinebankingstatusdecl.ui:417
@@ -16173,9 +16152,7 @@ msgid "Payment Method"
 msgstr "Maksutapa"
 
 #: kmymoney/plugins/views/reports/core/listtable.cpp:775
-#, fuzzy, kde-format
-#| msgctxt "@label reconciliation status"
-#| msgid "State"
+#, kde-format
 msgid "State"
 msgstr "Tila"
 
@@ -16310,11 +16287,9 @@ msgstr "Siirto %1:een"
 
 #: kmymoney/plugins/views/reports/core/objectinfotable.cpp:271
 #: kmymoney/plugins/views/reports/core/objectinfotable.cpp:333
-#, fuzzy, kde-format
-#| msgctxt "To open a new report"
-#| msgid "&Open"
+#, kde-format
 msgid "Open"
-msgstr "&Avaa"
+msgstr "Avaa"
 
 #: kmymoney/plugins/views/reports/core/objectinfotable.cpp:279
 #, kde-format
@@ -16417,8 +16392,7 @@ msgstr "Viikko: %1"
 
 #: kmymoney/plugins/views/reports/core/querytable.cpp:808
 #: kmymoney/plugins/views/reports/core/querytable.cpp:2003
-#, fuzzy, kde-format
-#| msgid "Sell shares"
+#, kde-format
 msgctxt "Investment action"
 msgid "Sell shares"
 msgstr "Myy osakkeita"
@@ -16757,17 +16731,15 @@ msgstr "Raportit"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: kmymoney/plugins/views/reports/kreportsview.ui:40
-#, fuzzy, kde-format
-#| msgid "Default Report"
+#, kde-format
 msgid "Default reports"
-msgstr "Oletusraportti"
+msgstr "Oletusraportit"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: kmymoney/plugins/views/reports/kreportsview.ui:54
-#, fuzzy, kde-format
-#| msgid "Custom Report"
+#, kde-format
 msgid "Custom reports"
-msgstr "Muokattu raportti"
+msgstr "Mukautetut raportit"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:296
 #, kde-format
@@ -17162,8 +17134,7 @@ msgid "Generated Report"
 msgstr "Automaattisesti luotu raportti"
 
 #: kmymoney/plugins/views/reports/kreporttab.cpp:71
-#, fuzzy, kde-format
-#| msgid "CSV"
+#, kde-format
 msgctxt "@item:inlistbox Report clipboard format"
 msgid "CSV"
 msgstr "CSV"
@@ -17172,11 +17143,10 @@ msgstr "CSV"
 #, kde-format
 msgctxt "@item:inlistbox Report clipboard format"
 msgid "HTML"
-msgstr ""
+msgstr "HTML"
 
 #: kmymoney/plugins/views/reports/kreporttab.cpp:73
-#, fuzzy, kde-format
-#| msgid "XML"
+#, kde-format
 msgctxt "@item:inlistbox Report clipboard format"
 msgid "XML"
 msgstr "XML"
@@ -18362,11 +18332,10 @@ msgid "%1 (Brokerage)"
 msgstr "%1 (Maksunvälittäjä)"
 
 #: kmymoney/plugins/xml/mymoneyxmlreader.cpp:446
-#, fuzzy, kde-format
-#| msgid "Unknown QIF type %1"
+#, kde-format
 msgctxt "Error message when reading XML file"
 msgid "Unknown payee identifier type %1"
-msgstr "Tuntematon QIF -tyyppi %1"
+msgstr "Tuntematon maksunsaajan tunnistetyyppi %1"
 
 #: kmymoney/plugins/xml/mymoneyxmlreader.cpp:771
 #, kde-format
@@ -18698,7 +18667,7 @@ msgstr "Säilytettävien varmuuskopioiden määrä"
 #: kmymoney/settings/kmymoney.kcfg:39
 #, kde-format
 msgid "Character or string appended to backup filename"
-msgstr ""
+msgstr "Varmuuskopion tiedostonimeen lisättävä merkki tai merkkijono"
 
 #. i18n: ectx: label, entry (AutoSavePeriod), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:43
@@ -19588,8 +19557,8 @@ msgstr ""
 msgctxt "Label for tags in ledger"
 msgid "Tag: "
 msgid_plural "Tags: "
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Luokitus: "
+msgstr[1] "Luokitukset: "
 
 #: kmymoney/views/kaccountsview.cpp:172
 #: kmymoney/views/kinstitutionsview.cpp:203
@@ -20093,11 +20062,10 @@ msgid "Loading..."
 msgstr "Ladataan…"
 
 #: kmymoney/views/khomeview_p.h:501
-#, fuzzy, kde-format
-#| msgid "Preferred Accounts"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Preferred Accounts"
-msgstr "Suosikkitilit"
+msgstr "Ensisijaiset tilit"
 
 #: kmymoney/views/khomeview_p.h:506
 #, kde-format
@@ -20280,11 +20248,10 @@ msgid "Reconciled"
 msgstr "Yhteensovitettu"
 
 #: kmymoney/views/khomeview_p.h:1446
-#, fuzzy, kde-format
-#| msgid "Balance"
+#, kde-format
 msgctxt "@title:column table on home page"
 msgid "Balance"
-msgstr "Yhteensä"
+msgstr "Saldo"
 
 #: kmymoney/views/khomeview_p.h:1450
 #, fuzzy, kde-format
@@ -21463,10 +21430,9 @@ msgid ""
 msgstr ""
 
 #: kmymoney/views/multitransactioneditor.cpp:804
-#, fuzzy, kde-format
-#| msgid "Clear &Zero"
+#, kde-format
 msgid "Clear memo"
-msgstr "Poista &nollat"
+msgstr "Tyhjennä selite"
 
 #: kmymoney/views/newspliteditor.cpp:176
 #, fuzzy, kde-format
@@ -21568,7 +21534,7 @@ msgstr "Valitse täytä automaattisesti -tapahtuma"
 #: kmymoney/views/newtransactionform.ui:179
 #, kde-format
 msgid "Link"
-msgstr ""
+msgstr "Linkki"
 
 #: kmymoney/views/newtransactioneditor.cpp:1657
 #, kde-format
@@ -21639,11 +21605,10 @@ msgid "n/a"
 msgstr "ei käyt."
 
 #: kmymoney/views/onlinebalancedelegate.cpp:173
-#, fuzzy, kde-format
-#| msgid "Opening Balance"
+#, kde-format
 msgctxt "Label in ledger for online balance row"
 msgid "Online Balance"
-msgstr "Alkusaldo"
+msgstr "Verkkosaldo"
 
 #: kmymoney/views/payeeidentifierselectiondelegate.cpp:41
 #, kde-format
@@ -22066,14 +22031,14 @@ msgstr "Nimi"
 #, kde-format
 msgctxt "@action:button"
 msgid "Collapse"
-msgstr ""
+msgstr "Supista"
 
 #: kmymoney/widgets/kguiutils.cpp:302
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:93
 #, kde-format
 msgctxt "@action:button"
 msgid "Expand"
-msgstr ""
+msgstr "Laajenna"
 
 #: kmymoney/widgets/kmmemptyview.h:49
 #, fuzzy, kde-format
@@ -22511,7 +22476,7 @@ msgstr "Älä valitse mitään"
 #: kmymoney/widgets/ktransactionfilter.ui:552
 #, kde-format
 msgid "Expand"
-msgstr ""
+msgstr "Laajenna"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_emptyPayeesButton)
 #: kmymoney/widgets/ktransactionfilter.ui:512
@@ -23329,33 +23294,26 @@ msgstr "Online-noteeraukset"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:259
-#, fuzzy, kde-format
-#| msgid ""
-#| "Mark this checkbox if the account should be maintained as preferred "
-#| "account"
+#, kde-format
 msgid ""
 "Mark this checkbox to include the account in the group of favorite accounts"
-msgstr "Rastita tämä valintaruutu jos tiliä tulisi kohdella suosikkitilinä."
+msgstr "Rastita tämä ruutu, jos tili tulisi lukea suosikkitilien joukkoon"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:262
-#, fuzzy, kde-format
-#| msgid ""
-#| "Selecting the <b>Preferred Account</b> checkbox will allow preferred "
-#| "access in some dialogs and views of KMyMoney."
+#, kde-format
 msgid ""
 "Selecting the <b>Favorite Account</b> checkbox will allow preferred access "
 "to this account in some dialogs and views of KMyMoney."
 msgstr ""
 "Rastittamalla <b>suosikkitili</b>-valintaruudun tiliin pääsee helpommin "
-"käsiksi joissakin ikkunoissa ja valintanäkymissä."
+"käsiksi joissakin KMyMoneyn ikkunoissa ja valintanäkymissä."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:265
-#, fuzzy, kde-format
-#| msgid "Filter Accounts"
+#, kde-format
 msgid "Favorite account"
-msgstr "Suodata tilit"
+msgstr "Suosikkitili"
 
 #. i18n: ectx: property (text), widget (QLabel, qLabel14)
 #: kmymoney/wizards/newaccountwizard/kbrokeragepage.ui:27
@@ -23806,11 +23764,10 @@ msgid "Next interest change is due"
 msgstr "Seuraava korontarkistuksen ajankohta"
 
 #: kmymoney/wizards/newaccountwizard/khierarchypage.cpp:152
-#, fuzzy, kde-format
-#| msgid "No account selected"
+#, kde-format
 msgctxt "@info Missing parent account selection in new account wizard"
 msgid "No parent account selected"
-msgstr "Tiliä ei ole valittu"
+msgstr "Emotiliä ei ole valittu"
 
 #. i18n: ectx: property (text), widget (QLabel, qLabel1)
 #: kmymoney/wizards/newaccountwizard/khierarchypage.ui:26
@@ -24417,18 +24374,16 @@ msgid "Unable to create account: %1"
 msgstr "Tiliä ei voida luoda: %1"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:198
-#, fuzzy, kde-format
-#| msgid "HalfUp"
+#, kde-format
 msgctxt "Rounding method"
 msgid "HalfUp"
-msgstr "PuoliYlös"
+msgstr "Puolesta ylös"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:199
-#, fuzzy, kde-format
-#| msgid "HalfDown"
+#, kde-format
 msgctxt "Rounding method"
 msgid "HalfDown"
-msgstr "PuoliAlas"
+msgstr "Puolesta alas"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:200
 #, kde-format
@@ -24455,11 +24410,10 @@ msgid "Truncate"
 msgstr "Nollaa"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:204
-#, fuzzy, kde-format
-#| msgid "Promote"
+#, kde-format
 msgctxt "Rounding method"
 msgid "Promote"
-msgstr "Korosta"
+msgstr "Korota"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:247
 #, kde-format
@@ -24604,17 +24558,14 @@ msgstr "Tämä opastettu toiminto auttaa luomaan uuden sijoituksen."
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.ui:49
-#, fuzzy, kde-format
-#| msgid ""
-#| "The first step in this process requires to select the type of investment. "
-#| "The following steps collect more details about the investment from you."
+#, kde-format
 msgid ""
 "The first step in this process requires to provide an account name for the "
 "investment and select the type of investment. The following steps collect "
 "further details about the investment from you."
 msgstr ""
-"Ensimmäiseksi tulee valita sijoitustyyppi. Tämän jälkeen kerätään "
-"lisätietoja sijoituksesta."
+"Ensimmäisessä vaiheessa pitää tarjota sijoitukselle tilin nimi ja valita "
+"sijoituksen tyyppi. Seuraavissa vaiheissa kerätään sijoituksesta lisätietoa."
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel2)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.ui:99
@@ -24633,11 +24584,10 @@ msgid "Unexpected error occurred while adding new investment"
 msgstr "Odottamaton poikkeus uutta sijoitusta lisättäessä"
 
 #: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:198
-#, fuzzy, kde-format
-#| msgid "Investment detail wizard"
+#, kde-format
 msgctxt "@info:window"
 msgid "Investment detail wizard"
-msgstr "Opastettu sijoituksen yksityiskohtien muokkaus"
+msgstr "Opastettu sijoitustietojen muokkaus"
 
 #: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:214
 #, kde-format
