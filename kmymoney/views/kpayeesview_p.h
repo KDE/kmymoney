@@ -17,6 +17,7 @@
 // QT Includes
 
 #include <QDesktopServices>
+#include <QListView>
 #include <QRegularExpression>
 
 // ----------------------------------------------------------------------------
@@ -182,9 +183,43 @@ public:
         ui->m_balanceLabel->hide();
 #endif
 
-        // overwrite the mnemonic Alt+A which colides with the Account menu
-        ui->matchKeyEditList->addButton()->setText(
+        const auto matchKeys = ui->matchKeyEditList;
+        // Avoid sharing the Alt+A shortcut with the Account menu.
+        matchKeys->addButton()->setText(
             i18nc("@action:button Replacement for Add button on match tab to avoid duplicate assignment of Alt+A", "Add"));
+
+        const auto matchList = matchKeys->listView();
+        const auto matchSelection = matchList->selectionModel();
+        matchList->setSelectionMode(QAbstractItemView::ExtendedSelection);
+
+        // KEditListWidget edits and moves one name at a time. With several names selected, only Remove applies.
+        const auto updateMatchControls = [matchKeys, matchSelection]() {
+            const auto selectedCount = matchSelection->selectedRows().size();
+            matchKeys->lineEdit()->setReadOnly(selectedCount > 1);
+            matchKeys->addButton()->setEnabled(selectedCount <= 1 && !matchKeys->lineEdit()->text().isEmpty());
+            matchKeys->removeButton()->setEnabled(selectedCount > 0);
+            if (selectedCount != 1) {
+                matchKeys->upButton()->setEnabled(false);
+                matchKeys->downButton()->setEnabled(false);
+            }
+        };
+        q->connect(matchSelection, &QItemSelectionModel::selectionChanged, q, updateMatchControls);
+        q->connect(matchList->model(), &QAbstractItemModel::modelReset, q, updateMatchControls);
+
+        // The built-in Remove button deletes one name. Keep all unselected names in their original order.
+        q->disconnect(matchKeys->removeButton(), &QAbstractButton::clicked, matchKeys, nullptr);
+        q->connect(matchKeys->removeButton(), &QAbstractButton::clicked, q, [q, matchKeys, matchSelection]() {
+            QStringList remainingKeys;
+            for (int row = 0; row < matchKeys->count(); ++row) {
+                if (!matchSelection->isRowSelected(row, {})) {
+                    remainingKeys.append(matchKeys->text(row));
+                }
+            }
+            matchSelection->clear();
+            matchKeys->setItems(remainingKeys);
+            // setItems() bypasses changed(), so check whether to enable the Update button.
+            q->slotPayeeDataChanged();
+        });
 
         m_contact = new MyMoneyContact(q);
         q->connect(m_contact, &MyMoneyContact::contactFetched, q, &KPayeesView::slotContactFetched);

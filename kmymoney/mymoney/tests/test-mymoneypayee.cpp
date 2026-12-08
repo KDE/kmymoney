@@ -103,13 +103,13 @@ void MyMoneyPayeeTest::testEmptyMatchKeyMix()
 void MyMoneyPayeeTest::testMatchKeyDisallowSingleSpace()
 {
     MyMoneyPayee payee;
-    QString keys;
+    QStringList keys;
     bool ignoreCase;
 
     payee.setMatchData(eMyMoney::Payee::MatchType::Key, false, " ");
     QVERIFY(payee.matchData(ignoreCase, keys) == eMyMoney::Payee::MatchType::Key);
     QVERIFY(ignoreCase == false);
-    QVERIFY(keys == QLatin1String(""));
+    QVERIFY(keys.isEmpty());
 }
 
 void MyMoneyPayeeTest::testMatchKeyDisallowMultipleSpace()

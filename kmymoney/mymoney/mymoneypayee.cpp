@@ -223,14 +223,10 @@ eMyMoney::Payee::MatchType MyMoneyPayee::matchData(bool& ignorecase, QStringList
     if (d->m_matchingEnabled) {
         type = d->m_usingMatchKey ? eMyMoney::Payee::MatchType::Key : eMyMoney::Payee::MatchType::Name;
         if (type == eMyMoney::Payee::MatchType::Key) {
-            if (d->m_matchKey.contains(QLatin1Char('\n'))) {
-                keys = d->m_matchKey.split(QLatin1Char('\n'));
-                // Since we added an empty string to the list to be able
-                // to differentiate between older and newer versions, we
-                // remove the empty list items here.
-                keys.removeAll(QString());
-            } else
-                keys = d->m_matchKey.split(QLatin1Char(';')); // for compatibility with 4.8.0
+            // Older files used semicolons. Newer lists include a newline even for a single key.
+            const auto separator = d->m_matchKey.contains(QLatin1Char('\n')) ? QLatin1Char('\n') : QLatin1Char(';');
+            // Skip empty keys because an empty pattern matches every payee name during import.
+            keys = d->m_matchKey.split(separator, Qt::SkipEmptyParts);
         } else if (d->m_matchKey.compare(QLatin1String("^$")) == 0) {
             type = eMyMoney::Payee::MatchType::NameExact;
         }
