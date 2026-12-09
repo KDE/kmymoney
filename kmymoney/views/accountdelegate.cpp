@@ -60,8 +60,11 @@ void AccountDelegate::paint(QPainter* painter, const QStyleOptionViewItem& optio
         switch (index.column()) {
         case AccountsModel::Column::Balance:
             columnZeroIdx = index.model()->index(index.row(), 0, index.parent());
+            // The balance of a collapsed parent in another currency is not shown, it does not include the
+            // sub accounts. The balance of an investment account is the value of its holdings, it does.
             if (!view->isExpanded(columnZeroIdx) && index.model()->rowCount(index) != 0
-                && columnZeroIdx.data(eMyMoney::Model::AccountCurrencyIdRole).toString() != MyMoneyFile::instance()->baseCurrency().id()) {
+                && columnZeroIdx.data(eMyMoney::Model::AccountCurrencyIdRole).toString() != MyMoneyFile::instance()->baseCurrency().id()
+                && columnZeroIdx.data(eMyMoney::Model::AccountTypeRole).value<eMyMoney::Account::Type>() != eMyMoney::Account::Type::Investment) {
                 opt.text.clear();
             }
             break;

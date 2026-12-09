@@ -321,6 +321,72 @@ struct AccountsModel::Private {
         return q->MyMoneyModel::itemByIndex(parent);
     }
 
+    // The investment account itself has no balance, the shares are in its sub accounts. Its balance
+    // is the market value of the holdings in the currency of the investment account. The second part
+    // is true if a holding has no price and is not part of the value.
+    QPair<MyMoneyMoney, bool> holdingsValue(const QModelIndex& investmentIdx, const MyMoneyAccount& investment)
+    {
+        Q_Q(AccountsModel);
+        const auto file = MyMoneyFile::instance();
+        MyMoneyMoney sum;
+        bool approximate = false;
+
+        const auto rows = q->rowCount(investmentIdx);
+        for (int row = 0; row < rows; ++row) {
+            const auto holding = static_cast<TreeItem<MyMoneyAccount>*>(q->index(row, 0, investmentIdx).internalPointer())->constDataRef();
+            if (!holding.isInvest() || holding.balance().isZero()) {
+                continue;
+            }
+            try {
+                // from the security over its trading currency to the currency of the investment account
+                MyMoneyMoney amount = holding.balance();
+                QString unit = holding.currencyId();
+                bool priced = true;
+                const QStringList steps{file->security(holding.currencyId()).tradingCurrency(), investment.currencyId()};
+                for (const auto& to : steps) {
+                    if (unit == to) {
+                        continue;
+                    }
+                    const auto price = file->price(unit, to);
+                    if (!price.isValid()) {
+                        priced = false;
+                        break;
+                    }
+                    amount *= price.rate(to);
+                    unit = to;
+                }
+                if (priced) {
+                    sum += amount;
+                } else {
+                    approximate = true;
+                }
+            } catch (const MyMoneyException&) {
+                approximate = true;
+            }
+        }
+        return qMakePair(sum.convert(investment.fraction()), approximate);
+    }
+
+    void updateHoldingsValues(const QModelIndex& parent)
+    {
+        Q_Q(AccountsModel);
+        const auto rows = q->rowCount(parent);
+        for (int row = 0; row < rows; ++row) {
+            const auto idx = q->index(row, 0, parent);
+            const auto& account = static_cast<TreeItem<MyMoneyAccount>*>(idx.internalPointer())->constDataRef();
+            if (account.accountType() == eMyMoney::Account::Type::Investment) {
+                const auto current = holdingsValue(idx, account);
+                const auto previous = investmentValue.value(account.id());
+                investmentValue[account.id()] = current;
+                if (current != previous) {
+                    const auto balanceIdx = q->index(row, AccountsModel::Column::Balance, parent);
+                    Q_EMIT q->dataChanged(balanceIdx, balanceIdx);
+                }
+            }
+            updateHoldingsValues(idx);
+        }
+    }
+
     bool hasOnlineBalance(const MyMoneyAccount& account)
     {
         return !(account.value("lastImportedTransactionDate").isEmpty() || account.value("lastStatementBalance").isEmpty());
@@ -408,6 +474,7 @@ struct AccountsModel::Private {
     QHash<QString, MyMoneyMoney> balance;
     QHash<QString, MyMoneyMoney> value;
     QHash<QString, MyMoneyMoney> totalValue;
+    QHash<QString, QPair<MyMoneyMoney, bool>> investmentValue; // market value of the holdings of investment accounts
     bool updateOnBalanceChange;
     QColor positiveScheme;
     QColor negativeScheme;
@@ -632,6 +699,12 @@ QVariant AccountsModel::data(const QModelIndex& idx, int role) const
                 if (!d->isFavoriteIndex(idx)) {
                     auto security = MyMoneyFile::instance()->security(account.currencyId());
                     const auto prec = MyMoneyMoney::denomToPrec(account.fraction());
+                    if (isInvestmentAccount) {
+                        // the value of the holdings, marked if a holding has no price
+                        const auto holdings = d->investmentValue.value(account.id());
+                        const auto text = holdings.first.formatMoney(security.tradingSymbol(), prec);
+                        return holdings.second ? QStringLiteral("\u2248 ") + text : text;
+                    }
                     return d->adjustedBalance(account.balance(), account).formatMoney(security.tradingSymbol(), prec);
                 }
             } catch (const MyMoneyException&) {
@@ -684,7 +757,9 @@ QVariant AccountsModel::data(const QModelIndex& idx, int role) const
     case Qt::ForegroundRole:
         switch (idx.column()) {
         case Column::Balance:
-            return d->adjustedBalance(account.balance(), account).isNegative() ? d->negativeScheme : d->positiveScheme;
+            return (isInvestmentAccount ? d->investmentValue.value(account.id()).first : d->adjustedBalance(account.balance(), account)).isNegative()
+                ? d->negativeScheme
+                : d->positiveScheme;
 
         case Column::PostedValue:
             return d->adjustedBalance(account.postedValue(), account).isNegative() ? d->negativeScheme : d->positiveScheme;
@@ -1175,6 +1250,7 @@ void AccountsModel::updateAccountBalances(const QHash<QString, AccountBalances>&
     for (int row = assetIndex().row(); row < rowCount(); ++row) {
         d->calculateTotalValue(index(row, 0));
     }
+    d->updateHoldingsValues(QModelIndex());
     // turn on update on balance change
     d->updateOnBalanceChange = true;
 

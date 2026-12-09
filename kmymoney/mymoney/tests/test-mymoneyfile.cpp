@@ -2902,3 +2902,79 @@ void MyMoneyFileTest::testNextCheckNumber()
 
     QCOMPARE(m->nextCheckNumberFromTemplate(lastnumber), nextnumber);
 }
+
+// the balance of an investment account is the value of its holdings in its currency
+void MyMoneyFileTest::testBalanceOfInvestmentAccount()
+{
+    setupBaseCurrency();
+
+    MyMoneyAccount investment;
+    MyMoneyAccount holding;
+    MyMoneyAccount unpriced;
+    MyMoneySecurity share;
+    MyMoneySecurity other;
+    const auto today = QDate::currentDate();
+
+    // adds a share traded in USD and its account in the investment account, with 10 shares
+    auto addHolding = [&](const QString& name, MyMoneySecurity& security, MyMoneyAccount& account) {
+        security.setName(name);
+        security.setTradingCurrency(QStringLiteral("USD"));
+        security.setSecurityType(eMyMoney::Security::Type::Stock);
+        m->addSecurity(security);
+
+        account.setName(name);
+        account.setAccountType(eMyMoney::Account::Type::Stock);
+        account.setCurrencyId(security.id());
+        m->addAccount(account, investment);
+
+        MyMoneySplit split;
+        split.setAccountId(account.id());
+        split.setShares(MyMoneyMoney(10, 1));
+        MyMoneyTransaction t;
+        t.setCommodity(QStringLiteral("USD"));
+        t.setPostDate(today);
+        t.addSplit(split);
+        m->addTransaction(t);
+    };
+
+    {
+        MyMoneyFileTransaction ft;
+        m->addCurrency(MyMoneySecurity(QStringLiteral("USD"), QStringLiteral("US Dollar"), QStringLiteral("$")));
+        investment.setName(QStringLiteral("Investments"));
+        investment.setAccountType(eMyMoney::Account::Type::Investment);
+        investment.setCurrencyId(QStringLiteral("USD"));
+        auto asset = m->asset();
+        m->addAccount(investment, asset);
+        addHolding(QStringLiteral("Priced share"), share, holding);
+        m->addPrice(MyMoneyPrice(share.id(), QStringLiteral("USD"), today.addDays(-1), MyMoneyMoney(25, 2), QStringLiteral("Test source")));
+        ft.commit();
+    }
+
+    const auto usd = m->currency(QStringLiteral("USD"));
+    const auto prec = MyMoneyMoney::denomToPrec(m->account(investment.id()).fraction());
+    const auto text = [&](int value) {
+        return MyMoneyMoney(value, 1).formatMoney(usd.tradingSymbol(), prec);
+    };
+    const auto balanceShown = [&]() {
+        const auto idx = m->accountsModel()->indexById(investment.id());
+        return idx.sibling(idx.row(), AccountsModel::Column::Balance).data(Qt::DisplayRole).toString();
+    };
+
+    QCOMPARE(balanceShown(), text(125));
+
+    // a new price changes the value
+    {
+        MyMoneyFileTransaction ft;
+        m->addPrice(MyMoneyPrice(share.id(), QStringLiteral("USD"), today, MyMoneyMoney(20, 1), QStringLiteral("Test source")));
+        ft.commit();
+    }
+    QCOMPARE(balanceShown(), text(200));
+
+    // a holding without a price is not part of the value, which is marked as approximate
+    {
+        MyMoneyFileTransaction ft;
+        addHolding(QStringLiteral("Share without price"), other, unpriced);
+        ft.commit();
+    }
+    QCOMPARE(balanceShown(), QStringLiteral("≈ ") + text(200));
+}

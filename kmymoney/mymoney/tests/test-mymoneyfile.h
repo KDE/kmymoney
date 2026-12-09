@@ -99,6 +99,7 @@ private Q_SLOTS:
     void testAddSecurity();
     void testNextCheckNumber_data();
     void testNextCheckNumber();
+    void testBalanceOfInvestmentAccount();
 
 private Q_SLOTS:
     void objectAdded(eMyMoney::File::Object type, const QString& id);
