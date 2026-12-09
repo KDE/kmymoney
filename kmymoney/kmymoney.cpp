@@ -1822,7 +1822,11 @@ QHash<Action, QAction*> KMyMoneyApp::initActions()
             {qMakePair(Action::ViewHideCategories,          Qt::CTRL | Qt::Key_U)},
             {qMakePair(Action::ViewShowAll,                 Qt::CTRL | Qt::SHIFT | Qt::Key_A)},
             {qMakePair(Action::StartReconciliation,         Qt::CTRL | Qt::SHIFT | Qt::Key_R)},
+#ifdef Q_OS_MACOS
+            {qMakePair(Action::NewTransaction,              Qt::CTRL | Qt::Key_Return)},
+#else
             {qMakePair(Action::NewTransaction,              Qt::CTRL | Qt::Key_Insert)},
+#endif
             {qMakePair(Action::DuplicateTransaction,        Qt::CTRL | Qt::Key_D)},
             {qMakePair(Action::DeleteTransaction,           Qt::CTRL | Qt::Key_Delete)},
             {qMakePair(Action::EditTransaction,             Qt::CTRL | Qt::Key_E)},
