@@ -164,7 +164,8 @@ void PivotTable::init()
     m_config.validDateRange(m_beginDate, m_endDate);
 
     // If we need to calculate running sums, it does not make sense
-    // to show a row total column
+    // to show a row total column in the table, but the chart can still show the total
+    m_chartShowsRowTotals = m_config.isShowingRowTotals();
     if (m_config.isRunningSum())
         m_config.setShowingRowTotals(false);
 
@@ -2245,7 +2246,10 @@ QString PivotTable::toXml() const
 
 void PivotTable::drawChart(KReportChartView& chartView) const
 {
-    chartView.drawPivotChart(m_grid, m_config, m_numColumns, m_columnHeadings, m_rowTypeList, m_columnTypeHeaderList);
+    MyMoneyReport chartConfig = m_config;
+    // only the net worth chart shows the total of a report that has no total column in the table, other charts stay as they were
+    chartConfig.setShowingRowTotals(m_config.isShowingRowTotals() || (m_chartShowsRowTotals && m_config.chartType() == eMyMoney::Report::ChartType::NetWorth));
+    chartView.drawPivotChart(m_grid, chartConfig, m_numColumns, m_columnHeadings, m_rowTypeList, m_columnTypeHeaderList);
 }
 
 QString PivotTable::coloredAmount(const MyMoneyMoney& amount, const QString& currencySymbol, int prec) const

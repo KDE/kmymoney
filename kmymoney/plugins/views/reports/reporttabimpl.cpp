@@ -41,6 +41,7 @@ ReportTabChart::ReportTabChart(QWidget* parent)
     ui->m_comboType->addItem(i18nc("type of graphic chart", "Line"), QVariant::fromValue(eMyMoney::Report::ChartType::Line));
     ui->m_comboType->addItem(i18nc("type of graphic chart", "Bar"), QVariant::fromValue(eMyMoney::Report::ChartType::Bar));
     ui->m_comboType->addItem(i18nc("type of graphic chart", "Stacked Bar"), QVariant::fromValue(eMyMoney::Report::ChartType::StackedBar));
+    ui->m_comboType->addItem(i18nc("type of graphic chart", "Net Worth"), QVariant::fromValue(eMyMoney::Report::ChartType::NetWorth));
     ui->m_comboType->addItem(i18nc("type of graphic chart", "Pie"), QVariant::fromValue(eMyMoney::Report::ChartType::Pie));
     ui->m_comboType->addItem(i18nc("type of graphic chart", "Ring"), QVariant::fromValue(eMyMoney::Report::ChartType::Ring));
     connect(ui->m_comboType, &QComboBox::currentIndexChanged, this, &ReportTabChart::slotChartTypeChanged);
@@ -73,6 +74,9 @@ void ReportTabChart::slotChartTypeChanged(int index)
         ui->m_logYaxis->setEnabled(true);
         ui->m_negExpenses->setEnabled(true);
     }
+
+    // the net worth chart type uses fixed colors
+    ui->m_comboPalette->setEnabled(chartType != eMyMoney::Report::ChartType::NetWorth);
 }
 
 void ReportTabChart::setNegExpenses(bool set)
@@ -120,6 +124,7 @@ bool ReportTabChart::load(MyMoneyReport* report)
     case eMyMoney::Report::ChartType::Line:
     case eMyMoney::Report::ChartType::Bar:
     case eMyMoney::Report::ChartType::StackedBar:
+    case eMyMoney::Report::ChartType::NetWorth:
     case eMyMoney::Report::ChartType::Pie:
     case eMyMoney::Report::ChartType::Ring:
         combo->setCurrentIndex(combo->findData(QVariant::fromValue(report->chartType())));

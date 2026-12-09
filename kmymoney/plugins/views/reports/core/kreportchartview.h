@@ -150,6 +150,11 @@ private:
     QStandardItemModel m_model;
 
     /**
+     * Model for the net worth line drawn over the bars of the net worth chart type
+     */
+    QStandardItemModel m_totalModel;
+
+    /**
       * whether to skip values if zero
       */
     bool m_skipZero;

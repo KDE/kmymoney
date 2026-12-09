@@ -73,6 +73,11 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
     if (numberColumns == 0)
         return;
 
+    // the text of the total series and of the total column
+    const auto totalText = []() {
+        return i18nc("Total balance", "Total");
+    };
+
     // set skipZero
     m_skipZero = config.isSkippingZero();
 
@@ -88,6 +93,7 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
 
     // make sure the model is clear
     m_model.clear();
+    m_totalModel.clear();
     const bool blocked = m_model.blockSignals(true); // don't Q_EMIT dataChanged() signal during each drawPivotRowSet
 
     // set the new header
@@ -114,7 +120,8 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
     switch (config.chartType()) {
     case eMyMoney::Report::ChartType::Line:
     case eMyMoney::Report::ChartType::Bar:
-    case eMyMoney::Report::ChartType::StackedBar: {
+    case eMyMoney::Report::ChartType::StackedBar:
+    case eMyMoney::Report::ChartType::NetWorth: {
         CartesianCoordinatePlane* cartesianPlane = new CartesianCoordinatePlane(this);
         cartesianPlane->setAutoAdjustVerticalRangeToData(2);
         cartesianPlane->setRubberBandZoomingEnabled(true);
@@ -196,7 +203,8 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
             diagram->addAxis(yAxis);
             break;
         }
-        case eMyMoney::Report::ChartType::Bar: {
+        case eMyMoney::Report::ChartType::Bar:
+        case eMyMoney::Report::ChartType::NetWorth: {
             KChart::BarDiagram* diagram = new KChart::BarDiagram(this, cartesianPlane);
             cartesianPlane->replaceDiagram(diagram);
             diagram->addAxis(xAxis);
@@ -294,6 +302,14 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
     if (eBudgetDiffIdx != -1)
         myColumnTypeHeaderList.removeAt(eBudgetDiffIdx);
     int myRowTypeListSize = myRowTypeList.size();
+
+    // the legend text of a total, with the column type in front if there is more than one type
+    const auto totalLegendText = [myColumnTypeHeaderList, myRowTypeListSize, totalText](int i) {
+        QString result;
+        if (myRowTypeListSize > 1)
+            result = myColumnTypeHeaderList.at(i) + QLatin1String(" - ");
+        return result.append(totalText());
+    };
     MyMoneyFile* file = MyMoneyFile::instance();
     int precision = MyMoneyMoney::denomToPrec(file->baseCurrency().smallestAccountFraction());
     int rowNum = 0;
@@ -399,6 +415,26 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
             }
             ++it_outergroup;
         }
+
+        // if selected, show totals too
+        if (config.isShowingRowTotals()) {
+            for (int i = 0; i < myRowTypeListSize; ++i) {
+                const QString legendText = totalLegendText(i);
+
+                // set the legend text
+                legendNames.append(legendText);
+                legendTotal.insert(grid.m_total.value(myRowTypeList.at(i)).m_total.abs(), rowNum);
+
+                // set the cell value and tooltip
+                rowNum = drawPivotGridRow(rowNum,
+                                          grid.m_total.value(myRowTypeList.at(i)),
+                                          config.isChartDataLabels() ? legendText : QString(),
+                                          0,
+                                          numberColumns,
+                                          precision,
+                                          false);
+            }
+        }
     } break;
 
     case eMyMoney::Report::DetailLevel::Group: {
@@ -437,13 +473,7 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
         if (config.isShowingRowTotals()) {
             // iterate row types
             for (int i = 0; i < myRowTypeListSize; ++i) {
-                QString legendText;
-
-                // only show the column type in the header if there is more than one type
-                if (myRowTypeListSize > 1)
-                    legendText = QString(myColumnTypeHeaderList.at(i) + QLatin1String(" - ") + i18nc("Total balance", "Total"));
-                else
-                    legendText = QString(i18nc("Total balance", "Total"));
+                const QString legendText = totalLegendText(i);
 
                 // set the legend text
                 legendNames.append(legendText);
@@ -464,13 +494,7 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
     case eMyMoney::Report::DetailLevel::Total: {
         // iterate row types
         for (int i = 0; i < myRowTypeListSize; ++i) {
-            QString legendText;
-
-            // only show the column type in the header if there is more than one type
-            if (myRowTypeListSize > 1)
-                legendText = QString(myColumnTypeHeaderList.at(i) + QLatin1String(" - ") + i18nc("Total balance", "Total"));
-            else
-                legendText = QString(i18nc("Total balance", "Total"));
+            const QString legendText = totalLegendText(i);
 
             // set the legend text
             legendNames.append(legendText);
@@ -547,6 +571,34 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
     }
     m_model.setHorizontalHeaderLabels(legendNames);
 
+    // The net worth chart type draws assets and liabilities as bars and the total
+    // as a line over them. The line is a second diagram on the same plane that
+    // takes the total column out of the bar model.
+    LineDiagram* totalDiagram = nullptr;
+    if (config.chartType() == eMyMoney::Report::ChartType::NetWorth) {
+        int totalCol = -1;
+        for (int col = 0; col < m_model.columnCount(); ++col) {
+            if (m_model.headerData(col, Qt::Horizontal).toString() == totalText()) {
+                totalCol = col;
+                break;
+            }
+        }
+        auto* cartesianPlane = qobject_cast<CartesianCoordinatePlane*>(cPlane);
+        if (totalCol != -1 && cartesianPlane) {
+            m_totalModel.setRowCount(m_model.rowCount());
+            m_totalModel.setColumnCount(1);
+            for (int row = 0; row < m_model.rowCount(); ++row) {
+                m_totalModel.setItemData(m_totalModel.index(row, 0), m_model.itemData(m_model.index(row, totalCol)));
+            }
+            m_totalModel.setHeaderData(0, Qt::Horizontal, totalText());
+            m_totalModel.setHeaderData(0, Qt::Horizontal, QVariant::fromValue(QPen(QColor(0, 32, 96), 3)), DatasetPenRole);
+            m_model.removeColumn(totalCol);
+            totalDiagram = new LineDiagram(this, cartesianPlane);
+            totalDiagram->setCenterDataPoints(true);
+            cartesianPlane->addDiagram(totalDiagram);
+        }
+    }
+
     // set line width for line chart
     if (config.chartType() == eMyMoney::Report::ChartType::Line) {
         AttributesModel* diagramAttributes = planeDiagram->attributesModel();
@@ -593,6 +645,8 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
         else
             legend->setLegendStyle(KChart::Legend::LinesOnly);
         replaceLegend(legend);
+        if (totalDiagram)
+            legend->addDiagram(totalDiagram);
 
         TextAttributes legendTextAttr(legend->textAttributes());
         legendTextAttr.setPen(m_foregroundBrush.color());
@@ -637,6 +691,30 @@ void KReportChartView::drawPivotChart(const PivotGrid& grid,
             const MyMoneyMoney value(idx.data(Qt::DisplayRole).toDouble());
             attrs.setDataLabel(value.formatMoney(QString(), m_precision));
             planeDiagram->setDataValueAttributes(idx, attrs);
+        }
+    }
+    if (config.chartType() == eMyMoney::Report::ChartType::NetWorth) {
+        const QString liabilityName = MyMoneyAccount::accountTypeToString(eMyMoney::Account::Type::Liability);
+        for (int column = 0; column < cols; ++column) {
+            const bool isLiability = m_model.headerData(column, Qt::Horizontal).toString() == liabilityName;
+            m_model.setHeaderData(column, Qt::Horizontal, QVariant::fromValue(QBrush(isLiability ? QColor(200, 0, 0) : QColor(0, 150, 0))), DatasetBrushRole);
+        }
+
+        if (totalDiagram) {
+            totalDiagram->setModel(&m_totalModel);
+            DataValueAttributes lineValueAttr(dataValueAttr);
+            MarkerAttributes lineMarkerAttr(lineValueAttr.markerAttributes());
+            lineMarkerAttr.setVisible(false);
+            lineValueAttr.setMarkerAttributes(lineMarkerAttr);
+            totalDiagram->setDataValueAttributes(lineValueAttr);
+            totalDiagram->setAllowOverlappingDataValueTexts(false);
+            for (int row = 0; row < m_totalModel.rowCount(); ++row) {
+                const auto idx = m_totalModel.index(row, 0);
+                auto attrs = totalDiagram->dataValueAttributes(idx);
+                const MyMoneyMoney value(idx.data(Qt::DisplayRole).toDouble());
+                attrs.setDataLabel(value.formatMoney(QString(), m_precision));
+                totalDiagram->setDataValueAttributes(idx, attrs);
+            }
         }
     }
     adjustVerticalRange(config.yLabelsPrecision());

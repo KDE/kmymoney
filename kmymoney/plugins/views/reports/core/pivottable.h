@@ -124,6 +124,7 @@ private:
     QDate m_endDate;
     bool m_runningSumsCalculated;
     int m_startColumn;
+    bool m_chartShowsRowTotals = false;
     ForecastConfig m_forecastConfig;
 
     /**

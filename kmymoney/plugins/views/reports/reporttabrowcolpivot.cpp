@@ -39,7 +39,6 @@ ReportTabRowColPivot::ReportTabRowColPivot(QWidget* parent)
     });
 
     connect(ui->m_comboRows, &QComboBox::activated, this, [&](int index) {
-        ui->m_checkTotalColumn->setEnabled(index == 0);
         Q_EMIT comboRowsActivated(index);
     });
 }
@@ -64,9 +63,7 @@ bool ReportTabRowColPivot::apply(MyMoneyReport* report, bool budgetActual, const
         report->setRowType(rt[ui->m_comboRows->currentIndex()]);
     }
 
-    report->setShowingRowTotals(false);
-    if (ui->m_comboRows->currentIndex() == 0)
-        report->setShowingRowTotals(ui->m_checkTotalColumn->isChecked());
+    report->setShowingRowTotals(ui->m_checkTotalColumn->isChecked());
 
     report->setShowingColumnTotals(ui->m_checkTotalRow->isChecked());
     report->setIncludingSchedules(ui->m_checkScheduled->isChecked());
@@ -125,7 +122,7 @@ bool ReportTabRowColPivot::load(MyMoneyReport* report, const QVector<MyMoneyBudg
     ui->m_propagateRemainder->setChecked(report->isPropagateBudgetDifference());
     ui->m_checkTotalRow->setDisabled(report->isPropagateBudgetDifference());
 
-    setTotalColumnEnabled(combo->currentIndex() == 0);
+    setTotalColumnEnabled(true);
 
     // load budgets combo
     ui->m_comboBudget->setDisabled(true);

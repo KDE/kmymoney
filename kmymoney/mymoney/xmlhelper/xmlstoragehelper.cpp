@@ -347,6 +347,7 @@ QHash<eMyMoney::Report::ChartType, QString> chartTypeLUT()
         {eMyMoney::Report::ChartType::Pie,        QStringLiteral("pie")},
         {eMyMoney::Report::ChartType::Ring,       QStringLiteral("ring")},
         {eMyMoney::Report::ChartType::StackedBar, QStringLiteral("stackedbar")},
+        {eMyMoney::Report::ChartType::NetWorth,   QStringLiteral("networth")},
     };
     // clang-format on
     return lut;
