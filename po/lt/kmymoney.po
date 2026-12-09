@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-09 01:05+0000\n"
 "PO-Revision-Date: 2015-12-29 21:19+0200\n"
 "Last-Translator: Mindaugas Baranauskas <opensuse.lietuviu.kalba@gmail.com>\n"
 "Language-Team: lt <kde-i18n-lt@kde.org>\n"
@@ -15587,13 +15587,13 @@ msgid "Include subaccounts"
 msgstr "Yra šalutinė sąskaita"
 
 #: kmymoney/plugins/views/budget/kbudgetview_p.h:146
-#: kmymoney/views/kpayeesview_p.h:826
+#: kmymoney/views/kpayeesview_p.h:861
 #, fuzzy, kde-format
 msgid "<qt>Do you want to save the changes for <b>%1</b>?</qt>"
 msgstr "Naudokite tai norėdami ištrinti pažymėtą profilį"
 
 #: kmymoney/plugins/views/budget/kbudgetview_p.h:147
-#: kmymoney/views/kpayeesview_p.h:827 kmymoney/views/ktagsview.cpp:292
+#: kmymoney/views/kpayeesview_p.h:862 kmymoney/views/ktagsview.cpp:292
 #, fuzzy, kde-format
 msgid "Save changes"
 msgstr "Išsaugoti pakeitimus"
@@ -20929,7 +20929,7 @@ msgstr "Šalinti korespondentą"
 msgid "<p>Do you really want to merge the selected payees?"
 msgstr "Naudokite tai norėdami ištrinti pažymėtą profilį"
 
-#: kmymoney/views/kpayeesview.cpp:617 kmymoney/views/kpayeesview_p.h:602
+#: kmymoney/views/kpayeesview.cpp:617 kmymoney/views/kpayeesview_p.h:637
 #, fuzzy, kde-format
 msgid "Merge Payees"
 msgstr "Sulieti korespondentus"
@@ -21170,57 +21170,57 @@ msgstr "Naudokite tai norėdami sukurti naują tvarkaraštį."
 msgid "Sync"
 msgstr ""
 
-#: kmymoney/views/kpayeesview_p.h:135
+#: kmymoney/views/kpayeesview_p.h:136
 #, fuzzy, kde-format
 msgctxt "@item No matching"
 msgid "No matching"
 msgstr "Nieko nedaryti"
 
-#: kmymoney/views/kpayeesview_p.h:136
+#: kmymoney/views/kpayeesview_p.h:137
 #, fuzzy, kde-format
 msgctxt "@item Match Payees name partially"
 msgid "Match Payees name (partial)"
 msgstr "Vadybininko vardas:"
 
-#: kmymoney/views/kpayeesview_p.h:137
+#: kmymoney/views/kpayeesview_p.h:138
 #, fuzzy, kde-format
 msgctxt "@item Match Payees name exactly"
 msgid "Match Payees name (exact)"
 msgstr "Vadybininko vardas:"
 
-#: kmymoney/views/kpayeesview_p.h:138
+#: kmymoney/views/kpayeesview_p.h:139
 #, fuzzy, kde-format
 msgctxt "@item Search match in list"
 msgid "Match on a name listed below"
 msgstr "Vadybininko vardas:"
 
-#: kmymoney/views/kpayeesview_p.h:141
+#: kmymoney/views/kpayeesview_p.h:142
 #, fuzzy, kde-format
 #| msgid "All"
 msgctxt "@item Show all payees"
 msgid "All"
 msgstr "Visi"
 
-#: kmymoney/views/kpayeesview_p.h:142
+#: kmymoney/views/kpayeesview_p.h:143
 #, fuzzy, kde-format
 #| msgid "User"
 msgctxt "@item Show only used payees"
 msgid "Used"
 msgstr "Naudojama"
 
-#: kmymoney/views/kpayeesview_p.h:143
+#: kmymoney/views/kpayeesview_p.h:144
 #, kde-format
 msgctxt "@item Show only unused payees"
 msgid "Unused"
 msgstr "Nenaudojamas"
 
-#: kmymoney/views/kpayeesview_p.h:179 kmymoney/views/ktagsview.cpp:185
+#: kmymoney/views/kpayeesview_p.h:180 kmymoney/views/ktagsview.cpp:185
 #, fuzzy, kde-format
 msgctxt "Placeholder text"
 msgid "Search"
 msgstr "&Ieškoti:"
 
-#: kmymoney/views/kpayeesview_p.h:187
+#: kmymoney/views/kpayeesview_p.h:189
 #, fuzzy, kde-format
 #| msgid "Add"
 msgctxt ""
@@ -21229,18 +21229,18 @@ msgctxt ""
 msgid "Add"
 msgstr "Pridėti"
 
-#: kmymoney/views/kpayeesview_p.h:365 kmymoney/views/ktagsview.cpp:215
+#: kmymoney/views/kpayeesview_p.h:400 kmymoney/views/ktagsview.cpp:215
 #, fuzzy, kde-format
 msgid "Balance: %1"
 msgstr "Balansas"
 
-#: kmymoney/views/kpayeesview_p.h:409 kmymoney/views/ktagsview.cpp:259
+#: kmymoney/views/kpayeesview_p.h:444 kmymoney/views/ktagsview.cpp:259
 #, fuzzy, kde-format
 #| msgid "Balance: "
 msgid "Balance: %1%2"
 msgstr "Balansas"
 
-#: kmymoney/views/kpayeesview_p.h:504
+#: kmymoney/views/kpayeesview_p.h:539
 #, kde-format
 msgid ""
 "At least one transaction/scheduled transaction or loan account is still "
@@ -21249,17 +21249,17 @@ msgid ""
 "loan account can be reassigned."
 msgstr ""
 
-#: kmymoney/views/kpayeesview_p.h:598
+#: kmymoney/views/kpayeesview_p.h:633
 #, fuzzy, kde-format
 msgid "Unable to reassign payee of transaction/split"
 msgstr "Nepavyksta pašalinti operacijos"
 
-#: kmymoney/views/kpayeesview_p.h:602
+#: kmymoney/views/kpayeesview_p.h:637
 #, kde-format
 msgid "Nothing to merge."
 msgstr "Nėra ko apjungti."
 
-#: kmymoney/views/kpayeesview_p.h:685
+#: kmymoney/views/kpayeesview_p.h:720
 #, fuzzy, kde-format
 msgid "Unable to remove payee(s)"
 msgstr "Nepavyksta pašalinti operacijos"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-09 01:05+0000\n"
 "PO-Revision-Date: 2026-03-01 12:31+0100\n"
 "Last-Translator: Kjetil Sorlund <translate@sorlund.no>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -15612,13 +15612,13 @@ msgid "Include subaccounts"
 msgstr "Inkluder underkonti"
 
 #: kmymoney/plugins/views/budget/kbudgetview_p.h:146
-#: kmymoney/views/kpayeesview_p.h:826
+#: kmymoney/views/kpayeesview_p.h:861
 #, kde-format
 msgid "<qt>Do you want to save the changes for <b>%1</b>?</qt>"
 msgstr "<qt>Vil du lagre endringene i <b>%1</b>?</qt>"
 
 #: kmymoney/plugins/views/budget/kbudgetview_p.h:147
-#: kmymoney/views/kpayeesview_p.h:827 kmymoney/views/ktagsview.cpp:292
+#: kmymoney/views/kpayeesview_p.h:862 kmymoney/views/ktagsview.cpp:292
 #, kde-format
 msgid "Save changes"
 msgstr "Lagre endringer"
@@ -20979,7 +20979,7 @@ msgstr "Fjern mottaker"
 msgid "<p>Do you really want to merge the selected payees?"
 msgstr "<p>Er du sikker på at du vil slå sammen de valgte mottakerene?"
 
-#: kmymoney/views/kpayeesview.cpp:617 kmymoney/views/kpayeesview_p.h:602
+#: kmymoney/views/kpayeesview.cpp:617 kmymoney/views/kpayeesview_p.h:637
 #, kde-format
 msgid "Merge Payees"
 msgstr "Slå sammen mottakere"
@@ -21217,55 +21217,55 @@ msgstr "Bruk denne for hente mottakerens data."
 msgid "Sync"
 msgstr "Synkroniser"
 
-#: kmymoney/views/kpayeesview_p.h:135
+#: kmymoney/views/kpayeesview_p.h:136
 #, kde-format
 msgctxt "@item No matching"
 msgid "No matching"
 msgstr "Ingen samsvar"
 
-#: kmymoney/views/kpayeesview_p.h:136
+#: kmymoney/views/kpayeesview_p.h:137
 #, kde-format
 msgctxt "@item Match Payees name partially"
 msgid "Match Payees name (partial)"
 msgstr "Samsvar mottakerens navn (delvis)"
 
-#: kmymoney/views/kpayeesview_p.h:137
+#: kmymoney/views/kpayeesview_p.h:138
 #, kde-format
 msgctxt "@item Match Payees name exactly"
 msgid "Match Payees name (exact)"
 msgstr "Samsvar mottakerens navn (nøyaktig)"
 
-#: kmymoney/views/kpayeesview_p.h:138
+#: kmymoney/views/kpayeesview_p.h:139
 #, kde-format
 msgctxt "@item Search match in list"
 msgid "Match on a name listed below"
 msgstr "Treff på et navn fra listen under"
 
-#: kmymoney/views/kpayeesview_p.h:141
+#: kmymoney/views/kpayeesview_p.h:142
 #, kde-format
 msgctxt "@item Show all payees"
 msgid "All"
 msgstr "Alle"
 
-#: kmymoney/views/kpayeesview_p.h:142
+#: kmymoney/views/kpayeesview_p.h:143
 #, kde-format
 msgctxt "@item Show only used payees"
 msgid "Used"
 msgstr "Brukt"
 
-#: kmymoney/views/kpayeesview_p.h:143
+#: kmymoney/views/kpayeesview_p.h:144
 #, kde-format
 msgctxt "@item Show only unused payees"
 msgid "Unused"
 msgstr "Ubrukt"
 
-#: kmymoney/views/kpayeesview_p.h:179 kmymoney/views/ktagsview.cpp:185
+#: kmymoney/views/kpayeesview_p.h:180 kmymoney/views/ktagsview.cpp:185
 #, kde-format
 msgctxt "Placeholder text"
 msgid "Search"
 msgstr "Søk"
 
-#: kmymoney/views/kpayeesview_p.h:187
+#: kmymoney/views/kpayeesview_p.h:189
 #, kde-format
 msgctxt ""
 "@action:button Replacement for Add button on match tab to avoid duplicate "
@@ -21273,17 +21273,17 @@ msgctxt ""
 msgid "Add"
 msgstr "Legg til"
 
-#: kmymoney/views/kpayeesview_p.h:365 kmymoney/views/ktagsview.cpp:215
+#: kmymoney/views/kpayeesview_p.h:400 kmymoney/views/ktagsview.cpp:215
 #, kde-format
 msgid "Balance: %1"
 msgstr "Saldo: %1"
 
-#: kmymoney/views/kpayeesview_p.h:409 kmymoney/views/ktagsview.cpp:259
+#: kmymoney/views/kpayeesview_p.h:444 kmymoney/views/ktagsview.cpp:259
 #, kde-format
 msgid "Balance: %1%2"
 msgstr "Saldo: %1%2"
 
-#: kmymoney/views/kpayeesview_p.h:504
+#: kmymoney/views/kpayeesview_p.h:539
 #, kde-format
 msgid ""
 "At least one transaction/scheduled transaction or loan account is still "
@@ -21296,17 +21296,17 @@ msgstr ""
 "ha minst en mottaker igjen slik at transaksjonen/planlagte transaksjonen "
 "eller lånekontoen kan bli tilknyttet på ny."
 
-#: kmymoney/views/kpayeesview_p.h:598
+#: kmymoney/views/kpayeesview_p.h:633
 #, kde-format
 msgid "Unable to reassign payee of transaction/split"
 msgstr "Kan ikke tilknytte mottakeren for transaksjonen/oppdelingen på ny"
 
-#: kmymoney/views/kpayeesview_p.h:602
+#: kmymoney/views/kpayeesview_p.h:637
 #, kde-format
 msgid "Nothing to merge."
 msgstr "Ingenting å slå sammen."
 
-#: kmymoney/views/kpayeesview_p.h:685
+#: kmymoney/views/kpayeesview_p.h:720
 #, kde-format
 msgid "Unable to remove payee(s)"
 msgstr "Kan ikke fjerne mottakeren(e)"

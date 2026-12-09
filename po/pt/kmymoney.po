@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pt\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:02+0000\n"
+"POT-Creation-Date: 2026-12-09 01:05+0000\n"
 "PO-Revision-Date: 2023-07-13 00:39+0100\n"
 "Last-Translator: Jose Jorge <jjorge@free.fr>\n"
 "Language-Team: português <pt@li.org>\n"
@@ -15943,13 +15943,13 @@ msgid "Include subaccounts"
 msgstr "Incluir as sub-contas"
 
 #: kmymoney/plugins/views/budget/kbudgetview_p.h:146
-#: kmymoney/views/kpayeesview_p.h:826
+#: kmymoney/views/kpayeesview_p.h:861
 #, kde-format
 msgid "<qt>Do you want to save the changes for <b>%1</b>?</qt>"
 msgstr "<qt>Deseja gravar as alterações para <b>%1</b>?</qt>"
 
 #: kmymoney/plugins/views/budget/kbudgetview_p.h:147
-#: kmymoney/views/kpayeesview_p.h:827 kmymoney/views/ktagsview.cpp:292
+#: kmymoney/views/kpayeesview_p.h:862 kmymoney/views/ktagsview.cpp:292
 #, kde-format
 msgid "Save changes"
 msgstr "Gravar as alterações"
@@ -21417,7 +21417,7 @@ msgstr "Remover o Beneficiário"
 msgid "<p>Do you really want to merge the selected payees?"
 msgstr "<p>Deseja realmente remover todos os beneficiários seleccionados?"
 
-#: kmymoney/views/kpayeesview.cpp:617 kmymoney/views/kpayeesview_p.h:602
+#: kmymoney/views/kpayeesview.cpp:617 kmymoney/views/kpayeesview_p.h:637
 #, kde-format
 msgid "Merge Payees"
 msgstr "Reunir os Beneficiários"
@@ -21662,55 +21662,55 @@ msgstr "Use isto para obter os dados do beneficiário."
 msgid "Sync"
 msgstr "Sincronizar"
 
-#: kmymoney/views/kpayeesview_p.h:135
+#: kmymoney/views/kpayeesview_p.h:136
 #, kde-format
 msgctxt "@item No matching"
 msgid "No matching"
 msgstr "Sem correspondência"
 
-#: kmymoney/views/kpayeesview_p.h:136
+#: kmymoney/views/kpayeesview_p.h:137
 #, kde-format
 msgctxt "@item Match Payees name partially"
 msgid "Match Payees name (partial)"
 msgstr "Corresponder ao nome dos Beneficiários (parcial)"
 
-#: kmymoney/views/kpayeesview_p.h:137
+#: kmymoney/views/kpayeesview_p.h:138
 #, kde-format
 msgctxt "@item Match Payees name exactly"
 msgid "Match Payees name (exact)"
 msgstr "Corresponder ao nome dos Beneficiários (exacto)"
 
-#: kmymoney/views/kpayeesview_p.h:138
+#: kmymoney/views/kpayeesview_p.h:139
 #, kde-format
 msgctxt "@item Search match in list"
 msgid "Match on a name listed below"
 msgstr "Corresponder a um nome indicado abaixo"
 
-#: kmymoney/views/kpayeesview_p.h:141
+#: kmymoney/views/kpayeesview_p.h:142
 #, kde-format
 msgctxt "@item Show all payees"
 msgid "All"
 msgstr "Tudo"
 
-#: kmymoney/views/kpayeesview_p.h:142
+#: kmymoney/views/kpayeesview_p.h:143
 #, kde-format
 msgctxt "@item Show only used payees"
 msgid "Used"
 msgstr "Usados"
 
-#: kmymoney/views/kpayeesview_p.h:143
+#: kmymoney/views/kpayeesview_p.h:144
 #, kde-format
 msgctxt "@item Show only unused payees"
 msgid "Unused"
 msgstr "Não-Usados"
 
-#: kmymoney/views/kpayeesview_p.h:179 kmymoney/views/ktagsview.cpp:185
+#: kmymoney/views/kpayeesview_p.h:180 kmymoney/views/ktagsview.cpp:185
 #, kde-format
 msgctxt "Placeholder text"
 msgid "Search"
 msgstr "Pesquisar"
 
-#: kmymoney/views/kpayeesview_p.h:187
+#: kmymoney/views/kpayeesview_p.h:189
 #, fuzzy, kde-format
 #| msgid "Add"
 msgctxt ""
@@ -21719,17 +21719,17 @@ msgctxt ""
 msgid "Add"
 msgstr "Adicionar"
 
-#: kmymoney/views/kpayeesview_p.h:365 kmymoney/views/ktagsview.cpp:215
+#: kmymoney/views/kpayeesview_p.h:400 kmymoney/views/ktagsview.cpp:215
 #, kde-format
 msgid "Balance: %1"
 msgstr "Saldo: %1"
 
-#: kmymoney/views/kpayeesview_p.h:409 kmymoney/views/ktagsview.cpp:259
+#: kmymoney/views/kpayeesview_p.h:444 kmymoney/views/ktagsview.cpp:259
 #, kde-format
 msgid "Balance: %1%2"
 msgstr "Saldo: %1%2"
 
-#: kmymoney/views/kpayeesview_p.h:504
+#: kmymoney/views/kpayeesview_p.h:539
 #, kde-format
 msgid ""
 "At least one transaction/scheduled transaction or loan account is still "
@@ -21742,17 +21742,17 @@ msgstr ""
 "entanto, pelo menos um beneficiário deve permanecer de modo que as "
 "transacções possam ser atribuídas de novo."
 
-#: kmymoney/views/kpayeesview_p.h:598
+#: kmymoney/views/kpayeesview_p.h:633
 #, kde-format
 msgid "Unable to reassign payee of transaction/split"
 msgstr "Não foi possível atribuir de novo o beneficiário da transacção/parcela"
 
-#: kmymoney/views/kpayeesview_p.h:602
+#: kmymoney/views/kpayeesview_p.h:637
 #, kde-format
 msgid "Nothing to merge."
 msgstr "Não há nada a reunir."
 
-#: kmymoney/views/kpayeesview_p.h:685
+#: kmymoney/views/kpayeesview_p.h:720
 #, kde-format
 msgid "Unable to remove payee(s)"
 msgstr "Não foi possível remover os beneficiários"
