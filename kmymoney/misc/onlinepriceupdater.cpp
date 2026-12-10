@@ -14,6 +14,11 @@
 #include <algorithm>
 
 // ----------------------------------------------------------------------------
+// KDE Includes
+
+#include <KLocalizedString>
+
+// ----------------------------------------------------------------------------
 // Project Includes
 
 #include <alkimia/alkonlinequotesource.h>
@@ -35,7 +40,7 @@ constexpr int dateRangeDays = 7;
 
 const QLatin1String financeQuoteName("Finance::Quote");
 const QLatin1String defaultProfileName("kmymoney5");
-const QLatin1String manualPriceSource("KMyMoney");
+const QLatin1String doNotUpdateSource("Do not update");
 const QLatin1String currencyPriceSource("KMyMoney Currency");
 // key in the data file for the day of the last update that stored prices
 const QLatin1String lastUpdateKey("kmm-last-auto-price-update");
@@ -47,6 +52,49 @@ AlkOnlineQuotesProfile* quoteProfile(const QString& profileName)
 {
     auto& manager = KMMOnlineQuotesProfileManager::instance();
     return manager.profile(profileName.isEmpty() ? QString(defaultProfileName) : profileName);
+}
+
+// a source the user has defined to keep a security or an exchange rate out of the update
+bool isDoNotUpdateSource(const QString& source)
+{
+    return source.startsWith(doNotUpdateSource, Qt::CaseInsensitive);
+}
+
+// prices entered by hand, for example for a transaction in a foreign currency
+bool isUserSource(const QString& source)
+{
+    return source == QLatin1String("User") || source == i18nc("@info price source", "User");
+}
+
+// Whether the updater can fetch prices for this source. Prices that were imported (e.g. from
+// a CSV file) or are built in carry other source names and are left alone.
+bool isOnlineSource(const QString& source)
+{
+    if (source == currencyPriceSource || source.startsWith(financeQuoteName)) {
+        return true;
+    }
+    const auto profile = quoteProfile(QString());
+    return profile && profile->quoteSources().contains(source);
+}
+
+// whether the latest price of a pair allows the updater to fetch prices for it
+bool isUpdatable(const MyMoneyPrice& price)
+{
+    if (!price.isValid()) {
+        return true;
+    }
+    const auto source = price.source();
+    return !isDoNotUpdateSource(source) && (isUserSource(source) || isOnlineSource(source));
+}
+
+// the latest price stored for exactly this direction (no inversion of the opposite one)
+MyMoneyPrice latestStoredPrice(const MyMoneyPriceList& priceList, const MyMoneySecurityPair& pair)
+{
+    const auto it = priceList.constFind(pair);
+    if (it == priceList.cend() || it.value().isEmpty()) {
+        return MyMoneyPrice();
+    }
+    return it.value().last();
 }
 
 AlkOnlineQuotesProfile* profileForSource(const QString& source)
@@ -120,15 +168,36 @@ QList<OnlinePriceUpdater::Request> OnlinePriceUpdater::collectRequests() const
         }
     }
 
-    auto addCurrencyConversion = [&](const MyMoneySecurityPair& pair) {
+    const MyMoneyPriceList priceList = file->priceList();
+
+    const auto preferredPairs = file->preferredPricePairs();
+
+    auto addCurrencyConversion = [&](MyMoneySecurityPair pair) {
+        // only the preferred direction of a pair is maintained
+        if (preferredPairs.contains(MyMoneySecurityPair(pair.second, pair.first))) {
+            pair = MyMoneySecurityPair(pair.second, pair.first);
+        }
         const auto id = QStringLiteral("%1 %2").arg(pair.first, pair.second);
-        if (requestedIds.contains(id)) {
+        const auto reverseId = QStringLiteral("%1 %2").arg(pair.second, pair.first);
+        // one direction of a currency pair is enough
+        if (requestedIds.contains(id) || requestedIds.contains(reverseId)) {
             return;
         }
 
-        // prices entered by hand are not updated online
-        const MyMoneyPrice price = file->price(pair.first, pair.second);
-        if (price.source() == manualPriceSource) {
+        // prices that were imported, are built in or belong to a "Do not update" source are left alone
+        const MyMoneyPrice stored = latestStoredPrice(priceList, pair);
+        if (!isUpdatable(stored)) {
+            return;
+        }
+
+        // the opposite direction is maintained by other means, so leave this one alone as well
+        const MyMoneyPrice reverseStored = latestStoredPrice(priceList, MyMoneySecurityPair(pair.second, pair.first));
+        if (!isUpdatable(reverseStored)) {
+            return;
+        }
+
+        // without a preference, use the direction from the foreign currency to the base currency
+        if (reverseStored.isValid() && pair.first == baseCurrencyId && !preferredPairs.contains(pair)) {
             return;
         }
 
@@ -139,13 +208,13 @@ QList<OnlinePriceUpdater::Request> OnlinePriceUpdater::collectRequests() const
             }
         }
 
-        const auto source = price.isValid() ? price.source() : QString(currencyPriceSource);
+        // a price entered by hand has no source the updater could ask
+        const auto source = (stored.isValid() && !isUserSource(stored.source())) ? stored.source() : QString(currencyPriceSource);
         requestedIds.insert(id);
         requests.append({id, QStringLiteral("%1 > %2").arg(pair.first, pair.second), QStringLiteral("%1 > %2").arg(pair.first, pair.second), source});
     };
 
     // exchange rates that have been downloaded before
-    const MyMoneyPriceList priceList = file->priceList();
     for (auto it = priceList.cbegin(); it != priceList.cend(); ++it) {
         const MyMoneySecurityPair& pair = it.key();
         try {
@@ -168,7 +237,7 @@ QList<OnlinePriceUpdater::Request> OnlinePriceUpdater::collectRequests() const
     const auto securities = file->securityList();
     for (const auto& security : securities) {
         const auto onlineSource = security.value(QStringLiteral("kmm-online-source"));
-        if (security.isCurrency() || onlineSource.isEmpty() || !securitiesInUse.contains(security.id())) {
+        if (security.isCurrency() || onlineSource.isEmpty() || isDoNotUpdateSource(onlineSource) || !securitiesInUse.contains(security.id())) {
             continue;
         }
 

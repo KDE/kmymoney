@@ -197,6 +197,10 @@ KMyMoneyPriceDlg::KMyMoneyPriceDlg(QWidget* parent)
     connect(d->ui->m_deleteButton, &QAbstractButton::clicked, this, &KMyMoneyPriceDlg::slotDeletePrice);
     connect(d->ui->m_newButton, &QAbstractButton::clicked, this, &KMyMoneyPriceDlg::slotNewPrice);
     connect(d->ui->m_onlineQuoteButton, &QAbstractButton::clicked, this, &KMyMoneyPriceDlg::slotOnlinePriceUpdate);
+    connect(d->ui->m_mergeButton, &QAbstractButton::clicked, this, &KMyMoneyPriceDlg::slotMergeDirections);
+
+    // there is nothing to merge without preferred pairs
+    d->ui->m_mergeButton->setDisabled(MyMoneyFile::instance()->preferredPricePairs().isEmpty());
 
     // setup model view stack
     d->m_sortModel->setSortLocaleAware(true);
@@ -318,6 +322,103 @@ void KMyMoneyPriceDlg::slotOnlinePriceUpdate()
         d->m_sortModel->invalidate();
     }
     delete dlg;
+}
+
+void KMyMoneyPriceDlg::slotMergeDirections()
+{
+    Q_D(KMyMoneyPriceDlg);
+    const auto file = MyMoneyFile::instance();
+    const auto preferredPairs = file->preferredPricePairs();
+    if (preferredPairs.isEmpty()) {
+        KMessageBox::information(
+            this,
+            i18n("There are no preferred currency pairs. Enter them on the Online Quotes page of the settings first, for example USD>EUR."),
+            i18n("Merge directions"));
+        return;
+    }
+
+    // prices of the opposite direction of a preferred pair that move to the preferred direction
+    // or, when the preferred direction has a price for that day already, are dropped
+    struct Merge {
+        MyMoneySecurityPair pair;
+        QList<MyMoneyPrice> convert;
+        QList<MyMoneyPrice> drop;
+    };
+    QList<Merge> merges;
+
+    const auto priceList = file->priceList();
+    for (const auto& pair : preferredPairs) {
+        const auto reverseIt = priceList.constFind(MyMoneySecurityPair(pair.second, pair.first));
+        if (reverseIt == priceList.cend()) {
+            continue;
+        }
+        const auto preferredEntries = priceList.value(pair);
+        Merge merge;
+        merge.pair = pair;
+        for (const auto& price : reverseIt.value()) {
+            if (preferredEntries.contains(price.date())) {
+                merge.drop.append(price);
+            } else {
+                merge.convert.append(price);
+            }
+        }
+        if (!merge.convert.isEmpty() || !merge.drop.isEmpty()) {
+            merges.append(merge);
+        }
+    }
+
+    if (merges.isEmpty()) {
+        KMessageBox::information(this, i18n("No prices are stored in the opposite direction of a preferred pair."), i18n("Merge directions"));
+        return;
+    }
+
+    QStringList summary;
+    for (const auto& merge : std::as_const(merges)) {
+        summary << i18nc("@info %1 and %2 are currency ids, %3 and %4 are numbers",
+                         "%1>%2: %3 prices converted, %4 dropped because the preferred direction has a price for that day",
+                         merge.pair.first,
+                         merge.pair.second,
+                         merge.convert.count(),
+                         merge.drop.count());
+    }
+    if (KMessageBox::questionTwoActions(
+            this,
+            i18n("The prices of the opposite direction of these pairs will be merged into the preferred direction:\n\n%1\n\nThis cannot be "
+                 "undone. Do you want to continue?",
+                 summary.join(QLatin1Char('\n'))),
+            i18n("Merge directions"),
+            KMMYesNo::yes(),
+            KMMYesNo::no())
+        != KMessageBox::PrimaryAction) {
+        return;
+    }
+
+    MyMoneyFileTransaction ft;
+    try {
+        QList<MyMoneyPrice> removals;
+        QList<MyMoneyPrice> additions;
+        for (const auto& merge : std::as_const(merges)) {
+            removals << merge.drop << merge.convert;
+            additions << merge.convert;
+        }
+        for (const auto& price : std::as_const(removals)) {
+            file->blockSignals(true);
+            file->removePrice(price);
+        }
+        // adding a price of the opposite direction stores it inverted for the preferred direction
+        for (int i = 0; i < additions.count(); ++i) {
+            file->blockSignals(i < additions.count() - 1);
+            file->addPrice(additions.at(i));
+        }
+        file->blockSignals(false);
+        ft.commit();
+    } catch (const MyMoneyException& e) {
+        file->blockSignals(false);
+        KMessageBox::error(this, i18n("Unable to merge the prices: %1", QString::fromUtf8(e.what())), i18n("Merge directions"));
+    }
+
+    // make sure current prices are shown
+    d->m_sortModel->invalidate();
 }
 
 void KMyMoneyPriceDlg::slotShowPriceMenu(const QPoint& p)

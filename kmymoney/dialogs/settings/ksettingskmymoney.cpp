@@ -92,6 +92,7 @@ KSettingsKMyMoney::KSettingsKMyMoney(QWidget* parent, const QString& name, KCore
     connect(pluginsPage, &KSettingsPlugins::changed, this, &KSettingsKMyMoney::slotPluginsChanged);
     connect(pluginsPage, &KSettingsPlugins::settingsChanged, this, &KConfigDialog::settingsChanged);
     connect(generalPage, &KSettingsGeneral::haveValidInput, this, &KSettingsKMyMoney::slotEnableFinishButton);
+    connect(onlineQuotesPage, &KSettingsOnlineQuotes::haveValidInput, this, &KSettingsKMyMoney::slotEnableFinishButtonQuotes);
 
     // make sure both HideZeroBalanceAccountsHome checkboxes sync each other
     connect(generalPage, &KSettingsGeneral::hideZeroBalanceAccountsHomeChanged, homePage, &KSettingsHome::setHideZeroBalanceAccountsHome);
@@ -102,6 +103,19 @@ KSettingsKMyMoney::KSettingsKMyMoney(QWidget* parent, const QString& name, KCore
 
 void KSettingsKMyMoney::slotEnableFinishButton(bool enable)
 {
+    m_generalInputValid = enable;
+    updateFinishButtons();
+}
+
+void KSettingsKMyMoney::slotEnableFinishButtonQuotes(bool enable)
+{
+    m_quotesInputValid = enable;
+    updateFinishButtons();
+}
+
+void KSettingsKMyMoney::updateFinishButtons()
+{
+    const auto enable = m_generalInputValid && m_quotesInputValid;
     auto b = button(QDialogButtonBox::Apply);
     b->setEnabled(enable);
     b = button(QDialogButtonBox::Ok);

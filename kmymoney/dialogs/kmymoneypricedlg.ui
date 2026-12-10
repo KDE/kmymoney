@@ -91,6 +91,19 @@
           </widget>
          </item>
          <item>
+          <widget class="QPushButton" name="m_mergeButton">
+           <property name="toolTip">
+            <string>Store the prices of a currency pair in one direction only</string>
+           </property>
+           <property name="whatsThis">
+            <string>Moves the prices of the opposite direction of each preferred currency pair, which is set on the Online Quotes page of the settings, to the preferred direction.</string>
+           </property>
+           <property name="text">
+            <string>Merge directions...</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QPushButton" name="m_deleteButton">
            <property name="toolTip">
             <string>Delete this entry</string>

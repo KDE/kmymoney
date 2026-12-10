@@ -2024,6 +2024,59 @@ void MyMoneyFileTest::testAddPrice()
     QCOMPARE(m_valueChanged.count("A000002"), 1);
 }
 
+void MyMoneyFileTest::testAddPricePreferredDirection()
+{
+    setupBaseCurrency();
+    MyMoneyFileTransaction ft;
+    m->addCurrency(MyMoneySecurity("RON", "Romanian Leu (new)", "RON"));
+    ft.commit();
+
+    const QDate date(2026, 3, 2);
+    const MyMoneySecurityPair preferred("RON", "EUR");
+    const MyMoneySecurityPair opposite("EUR", "RON");
+
+    // a price of the opposite direction of a preferred pair is stored inverted for the preferred direction
+    ft.restart();
+    m->setPreferredPricePairsText(QStringLiteral(" ron>eur, USD>GBP "));
+    ft.commit();
+    QCOMPARE(m->preferredPricePairsText(), QLatin1String("ron>eur, USD>GBP"));
+    QCOMPARE(m->preferredPricePairs().count(), 2);
+    QVERIFY(m->preferredPricePairs().contains(preferred));
+    ft.restart();
+    m->addPrice(MyMoneyPrice("EUR", "RON", date, MyMoneyMoney(4.0), "Test source"));
+    ft.commit();
+
+    auto priceList = m->priceList();
+    QVERIFY(priceList.contains(preferred));
+    QVERIFY(!priceList.contains(opposite));
+    const auto stored = m->price("RON", "EUR", date, true);
+    QVERIFY(stored.isValid());
+    QCOMPARE(stored.from(), QLatin1String("RON"));
+    QCOMPARE(stored.to(), QLatin1String("EUR"));
+    QCOMPARE(stored.rate("EUR"), MyMoneyMoney(1, 4));
+    QCOMPARE(stored.source(), QLatin1String("Test source"));
+
+    // a price of the preferred direction is stored as it is
+    ft.restart();
+    m->addPrice(MyMoneyPrice("RON", "EUR", date.addDays(1), MyMoneyMoney(1, 5), "Test source"));
+    ft.commit();
+    priceList = m->priceList();
+    QVERIFY(!priceList.contains(opposite));
+    QCOMPARE(priceList.value(preferred).count(), 2);
+
+    // without a preferred pair the price keeps its direction
+    ft.restart();
+    m->setPreferredPricePairsText(QString());
+    ft.commit();
+    QVERIFY(m->preferredPricePairs().isEmpty());
+    ft.restart();
+    m->addPrice(MyMoneyPrice("EUR", "RON", date.addDays(2), MyMoneyMoney(4.0), "Test source"));
+    ft.commit();
+    priceList = m->priceList();
+    QVERIFY(priceList.contains(opposite));
+    QCOMPARE(priceList.value(opposite).count(), 1);
+}
+
 void MyMoneyFileTest::testRemovePrice()
 {
     testAddPrice();

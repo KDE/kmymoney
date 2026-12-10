@@ -36,8 +36,18 @@ public Q_SLOTS:
 protected Q_SLOTS:
     // void slotDumpCSVProfile();
 
+private:
+    void loadPreferredPairs();
+    void savePreferredPairs();
+    void validatePreferredPairs();
+
 Q_SIGNALS:
     void settingsChanged(bool hasChanges);
+
+    /**
+     * Sent when the input on the page becomes valid or invalid.
+     */
+    void haveValidInput(bool valid);
 
 private:
     KSettingsOnlineQuotesPrivate * const d_ptr;

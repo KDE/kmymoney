@@ -24,6 +24,13 @@ Q_SIGNALS:
 private Q_SLOTS:
     void slotPluginsChanged(bool changed);
     void slotEnableFinishButton(bool enable);
+    void slotEnableFinishButtonQuotes(bool enable);
+
+private:
+    void updateFinishButtons();
+
+    bool m_generalInputValid = true;
+    bool m_quotesInputValid = true;
 };
 
 

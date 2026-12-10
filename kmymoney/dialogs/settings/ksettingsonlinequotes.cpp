@@ -11,7 +11,9 @@
 #include <QCheckBox>
 #include <QIcon>
 #include <QLayout>
+#include <QLineEdit>
 #include <QPushButton>
+#include <QRegularExpression>
 
 // ----------------------------------------------------------------------------
 // KDE Includes
@@ -32,12 +34,46 @@
 
 #include "icons.h"
 #include "kmmonlinequotesprofilemanager.h"
+#include "mymoneyexception.h"
 #include "mymoneyfile.h"
 #include "mymoneysecurity.h"
+#include "widgethintframe.h"
 
 #include "kmmyesno.h"
 
 using namespace Icons;
+
+namespace {
+// Returns what is wrong with the list of preferred currency pairs, an empty text if it can be used.
+QString preferredPairsProblem(const QString& text)
+{
+    static const QRegularExpression separators(QStringLiteral("[,;\\s]+"));
+    static const QRegularExpression pairExp(QStringLiteral("^([^>]+)>([^>]+)$"));
+    const auto file = MyMoneyFile::instance();
+    const auto pairTexts = text.split(separators, Qt::SkipEmptyParts);
+    for (const auto& pairText : pairTexts) {
+        const auto match = pairExp.match(pairText);
+        if (!match.hasMatch()) {
+            return i18nc("@info:tooltip", "'%1' is not a currency pair. Enter pairs like USD>EUR, separated by commas.", pairText);
+        }
+        const auto from = match.captured(1).toUpper();
+        const auto to = match.captured(2).toUpper();
+        if (from == to) {
+            return i18nc("@info:tooltip", "'%1' needs two different currencies.", pairText);
+        }
+        for (const auto& id : {from, to}) {
+            try {
+                if (!file->currency(id).isCurrency()) {
+                    return i18nc("@info:tooltip", "%1 is not a currency.", id);
+                }
+            } catch (const MyMoneyException&) {
+                return i18nc("@info:tooltip", "The currency %1 does not exist in this file.", id);
+            }
+        }
+    }
+    return QString();
+}
+} // namespace
 
 class KSettingsOnlineQuotesPrivate
 {
@@ -45,14 +81,18 @@ class KSettingsOnlineQuotesPrivate
 
 public:
     KSettingsOnlineQuotesPrivate()
-        : m_quotesWidgetContainer(nullptr)
+        : ui(new Ui::KSettingsOnlineQuotes)
+        , m_quotesWidgetContainer(nullptr)
     {
     }
 
     ~KSettingsOnlineQuotesPrivate()
     {
         delete m_quotesWidgetContainer;
+        delete ui;
     }
+
+    Ui::KSettingsOnlineQuotes* ui;
 
     AlkOnlineQuotesWidget* m_quotesWidgetContainer;
     QWidget* m_quotesWidget;
@@ -85,6 +125,20 @@ KSettingsOnlineQuotes::KSettingsOnlineQuotes(QWidget* parent)
                                        "The prices are stored in the file, which then needs to be saved."));
     layout->addWidget(autoUpdatePrices);
 
+    auto preferredPairsWidget = new QWidget(this);
+    d->ui->setupUi(preferredPairsWidget);
+    layout->addWidget(preferredPairsWidget);
+
+    // the list is only accepted if it can be used, the hint frame tells what is wrong
+    auto frameCollection = new WidgetHintFrameCollection(this);
+    frameCollection->addFrame(new WidgetHintFrame(d->ui->m_preferredPairs));
+    connect(frameCollection, &WidgetHintFrameCollection::inputIsValid, this, &KSettingsOnlineQuotes::haveValidInput);
+    loadPreferredPairs();
+    connect(d->ui->m_preferredPairs, &QLineEdit::textEdited, this, [&]() {
+        Q_EMIT settingsChanged(true);
+        validatePreferredPairs();
+    });
+
     d->m_acceptButton = d->m_detailsWidget->findChild<QPushButton*>();
     connect(d->m_acceptButton, &QPushButton::clicked, this, [&]() {
         Q_EMIT settingsChanged(true);
@@ -98,9 +152,45 @@ KSettingsOnlineQuotes::~KSettingsOnlineQuotes()
     delete d;
 }
 
+void KSettingsOnlineQuotes::loadPreferredPairs()
+{
+    Q_D(KSettingsOnlineQuotes);
+    // the list belongs to the data file
+    d->ui->m_preferredPairs->setText(MyMoneyFile::instance()->preferredPricePairsText());
+    validatePreferredPairs();
+}
+
+void KSettingsOnlineQuotes::validatePreferredPairs()
+{
+    Q_D(KSettingsOnlineQuotes);
+    const auto edit = d->ui->m_preferredPairs;
+    const auto problem = preferredPairsProblem(edit->text());
+    WidgetHintFrame::hide(edit, QString());
+    if (!problem.isEmpty()) {
+        WidgetHintFrame::show(edit, problem);
+    }
+}
+
+void KSettingsOnlineQuotes::savePreferredPairs()
+{
+    Q_D(KSettingsOnlineQuotes);
+    const auto file = MyMoneyFile::instance();
+    if (d->ui->m_preferredPairs->text().trimmed() == file->preferredPricePairsText()) {
+        return;
+    }
+    try {
+        MyMoneyFileTransaction ft;
+        file->setPreferredPricePairsText(d->ui->m_preferredPairs->text());
+        ft.commit();
+    } catch (const MyMoneyException& e) {
+        KMessageBox::error(this, i18n("Unable to store the preferred currency pairs: %1", QString::fromUtf8(e.what())));
+    }
+}
+
 void KSettingsOnlineQuotes::saveSettings()
 {
     Q_D(KSettingsOnlineQuotes);
+    savePreferredPairs();
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     d->m_acceptButton->animateClick(1); // a very short click (1ms)
 #else
@@ -111,6 +201,7 @@ void KSettingsOnlineQuotes::saveSettings()
 void KSettingsOnlineQuotes::resetSettings()
 {
     Q_D(KSettingsOnlineQuotes);
+    loadPreferredPairs();
     d->m_quotesWidgetContainer->resetConfig();
 }
 

@@ -157,6 +157,9 @@ public Q_SLOTS:
     }
 };
 
+// key in the data file for the currency pairs whose prices are stored in one direction only
+const QString preferredPricePairsKey(QStringLiteral("kmm-preferred-price-pairs"));
+
 class MyMoneyFile::Private
 {
 public:
@@ -4445,17 +4448,54 @@ void MyMoneyFile::setBaseCurrency(const MyMoneySecurity& curr)
     }
 }
 
-void MyMoneyFile::addPrice(const MyMoneyPrice& price)
+void MyMoneyFile::addPrice(const MyMoneyPrice& priceToAdd)
 {
-    if (price.rate().isZero())
+    if (priceToAdd.rate().isZero())
         return;
 
     d->checkTransaction(Q_FUNC_INFO);
+
+    // a pair is stored in its preferred direction only
+    MyMoneyPrice price(priceToAdd);
+    if (preferredPricePairs().contains(MyMoneySecurityPair(price.to(), price.from()))) {
+        price = MyMoneyPrice(price.to(), price.from(), price.date(), price.rate(price.from()), price.source());
+    }
 
     // store the account's which are affected by this price regarding their value
     d->priceChanged(price);
 
     d->priceModel.addPrice(price);
+}
+
+QString MyMoneyFile::preferredPricePairsText() const
+{
+    return value(preferredPricePairsKey);
+}
+
+void MyMoneyFile::setPreferredPricePairsText(const QString& text)
+{
+    const auto trimmed = text.trimmed();
+    if (trimmed.isEmpty()) {
+        if (!value(preferredPricePairsKey).isEmpty()) {
+            deletePair(preferredPricePairsKey);
+        }
+    } else {
+        setValue(preferredPricePairsKey, trimmed);
+    }
+}
+
+QSet<MyMoneySecurityPair> MyMoneyFile::preferredPricePairs() const
+{
+    QSet<MyMoneySecurityPair> pairs;
+    static const QRegularExpression separators(QStringLiteral("[,;\\s]+"));
+    const auto pairTexts = preferredPricePairsText().split(separators, Qt::SkipEmptyParts);
+    for (const auto& pairText : pairTexts) {
+        const auto currencies = pairText.toUpper().split(QLatin1Char('>'));
+        if (currencies.count() == 2 && !currencies.at(0).isEmpty() && !currencies.at(1).isEmpty()) {
+            pairs.insert(MyMoneySecurityPair(currencies.at(0), currencies.at(1)));
+        }
+    }
+    return pairs;
 }
 
 void MyMoneyFile::removePrice(const MyMoneyPrice& price)

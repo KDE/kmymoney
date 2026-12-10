@@ -17,6 +17,7 @@
 
 #include "qcontainerfwd.h"
 #include <QObject>
+#include <QSet>
 
 // ----------------------------------------------------------------------------
 // Project Includes
@@ -1462,6 +1463,28 @@ public:
       * @return MyMoneyPriceList of all MyMoneyPrice objects.
       */
     MyMoneyPriceList priceList() const;
+
+    /**
+     * Returns the currency pairs for which prices are stored in the given direction
+     * only, as kept in the file. If a price is added for the opposite direction of such
+     * a pair, it is inverted and stored for the listed direction instead.
+     *
+     * @return the preferred pairs, each as (from, to) currency ids
+     */
+    QSet<MyMoneySecurityPair> preferredPricePairs() const;
+
+    /**
+     * Returns the preferred pairs as the text they are kept in, for example
+     * "USD>EUR, USD>GBP".
+     */
+    QString preferredPricePairsText() const;
+
+    /**
+     * Stores the preferred pairs in the file, as text of the form returned by
+     * preferredPricePairsText(). A transaction must be active. An empty text
+     * removes the list.
+     */
+    void setPreferredPricePairsText(const QString& text);
 
     /**
       * This method allows to interrogate the engine, if a known account

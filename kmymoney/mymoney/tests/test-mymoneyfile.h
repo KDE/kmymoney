@@ -70,6 +70,7 @@ private Q_SLOTS:
     void testOpeningBalance();
     void testOpeningBalanceMultipleSplits();
     void testAddPrice();
+    void testAddPricePreferredDirection();
     void testRemovePrice();
     void testGetPrice();
     void testAddAccountMissingCurrency();
