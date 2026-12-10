@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:05+0000\n"
+"POT-Creation-Date: 2026-12-10 01:03+0000\n"
 "PO-Revision-Date: 2026-12-03 09:24+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -609,10 +609,10 @@ msgid "Backup location:"
 msgstr "Розташування файла резервної копії:"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KBackupDlg)
-#: kmymoney/dialogs/kbackupdlg.ui:14 kmymoney/kmymoney.cpp:3796
-#: kmymoney/kmymoney.cpp:3866 kmymoney/kmymoney.cpp:3881
-#: kmymoney/kmymoney.cpp:3887 kmymoney/kmymoney.cpp:3899
-#: kmymoney/kmymoney.cpp:3901
+#: kmymoney/dialogs/kbackupdlg.ui:14 kmymoney/kmymoney.cpp:3800
+#: kmymoney/kmymoney.cpp:3870 kmymoney/kmymoney.cpp:3885
+#: kmymoney/kmymoney.cpp:3891 kmymoney/kmymoney.cpp:3903
+#: kmymoney/kmymoney.cpp:3905
 #, kde-format
 msgid "Backup"
 msgstr "Резервування"
@@ -3971,7 +3971,7 @@ msgstr "Формальний вираз для видобування ідент
 #: kmymoney/plugins/csv/import/priceswizardpage.cpp:45
 #: kmymoney/plugins/csv/import/priceswizardpage.ui:144
 #: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:465
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:166
+#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:173
 #: kmymoney/plugins/views/reports/core/listtable.cpp:715
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:56
 #, kde-format
@@ -5646,17 +5646,17 @@ msgctxt "@info:tooltip"
 msgid "Cancel the current reconciliation"
 msgstr "Скасувати поточне узгодження"
 
-#: kmymoney/kmymoney.cpp:1885
+#: kmymoney/kmymoney.cpp:1889
 #, kde-format
 msgid "View back"
 msgstr "Назад"
 
-#: kmymoney/kmymoney.cpp:1886
+#: kmymoney/kmymoney.cpp:1890
 #, kde-format
 msgid "View forward"
 msgstr "Вперед"
 
-#: kmymoney/kmymoney.cpp:2278
+#: kmymoney/kmymoney.cpp:2282
 #, kde-format
 msgid ""
 "At least one split of the selected transactions has been reconciled. Do you "
@@ -5665,12 +5665,12 @@ msgstr ""
 "Було узгоджено принаймні одне дроблення вибраних операцій. Ви все ж бажаєте "
 "вилучити ці операції?"
 
-#: kmymoney/kmymoney.cpp:2280
+#: kmymoney/kmymoney.cpp:2284
 #, kde-format
 msgid "Transaction already reconciled"
 msgstr "Операцію вже узгоджено"
 
-#: kmymoney/kmymoney.cpp:2285
+#: kmymoney/kmymoney.cpp:2289
 #, kde-format
 msgid "Do you really want to delete the selected transaction?"
 msgid_plural "Do you really want to delete all %1 selected transactions?"
@@ -5679,17 +5679,17 @@ msgstr[1] "Ви справді бажаєте вилучити %1 позначе
 msgstr[2] "Ви справді бажаєте вилучити всі %1 позначених операцій?"
 msgstr[3] "Ви справді бажаєте вилучити %1 позначену операцію?"
 
-#: kmymoney/kmymoney.cpp:2289
+#: kmymoney/kmymoney.cpp:2293
 #, kde-format
 msgid "Delete transaction"
 msgstr "Вилучити операцію"
 
-#: kmymoney/kmymoney.cpp:2370
+#: kmymoney/kmymoney.cpp:2374
 #, kde-format
 msgid "Unable to duplicate transaction(s)"
 msgstr "Не вдалося здублювати операції"
 
-#: kmymoney/kmymoney.cpp:2389 kmymoney/mymoney/splitmodel.cpp:198
+#: kmymoney/kmymoney.cpp:2393 kmymoney/mymoney/splitmodel.cpp:198
 #: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:294
 #: kmymoney/widgets/amountedit.cpp:351 kmymoney/widgets/creditdebitedit.cpp:128
 #: kmymoney/widgets/creditdebitedit.cpp:129
@@ -5700,18 +5700,18 @@ msgctxt "@info:placeholder amount widget"
 msgid "calculated"
 msgstr "обчислене"
 
-#: kmymoney/kmymoney.cpp:2494
+#: kmymoney/kmymoney.cpp:2498
 #, kde-format
 msgctxt "@action:button"
 msgid "Close"
 msgstr "Закрити"
 
-#: kmymoney/kmymoney.cpp:2807
+#: kmymoney/kmymoney.cpp:2811
 #, kde-format
 msgid "Unable to modify transaction"
 msgstr "Не вдалося змінити операцію"
 
-#: kmymoney/kmymoney.cpp:2951
+#: kmymoney/kmymoney.cpp:2955
 #, kde-format
 msgid ""
 "At least one split of the selected transactions has been reconciled. Do you "
@@ -5720,13 +5720,13 @@ msgstr ""
 "Було узгоджено принаймні одне дроблення вибраних операцій. Ви все ж бажаєте "
 "змінити ці операції?"
 
-#: kmymoney/kmymoney.cpp:2953
+#: kmymoney/kmymoney.cpp:2957
 #, kde-format
 msgctxt "@title:window Warning dialog"
 msgid "Transaction already reconciled"
 msgstr "Операцію вже узгоджено"
 
-#: kmymoney/kmymoney.cpp:2958
+#: kmymoney/kmymoney.cpp:2962
 #, kde-format
 msgid "Do you really want to change the selected transaction?"
 msgid_plural "Do you really want to change all %1 selected transactions?"
@@ -5735,18 +5735,18 @@ msgstr[1] "Ви справді бажаєте змінити %1 позначен
 msgstr[2] "Ви справді бажаєте змінити всі %1 позначених операцій?"
 msgstr[3] "Ви справді бажаєте змінити %1 позначену операцію?"
 
-#: kmymoney/kmymoney.cpp:2962
+#: kmymoney/kmymoney.cpp:2966
 #, kde-format
 msgctxt "@title:window Confirmation dialog"
 msgid "Change transaction"
 msgstr "Змінити операцію"
 
-#: kmymoney/kmymoney.cpp:3092
+#: kmymoney/kmymoney.cpp:3096
 #, kde-format
 msgid "Unable to accept transaction"
 msgstr "Не вдалося прийняти операцію"
 
-#: kmymoney/kmymoney.cpp:3142
+#: kmymoney/kmymoney.cpp:3146
 #, kde-format
 msgid ""
 "KMyMoney has detected some overdue scheduled transactions for the account <b>"
@@ -5755,12 +5755,12 @@ msgstr ""
 "На рахунку <b>%1</b> KMyMoney було виявлено декілька прострочених "
 "запланованих операцій. Бажаєте ввести ці заплановані операції зараз?"
 
-#: kmymoney/kmymoney.cpp:3145
+#: kmymoney/kmymoney.cpp:3149
 #, kde-format
 msgid "Scheduled transactions found"
 msgstr "Знайдено заплановану операцію"
 
-#: kmymoney/kmymoney.cpp:3226
+#: kmymoney/kmymoney.cpp:3230
 #, kde-format
 msgid ""
 "<qt>You have closed this account. It remains in the system because you have "
@@ -5773,17 +5773,17 @@ msgstr ""
 "показано у переглядах. Зробити його запис знову видимим можна за допомогою "
 "позначення пункту <b>Показати всі рахунки</b> у меню «Перегляд».</qt>"
 
-#: kmymoney/kmymoney.cpp:3228
+#: kmymoney/kmymoney.cpp:3232
 #, kde-format
 msgid "Information"
 msgstr "Інформація"
 
-#: kmymoney/kmymoney.cpp:3332 kmymoney/kmymoney.cpp:3431
+#: kmymoney/kmymoney.cpp:3336 kmymoney/kmymoney.cpp:3435
 #, kde-format
 msgid "No KMyMoneyFile open"
 msgstr "Не відкрито жодного файла KMyMoney"
 
-#: kmymoney/kmymoney.cpp:3368 kmymoney/kmymoney.cpp:3370
+#: kmymoney/kmymoney.cpp:3372 kmymoney/kmymoney.cpp:3374
 #: kmymoney/plugins/gnc/import/mymoneygncreader.cpp:1472
 #: kmymoney/plugins/xml/xmlstorage.cpp:700
 #, kde-format
@@ -5791,63 +5791,63 @@ msgctxt "Application is ready to use"
 msgid "Ready."
 msgstr "Готово."
 
-#: kmymoney/kmymoney.cpp:3435
+#: kmymoney/kmymoney.cpp:3439
 #, kde-format
 msgid "Viewing personal data..."
 msgstr "Перегляд особистих даних…"
 
-#: kmymoney/kmymoney.cpp:3448
+#: kmymoney/kmymoney.cpp:3452
 #, kde-format
 msgid "Edit Personal Data"
 msgstr "Змінити особисті дані"
 
-#: kmymoney/kmymoney.cpp:3463
+#: kmymoney/kmymoney.cpp:3467
 #, kde-format
 msgid "Unable to store user information: %1"
 msgstr "Не вдалося зберегти відомості про користувача: %1"
 
-#: kmymoney/kmymoney.cpp:3471
+#: kmymoney/kmymoney.cpp:3475
 #, kde-format
 msgid "Importing account templates."
 msgstr "Імпортування шаблонів рахунків."
 
-#: kmymoney/kmymoney.cpp:3485
+#: kmymoney/kmymoney.cpp:3489
 #, kde-format
 msgid "Unable to import template(s)"
 msgstr "Не вдалося імпортувати шаблони"
 
-#: kmymoney/kmymoney.cpp:3493
+#: kmymoney/kmymoney.cpp:3497
 #, kde-format
 msgid "Exporting account templates."
 msgstr "Експортування шаблонів рахунків."
 
-#: kmymoney/kmymoney.cpp:3499
+#: kmymoney/kmymoney.cpp:3503
 #, kde-format
 msgid "Save as..."
 msgstr "Зберегти як…"
 
-#: kmymoney/kmymoney.cpp:3499
+#: kmymoney/kmymoney.cpp:3503
 #, kde-format
 msgid "KMyMoney template files (*.kmt);;All files (*)"
 msgstr "файли шаблонів KMyMoney (*.kmt);;усі файли (*)"
 
-#: kmymoney/kmymoney.cpp:3530
+#: kmymoney/kmymoney.cpp:3534
 #, kde-format
 msgctxt "@title:window Error display"
 msgid "Template export"
 msgstr "Експортування шаблону"
 
-#: kmymoney/kmymoney.cpp:3548
+#: kmymoney/kmymoney.cpp:3552
 #, kde-format
 msgid "The file <b>%1</b> already exists. Do you really want to overwrite it?"
 msgstr "Файл з назвою <b>%1</b> вже існує. Бажаєте його перезаписати?"
 
-#: kmymoney/kmymoney.cpp:3550 kmymoney/plugins/csv/export/csvexporter.cpp:109
+#: kmymoney/kmymoney.cpp:3554 kmymoney/plugins/csv/export/csvexporter.cpp:109
 #, kde-format
 msgid "File already exists"
 msgstr "Файл вже існує"
 
-#: kmymoney/kmymoney.cpp:3588
+#: kmymoney/kmymoney.cpp:3592
 #, kde-format
 msgid ""
 "This will hide the menu bar completely. You can show it again by typing %1."
@@ -5855,12 +5855,12 @@ msgstr ""
 "У результаті смужку меню буде повністю приховано. Щоб наказати програмі "
 "знову її показувати, натисніть %1."
 
-#: kmymoney/kmymoney.cpp:3589
+#: kmymoney/kmymoney.cpp:3593
 #, kde-format
 msgid "Hide menu bar"
 msgstr "Приховати смужку меню"
 
-#: kmymoney/kmymoney.cpp:3702
+#: kmymoney/kmymoney.cpp:3706
 #, kde-format
 msgid ""
 "The file must be saved first before it can be backed up.  Do you want to "
@@ -5869,13 +5869,13 @@ msgstr ""
 "Перш ніж створювати резервну копію файла, його слід зберегти. Бажаєте "
 "продовжити?"
 
-#: kmymoney/kmymoney.cpp:3704
+#: kmymoney/kmymoney.cpp:3708
 #, kde-format
 msgctxt "@title:window"
 msgid "Confirmation of backup"
 msgstr "Підтвердження резервного копіювання"
 
-#: kmymoney/kmymoney.cpp:3720
+#: kmymoney/kmymoney.cpp:3724
 #, kde-format
 msgid ""
 "The current implementation of the backup functionality only supports local "
@@ -5884,69 +5884,69 @@ msgstr ""
 "Поточна реалізація резервного копіювання передбачає використання лише "
 "локальних файлів. Ви ж бажаєте використати файл «%1»."
 
-#: kmymoney/kmymoney.cpp:3723
+#: kmymoney/kmymoney.cpp:3727
 #, kde-format
 msgid "Local files only"
 msgstr "Лише локальні файли"
 
-#: kmymoney/kmymoney.cpp:3762
+#: kmymoney/kmymoney.cpp:3766
 #, kde-format
 msgid "Mounting %1"
 msgstr "Монтування %1"
 
-#: kmymoney/kmymoney.cpp:3796
+#: kmymoney/kmymoney.cpp:3800
 #, kde-format
 msgid "Backup file for today exists on that device. Replace?"
 msgstr "На цьому пристрої вже існує файл. Замінити його?"
 
-#: kmymoney/kmymoney.cpp:3796
+#: kmymoney/kmymoney.cpp:3800
 #, kde-format
 msgid "&Replace"
 msgstr "З&амінити"
 
-#: kmymoney/kmymoney.cpp:3804
+#: kmymoney/kmymoney.cpp:3808
 #, kde-format
 msgctxt "@info Error during backup"
 msgid "Unable to create backup directory '%1'."
 msgstr "Не вдалося створити каталог резервного копіювання «%1»."
 
-#: kmymoney/kmymoney.cpp:3809
+#: kmymoney/kmymoney.cpp:3813
 #, kde-format
 msgid "Writing %1"
 msgstr "Запис %1"
 
-#: kmymoney/kmymoney.cpp:3830
+#: kmymoney/kmymoney.cpp:3834
 #, kde-format
 msgid "Unmounting %1"
 msgstr "Демонтування %1"
 
-#: kmymoney/kmymoney.cpp:3866
+#: kmymoney/kmymoney.cpp:3870
 #, kde-format
 msgid "Error mounting device"
 msgstr "Помилка під час спроби монтування пристрою"
 
-#: kmymoney/kmymoney.cpp:3880 kmymoney/kmymoney.cpp:3897
+#: kmymoney/kmymoney.cpp:3884 kmymoney/kmymoney.cpp:3901
 #, kde-format
 msgctxt "Backup done"
 msgid "Done"
 msgstr "Виконано"
 
-#: kmymoney/kmymoney.cpp:3881 kmymoney/kmymoney.cpp:3899
+#: kmymoney/kmymoney.cpp:3885 kmymoney/kmymoney.cpp:3903
 #, kde-format
 msgid "File successfully backed up"
 msgstr "Резервну копію файла успішно створено"
 
-#: kmymoney/kmymoney.cpp:3887
+#: kmymoney/kmymoney.cpp:3891
 #, kde-format
 msgid "Error copying file to device"
 msgstr "Помилка під час спроби копіювання файла на пристрій"
 
-#: kmymoney/kmymoney.cpp:3901
+#: kmymoney/kmymoney.cpp:3905
 #, kde-format
 msgid "Error unmounting device"
 msgstr "Помилка під час спроби демонтування пристрою"
 
-#: kmymoney/kmymoney.cpp:3949
+#: kmymoney/kmymoney.cpp:3953
 #, kde-format
 msgid ""
 "This account is a liability and if the opening balance represents money "
@@ -5963,30 +5963,30 @@ msgstr ""
 "Натисніть кнопку «Ні», щоб зберегти значення суми %2,\n"
 "Натисніть кнопку «Скасувати», щоб перервати створення рахунку."
 
-#: kmymoney/kmymoney.cpp:3959
+#: kmymoney/kmymoney.cpp:3963
 #, kde-format
 msgctxt "@title:window"
 msgid "Opening balance for liability"
 msgstr "Відкриття балансу для пасиву"
 
-#: kmymoney/kmymoney.cpp:3970
+#: kmymoney/kmymoney.cpp:3974
 #: kmymoney/wizards/newloanwizard/interestcategorywizardpage.cpp:98
 #, kde-format
 msgid "Unable to add account: %1"
 msgstr "Не вдалося додати рахунок: %1"
 
-#: kmymoney/kmymoney.cpp:4088
+#: kmymoney/kmymoney.cpp:4092
 #, kde-format
 msgid "Running consistency check..."
 msgstr "Виконання перевірки коректності…"
 
-#: kmymoney/kmymoney.cpp:4095
+#: kmymoney/kmymoney.cpp:4099
 #, kde-format
 msgctxt "@info:title "
 msgid "Consistency check results"
 msgstr "Результат перевірки коректності"
 
-#: kmymoney/kmymoney.cpp:4099
+#: kmymoney/kmymoney.cpp:4103
 #, kde-format
 msgid ""
 "This is the consistency check log, use the context menu to copy or save it."
@@ -5994,24 +5994,24 @@ msgstr ""
 "Це журнал перевірки на коректність. Скористайтеся контекстним меню для "
 "копіювання або збереження його вмісту."
 
-#: kmymoney/kmymoney.cpp:4108
+#: kmymoney/kmymoney.cpp:4112
 #, kde-format
 msgctxt "@action:button close consistency check"
 msgid "Close"
 msgstr "Закрити"
 
-#: kmymoney/kmymoney.cpp:4112
+#: kmymoney/kmymoney.cpp:4116
 #, kde-format
 msgctxt "@action:button refresh consistency check"
 msgid "Refresh"
 msgstr "Освіжити"
 
-#: kmymoney/kmymoney.cpp:4155
+#: kmymoney/kmymoney.cpp:4159
 #, kde-format
 msgid "Consistency check failed: %1"
 msgstr "Знайдено помилку: %1"
 
-#: kmymoney/kmymoney.cpp:4179
+#: kmymoney/kmymoney.cpp:4183
 #, kde-format
 msgid ""
 "The consistency check has found no issues in your data. Details are "
@@ -6020,7 +6020,7 @@ msgstr ""
 "Під час перевірки цілісності даних у ваших даних не було виявлено жодних "
 "помилок. Подробиці наведено нижче."
 
-#: kmymoney/kmymoney.cpp:4182
+#: kmymoney/kmymoney.cpp:4186
 #, kde-format
 msgid ""
 "The consistency check has found some issues in your data. Details are "
@@ -6031,17 +6031,17 @@ msgstr ""
 "наведено нижче. Знайдені помилки не можна виправити у автоматичному режимі, "
 "потрібне ваше втручання."
 
-#: kmymoney/kmymoney.cpp:4267
+#: kmymoney/kmymoney.cpp:4271
 #, kde-format
 msgid "Checking for overdue scheduled transactions..."
 msgstr "Перевірка наявності прострочених запланованих операцій…"
 
-#: kmymoney/kmymoney.cpp:4315
+#: kmymoney/kmymoney.cpp:4319
 #, kde-format
 msgid "Updating prices online..."
 msgstr "Оновлюємо ціни з інтернету…"
 
-#: kmymoney/kmymoney.cpp:4334
+#: kmymoney/kmymoney.cpp:4338
 #, kde-format
 msgid "Updated %1 price online."
 msgid_plural "Updated %1 prices online."
@@ -6050,12 +6050,12 @@ msgstr[1] "%1 ціни оновлено з інтернету."
 msgstr[2] "%1 цін оновлено з інтернету."
 msgstr[3] "%1 ціну оновлено з інтернету."
 
-#: kmymoney/kmymoney.cpp:4334
+#: kmymoney/kmymoney.cpp:4338
 #, kde-format
 msgid "Online prices are up to date."
 msgstr "Ціни з інтернету є актуальними."
 
-#: kmymoney/kmymoney.cpp:4337
+#: kmymoney/kmymoney.cpp:4341
 #, kde-format
 msgid "%1 quote could not be retrieved: %2"
 msgid_plural "%1 quotes could not be retrieved: %2"
@@ -6064,23 +6064,23 @@ msgstr[1] "%1 курси не вдалося отримати: %2"
 msgstr[2] "%1 курсів не вдалося отримати: %2"
 msgstr[3] "%1 курс не вдалося отримати: %2"
 
-#: kmymoney/kmymoney.cpp:4340
+#: kmymoney/kmymoney.cpp:4344
 #, kde-format
 msgid "The online prices could not be stored because the file was busy."
 msgstr "Не вдалося зберегти ціни з інтернету, оскільки файл зайнято."
 
-#: kmymoney/kmymoney.cpp:4478
+#: kmymoney/kmymoney.cpp:4482
 #, kde-format
 msgid ""
 "You must first select a KMyMoney file before you can import a statement."
 msgstr "Перш ніж імпортувати виписку, вам слід обрати файл KMyMoney."
 
-#: kmymoney/kmymoney.cpp:4484
+#: kmymoney/kmymoney.cpp:4488
 #, kde-format
 msgid "Importing a statement via Web Connect"
 msgstr "Імпортування виписки за допомогою Web Connect"
 
-#: kmymoney/kmymoney.cpp:4498
+#: kmymoney/kmymoney.cpp:4502
 #, kde-format
 msgctxt "%1 file location, %2 plugin name"
 msgid ""
@@ -6090,57 +6090,57 @@ msgstr ""
 "Не вдалося імпортувати %1 за допомогою додатка %2. Додаток повернув "
 "повідомлення про помилку: %3"
 
-#: kmymoney/kmymoney.cpp:4502 kmymoney/plugins/ofx/import/ofximporter.cpp:1048
+#: kmymoney/kmymoney.cpp:4506 kmymoney/plugins/ofx/import/ofximporter.cpp:1048
 #, kde-format
 msgid "Importing error"
 msgstr "Помилка під час спроби імпортування"
 
-#: kmymoney/kmymoney.cpp:4529
+#: kmymoney/kmymoney.cpp:4533
 #, kde-format
 msgid "All messages have been enabled."
 msgstr "Було увімкнуто всі повідомлення."
 
-#: kmymoney/kmymoney.cpp:4529
+#: kmymoney/kmymoney.cpp:4533
 #, kde-format
 msgid "All messages"
 msgstr "Всі повідомлення"
 
-#: kmymoney/kmymoney.cpp:4565
+#: kmymoney/kmymoney.cpp:4569
 #, kde-format
 msgid "Auto saving..."
 msgstr "Автозбереження…."
 
-#: kmymoney/kmymoney.cpp:4686
+#: kmymoney/kmymoney.cpp:4690
 #, kde-format
 msgid "Creating new document..."
 msgstr "Створення нового документа…"
 
-#: kmymoney/kmymoney.cpp:4746
+#: kmymoney/kmymoney.cpp:4750
 #, kde-format
 msgid "Couldn't create a new file."
 msgstr "Не вдалося створити файл."
 
-#: kmymoney/kmymoney.cpp:4757
+#: kmymoney/kmymoney.cpp:4761
 #, kde-format
 msgid "Open a file."
 msgstr "Відкрити файл."
 
-#: kmymoney/kmymoney.cpp:4771
+#: kmymoney/kmymoney.cpp:4775
 #, kde-format
 msgid "Couldn't find any plugin for opening storage."
 msgstr "Не вдалося знайти жодного додатка для відкриття сховища даних."
 
-#: kmymoney/kmymoney.cpp:4775
+#: kmymoney/kmymoney.cpp:4779
 #, kde-format
 msgid "All files (*)"
 msgstr "усі файли (*)"
 
-#: kmymoney/kmymoney.cpp:4788
+#: kmymoney/kmymoney.cpp:4792
 #, kde-format
 msgid "Loading file..."
 msgstr "Завантаження файла…"
 
-#: kmymoney/kmymoney.cpp:4797
+#: kmymoney/kmymoney.cpp:4801
 #, kde-format
 msgid ""
 "<p><b>%1</b> is either an invalid filename or the file does not exist. You "
@@ -6149,23 +6149,23 @@ msgstr ""
 "<p>Назва <b>%1</b> є некоректною назвою файла (можливо, файла просто не "
 "існує). Ви можете відкрити інший файл або створити новий.</p>"
 
-#: kmymoney/kmymoney.cpp:4799
+#: kmymoney/kmymoney.cpp:4803
 #, kde-format
 msgid "File not found"
 msgstr "Файл не знайдено"
 
-#: kmymoney/kmymoney.cpp:4831
+#: kmymoney/kmymoney.cpp:4835
 #, kde-format
 msgctxt "@title:window"
 msgid "Problem opening storage"
 msgstr "Проблема із відкриттям сховища даних"
 
-#: kmymoney/kmymoney.cpp:4837
+#: kmymoney/kmymoney.cpp:4841
 #, kde-format
 msgid "Cannot open file as requested."
 msgstr "Не вдалося відкрити файл."
 
-#: kmymoney/kmymoney.cpp:4844
+#: kmymoney/kmymoney.cpp:4848
 #, kde-format
 msgid ""
 "Could not read your data source. Please check the KMyMoney settings that the "
@@ -6174,32 +6174,32 @@ msgstr ""
 "Не вдалося прочитати дані з вашого джерела. Будь ласка, перевірте, чи "
 "правильно вказано параметри роботи KMyMoney і чи увімкнено потрібний додаток."
 
-#: kmymoney/kmymoney.cpp:4855
+#: kmymoney/kmymoney.cpp:4859
 #, kde-format
 msgid "Saving file..."
 msgstr "Збереження файла…."
 
-#: kmymoney/kmymoney.cpp:4867
+#: kmymoney/kmymoney.cpp:4871
 #, kde-format
 msgid "Failed to save your data."
 msgstr "Не вдалося зберегти ваші дані."
 
-#: kmymoney/kmymoney.cpp:4873
+#: kmymoney/kmymoney.cpp:4877
 #, kde-format
 msgid "Couldn't find suitable plugin to save your data."
 msgstr "Не вдалося завантажити відповідний додаток для збереження даних."
 
-#: kmymoney/kmymoney.cpp:4879
+#: kmymoney/kmymoney.cpp:4883
 #, kde-format
 msgid "Saving file as...."
 msgstr "Збереження файла як…"
 
-#: kmymoney/kmymoney.cpp:4895
+#: kmymoney/kmymoney.cpp:4899
 #, kde-format
 msgid "Couldn't find any plugin for saving data."
 msgstr "Не вдалося знайти жодного додатка для збереження даних."
 
-#: kmymoney/kmymoney.cpp:4923
+#: kmymoney/kmymoney.cpp:4927
 #, kde-format
 msgid "Failed to save your storage."
 msgstr "Не вдалося зберегти ваші дані."
@@ -6662,7 +6662,7 @@ msgstr "Кількість"
 #. i18n: ectx: property (text), item, widget (QTreeWidget, m_editAmounts)
 #: kmymoney/models/equitiesmodel.cpp:198 kmymoney/models/equitiesmodel.cpp:433
 #: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:414
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:168
+#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:175
 #, kde-format
 msgid "Value"
 msgstr "Сума"
@@ -6755,7 +6755,7 @@ msgid "The plugin to show this information could not be found."
 msgstr "Не вдалося знайти додаток для показу цих даних."
 
 #: kmymoney/models/statementmodel.cpp:93
-#: kmymoney/mymoney/storage/accountsmodel.cpp:465
+#: kmymoney/mymoney/storage/accountsmodel.cpp:532
 #, kde-format
 msgctxt "@title:column Shows the Name of account"
 msgid "Name"
@@ -6804,7 +6804,7 @@ msgid "Payees created"
 msgstr "Створено записи отримувачів"
 
 #: kmymoney/models/statementmodel.cpp:117
-#: kmymoney/mymoney/storage/accountsmodel.cpp:505
+#: kmymoney/mymoney/storage/accountsmodel.cpp:572
 #, kde-format
 msgctxt ""
 "@info:tooltip for 'Name' column. Used in Account, Category and Institution "
@@ -6813,7 +6813,7 @@ msgid "Full name"
 msgstr "Повна назва"
 
 #: kmymoney/models/statementmodel.cpp:119
-#: kmymoney/mymoney/storage/accountsmodel.cpp:507
+#: kmymoney/mymoney/storage/accountsmodel.cpp:574
 #, kde-format
 msgctxt ""
 "@info:tooltip for 'Type' column, used in both Account and Category context, "
@@ -6822,28 +6822,28 @@ msgid "Type"
 msgstr "Тип"
 
 #: kmymoney/models/statementmodel.cpp:121
-#: kmymoney/mymoney/storage/accountsmodel.cpp:509
+#: kmymoney/mymoney/storage/accountsmodel.cpp:576
 #, kde-format
 msgctxt "@info:tooltip for 'Online' column (YES/NO value)"
 msgid "Whether account has online mapping set up"
 msgstr "Визначає, чи налаштовано інтернет-прив'язку облікового запису"
 
 #: kmymoney/models/statementmodel.cpp:123
-#: kmymoney/mymoney/storage/accountsmodel.cpp:511
+#: kmymoney/mymoney/storage/accountsmodel.cpp:578
 #, kde-format
 msgctxt "@info:tooltip for 'Tax' column (YES/NO value)"
 msgid "Whether account is included in tax reports"
 msgstr "Визначає, чи включено рахунок до податкових звітів"
 
 #: kmymoney/models/statementmodel.cpp:125
-#: kmymoney/mymoney/storage/accountsmodel.cpp:513
+#: kmymoney/mymoney/storage/accountsmodel.cpp:580
 #, kde-format
 msgctxt "@info:tooltip for 'VAT' column (% rate)"
 msgid "VAT percentage rate, if configured."
 msgstr "Ставка ПДВ, якщо налаштовано."
 
 #: kmymoney/models/statementmodel.cpp:127
-#: kmymoney/mymoney/storage/accountsmodel.cpp:515
+#: kmymoney/mymoney/storage/accountsmodel.cpp:582
 #, kde-format
 msgctxt "@info:tooltip for 'CC' column (YES/NO value)"
 msgid ""
@@ -6853,28 +6853,28 @@ msgstr ""
 "калькуляційний підрозділ банку."
 
 #: kmymoney/models/statementmodel.cpp:129
-#: kmymoney/mymoney/storage/accountsmodel.cpp:517
+#: kmymoney/mymoney/storage/accountsmodel.cpp:584
 #, kde-format
 msgctxt "@info:tooltip for 'Balance' column"
 msgid "Account balance (in account's currency)"
 msgstr "Баланс на рахунку (у валюті рахунку)"
 
 #: kmymoney/models/statementmodel.cpp:131
-#: kmymoney/mymoney/storage/accountsmodel.cpp:479
-#: kmymoney/mymoney/storage/accountsmodel.cpp:519
+#: kmymoney/mymoney/storage/accountsmodel.cpp:546
+#: kmymoney/mymoney/storage/accountsmodel.cpp:586
 #, kde-format
 msgid "Posted Value"
 msgstr "Зарахована сума"
 
 #: kmymoney/models/statementmodel.cpp:133
-#: kmymoney/mymoney/storage/accountsmodel.cpp:521
+#: kmymoney/mymoney/storage/accountsmodel.cpp:588
 #, kde-format
 msgctxt "@info:tooltip for 'Total Value' column"
 msgid "Total Value (including subaccounts)"
 msgstr "Загальна сума (разом із підлеглими рахунками)"
 
 #: kmymoney/models/statementmodel.cpp:135
-#: kmymoney/mymoney/storage/accountsmodel.cpp:523
+#: kmymoney/mymoney/storage/accountsmodel.cpp:590
 #, kde-format
 msgctxt "@info:tooltip for 'Account Number' column"
 msgid "Account or credit card number, as assigned by the institution."
@@ -6883,14 +6883,14 @@ msgstr ""
 "установою."
 
 #: kmymoney/models/statementmodel.cpp:137
-#: kmymoney/mymoney/storage/accountsmodel.cpp:525
+#: kmymoney/mymoney/storage/accountsmodel.cpp:592
 #, kde-format
 msgctxt "@info:tooltip for 'IBAN' column"
 msgid "Account number in IBAN (International Bank Account Number) format"
 msgstr "Номер рахунку у форматі IBAN (International Bank Account Number)"
 
 #: kmymoney/models/statementmodel.cpp:142
-#: kmymoney/mymoney/storage/accountsmodel.cpp:530
+#: kmymoney/mymoney/storage/accountsmodel.cpp:597
 #, kde-format
 msgctxt ""
 "@info:tooltip for 'Bank Code' column. Include an example of the culture-"
@@ -6907,7 +6907,7 @@ msgstr ""
 "Британії)."
 
 #: kmymoney/models/statementmodel.cpp:145
-#: kmymoney/mymoney/storage/accountsmodel.cpp:533
+#: kmymoney/mymoney/storage/accountsmodel.cpp:600
 #, kde-format
 msgctxt "@info:tooltip for 'SWIFT/BIC' column"
 msgid "A Business Identifier Code, also known as SWIFT."
@@ -8934,69 +8934,69 @@ msgctxt "Reconciliation state"
 msgid "Status"
 msgstr "Стан"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:396
+#: kmymoney/mymoney/storage/accountsmodel.cpp:462
 msgid "Favorite"
 msgstr "Улюблене"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:397
+#: kmymoney/mymoney/storage/accountsmodel.cpp:463
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:379
 #, kde-format
 msgid "Asset accounts"
 msgstr "Рахунки активів"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:398
+#: kmymoney/mymoney/storage/accountsmodel.cpp:464
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:387
 #, kde-format
 msgid "Liability accounts"
 msgstr "Рахунки пасивів"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:399
+#: kmymoney/mymoney/storage/accountsmodel.cpp:465
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:140
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:395
 #, kde-format
 msgid "Income categories"
 msgstr "Категорії прибутків"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:400
+#: kmymoney/mymoney/storage/accountsmodel.cpp:466
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:142
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:406
 #, kde-format
 msgid "Expense categories"
 msgstr "Категорії витрат"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:401
+#: kmymoney/mymoney/storage/accountsmodel.cpp:467
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:417
 #, kde-format
 msgid "Equity accounts"
 msgstr "Рахунки маржі"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:467
+#: kmymoney/mymoney/storage/accountsmodel.cpp:534
 #, kde-format
 msgctxt ""
 "@title:column Shows the Type of account (e.g. Asset, Checking, Credit Card)"
 msgid "Type"
 msgstr "Тип"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:469
+#: kmymoney/mymoney/storage/accountsmodel.cpp:536
 #, kde-format
 msgctxt ""
 "@title:column Indicates whether account has an online mapping configured"
 msgid "Online"
 msgstr "Інтернет"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:471
+#: kmymoney/mymoney/storage/accountsmodel.cpp:538
 #, kde-format
 msgctxt "@title:column Indicates whether account is included in tax reports"
 msgid "Tax"
 msgstr "Податок"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:473
+#: kmymoney/mymoney/storage/accountsmodel.cpp:540
 #, kde-format
 msgctxt "@title:column Shows VAT percentage rate, if configured"
 msgid "VAT"
 msgstr "ПДВ"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:475
+#: kmymoney/mymoney/storage/accountsmodel.cpp:542
 #, kde-format
 msgctxt ""
 "@title:column Indicates whether a Cost Center assignment is necessary when "
@@ -9004,13 +9004,13 @@ msgctxt ""
 msgid "CC"
 msgstr "ОВ"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:477
+#: kmymoney/mymoney/storage/accountsmodel.cpp:544
 #, kde-format
 msgctxt "@title:column Shows account's balance (in account's currency)"
 msgid "Balance"
 msgstr "Баланс"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:481
+#: kmymoney/mymoney/storage/accountsmodel.cpp:548
 #, kde-format
 msgctxt ""
 "@title:column Shows Total Value, which includes a sum of all subaccounts (in "
@@ -9018,19 +9018,19 @@ msgctxt ""
 msgid "Total Value"
 msgstr "Загальна сума"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:483
+#: kmymoney/mymoney/storage/accountsmodel.cpp:550
 #, kde-format
 msgctxt "@title:column Shows Account Number"
 msgid "Number"
 msgstr "Номер"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:485
+#: kmymoney/mymoney/storage/accountsmodel.cpp:552
 #, kde-format
 msgctxt "@title:column Shows IBAN"
 msgid "IBAN"
 msgstr "IBAN"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:490
+#: kmymoney/mymoney/storage/accountsmodel.cpp:557
 #, kde-format
 msgctxt ""
 "@title:column Shows Bank Code. Use a generic form, do not translate using a "
@@ -9039,31 +9039,31 @@ msgctxt ""
 msgid "Bank Code"
 msgstr "Банківський код"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:492
+#: kmymoney/mymoney/storage/accountsmodel.cpp:559
 #, kde-format
 msgctxt "@title:column Shows SWIFT/BIC"
 msgid "SWIFT/BIC"
 msgstr "SWIFT/BIC"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:494
+#: kmymoney/mymoney/storage/accountsmodel.cpp:561
 #, kde-format
 msgctxt "@title:column Shows Currency"
 msgid "Currency"
 msgstr "Валюта"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:496
+#: kmymoney/mymoney/storage/accountsmodel.cpp:563
 #, kde-format
 msgctxt "@title:column Shows Account ID"
 msgid "ID"
 msgstr "Ідентифікатор"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:535
+#: kmymoney/mymoney/storage/accountsmodel.cpp:602
 #, kde-format
 msgctxt "@info:tooltip for 'Currency' column"
 msgid "The currency assigned to the account"
 msgstr "Валюта, яку пов'язано з рахунком"
 
-#: kmymoney/mymoney/storage/accountsmodel.cpp:537
+#: kmymoney/mymoney/storage/accountsmodel.cpp:604
 #, kde-format
 msgctxt "@info:tooltip for 'ID' column"
 msgid "The internal identification of the account"
@@ -9750,13 +9750,13 @@ msgctxt "@title:column Column heading for description"
 msgid "Description"
 msgstr "Опис"
 
-#: kmymoney/mymoney/xmlhelper/xmlstoragehelper.cpp:641
+#: kmymoney/mymoney/xmlhelper/xmlstoragehelper.cpp:642
 #, kde-format
 msgctxt "Missing attribute %1 in xml file"
 msgid "Missing attribute %1 in line %2"
 msgstr "Пропущено атрибут %1 у рядку %2"
 
-#: kmymoney/mymoney/xmlhelper/xmlstoragehelper.cpp:644
+#: kmymoney/mymoney/xmlhelper/xmlstoragehelper.cpp:645
 #, kde-format
 msgctxt "Empty attribute %1 in xml file"
 msgid "Empty attribute %1 in line %2"
@@ -10608,7 +10608,7 @@ msgstr "Зняти вибір поля нотаток."
 #. i18n: ectx: property (text), widget (QTreeWidget, accountsList)
 #. i18n: ectx: property (text), widget (QLabel, labelBnk_balance)
 #: kmymoney/plugins/csv/import/bankingwizardpage.ui:325
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:170
+#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:177
 #: kmymoney/plugins/views/reports/core/listtable.cpp:759
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:216
 #: kmymoney/plugins/woob/dialogs/mapaccountwizard.ui:86
@@ -15995,7 +15995,7 @@ msgstr "Всі"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, m_comboDetail)
 #: kmymoney/plugins/views/forecast/kforecastview.ui:181
-#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:101
+#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:98
 #: kmymoney/plugins/views/reports/reporttabrowcolpivot.ui:153
 #, kde-format
 msgid "Top-Level"
@@ -16003,7 +16003,7 @@ msgstr "Верхній рівень"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, m_comboDetail)
 #: kmymoney/plugins/views/forecast/kforecastview.ui:186
-#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:104
+#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:101
 #: kmymoney/plugins/views/reports/reporttabrowcolpivot.ui:158
 #, kde-format
 msgid "Groups"
@@ -16011,7 +16011,7 @@ msgstr "Групи"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, m_comboDetail)
 #: kmymoney/plugins/views/forecast/kforecastview.ui:191
-#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:107
+#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:104
 #: kmymoney/plugins/views/reports/reporttabrowcolpivot.ui:163
 #, kde-format
 msgid "Totals"
@@ -16170,18 +16170,15 @@ msgstr "Середній"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:629
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:756
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:444
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:446
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:471
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:473
+#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:78
 #: kmymoney/plugins/views/reports/core/listtable.cpp:318
 #: kmymoney/plugins/views/reports/core/listtable.cpp:319
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1634
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1773
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1823
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1900
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2078
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2149
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1635
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1774
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1824
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1901
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2079
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2150
 #, kde-format
 msgctxt "Total balance"
 msgid "Total"
@@ -16409,12 +16406,12 @@ msgstr "Вихідні"
 msgid "Credit transfer options"
 msgstr "Параметри кредитного переказу"
 
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:148
+#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:155
 #, kde-format
 msgid "Time"
 msgstr "Час"
 
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:570
+#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:622
 #, kde-format
 msgctxt "Chart legend title"
 msgid "Legend"
@@ -16445,8 +16442,8 @@ msgstr "Баланс закриття"
 
 #: kmymoney/plugins/views/reports/core/listtable.cpp:322
 #: kmymoney/plugins/views/reports/core/listtable.cpp:323
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1847
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2186
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1848
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2187
 #, kde-format
 msgid "Grand Total"
 msgstr "Загальна сума"
@@ -16816,62 +16813,62 @@ msgid "Yes"
 msgstr "Так"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, m_typeBox)
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:411
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:412
 #: kmymoney/widgets/ktransactionfilter.ui:648
 #, kde-format
 msgid "Transfers"
 msgstr "Трансферти"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:611
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:612
 #, kde-format
 msgctxt "@title:column Report heading"
 msgid "Opening"
 msgstr "Відкриття"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1620
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1887
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1621
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1888
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Account"
 msgstr "Рахунок"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2402
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2406
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Actual"
 msgstr "Поточний"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2407
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2411
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Budget"
 msgstr "Бюджет"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2412
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2416
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Difference"
 msgstr "Різниця"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2417
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2421
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Forecast"
 msgstr "Прогноз"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2422
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2426
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Moving Average"
 msgstr "Рухоме середнє"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2427
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2431
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Moving Average Price"
 msgstr "Рухома середня ціна"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2432
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2436
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Price"
@@ -18180,57 +18177,64 @@ msgid "Stacked Bar"
 msgstr "Стосами"
 
 #: kmymoney/plugins/views/reports/reporttabimpl.cpp:44
+#, fuzzy, kde-format
+#| msgid "Net Worth"
+msgctxt "type of graphic chart"
+msgid "Net Worth"
+msgstr "Залишкова вартість"
+
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:45
 #, kde-format
 msgctxt "type of graphic chart"
 msgid "Pie"
 msgstr "Кругова"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:45
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:46
 #, kde-format
 msgctxt "type of graphic chart"
 msgid "Ring"
 msgstr "Кільцева"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:49
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:50
 #, kde-format
 msgctxt "type of graphic palette"
 msgid "Use application setting"
 msgstr "Параметри програми"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:50
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:51
 #, kde-format
 msgctxt "type of graphic palette"
 msgid "Default"
 msgstr "Типова"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:51
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:52
 #, kde-format
 msgctxt "type of graphic palette"
 msgid "Rainbow"
 msgstr "Веселка"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:52
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:53
 #, kde-format
 msgctxt "type of graphic palette"
 msgid "Subdued"
 msgstr "Тьмяна"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:64
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:65
 #, kde-format
 msgid "Show circular grid lines"
 msgstr "Показувати тангенційні лінії сітки"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:65
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:66
 #, kde-format
 msgid "Show sagittal grid lines"
 msgstr "Показувати радіальні лінії сітки"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:71
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:72
 #, kde-format
 msgid "Show horizontal grid lines"
 msgstr "Показувати горизонтальні лінії сітки"
 
-#: kmymoney/plugins/views/reports/reporttabimpl.cpp:72
+#: kmymoney/plugins/views/reports/reporttabimpl.cpp:73
 #, kde-format
 msgid "Show vertical grid lines"
 msgstr "Показувати вертикальні лінії сітки"
@@ -18330,27 +18334,27 @@ msgstr "До"
 msgid "Labels precision"
 msgstr "Точність міток"
 
-#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:98
+#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:95
 #, kde-format
 msgctxt "All accounts"
 msgid "All"
 msgstr "Всі"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, m_comboRows)
-#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:116
+#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:113
 #: kmymoney/plugins/views/reports/reporttabrowcolpivot.ui:71
 #, kde-format
 msgid "Income & Expenses"
 msgstr "Прибутки і витрати"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, m_comboRows)
-#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:119
+#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:116
 #: kmymoney/plugins/views/reports/reporttabrowcolpivot.ui:76
 #, kde-format
 msgid "Assets & Liabilities"
 msgstr "Активи і зобов'язання"
 
-#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:140
+#: kmymoney/plugins/views/reports/reporttabrowcolpivot.cpp:137
 #, kde-format
 msgctxt "@item:inlistbox budget name and starting date"
 msgid "%1, starting at %2"
