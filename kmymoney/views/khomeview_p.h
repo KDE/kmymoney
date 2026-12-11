@@ -263,7 +263,7 @@ public:
 
         if (KMyMoneySettings::showDateOfLastReconciliation()) {
             const auto lastReconciliationDate = MyMoneyUtils::formatDate(acc.lastReconciliationDate()).replace(QChar(' '), "&nbsp;");
-            tmp += QString("<td>%1</d>").arg(lastReconciliationDate);
+            tmp += QString("<td class=\"center nowrap\">%1</td>").arg(lastReconciliationDate);
         }
 
         //show account balance
@@ -1060,7 +1060,7 @@ public:
                 m_html += QString("<td width=\"1%\" class=\"center\">%1</td>").arg(i18nc("Header not reconciled", "!R"));
 
             if (KMyMoneySettings::showDateOfLastReconciliation())
-                m_html += QString("<td>%1</td>").arg(i18n("Reconciled"));
+                m_html += QString("<td class=\"center nowrap\">%1</td>").arg(i18n("Reconciled"));
 
             const int width = KMyMoneySettings::showLimitInfo() ? 10 : 20;
             m_html += QString::fromUtf8("<td width=\"%1%\" class=\"right nowrap\">").arg(width);
