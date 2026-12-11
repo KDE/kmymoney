@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 01:03+0000\n"
-"PO-Revision-Date: 2026-12-03 09:28-0300\n"
+"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"PO-Revision-Date: 2026-12-10 07:37-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -989,7 +989,8 @@ msgstr ""
 "Usar estes valores para &todas as demais ocorrências deste agendamento."
 
 #: kmymoney/dialogs/kcurrencycalculator.cpp:421
-#: kmymoney/mymoney/mymoneyfile.cpp:3887
+#: kmymoney/misc/onlinepriceupdater.cpp:66
+#: kmymoney/mymoney/mymoneyfile.cpp:3890
 #, kde-format
 msgctxt "@info price source"
 msgid "User"
@@ -1068,7 +1069,6 @@ msgstr "xxx"
 
 #. i18n: ectx: property (text), widget (QLabel, postdateLabel)
 #. i18n: ectx: property (text), widget (QLabel, dateLabel)
-#. i18n: ectx: property (text), widget (QLabel, textLabel4)
 #. i18n: ectx: property (text), widget (QLabel, textLabel2)
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #. i18n: ectx: attribute (title), widget (QWidget, m_dateTab)
@@ -1078,7 +1078,6 @@ msgstr "xxx"
 #. i18n: ectx: attribute (title), widget (QWidget, tabDate)
 #: kmymoney/dialogs/kcurrencycalculator.ui:87
 #: kmymoney/dialogs/kcurrencycalculator.ui:274
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:92
 #: kmymoney/mymoney/storage/pricemodel.cpp:39
 #: kmymoney/plugins/csv/import/bankingwizardpage.ui:132
 #: kmymoney/plugins/csv/import/investmentwizardpage.cpp:58
@@ -2074,39 +2073,85 @@ msgstr "Total"
 msgid "Closed"
 msgstr "Fechado"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:275
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:279
 #, kde-format
 msgid "Do you really want to delete the selected price entry?"
 msgid_plural "Do you really want to delete the selected price entries?"
 msgstr[0] "Deseja realmente excluir a entrada de preço selecionada?"
 msgstr[1] "Deseja realmente excluir as entradas de preço selecionadas?"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:276
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:280
 #, kde-format
 msgid "Delete price information"
 msgstr "Apagar informações de preço"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:345
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:335
+#, kde-format
+msgid ""
+"There are no preferred currency pairs. Enter them on the Online Quotes page "
+"of the settings first, for example USD>EUR."
+msgstr ""
+
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:336
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:371
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:389
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:417
+#, fuzzy, kde-format
+#| msgid "Merge Transactions"
+msgid "Merge directions"
+msgstr "Mesclar transações"
+
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:371
+#, kde-format
+msgid "No prices are stored in the opposite direction of a preferred pair."
+msgstr ""
+
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:378
+#, kde-format
+msgctxt "@info %1 and %2 are currency ids, %3 and %4 are numbers"
+msgid ""
+"%1>%2: %3 prices converted, %4 dropped because the preferred direction has a "
+"price for that day"
+msgstr ""
+
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:386
+#, kde-format
+msgid ""
+"The prices of the opposite direction of these pairs will be merged into the "
+"preferred direction:\n"
+"\n"
+"%1\n"
+"\n"
+"This cannot be undone. Do you want to continue?"
+msgstr ""
+
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:417
+#, fuzzy, kde-format
+#| msgid "Unable to delete investment: %1"
+msgid "Unable to merge the prices: %1"
+msgstr "Não foi possível apagar o investimento: %1"
+
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:446
 #, kde-format
 msgid "New price..."
 msgstr "Novo preço..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:346
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:447
 #, kde-format
 msgid "Edit price..."
 msgstr "Editar preço..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:347
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:448
 #, kde-format
 msgid "Online Price Update..."
 msgstr "Atualizar preços pela rede..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:348
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:449
 #, kde-format
 msgid "Delete price..."
 msgstr "Excluir preço..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:360
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:461
 #, kde-format
 msgctxt "@title:menu"
 msgid "Price options"
@@ -2168,17 +2213,37 @@ msgstr "Mudar os detalhes das informações do preço selecionado."
 msgid "Modify"
 msgstr "Modificar"
 
-#. i18n: ectx: property (windowTitle), widget (QWidget, KSettingsOnlineQuotes)
 #. i18n: ectx: property (text), widget (QPushButton, m_onlineQuoteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:89
 #: kmymoney/dialogs/settings/ksettingskmymoney.cpp:65
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:20
 #, kde-format
 msgid "Online Quotes"
 msgstr "Cotações online"
 
-#. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
+#. i18n: ectx: property (toolTip), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:96
+#, kde-format
+msgid "Store the prices of a currency pair in one direction only"
+msgstr ""
+
+#. i18n: ectx: property (whatsThis), widget (QPushButton, m_mergeButton)
+#: kmymoney/dialogs/kmymoneypricedlg.ui:99
+#, kde-format
+msgid ""
+"Moves the prices of the opposite direction of each preferred currency pair, "
+"which is set on the Online Quotes page of the settings, to the preferred "
+"direction."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
+#: kmymoney/dialogs/kmymoneypricedlg.ui:102
+#, fuzzy, kde-format
+#| msgid "Merge Transactions"
+msgid "Merge directions..."
+msgstr "Mesclar transações"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
+#: kmymoney/dialogs/kmymoneypricedlg.ui:109
 #, kde-format
 msgid "Delete this entry"
 msgstr "Remover esta entrada"
@@ -2186,8 +2251,7 @@ msgstr "Remover esta entrada"
 #. i18n: ectx: property (text), widget (QPushButton, deleteButton)
 #. i18n: ectx: property (text), widget (QPushButton, m_deleteButton)
 #. i18n: ectx: property (text), widget (QToolButton, buttonDelete)
-#: kmymoney/dialogs/kmymoneypricedlg.ui:99
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:196
+#: kmymoney/dialogs/kmymoneypricedlg.ui:112
 #: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:617
 #: kmymoney/plugins/views/reports/reportcontrol.ui:140
 #: kmymoney/views/splitdialog.ui:694
@@ -3860,13 +3924,41 @@ msgstr "Ícones"
 msgid "Plugins"
 msgstr "Plugins"
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:81
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:57
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"'%1' is not a currency pair. Enter pairs like USD>EUR, separated by commas."
+msgstr ""
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:62
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "'%1' needs two different currencies."
+msgstr ""
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:67
+#, fuzzy, kde-format
+#| msgid "(%1 occurrence.)"
+#| msgid_plural "(%1 occurrences.)"
+msgctxt "@info:tooltip"
+msgid "%1 is not a currency."
+msgstr "(%1 ocorrência.)"
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
+#, fuzzy, kde-format
+#| msgid "  * The parent with id %1 does not exist anymore."
+msgctxt "@info:tooltip"
+msgid "The currency %1 does not exist in this file."
+msgstr "  * O pai com id %1 não existe mais."
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:121
 #, kde-format
 msgctxt "@option:check"
 msgid "Update prices automatically once a day"
 msgstr "Atualize os preços automaticamente uma vez por dia"
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:84
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:124
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -3878,244 +3970,44 @@ msgstr ""
 "de todos os títulos e moedas que possuem uma fonte online. Os preços são "
 "armazenados no arquivo, que, por sua vez, precisa ser salvo."
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:186
+#, fuzzy, kde-format
+#| msgid "Unable to store user information: %1"
+msgid "Unable to store the preferred currency pairs: %1"
+msgstr "Não foi possível armazenar as informações do usuário: %1"
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:236
 #, kde-format
 msgid "CSV profile <b>%1</b> already exists.<br>Do you want to overwrite it?"
 msgstr "O perfil CSV <b>%1</b> já existe.<br>Deseja realmente sobrescrevê-lo?"
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:148
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:239
 #, kde-format
 msgid "CSV Profile Already Exists"
 msgstr "O perfil CSV já existe"
 
-#. i18n: ectx: property (whatsThis), widget (QGroupBox, groupParsing)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:36
+#. i18n: ectx: property (text), widget (QLabel, m_preferredPairsLabel)
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:21
+#, fuzzy, kde-format
+#| msgid "Preferred accounts"
+msgid "Preferred currency pairs:"
+msgstr "Contas preferidas"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, m_preferredPairs)
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:31
 #, kde-format
 msgid ""
-"<i>Enter regular expressions which can be used to parse the data returned "
-"from the URL entered above.  The symbol, price, and date must be found in "
-"the quote data to be usable. You may also try the KMyMoney user's "
-"mailinglist at <a href=\"mailto:kmymoney@kde.org\">kmymoney@kde.org</a> to "
-"find what settings work for other users in your country.</i>"
+"Prices of these currency pairs are only stored in the direction listed. A "
+"price entered or loaded for the opposite direction is inverted and stored "
+"for the listed direction, and only the listed direction is updated online. "
+"The list is kept in the data file."
 msgstr ""
-"<i>Insira expressões regulares que podem ser usadas para analisar os dados "
-"obtidos da URL inserida acima.  O símbolo, preço e data devem ser "
-"encontrados nos dados de cotação para que eles possam ser usados. Você pode "
-"também acessar a lista de usuários do KMyMoney em <a href=\"mailto:"
-"kmymoney@kde.org\">kmymoney@kde.org</a> para encontrar que configurações "
-"funcionam para outros usuários do seu país.</i>"
 
-#. i18n: ectx: attribute (title), widget (QWidget, tab1)
-#. i18n: ectx: property (title), widget (QGroupBox, groupParsing)
-#. i18n: ectx: attribute (title), widget (QWidget, m_detailsTab)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:39
-#: kmymoney/views/ktagsview.ui:187 kmymoney/widgets/ktransactionfilter.cpp:159
-#: kmymoney/widgets/ktransactionfilter.ui:578
-#: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:75
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, m_preferredPairs)
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:34
 #, kde-format
-msgid "Details"
-msgstr "Detalhes"
-
-#. i18n: ectx: property (text), widget (QLabel, textLabel4_2)
-#. i18n: ectx: property (text), widget (QLabel, TextLabel3)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:45
-#: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:300
-#, kde-format
-msgid "Date Format"
-msgstr "Formato de data"
-
-#. i18n: ectx: property (text), widget (QLabel, textLabel2)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:55
-#, kde-format
-msgid "Identifier"
-msgstr "Identificador"
-
-#. i18n: ectx: property (toolTip), widget (KLineEdit, m_editIdentifier)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:68
-#, kde-format
-msgid "Regular Expression to extract the identifier from the downloaded data"
-msgstr "Expressão regular para extrair o identificador dos dados obtidos"
-
-#. i18n: ectx: property (text), widget (QLabel, textLabel3)
-#. i18n: ectx: property (text), widget (QCheckBox, m_checkPrice)
-#. i18n: ectx: property (text), widget (QLabel, labelInv_price)
-#. i18n: ectx: property (text), widget (QLabel, lblpriceCol)
-#. i18n: ectx: property (text), item, widget (QTreeWidget, m_editAmounts)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:75
-#: kmymoney/models/equitiesmodel.cpp:197 kmymoney/models/equitiesmodel.cpp:437
-#: kmymoney/mymoney/storage/pricemodel.cpp:40
-#: kmymoney/plugins/csv/import/investmentwizardpage.cpp:55
-#: kmymoney/plugins/csv/import/investmentwizardpage.ui:174
-#: kmymoney/plugins/csv/import/priceswizardpage.cpp:45
-#: kmymoney/plugins/csv/import/priceswizardpage.ui:144
-#: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:465
-#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:173
-#: kmymoney/plugins/views/reports/core/listtable.cpp:715
-#: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:56
-#, kde-format
-msgid "Price"
-msgstr "Preço"
-
-#. i18n: ectx: property (toolTip), widget (KLineEdit, m_editDate)
-#. i18n: ectx: property (toolTip), widget (KLineEdit, m_editDateFormat)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:85
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:129
-#, kde-format
-msgid "Regular Expression to extract the date from the downloaded data"
-msgstr "Expressão regular para extrair a data dos dados obtidos"
-
-#. i18n: ectx: property (text), widget (QLabel, textLabel1)
-#. i18n: ectx: property (text), widget (QLabel, textLabel2_4)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:102
-#: kmymoney/plugins/ofx/import/dialogs/konlinebankingsetupwizard.ui:139
-#, kde-format
-msgid "URL"
-msgstr "URL"
-
-#. i18n: ectx: property (text), widget (QLabel, label)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:112
-#, kde-format
-msgid "CSV URL"
-msgstr "URL do CSV"
-
-#. i18n: ectx: property (toolTip), widget (KLineEdit, m_editURL)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:119
-#, kde-format
-msgid "URL to be used to download the quote"
-msgstr "URL a ser usada para obter a cotação"
-
-#. i18n: ectx: property (whatsThis), widget (KLineEdit, m_editURL)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:122
-#, no-c-format, kde-format
-msgid ""
-"Enter the URL from which stock quotes will be fetched.  <b>%1</b> will be "
-"replaced with the symbol for the security being quoted. For currency "
-"conversions, <b>%2</b> will be replaced with the currency to be quoted and "
-"<b>%1</b> with the currency the quote is based on."
+msgid "e.g. USD>EUR, USD>GBP"
 msgstr ""
-"Insira a URL da qual as cotações das ações serão obtidas.  <b>%1</b> será "
-"substituído com o símbolo para a ação sendo cotada. Para conversões de "
-"moeda, <b>%2</b> será substituído com a moeda a ser contada e <b>%1</b> com "
-"a moeda cuja cotação se baseia."
-
-#. i18n: ectx: property (toolTip), widget (KLineEdit, m_editPrice)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:139
-#, kde-format
-msgid "Regular Expression to extract the price from the downloaded data"
-msgstr "Expressão regular para extrair o preço dos dados obtidos"
-
-#. i18n: ectx: property (whatsThis), widget (QCheckBox, m_skipStripping)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:155
-#, kde-format
-msgid ""
-"<p>For easier processing of the data returned by the online source, KMyMoney "
-"usually strips unused parts before it is parsed with the regular "
-"expressions. If matching of the fields relies on those items, then use this "
-"option to turn stripping off.</p>\n"
-"\n"
-"<p>The following items are usually removed by stripping:\n"
-"\n"
-"<ul>\n"
-"<li>HTML tags such as <b>&lt;tag&gt;</b></li>\n"
-"<li>& encoded characters such as <b>&amp;nbsp;</b></li>\n"
-"<li>duplicate whitespace</li>\n"
-"</ul>\n"
-"</p>"
-msgstr ""
-"<p>Para um processamento mais simples dos dados devolvidos pela fonte "
-"online, o KMyMoney normalmente retira as partes não usadas, antes de "
-"processar o arquivo com expressões regulares. Se a correspondência dos "
-"campos se baseia nesses itens, então use esta opção para desativar a redução "
-"dos conteúdos.</p>\n"
-"\n"
-"<p>Normalmente, são removidos os seguintes itens na redução:\n"
-"\n"
-"<ul>\n"
-"<li>marcas de HTML do tipo <b>&lt;tag&gt;</b></li>\n"
-"<li>caracteres codificados com '&', como por exemplo <b>&amp;nbsp;</b></li>\n"
-"<li>espaços em branco duplicados</li>\n"
-"</ul>\n"
-"</p>"
-
-#. i18n: ectx: property (text), widget (QCheckBox, m_skipStripping)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:158
-#, kde-format
-msgid "Skip HTML stripping"
-msgstr "Ignorar a redução do HTML"
-
-#. i18n: ectx: property (text), widget (QLabel, label_2)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:165
-#, kde-format
-msgid "Identify by"
-msgstr "Identificar por"
-
-#. i18n: ectx: property (toolTip), widget (QPushButton, m_newButton)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:177
-#, kde-format
-msgid "Create a new source entry for online quotes"
-msgstr "Criar uma nova entrada de fonte para cotações online"
-
-#. i18n: ectx: property (whatsThis), widget (QPushButton, m_newButton)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:180
-#, kde-format
-msgid "Use this to create a new entry for online quotes"
-msgstr "Use isto para criar uma nova entrada para cotações online"
-
-#. i18n: ectx: property (text), widget (QPushButton, m_newButton)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:183
-#, kde-format
-msgctxt "@action create new quote source"
-msgid "New"
-msgstr "Novo"
-
-#. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:190
-#, kde-format
-msgid "Delete the selected source entry"
-msgstr "Remover a entrada de fonte selecionada"
-
-#. i18n: ectx: property (whatsThis), widget (QPushButton, m_deleteButton)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:193
-#, kde-format
-msgid "Use this to delete the selected online source entry"
-msgstr "Use isto para remover a entrada de fonte de cotação online selecionada"
-
-#. i18n: ectx: property (toolTip), widget (QPushButton, m_dumpCSVProfile)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:219
-#, kde-format
-msgid ""
-"Dumps CSV profile used for importing downloaded prices, which can be "
-"customized by user in CSV Importer."
-msgstr ""
-"Apresenta o perfil CSV usado para importar os preços baixados, que pode ser "
-"personalizado pelo usuário no Importador de CSV."
-
-#. i18n: ectx: property (text), widget (QPushButton, m_dumpCSVProfile)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:222
-#, kde-format
-msgid "Dump CSV"
-msgstr "Descarregar CSV"
-
-#. i18n: ectx: property (toolTip), widget (QPushButton, m_updateButton)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:229
-#: kmymoney/views/kpayeesview.ui:669
-#, kde-format
-msgid "Accepts the entered data and stores it"
-msgstr "Aceita os dados introduzidos e os armazena"
-
-#. i18n: ectx: property (whatsThis), widget (QPushButton, m_updateButton)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:232
-#: kmymoney/views/kpayeesview.ui:672
-#, kde-format
-msgid "Use this to accept the modified data."
-msgstr "Use isto para aceitar os dados modificados."
-
-#. i18n: ectx: property (text), widget (QPushButton, m_updateButton)
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:235
-#, kde-format
-msgctxt "@action update quotes from online quote source"
-msgid "Update"
-msgstr "Atualizar"
 
 #: kmymoney/dialogs/settings/ksettingsplugins.cpp:65
 #, kde-format
@@ -6630,6 +6522,24 @@ msgstr "Símbolo"
 msgid "Quantity"
 msgstr "Quantidade"
 
+#. i18n: ectx: property (text), widget (QCheckBox, m_checkPrice)
+#. i18n: ectx: property (text), widget (QLabel, labelInv_price)
+#. i18n: ectx: property (text), widget (QLabel, lblpriceCol)
+#. i18n: ectx: property (text), item, widget (QTreeWidget, m_editAmounts)
+#: kmymoney/models/equitiesmodel.cpp:197 kmymoney/models/equitiesmodel.cpp:437
+#: kmymoney/mymoney/storage/pricemodel.cpp:40
+#: kmymoney/plugins/csv/import/investmentwizardpage.cpp:55
+#: kmymoney/plugins/csv/import/investmentwizardpage.ui:174
+#: kmymoney/plugins/csv/import/priceswizardpage.cpp:45
+#: kmymoney/plugins/csv/import/priceswizardpage.ui:144
+#: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:465
+#: kmymoney/plugins/views/reports/core/kreportchartview.cpp:173
+#: kmymoney/plugins/views/reports/core/listtable.cpp:715
+#: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:56
+#, kde-format
+msgid "Price"
+msgstr "Preço"
+
 #. i18n: ectx: property (text), item, widget (QTreeWidget, m_editAmounts)
 #: kmymoney/models/equitiesmodel.cpp:198 kmymoney/models/equitiesmodel.cpp:433
 #: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:414
@@ -6991,76 +6901,76 @@ msgctxt "Account type"
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:951
+#: kmymoney/mymoney/mymoneyfile.cpp:954
 #, kde-format
 msgid "Fix transactions"
 msgstr "Corrigir transações"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:2078 kmymoney/mymoney/mymoneyfile.cpp:2079
+#: kmymoney/mymoney/mymoneyfile.cpp:2081 kmymoney/mymoney/mymoneyfile.cpp:2082
 #, kde-format
 msgid "Loan payout"
 msgstr "Pagamento de empréstimo"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3210 kmymoney/mymoney/mymoneyfile.cpp:3239
-#: kmymoney/mymoney/mymoneyfile.cpp:3258 kmymoney/mymoney/mymoneyfile.cpp:3272
-#: kmymoney/mymoney/mymoneyfile.cpp:3296 kmymoney/mymoney/mymoneyfile.cpp:3317
-#: kmymoney/mymoney/mymoneyfile.cpp:3337
+#: kmymoney/mymoney/mymoneyfile.cpp:3213 kmymoney/mymoney/mymoneyfile.cpp:3242
+#: kmymoney/mymoney/mymoneyfile.cpp:3261 kmymoney/mymoney/mymoneyfile.cpp:3275
+#: kmymoney/mymoney/mymoneyfile.cpp:3299 kmymoney/mymoney/mymoneyfile.cpp:3320
+#: kmymoney/mymoney/mymoneyfile.cpp:3340
 #, kde-format
 msgid "* Problem with account '%1'"
 msgstr "* Problema com a conta '%1'"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3211
+#: kmymoney/mymoney/mymoneyfile.cpp:3214
 #, kde-format
 msgid "  * Loop detected between this account and account '%1'."
 msgstr "  * Loop detectado entre esta conta e a conta '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3212
+#: kmymoney/mymoney/mymoneyfile.cpp:3215
 #, kde-format
 msgid "    Reparenting account '%2' to top level account '%1'."
 msgstr "    Mudando a conta pai de '%2' para a conta de topo '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3244
+#: kmymoney/mymoney/mymoneyfile.cpp:3247
 #, kde-format
 msgid "  * Parent account '%1' belongs to a different group."
 msgstr "  * Conta pai '%1' provém de um grupo diferente."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3245 kmymoney/mymoney/mymoneyfile.cpp:3275
+#: kmymoney/mymoney/mymoneyfile.cpp:3248 kmymoney/mymoney/mymoneyfile.cpp:3278
 #, kde-format
 msgid "    New parent account is the top level account '%1'."
 msgstr "    Nova conta pai é a conta '%1' de nível superior."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3261
+#: kmymoney/mymoney/mymoneyfile.cpp:3264
 #, kde-format
 msgid "  * Parent account '%1' does not contain '%2' as sub-account."
 msgstr "  * Conta pai '%1' não contém '%2' como subconta."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3274
+#: kmymoney/mymoney/mymoneyfile.cpp:3277
 #, kde-format
 msgid "  * The parent with id %1 does not exist anymore."
 msgstr "  * O pai com id %1 não existe mais."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3298
+#: kmymoney/mymoney/mymoneyfile.cpp:3301
 #, kde-format
 msgid "  * Child account with id %1 does not exist anymore."
 msgstr "  * Conta filho com id %1 não existe mais."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3299
+#: kmymoney/mymoney/mymoneyfile.cpp:3302
 #, kde-format
 msgid "    The child account list will be reconstructed."
 msgstr "    A lista de contas filho será reconstruída."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3319
+#: kmymoney/mymoney/mymoneyfile.cpp:3322
 #, kde-format
 msgid "  * The payee with id %1 referenced by the loan does not exist anymore."
 msgstr ""
 "  * O beneficiário com id %1 referenciado pelo empréstimo não existe mais."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3320
+#: kmymoney/mymoney/mymoneyfile.cpp:3323
 #, kde-format
 msgid "    The payee will be removed."
 msgstr "    O beneficiário será removido."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3339
+#: kmymoney/mymoney/mymoneyfile.cpp:3342
 #, kde-format
 msgid ""
 "  * Older versions of KMyMoney stored an OFX password for this account in "
@@ -7069,7 +6979,7 @@ msgstr ""
 "  * Versões antigas do KMyMoney armazenam uma senha OFX para esta conta em "
 "texto em claro."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3340
+#: kmymoney/mymoney/mymoneyfile.cpp:3343
 #, kde-format
 msgid ""
 "    Please open it in the account editor (Account/Edit account) once and "
@@ -7077,7 +6987,7 @@ msgid ""
 msgstr ""
 "    Abra-a no editor de contas (Conta/Editar conta) uma vez e pressione OK."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3341
+#: kmymoney/mymoney/mymoneyfile.cpp:3344
 #, kde-format
 msgid ""
 "    This will store the password in the KDE wallet and remove the cleartext "
@@ -7086,23 +6996,23 @@ msgstr ""
 "    Isto armazenará a senha na carteira do KDE e removerá a versão em texto "
 "em claro."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3351
+#: kmymoney/mymoney/mymoneyfile.cpp:3354
 #, kde-format
 msgid "  * Unable to update account data in engine."
 msgstr "  * Não foi possível atualizar dados da conta no motor."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3358
+#: kmymoney/mymoney/mymoneyfile.cpp:3361
 #, kde-format
 msgid "* Reconstructing the child lists for"
 msgstr "* Reconstruindo a lista de filhos para"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3391
+#: kmymoney/mymoney/mymoneyfile.cpp:3394
 #, kde-format
 msgid "  * Unable to update account data for account %1 in engine"
 msgstr ""
 "  * Não foi possível atualizar os dados da conta para a conta %1 no motor"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3410
+#: kmymoney/mymoney/mymoneyfile.cpp:3413
 #, kde-format
 msgid ""
 "  * Payee %1 has BIC with invalid length '%2'.\n"
@@ -7111,24 +7021,24 @@ msgstr ""
 "  * O beneficiário %1 possui BIC com comprimento inválido '%2'.\n"
 "    Deve ter 11 caracteres e tem %3"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3427
+#: kmymoney/mymoney/mymoneyfile.cpp:3430
 #, kde-format
 msgid "  * Payee %1 recreated with fixed id"
 msgstr "  * Beneficiário %1 recriado com id fixo"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3454
+#: kmymoney/mymoney/mymoneyfile.cpp:3457
 #, kde-format
 msgid "* Problems with transactions"
 msgstr "* Problemas com transações"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3465
+#: kmymoney/mymoney/mymoneyfile.cpp:3468
 #, kde-format
 msgid "  * Removed unused match information from transaction '%1'."
 msgstr ""
 "  * Informações de correspondência não utilizadas removidas da transação "
 "'%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3475
+#: kmymoney/mymoney/mymoneyfile.cpp:3478
 #, kde-format
 msgid ""
 "  * Sum of splits in transaction <a href=\"%1\">'%1'</a> posted on %2 is not "
@@ -7137,12 +7047,12 @@ msgstr ""
 "  * A soma das parcelas na transação <a href=\"%1\">'%1' </a>lançada em %2 "
 "não é zero."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3485
+#: kmymoney/mymoney/mymoneyfile.cpp:3488
 #, kde-format
 msgid "    Account: %1, Amount: %2"
 msgstr "    Conta: %1, Valor: %2"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3507
+#: kmymoney/mymoney/mymoneyfile.cpp:3510
 #, kde-format
 msgctxt "Consistency check, all params are internal ids"
 msgid ""
@@ -7152,12 +7062,12 @@ msgstr ""
 "  * A parcela %2 na transação '%1' referenciada na conta padrão %3 "
 "foiremovida."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3520
+#: kmymoney/mymoney/mymoneyfile.cpp:3523
 #, kde-format
 msgid "  * Payee id updated in split of transaction '%1'."
 msgstr "  * Id do beneficiário atualizado na parcela da transação '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3541
+#: kmymoney/mymoney/mymoneyfile.cpp:3544
 #, kde-format
 msgid ""
 "  * Opening date of Account '%1' cannot be changed to support transaction "
@@ -7166,7 +7076,7 @@ msgstr ""
 "  * A data de abertura da conta '%1' não pode ser alterada para suportar a "
 "data de publicação da transação '%2'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3550
+#: kmymoney/mymoney/mymoneyfile.cpp:3553
 #, kde-format
 msgid ""
 "  * Transaction '%1' post date '%2' is older than opening date '%4' of "
@@ -7175,22 +7085,22 @@ msgstr ""
 "  * A transação '%1' tem uma data de publicação '%2' anterior à data de "
 "abertura '%4' da conta '%3'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3556
+#: kmymoney/mymoney/mymoneyfile.cpp:3559
 #, kde-format
 msgid "    Account opening date updated."
 msgstr "    A data de abertura da conta foi atualizada."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3570
+#: kmymoney/mymoney/mymoneyfile.cpp:3573
 #, kde-format
 msgid "  * shares set to value in split of transaction '%1'."
 msgstr "  * cotas configuradas para valor na parcela da transação '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3573
+#: kmymoney/mymoney/mymoneyfile.cpp:3576
 #, kde-format
 msgid "  * value set to shares in split of transaction '%1'."
 msgstr "  * valor para cotas na parcela da transação '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3582
+#: kmymoney/mymoney/mymoneyfile.cpp:3585
 #, kde-format
 msgid ""
 "  * Split %2 in transaction '%1' contains different signs for shares and "
@@ -7199,17 +7109,17 @@ msgstr ""
 "  * A parcela %2 na transação '%1' contém sinais diferentes para ações e "
 "valor."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3599
+#: kmymoney/mymoney/mymoneyfile.cpp:3602
 #, kde-format
 msgid "    Reinvestment transaction '%1' fixed."
 msgstr "    Transação de reinvestimento '%1' corrigida."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3603
+#: kmymoney/mymoney/mymoneyfile.cpp:3606
 #, kde-format
 msgid "    Please fix manually."
 msgstr "    Corrija manualmente."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3616
+#: kmymoney/mymoney/mymoneyfile.cpp:3619
 #, kde-format
 msgid ""
 "  * Split %2 in transaction '%1' contains a reference to invalid account %3. "
@@ -7218,22 +7128,22 @@ msgstr ""
 "  * Parcela %2 na transação '%1' contém uma referência para uma conta "
 "inválida %3. Corrija manualmente."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3627
+#: kmymoney/mymoney/mymoneyfile.cpp:3630
 #, kde-format
 msgid "  * action marked as interest in split of transaction '%1'."
 msgstr "  * ação marcada como juros na parcela da transação '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3641
+#: kmymoney/mymoney/mymoneyfile.cpp:3644
 #, kde-format
 msgid "  * Transaction '%1' has an invalid post date."
 msgstr "  * A transação '%1' tem uma data de publicação inválida."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3642
+#: kmymoney/mymoney/mymoneyfile.cpp:3645
 #, kde-format
 msgid "    The post date was updated to '%1'."
 msgstr "    A data de publicação foi atualizada para '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3676
+#: kmymoney/mymoney/mymoneyfile.cpp:3679
 #, kde-format
 msgid ""
 "  * Transaction '%1' has a post date '%2' before one of the referenced "
@@ -7242,48 +7152,48 @@ msgstr ""
 "  * A transação '%1' tem uma data de publicação '%2' anterior à data de "
 "abertura da conta respectiva."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3679
+#: kmymoney/mymoney/mymoneyfile.cpp:3682
 #, kde-format
 msgid "    Referenced accounts: %1"
 msgstr "    Contas referenciadas: %1"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3680
+#: kmymoney/mymoney/mymoneyfile.cpp:3683
 #, kde-format
 msgid "    The post date was not updated to '%1'."
 msgstr "    A data de publicação não foi atualizada para '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3706
+#: kmymoney/mymoney/mymoneyfile.cpp:3709
 #, kde-format
 msgid "  * Payee id updated in split of schedule '%1'."
 msgstr "  * Id do beneficiário atualizado na parcela do agendamento '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3712
+#: kmymoney/mymoney/mymoneyfile.cpp:3715
 #, kde-format
 msgid ""
 "  * Split in scheduled transaction '%1' contained value != 0 and shares == 0."
 msgstr "  * Parcela na transação '%1' agendada contém valor != 0 e cotas == 0."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3713
+#: kmymoney/mymoney/mymoneyfile.cpp:3716
 #, kde-format
 msgid "    Shares set to value."
 msgstr "    Cotas configuradas para valor."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3721
+#: kmymoney/mymoney/mymoneyfile.cpp:3724
 #, kde-format
 msgid "  * Removed bankid from split in scheduled transaction '%1'."
 msgstr "  * Id do banco removido da parcela na transação agendada '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3733
+#: kmymoney/mymoney/mymoneyfile.cpp:3736
 #, kde-format
 msgid "  * shares set to value in split in schedule '%1'."
 msgstr "  * cotas inseridas ao valor na parcela de agendamento '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3736
+#: kmymoney/mymoney/mymoneyfile.cpp:3739
 #, kde-format
 msgid "  * value set to shares in split in schedule '%1'."
 msgstr "  * valor para cotas na parcela de agendamento '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3742
+#: kmymoney/mymoney/mymoneyfile.cpp:3745
 #, kde-format
 msgid ""
 "  * Split %2 in schedule '%1' contains a reference to invalid account %3. "
@@ -7292,28 +7202,28 @@ msgstr ""
 "  * Parcela %2 no agendamento '%1' contém uma referência para uma conta "
 "inválida %3. Corrija manualmente."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3754
+#: kmymoney/mymoney/mymoneyfile.cpp:3757
 #, kde-format
 msgid "  * Imported flag removed from schedule '%1'"
 msgstr "  * Marca importada removida do agendamento '%1'"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3774
+#: kmymoney/mymoney/mymoneyfile.cpp:3777
 #, kde-format
 msgid "  * Payee id updated in report '%1'."
 msgstr "  * Id do beneficiário atualizada no relatório '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3791
+#: kmymoney/mymoney/mymoneyfile.cpp:3794
 #, kde-format
 msgid "  * Payee '%1' removed."
 msgstr "  * Beneficiário '%1' removido."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3863
+#: kmymoney/mymoney/mymoneyfile.cpp:3866
 #, kde-format
 msgctxt "@info consistency check"
 msgid "* Potential problem with securities/currencies"
 msgstr "* Problema potencial com títulos/câmbio"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3868
+#: kmymoney/mymoney/mymoneyfile.cpp:3871
 #, kde-format
 msgctxt "@info consistency check"
 msgid ""
@@ -7323,13 +7233,13 @@ msgstr ""
 "  * A conta '%1', na moeda '%2', não tem um preço definido para a data de "
 "seu primeiro uso em '%3'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3873
+#: kmymoney/mymoney/mymoneyfile.cpp:3876
 #, kde-format
 msgctxt "@info consistency check"
 msgid "    Please enter a price for the currency on or before '%1'."
 msgstr "    Informe um preço para a moeda em ou antes de '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3878
+#: kmymoney/mymoney/mymoneyfile.cpp:3881
 #, kde-format
 msgctxt "@info consistency check"
 msgid "  * The security '%1' has no price set for the first use on '%2'."
@@ -7337,7 +7247,7 @@ msgstr ""
 "  * O título '%1' não tem um preço definido para a data do seu primeiro uso "
 "em '%2'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3889
+#: kmymoney/mymoney/mymoneyfile.cpp:3892
 #, kde-format
 msgctxt "@info consistency check"
 msgid ""
@@ -7347,48 +7257,48 @@ msgstr ""
 "    O preço do título foi extraído da transação e adicionado ao histórico de "
 "preços."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3892
+#: kmymoney/mymoney/mymoneyfile.cpp:3895
 #, kde-format
 msgctxt "@info consistency check"
 msgid "    Please enter a price for the security on or before this date."
 msgstr "    Informe um preço para o título em ou antes esta data."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3914
+#: kmymoney/mymoney/mymoneyfile.cpp:3917
 #, kde-format
 msgid "* Problem with budget '%1'"
 msgstr "* Problema com o orçamento '%1'"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3916
+#: kmymoney/mymoney/mymoneyfile.cpp:3919
 #, kde-format
 msgid ""
 "  * The account with id %1 referenced by the budget does not exist anymore."
 msgstr "  * A conta com id %1 referenciado pelo orçamento não existe mais."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3917
+#: kmymoney/mymoney/mymoneyfile.cpp:3920
 #, kde-format
 msgid "    The account reference will be removed."
 msgstr "    A conta de referência será removida."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3931
+#: kmymoney/mymoney/mymoneyfile.cpp:3934
 #, kde-format
 msgid "Finished: data is consistent."
 msgstr "Concluído: os dados estão consistentes."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3933
+#: kmymoney/mymoney/mymoneyfile.cpp:3936
 #, kde-format
 msgid "%1 problem corrected."
 msgid_plural "%1 problems corrected."
 msgstr[0] "Foi corrigido %1 problema."
 msgstr[1] "Foram corrigidos %1 problemas."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3934
+#: kmymoney/mymoney/mymoneyfile.cpp:3937
 #, kde-format
 msgid "%1 problem still present."
 msgid_plural "%1 problems still present."
 msgstr[0] "%1 problema ainda está presente."
 msgstr[1] "%1 problemas ainda estão presentes."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3938
+#: kmymoney/mymoney/mymoneyfile.cpp:3941
 #, kde-format
 msgctxt ""
 "%1 is a string, e.g. 7 problems corrected; %2 is a string, e.g. 3 problems "
@@ -7396,945 +7306,945 @@ msgctxt ""
 msgid "Finished: %1 %2"
 msgstr "Concluído: %1 %2"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4149
+#: kmymoney/mymoney/mymoneyfile.cpp:4152
 #, kde-format
 msgid "Austrian Schilling"
 msgstr "Xelim austríaco"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4151
+#: kmymoney/mymoney/mymoneyfile.cpp:4154
 #, kde-format
 msgid "German Mark"
 msgstr "Marco alemão"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4153
+#: kmymoney/mymoney/mymoneyfile.cpp:4156
 #, kde-format
 msgid "French Franc"
 msgstr "Franco francês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4155
+#: kmymoney/mymoney/mymoneyfile.cpp:4158
 #, kde-format
 msgid "Italian Lira"
 msgstr "Lira italiana"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4157
+#: kmymoney/mymoney/mymoneyfile.cpp:4160
 #, kde-format
 msgid "Spanish Peseta"
 msgstr "Peseta espanhola"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4159
+#: kmymoney/mymoney/mymoneyfile.cpp:4162
 #, kde-format
 msgid "Dutch Guilder"
 msgstr "Florim holandês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4161
+#: kmymoney/mymoney/mymoneyfile.cpp:4164
 #, kde-format
 msgid "Belgian Franc"
 msgstr "Franco belga"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4163
+#: kmymoney/mymoney/mymoneyfile.cpp:4166
 #, kde-format
 msgid "Luxembourg Franc"
 msgstr "Franco luxemburguês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4165
+#: kmymoney/mymoney/mymoneyfile.cpp:4168
 #, kde-format
 msgid "Portuguese Escudo"
 msgstr "Escudo português"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4167
+#: kmymoney/mymoney/mymoneyfile.cpp:4170
 #, kde-format
 msgid "Irish Pound"
 msgstr "Libra irlandesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4169
+#: kmymoney/mymoney/mymoneyfile.cpp:4172
 #, kde-format
 msgid "Finnish Markka"
 msgstr "Marco finlandês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4171
+#: kmymoney/mymoney/mymoneyfile.cpp:4174
 #, kde-format
 msgid "Greek Drachma"
 msgstr "Dracma grego"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4175
+#: kmymoney/mymoney/mymoneyfile.cpp:4178
 #, kde-format
 msgid "Bulgarian Lev"
 msgstr "Lev búlgaro"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4178
+#: kmymoney/mymoney/mymoneyfile.cpp:4181
 #, kde-format
 msgid "Romanian Leu"
 msgstr "Leu romeno"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4181
+#: kmymoney/mymoney/mymoneyfile.cpp:4184
 #, kde-format
 msgid "Russian Ruble (old)"
 msgstr "Rublo russo (antigo)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4184
+#: kmymoney/mymoney/mymoneyfile.cpp:4187
 #, kde-format
 msgid "Slovenian Tolar"
 msgstr "Tolar esloveno"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4188
+#: kmymoney/mymoney/mymoneyfile.cpp:4191
 #, kde-format
 msgid "Turkish Lira (old)"
 msgstr "Lira turca (antiga)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4192
+#: kmymoney/mymoney/mymoneyfile.cpp:4195
 #, kde-format
 msgid "Maltese Lira"
 msgstr "Lira maltesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4194
+#: kmymoney/mymoney/mymoneyfile.cpp:4197
 #, kde-format
 msgid "Cyprus Pound"
 msgstr "Libra cipriota"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4198
+#: kmymoney/mymoney/mymoneyfile.cpp:4201
 #, kde-format
 msgid "Slovak Koruna"
 msgstr "Coroa eslovaca"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4202 kmymoney/mymoney/mymoneyfile.cpp:4331
+#: kmymoney/mymoney/mymoneyfile.cpp:4205 kmymoney/mymoney/mymoneyfile.cpp:4334
 #, kde-format
 msgid "Mozambique Metical"
 msgstr "Moçambique (Metical)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4206 kmymoney/mymoney/mymoneyfile.cpp:4243
+#: kmymoney/mymoney/mymoneyfile.cpp:4209 kmymoney/mymoney/mymoneyfile.cpp:4246
 #, kde-format
 msgid "Azerbaijani Manat"
 msgstr "Manat azeri"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4210
+#: kmymoney/mymoney/mymoneyfile.cpp:4213
 #, kde-format
 msgid "Lithuanian Litas"
 msgstr "Lita lituana"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4214
+#: kmymoney/mymoney/mymoneyfile.cpp:4217
 #, kde-format
 msgid "Belarusian Ruble (old)"
 msgstr "Rublo bielorrusso (antigo)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4218
+#: kmymoney/mymoney/mymoneyfile.cpp:4221
 #, kde-format
 msgid "Zambian Kwacha (old)"
 msgstr "Kwacha zambiano (antigo)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4222
+#: kmymoney/mymoney/mymoneyfile.cpp:4225
 #, kde-format
 msgid "Croatian Kuna"
 msgstr "Kuna croata"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4233
+#: kmymoney/mymoney/mymoneyfile.cpp:4236
 #, kde-format
 msgid "Afghanistan Afghani"
 msgstr "Afeganistão (Afegani)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4234
+#: kmymoney/mymoney/mymoneyfile.cpp:4237
 #, kde-format
 msgid "Albanian Lek"
 msgstr "Lek albanês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4235
+#: kmymoney/mymoney/mymoneyfile.cpp:4238
 #, kde-format
 msgid "Netherland Antillian Guilder"
 msgstr "Antilhas Holandesas (Florim)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4236
+#: kmymoney/mymoney/mymoneyfile.cpp:4239
 #, kde-format
 msgid "Algerian Dinar"
 msgstr "Dinar argelino"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4237
+#: kmymoney/mymoney/mymoneyfile.cpp:4240
 #, kde-format
 msgid "Andorran Franc"
 msgstr "Franco andorrano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4238
+#: kmymoney/mymoney/mymoneyfile.cpp:4241
 #, kde-format
 msgid "Andorran Peseta"
 msgstr "Peseta andorrana"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4239
+#: kmymoney/mymoney/mymoneyfile.cpp:4242
 #, kde-format
 msgid "Angolan Kwanza"
 msgstr "Kwanza angolano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4240
+#: kmymoney/mymoney/mymoneyfile.cpp:4243
 #, kde-format
 msgid "Argentine Peso"
 msgstr "Peso argentino"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4241
+#: kmymoney/mymoney/mymoneyfile.cpp:4244
 #, kde-format
 msgid "Aruban Florin"
 msgstr "Florim arubano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4242
+#: kmymoney/mymoney/mymoneyfile.cpp:4245
 #, kde-format
 msgid "Australian Dollar"
 msgstr "Dólar australiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4244
+#: kmymoney/mymoney/mymoneyfile.cpp:4247
 #, kde-format
 msgid "Bahamian Dollar"
 msgstr "Dólar bahamense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4245
+#: kmymoney/mymoney/mymoneyfile.cpp:4248
 #, kde-format
 msgid "Bahraini Dinar"
 msgstr "Dinar baremense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4246
+#: kmymoney/mymoney/mymoneyfile.cpp:4249
 #, kde-format
 msgid "Bangladeshi Taka"
 msgstr "Taka bengali"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4247
+#: kmymoney/mymoney/mymoneyfile.cpp:4250
 #, kde-format
 msgid "Barbados Dollar"
 msgstr "Dólar barbadiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4248
+#: kmymoney/mymoney/mymoneyfile.cpp:4251
 #, kde-format
 msgid "Bitcoin"
 msgstr "Bitcoin"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4249
+#: kmymoney/mymoney/mymoneyfile.cpp:4252
 #, kde-format
 msgid "Belarusian Ruble"
 msgstr "Rublo bielorrusso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4250
+#: kmymoney/mymoney/mymoneyfile.cpp:4253
 #, kde-format
 msgid "Belize Dollar"
 msgstr "Dólar belizenho"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4251
+#: kmymoney/mymoney/mymoneyfile.cpp:4254
 #, kde-format
 msgid "Bermudian Dollar"
 msgstr "Dólar bermudense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4252
+#: kmymoney/mymoney/mymoneyfile.cpp:4255
 #, kde-format
 msgid "Bhutan Ngultrum"
 msgstr "Butão (Ngultrum)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4253
+#: kmymoney/mymoney/mymoneyfile.cpp:4256
 #, kde-format
 msgid "Bolivian Boliviano"
 msgstr "Boliviano boliviano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4254
+#: kmymoney/mymoney/mymoneyfile.cpp:4257
 #, kde-format
 msgid "Bosnian Convertible Mark"
 msgstr "Bósnia (Marco Conversível)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4255
+#: kmymoney/mymoney/mymoneyfile.cpp:4258
 #, kde-format
 msgid "Botswana Pula"
 msgstr "Pula botsuanense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4256
+#: kmymoney/mymoney/mymoneyfile.cpp:4259
 #, kde-format
 msgid "Brazilian Real"
 msgstr "Real brasileiro"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4257
+#: kmymoney/mymoney/mymoneyfile.cpp:4260
 #, kde-format
 msgid "British Pound"
 msgstr "Libra inglesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4258
+#: kmymoney/mymoney/mymoneyfile.cpp:4261
 #, kde-format
 msgid "Brunei Dollar"
 msgstr "Dólar bruneano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4259
+#: kmymoney/mymoney/mymoneyfile.cpp:4262
 #, kde-format
 msgid "Bulgarian Lev (new)"
 msgstr "Lev búlgaro (novo)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4260
+#: kmymoney/mymoney/mymoneyfile.cpp:4263
 #, kde-format
 msgid "Burundi Franc"
 msgstr "Franco burundiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4261
+#: kmymoney/mymoney/mymoneyfile.cpp:4264
 #, kde-format
 msgid "CFA Franc BEAC"
 msgstr "Franco CFA (BEAC)"
 
 # A tradução foi encurtada, retirando "Banco Central dos Estados da África Oriental".
 # Foi necessário porque este nome grande causava distorção na janela que era exibido. (Alvarenga)
-#: kmymoney/mymoney/mymoneyfile.cpp:4262
+#: kmymoney/mymoney/mymoneyfile.cpp:4265
 #, kde-format
 msgid "CFA Franc BCEAO"
 msgstr "Franco CFA (BCEAO)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4263
+#: kmymoney/mymoney/mymoneyfile.cpp:4266
 #, kde-format
 msgid "CFP Franc Pacifique"
 msgstr "Franco CFP do Pacífico"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4264
+#: kmymoney/mymoney/mymoneyfile.cpp:4267
 #, kde-format
 msgid "Cambodia Riel"
 msgstr "Camboja (Riel)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4265
+#: kmymoney/mymoney/mymoneyfile.cpp:4268
 #, kde-format
 msgid "Canadian Dollar"
 msgstr "Dólar canadense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4266
+#: kmymoney/mymoney/mymoneyfile.cpp:4269
 #, kde-format
 msgid "Cape Verde Escudo"
 msgstr "Escudo cabo-verdiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4267
+#: kmymoney/mymoney/mymoneyfile.cpp:4270
 #, kde-format
 msgid "Cayman Islands Dollar"
 msgstr "Dólar caimanês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4268
+#: kmymoney/mymoney/mymoneyfile.cpp:4271
 #, kde-format
 msgid "Chilean Peso"
 msgstr "Peso chileno"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4269
+#: kmymoney/mymoney/mymoneyfile.cpp:4272
 #, kde-format
 msgid "Chinese Yuan Renminbi"
 msgstr "China (Yuan)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4270
+#: kmymoney/mymoney/mymoneyfile.cpp:4273
 #, kde-format
 msgid "Colombian Peso"
 msgstr "Peso colombiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4271
+#: kmymoney/mymoney/mymoneyfile.cpp:4274
 #, kde-format
 msgid "Comoros Franc"
 msgstr "Franco comoriano"
 
 # http://sualingua.com.br/2014/08/28/costa-riquenho/
-#: kmymoney/mymoney/mymoneyfile.cpp:4272
+#: kmymoney/mymoney/mymoneyfile.cpp:4275
 #, kde-format
 msgid "Costa Rican Colon"
 msgstr "Colón costa-riquenho"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4273
+#: kmymoney/mymoney/mymoneyfile.cpp:4276
 #, kde-format
 msgid "Cuban Peso"
 msgstr "Peso cubano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4274
+#: kmymoney/mymoney/mymoneyfile.cpp:4277
 #, kde-format
 msgid "Cuban Convertible Peso"
 msgstr "Peso conversível cubano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4275
+#: kmymoney/mymoney/mymoneyfile.cpp:4278
 #, kde-format
 msgid "Czech Koruna"
 msgstr "Coroa checa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4276
+#: kmymoney/mymoney/mymoneyfile.cpp:4279
 #, kde-format
 msgid "Danish Krone"
 msgstr "Coroa dinamarquesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4277
+#: kmymoney/mymoney/mymoneyfile.cpp:4280
 #, kde-format
 msgid "Djibouti Franc"
 msgstr "Franco djibutiense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4278
+#: kmymoney/mymoney/mymoneyfile.cpp:4281
 #, kde-format
 msgid "Dominican Peso"
 msgstr "Peso dominicano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4279
+#: kmymoney/mymoney/mymoneyfile.cpp:4282
 #, kde-format
 msgid "East Caribbean Dollar"
 msgstr "Dólar do leste caribenho"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4280
+#: kmymoney/mymoney/mymoneyfile.cpp:4283
 #, kde-format
 msgid "Egyptian Pound"
 msgstr "Libra egípcia"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4281
+#: kmymoney/mymoney/mymoneyfile.cpp:4284
 #, kde-format
 msgid "El Salvador Colon"
 msgstr "Colón salvadorenho"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4282
+#: kmymoney/mymoney/mymoneyfile.cpp:4285
 #, kde-format
 msgid "Eritrean Nakfa"
 msgstr "Nakfa eritreu"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4283
+#: kmymoney/mymoney/mymoneyfile.cpp:4286
 #, kde-format
 msgid "Estonian Kroon"
 msgstr "Coroa estoniana"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4284
+#: kmymoney/mymoney/mymoneyfile.cpp:4287
 #, kde-format
 msgid "Ethiopian Birr"
 msgstr "Birr etíope"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4285
+#: kmymoney/mymoney/mymoneyfile.cpp:4288
 #, kde-format
 msgid "Euro"
 msgstr "Euro"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4286
+#: kmymoney/mymoney/mymoneyfile.cpp:4289
 #, kde-format
 msgid "Falkland Islands Pound"
 msgstr "Libra malvina"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4287
+#: kmymoney/mymoney/mymoneyfile.cpp:4290
 #, kde-format
 msgid "Fiji Dollar"
 msgstr "Dólar fijiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4288
+#: kmymoney/mymoney/mymoneyfile.cpp:4291
 #, kde-format
 msgid "Gambian Dalasi"
 msgstr "Dalasi gambiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4289
+#: kmymoney/mymoney/mymoneyfile.cpp:4292
 #, kde-format
 msgid "Georgian Lari"
 msgstr "Lari georgiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4290
+#: kmymoney/mymoney/mymoneyfile.cpp:4293
 #, kde-format
 msgid "Ghanaian Cedi"
 msgstr "Cedi ganense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4291
+#: kmymoney/mymoney/mymoneyfile.cpp:4294
 #, kde-format
 msgid "Gibraltar Pound"
 msgstr "Libra gibraltina"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4292
+#: kmymoney/mymoney/mymoneyfile.cpp:4295
 #, kde-format
 msgid "Guatemalan Quetzal"
 msgstr "Quetzal guatemalteca"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4293
+#: kmymoney/mymoney/mymoneyfile.cpp:4296
 #, kde-format
 msgid "Guinea-Bissau Peso"
 msgstr "Peso guineense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4294
+#: kmymoney/mymoney/mymoneyfile.cpp:4297
 #, kde-format
 msgid "Guyanan Dollar"
 msgstr "Dólar guianense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4295
+#: kmymoney/mymoney/mymoneyfile.cpp:4298
 #, kde-format
 msgid "Haitian Gourde"
 msgstr "Gourde haitiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4296
+#: kmymoney/mymoney/mymoneyfile.cpp:4299
 #, kde-format
 msgid "Honduran Lempira"
 msgstr "Lempira hondurenho"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4297
+#: kmymoney/mymoney/mymoneyfile.cpp:4300
 #, kde-format
 msgid "Hong Kong Dollar"
 msgstr "Dólar de Hong Kong"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4298
+#: kmymoney/mymoney/mymoneyfile.cpp:4301
 #, kde-format
 msgid "Hungarian Forint"
 msgstr "Florim húngaro"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4299
+#: kmymoney/mymoney/mymoneyfile.cpp:4302
 #, kde-format
 msgid "Iceland Krona"
 msgstr "Coroa islandesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4300
+#: kmymoney/mymoney/mymoneyfile.cpp:4303
 #, kde-format
 msgid "Indian Rupee"
 msgstr "Rúpia indiana"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4301
+#: kmymoney/mymoney/mymoneyfile.cpp:4304
 #, kde-format
 msgid "Indonesian Rupiah"
 msgstr "Rúpia indonésia"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4302
+#: kmymoney/mymoney/mymoneyfile.cpp:4305
 #, kde-format
 msgid "Iranian Rial"
 msgstr "Rial iraniano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4303
+#: kmymoney/mymoney/mymoneyfile.cpp:4306
 #, kde-format
 msgid "Iraqi Dinar"
 msgstr "Dinar iraquiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4304
+#: kmymoney/mymoney/mymoneyfile.cpp:4307
 #, kde-format
 msgid "Israeli New Shekel"
 msgstr "Novo shekel israelense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4305
+#: kmymoney/mymoney/mymoneyfile.cpp:4308
 #, kde-format
 msgid "Jamaican Dollar"
 msgstr "Dólar jamaicano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4306
+#: kmymoney/mymoney/mymoneyfile.cpp:4309
 #, kde-format
 msgid "Japanese Yen"
 msgstr "Iene japonês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4307
+#: kmymoney/mymoney/mymoneyfile.cpp:4310
 #, kde-format
 msgid "Jordanian Dinar"
 msgstr "Dinar jordaniano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4308
+#: kmymoney/mymoney/mymoneyfile.cpp:4311
 #, kde-format
 msgid "Kazakhstan Tenge"
 msgstr "Cazaquistão (Tenge)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4309
+#: kmymoney/mymoney/mymoneyfile.cpp:4312
 #, kde-format
 msgid "Kenyan Shilling"
 msgstr "Xelim queniano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4310
+#: kmymoney/mymoney/mymoneyfile.cpp:4313
 #, kde-format
 msgid "Kuwaiti Dinar"
 msgstr "Dinar kuwaitiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4311
+#: kmymoney/mymoney/mymoneyfile.cpp:4314
 #, kde-format
 msgid "Kyrgyzstan Som"
 msgstr "Quirguistão (Som)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4312
+#: kmymoney/mymoney/mymoneyfile.cpp:4315
 #, kde-format
 msgid "Laos Kip"
 msgstr "Laos (Quipe)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4313
+#: kmymoney/mymoney/mymoneyfile.cpp:4316
 #, kde-format
 msgid "Latvian Lats"
 msgstr "Lats letão"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4314
+#: kmymoney/mymoney/mymoneyfile.cpp:4317
 #, kde-format
 msgid "Lebanese Pound"
 msgstr "Libra libanesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4315
+#: kmymoney/mymoney/mymoneyfile.cpp:4318
 #, kde-format
 msgid "Lesotho Loti"
 msgstr "Loti lesotiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4316
+#: kmymoney/mymoney/mymoneyfile.cpp:4319
 #, kde-format
 msgid "Liberian Dollar"
 msgstr "Dólar liberiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4317
+#: kmymoney/mymoney/mymoneyfile.cpp:4320
 #, kde-format
 msgid "Libyan Dinar"
 msgstr "Dinar líbio"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4318
+#: kmymoney/mymoney/mymoneyfile.cpp:4321
 #, kde-format
 msgid "Macau Pataca"
 msgstr "Macau (Pataca)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4319
+#: kmymoney/mymoney/mymoneyfile.cpp:4322
 #, kde-format
 msgid "Macedonian Denar"
 msgstr "Dinar macedônio"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4320
+#: kmymoney/mymoney/mymoneyfile.cpp:4323
 #, kde-format
 msgid "Malagasy Franc"
 msgstr "Franco malgaxe"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4321
+#: kmymoney/mymoney/mymoneyfile.cpp:4324
 #, kde-format
 msgid "Malawi Kwacha"
 msgstr "Quacha malauiana"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4322
+#: kmymoney/mymoney/mymoneyfile.cpp:4325
 #, kde-format
 msgid "Malaysian Ringgit"
 msgstr "Ringgit malaio"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4323
+#: kmymoney/mymoney/mymoneyfile.cpp:4326
 #, kde-format
 msgid "Maldive Rufiyaa"
 msgstr "Maldivas (Rúfia)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4324
+#: kmymoney/mymoney/mymoneyfile.cpp:4327
 #, kde-format
 msgid "Mali Republic Franc"
 msgstr "Mali (Franco CFA)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4325
+#: kmymoney/mymoney/mymoneyfile.cpp:4328
 #, kde-format
 msgid "Mauritanian Ouguiya"
 msgstr "Ouguiya mauriano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4326
+#: kmymoney/mymoney/mymoneyfile.cpp:4329
 #, kde-format
 msgid "Mauritius Rupee"
 msgstr "Rúpia maurícia"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4327
+#: kmymoney/mymoney/mymoneyfile.cpp:4330
 #, kde-format
 msgid "Mexican Peso"
 msgstr "Peso mexicano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4328
+#: kmymoney/mymoney/mymoneyfile.cpp:4331
 #, kde-format
 msgid "Moldavian Leu"
 msgstr "Moldávia (Moldavian Leu)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4329
+#: kmymoney/mymoney/mymoneyfile.cpp:4332
 #, kde-format
 msgid "Mongolian Tugrik"
 msgstr "Tugrik mongol"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4330
+#: kmymoney/mymoney/mymoneyfile.cpp:4333
 #, kde-format
 msgid "Moroccan Dirham"
 msgstr "Dirham marroquino"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4332
+#: kmymoney/mymoney/mymoneyfile.cpp:4335
 #, kde-format
 msgid "Myanmar Kyat"
 msgstr "Mianmar (Kiat)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4333
+#: kmymoney/mymoney/mymoneyfile.cpp:4336
 #, kde-format
 msgid "Namibian Dollar"
 msgstr "Dólar namibiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4334
+#: kmymoney/mymoney/mymoneyfile.cpp:4337
 #, kde-format
 msgid "Nepalese Rupee"
 msgstr "Rúpia nepalesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4335
+#: kmymoney/mymoney/mymoneyfile.cpp:4338
 #, kde-format
 msgid "New Zealand Dollar"
 msgstr "Dólar neozelandês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4336
+#: kmymoney/mymoney/mymoneyfile.cpp:4339
 #, kde-format
 msgid "Nicaraguan Cordoba Oro"
 msgstr "Cordoba Oro nicaraguense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4337
+#: kmymoney/mymoney/mymoneyfile.cpp:4340
 #, kde-format
 msgid "Nigerian Naira"
 msgstr "Naira nigeriano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4338
+#: kmymoney/mymoney/mymoneyfile.cpp:4341
 #, kde-format
 msgid "North Korean Won"
 msgstr "Won norte-coreano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4339
+#: kmymoney/mymoney/mymoneyfile.cpp:4342
 #, kde-format
 msgid "Norwegian Kroner"
 msgstr "Coroa norueguesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4340
+#: kmymoney/mymoney/mymoneyfile.cpp:4343
 #, kde-format
 msgid "Omani Rial"
 msgstr "Rial omanense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4341
+#: kmymoney/mymoney/mymoneyfile.cpp:4344
 #, kde-format
 msgid "Pakistan Rupee"
 msgstr "Rúpia paquistanesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4342
+#: kmymoney/mymoney/mymoneyfile.cpp:4345
 #, kde-format
 msgid "Panamanian Balboa"
 msgstr "Balboa panamenho"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4343
+#: kmymoney/mymoney/mymoneyfile.cpp:4346
 #, kde-format
 msgid "Papua New Guinea Kina"
 msgstr "Papua Nova Guiné (Kina)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4344
+#: kmymoney/mymoney/mymoneyfile.cpp:4347
 #, kde-format
 msgid "Paraguay Guarani"
 msgstr "Paraguai (Guarani)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4345
+#: kmymoney/mymoney/mymoneyfile.cpp:4348
 #, kde-format
 msgid "Peruvian Nuevo Sol"
 msgstr "Novo Sol peruano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4346
+#: kmymoney/mymoney/mymoneyfile.cpp:4349
 #, kde-format
 msgid "Philippine Peso"
 msgstr "Peso filipino"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4347
+#: kmymoney/mymoney/mymoneyfile.cpp:4350
 #, kde-format
 msgid "Polish Zloty"
 msgstr "Zloty polonês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4348
+#: kmymoney/mymoney/mymoneyfile.cpp:4351
 #, kde-format
 msgid "Qatari Rial"
 msgstr "Rial catarense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4349
+#: kmymoney/mymoney/mymoneyfile.cpp:4352
 #, kde-format
 msgid "Romanian Leu (new)"
 msgstr "Romênia (Leu Romeno)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4350
+#: kmymoney/mymoney/mymoneyfile.cpp:4353
 #, kde-format
 msgid "Russian Ruble"
 msgstr "Rublo russo"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4351
+#: kmymoney/mymoney/mymoneyfile.cpp:4354
 #, kde-format
 msgid "Rwanda Franc"
 msgstr "Franco ruandês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4352
+#: kmymoney/mymoney/mymoneyfile.cpp:4355
 #, kde-format
 msgid "Samoan Tala"
 msgstr "Tala samoano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4353
+#: kmymoney/mymoney/mymoneyfile.cpp:4356
 #, kde-format
 msgid "Sao Tome and Principe Dobra"
 msgstr "Dobra de São Tomé e Príncipe"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4354
+#: kmymoney/mymoney/mymoneyfile.cpp:4357
 #, kde-format
 msgid "Saudi Riyal"
 msgstr "Rial saudita"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4355
+#: kmymoney/mymoney/mymoneyfile.cpp:4358
 #, kde-format
 msgid "Serbian Dinar"
 msgstr "Dinar sérvio"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4356
+#: kmymoney/mymoney/mymoneyfile.cpp:4359
 #, kde-format
 msgid "Seychelles Rupee"
 msgstr "Rúpia seichelense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4357
+#: kmymoney/mymoney/mymoneyfile.cpp:4360
 #, kde-format
 msgid "Sierra Leone Leone"
 msgstr "Leone de Serra Leoa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4358
+#: kmymoney/mymoney/mymoneyfile.cpp:4361
 #, kde-format
 msgid "Singapore Dollar"
 msgstr "Dólar de Singapura"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4359
+#: kmymoney/mymoney/mymoneyfile.cpp:4362
 #, kde-format
 msgid "Solomon Islands Dollar"
 msgstr "Dólar salomônico"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4360
+#: kmymoney/mymoney/mymoneyfile.cpp:4363
 #, kde-format
 msgid "Somali Shilling"
 msgstr "Somália (xelim somaliano)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4361
+#: kmymoney/mymoney/mymoneyfile.cpp:4364
 #, kde-format
 msgid "South African Rand"
 msgstr "Rand sul-africano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4362
+#: kmymoney/mymoney/mymoneyfile.cpp:4365
 #, kde-format
 msgid "South Korean Won"
 msgstr "Won sul-coreano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4363
+#: kmymoney/mymoney/mymoneyfile.cpp:4366
 #, kde-format
 msgid "Sri Lanka Rupee"
 msgstr "Rúpia cingalesa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4364
+#: kmymoney/mymoney/mymoneyfile.cpp:4367
 #, kde-format
 msgid "St. Helena Pound"
 msgstr "Libra de Santa Helena"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4365
+#: kmymoney/mymoney/mymoneyfile.cpp:4368
 #, kde-format
 msgid "Sudanese Dinar"
 msgstr "Dinar sudanês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4366
+#: kmymoney/mymoney/mymoneyfile.cpp:4369
 #, kde-format
 msgid "Suriname Guilder"
 msgstr "Guilder surinamês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4367
+#: kmymoney/mymoney/mymoneyfile.cpp:4370
 #, kde-format
 msgid "Swaziland Lilangeni"
 msgstr "Suazilândia (Lilangeni)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4368
+#: kmymoney/mymoney/mymoneyfile.cpp:4371
 #, kde-format
 msgid "Swedish Krona"
 msgstr "Coroa sueca"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4369
+#: kmymoney/mymoney/mymoneyfile.cpp:4372
 #, kde-format
 msgid "Swiss Franc"
 msgstr "Franco suíço"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4370
+#: kmymoney/mymoney/mymoneyfile.cpp:4373
 #, kde-format
 msgid "Syrian Pound"
 msgstr "Libra síria"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4371
+#: kmymoney/mymoney/mymoneyfile.cpp:4374
 #, kde-format
 msgid "Taiwan Dollar"
 msgstr "Taiwan (dólar de Taiwan)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4372
+#: kmymoney/mymoney/mymoneyfile.cpp:4375
 #, kde-format
 msgid "Tajikistan Somoni"
 msgstr "Somoni do Tadjiquistão"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4373
+#: kmymoney/mymoney/mymoneyfile.cpp:4376
 #, kde-format
 msgid "Tanzanian Shilling"
 msgstr "Xelim tanzanês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4374
+#: kmymoney/mymoney/mymoneyfile.cpp:4377
 #, kde-format
 msgid "Thai Baht"
 msgstr "Baht tailandês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4375
+#: kmymoney/mymoney/mymoneyfile.cpp:4378
 #, kde-format
 msgid "Tongan Pa'anga"
 msgstr "Pa'anga tongalês"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4376
+#: kmymoney/mymoney/mymoneyfile.cpp:4379
 #, kde-format
 msgid "Trinidad and Tobago Dollar"
 msgstr "Dólar trinitário"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4377
+#: kmymoney/mymoney/mymoneyfile.cpp:4380
 #, kde-format
 msgid "Tunisian Dinar"
 msgstr "Dinar tunisiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4378
+#: kmymoney/mymoney/mymoneyfile.cpp:4381
 #, kde-format
 msgid "Turkish Lira"
 msgstr "Lira turca"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4379
+#: kmymoney/mymoney/mymoneyfile.cpp:4382
 #, kde-format
 msgid "Turkmenistan Manat"
 msgstr "Manat turcomeno"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4380
+#: kmymoney/mymoney/mymoneyfile.cpp:4383
 #, kde-format
 msgid "US Dollar"
 msgstr "Dólar americano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4381
+#: kmymoney/mymoney/mymoneyfile.cpp:4384
 #, kde-format
 msgid "Uganda Shilling"
 msgstr "Uganda (xelim ugandense)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4382
+#: kmymoney/mymoney/mymoneyfile.cpp:4385
 #, kde-format
 msgid "Ukraine Hryvnia"
 msgstr "Ucrânia (Hryvnia)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4383
+#: kmymoney/mymoney/mymoneyfile.cpp:4386
 #, kde-format
 msgid "Unidad de Fometo"
 msgstr "Unidad de Fometo"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4384
+#: kmymoney/mymoney/mymoneyfile.cpp:4387
 #, kde-format
 msgid "United Arab Emirates Dirham"
 msgstr "Dirham emiradense"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4385
+#: kmymoney/mymoney/mymoneyfile.cpp:4388
 #, kde-format
 msgid "Uruguayan Peso"
 msgstr "Peso uruguaio"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4386
+#: kmymoney/mymoney/mymoneyfile.cpp:4389
 #, kde-format
 msgid "Uzbekistani Sum"
 msgstr "Uzbequistão (Sum)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4387
+#: kmymoney/mymoney/mymoneyfile.cpp:4390
 #, kde-format
 msgid "Vanuatu Vatu"
 msgstr "Vatu vanuatuano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4388
+#: kmymoney/mymoney/mymoneyfile.cpp:4391
 #, kde-format
 msgid "Venezuelan Bolivar"
 msgstr "Bolívar venezuelano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4389
+#: kmymoney/mymoney/mymoneyfile.cpp:4392
 #, kde-format
 msgid "Vietnamese Dong"
 msgstr "Dong vietnamita"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4390
+#: kmymoney/mymoney/mymoneyfile.cpp:4393
 #, kde-format
 msgid "Zambian Kwacha"
 msgstr "Kwacha zambiano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4391
+#: kmymoney/mymoney/mymoneyfile.cpp:4394
 #, kde-format
 msgid "Zimbabwe Dollar"
 msgstr "Dólar zimbabuano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4403
+#: kmymoney/mymoney/mymoneyfile.cpp:4406
 #, kde-format
 msgid "Gold"
 msgstr "Ouro"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4404
+#: kmymoney/mymoney/mymoneyfile.cpp:4407
 #, kde-format
 msgid "Palladium"
 msgstr "Paládio"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4405
+#: kmymoney/mymoney/mymoneyfile.cpp:4408
 #, kde-format
 msgid "Platinum"
 msgstr "Platina"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4406
+#: kmymoney/mymoney/mymoneyfile.cpp:4409
 #, kde-format
 msgid "Silver"
 msgstr "Prata"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:5038
+#: kmymoney/mymoney/mymoneyfile.cpp:5078
 #, kde-format
 msgid "Opening Balances"
 msgstr "Saldos de abertura"
@@ -13388,6 +13298,12 @@ msgstr "Org"
 msgid "UserAgent"
 msgstr "Agente de usuário"
 
+#. i18n: ectx: property (text), widget (QLabel, textLabel2_4)
+#: kmymoney/plugins/ofx/import/dialogs/konlinebankingsetupwizard.ui:139
+#, kde-format
+msgid "URL"
+msgstr "URL"
+
 #. i18n: ectx: property (title), widget (QWizardPage, LoginPage)
 #: kmymoney/plugins/ofx/import/dialogs/konlinebankingsetupwizard.ui:174
 #, kde-format
@@ -14199,6 +14115,12 @@ msgstr "Localização do filtro de entrada"
 #, kde-format
 msgid "The format of the dates in the QIF file."
 msgstr "O formato de datas no arquivo QIF."
+
+#. i18n: ectx: property (text), widget (QLabel, TextLabel3)
+#: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:300
+#, kde-format
+msgid "Date Format"
+msgstr "Formato de data"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, m_editApostrophe)
 #. i18n: ectx: property (whatsThis), widget (QLabel, TextLabel4)
@@ -18072,8 +17994,7 @@ msgid "Stacked Bar"
 msgstr "Barra empilhada"
 
 #: kmymoney/plugins/views/reports/reporttabimpl.cpp:44
-#, fuzzy, kde-format
-#| msgid "Net Worth"
+#, kde-format
 msgctxt "type of graphic chart"
 msgid "Net Worth"
 msgstr "Valor líquido"
@@ -21314,6 +21235,18 @@ msgstr "Use isto para obter os dados do beneficiário."
 msgid "Sync"
 msgstr "Sincronizar"
 
+#. i18n: ectx: property (toolTip), widget (QPushButton, m_updateButton)
+#: kmymoney/views/kpayeesview.ui:669
+#, kde-format
+msgid "Accepts the entered data and stores it"
+msgstr "Aceita os dados introduzidos e os armazena"
+
+#. i18n: ectx: property (whatsThis), widget (QPushButton, m_updateButton)
+#: kmymoney/views/kpayeesview.ui:672
+#, kde-format
+msgid "Use this to accept the modified data."
+msgstr "Use isto para aceitar os dados modificados."
+
 #: kmymoney/views/kpayeesview_p.h:136
 #, kde-format
 msgctxt "@item No matching"
@@ -21621,6 +21554,15 @@ msgstr "Não foi possível remover a(s) etiqueta(s)"
 #, kde-format
 msgid "Your tags"
 msgstr "Suas etiquetas"
+
+#. i18n: ectx: attribute (title), widget (QWidget, tab1)
+#. i18n: ectx: attribute (title), widget (QWidget, m_detailsTab)
+#: kmymoney/views/ktagsview.ui:187 kmymoney/widgets/ktransactionfilter.cpp:159
+#: kmymoney/widgets/ktransactionfilter.ui:578
+#: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:75
+#, kde-format
+msgid "Details"
+msgstr "Detalhes"
 
 #. i18n: ectx: property (title), widget (QGroupBox, detailsGroup)
 #: kmymoney/views/ktagsview.ui:193
@@ -26748,6 +26690,118 @@ msgstr "Processar um relatório específico"
 #, kde-format
 msgid "Only one of --csv and --html is supported"
 msgstr "Apenas um de --csv e --html são suportados"
+
+#~ msgid ""
+#~ "<i>Enter regular expressions which can be used to parse the data returned "
+#~ "from the URL entered above.  The symbol, price, and date must be found in "
+#~ "the quote data to be usable. You may also try the KMyMoney user's "
+#~ "mailinglist at <a href=\"mailto:kmymoney@kde.org\">kmymoney@kde.org</a> "
+#~ "to find what settings work for other users in your country.</i>"
+#~ msgstr ""
+#~ "<i>Insira expressões regulares que podem ser usadas para analisar os "
+#~ "dados obtidos da URL inserida acima.  O símbolo, preço e data devem ser "
+#~ "encontrados nos dados de cotação para que eles possam ser usados. Você "
+#~ "pode também acessar a lista de usuários do KMyMoney em <a href=\"mailto:"
+#~ "kmymoney@kde.org\">kmymoney@kde.org</a> para encontrar que configurações "
+#~ "funcionam para outros usuários do seu país.</i>"
+
+#~ msgid "Identifier"
+#~ msgstr "Identificador"
+
+#~ msgid ""
+#~ "Regular Expression to extract the identifier from the downloaded data"
+#~ msgstr "Expressão regular para extrair o identificador dos dados obtidos"
+
+#~ msgid "Regular Expression to extract the date from the downloaded data"
+#~ msgstr "Expressão regular para extrair a data dos dados obtidos"
+
+#~ msgid "CSV URL"
+#~ msgstr "URL do CSV"
+
+#~ msgid "URL to be used to download the quote"
+#~ msgstr "URL a ser usada para obter a cotação"
+
+#~ msgid ""
+#~ "Enter the URL from which stock quotes will be fetched.  <b>%1</b> will be "
+#~ "replaced with the symbol for the security being quoted. For currency "
+#~ "conversions, <b>%2</b> will be replaced with the currency to be quoted "
+#~ "and <b>%1</b> with the currency the quote is based on."
+#~ msgstr ""
+#~ "Insira a URL da qual as cotações das ações serão obtidas.  <b>%1</b> será "
+#~ "substituído com o símbolo para a ação sendo cotada. Para conversões de "
+#~ "moeda, <b>%2</b> será substituído com a moeda a ser contada e <b>%1</b> "
+#~ "com a moeda cuja cotação se baseia."
+
+#~ msgid "Regular Expression to extract the price from the downloaded data"
+#~ msgstr "Expressão regular para extrair o preço dos dados obtidos"
+
+#~ msgid ""
+#~ "<p>For easier processing of the data returned by the online source, "
+#~ "KMyMoney usually strips unused parts before it is parsed with the regular "
+#~ "expressions. If matching of the fields relies on those items, then use "
+#~ "this option to turn stripping off.</p>\n"
+#~ "\n"
+#~ "<p>The following items are usually removed by stripping:\n"
+#~ "\n"
+#~ "<ul>\n"
+#~ "<li>HTML tags such as <b>&lt;tag&gt;</b></li>\n"
+#~ "<li>& encoded characters such as <b>&amp;nbsp;</b></li>\n"
+#~ "<li>duplicate whitespace</li>\n"
+#~ "</ul>\n"
+#~ "</p>"
+#~ msgstr ""
+#~ "<p>Para um processamento mais simples dos dados devolvidos pela fonte "
+#~ "online, o KMyMoney normalmente retira as partes não usadas, antes de "
+#~ "processar o arquivo com expressões regulares. Se a correspondência dos "
+#~ "campos se baseia nesses itens, então use esta opção para desativar a "
+#~ "redução dos conteúdos.</p>\n"
+#~ "\n"
+#~ "<p>Normalmente, são removidos os seguintes itens na redução:\n"
+#~ "\n"
+#~ "<ul>\n"
+#~ "<li>marcas de HTML do tipo <b>&lt;tag&gt;</b></li>\n"
+#~ "<li>caracteres codificados com '&', como por exemplo <b>&amp;nbsp;</b></"
+#~ "li>\n"
+#~ "<li>espaços em branco duplicados</li>\n"
+#~ "</ul>\n"
+#~ "</p>"
+
+#~ msgid "Skip HTML stripping"
+#~ msgstr "Ignorar a redução do HTML"
+
+#~ msgid "Identify by"
+#~ msgstr "Identificar por"
+
+#~ msgid "Create a new source entry for online quotes"
+#~ msgstr "Criar uma nova entrada de fonte para cotações online"
+
+#~ msgid "Use this to create a new entry for online quotes"
+#~ msgstr "Use isto para criar uma nova entrada para cotações online"
+
+#~ msgctxt "@action create new quote source"
+#~ msgid "New"
+#~ msgstr "Novo"
+
+#~ msgid "Delete the selected source entry"
+#~ msgstr "Remover a entrada de fonte selecionada"
+
+#~ msgid "Use this to delete the selected online source entry"
+#~ msgstr ""
+#~ "Use isto para remover a entrada de fonte de cotação online selecionada"
+
+#~ msgid ""
+#~ "Dumps CSV profile used for importing downloaded prices, which can be "
+#~ "customized by user in CSV Importer."
+#~ msgstr ""
+#~ "Apresenta o perfil CSV usado para importar os preços baixados, que pode "
+#~ "ser personalizado pelo usuário no Importador de CSV."
+
+#~ msgid "Dump CSV"
+#~ msgstr "Descarregar CSV"
+
+#~ msgctxt "@action update quotes from online quote source"
+#~ msgid "Update"
+#~ msgstr "Atualizar"
 
 #~ msgid "All dates"
 #~ msgstr "Todas as datas"
