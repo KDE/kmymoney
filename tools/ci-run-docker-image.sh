@@ -34,6 +34,11 @@ tools/ci-install.sh
 tools/ci-build.sh
 EOF
 
+env_file=/tmp/ci-env-$$
+trap 'rm -f "$env_file"' EXIT HUP INT TERM
+
+env | grep '^ci_' > "$env_file"
+
 options=
 shopts="export ci_parallel=$ci_parallel; export ci_distro=$ci_distro; export ci_variant=$ci_variant;"
 if [ "$1" == "--use-host-display" ]; then
@@ -54,6 +59,7 @@ sudo docker pull $ci_image
 sudo docker run \
     -v $PWD:/mnt \
     $options \
+    --env-file="$env_file" \
     -it $ci_image \
     /bin/bash -c "cd /mnt; $shopts tools/ci-install.sh; tools/ci-build.sh; bash"
 
