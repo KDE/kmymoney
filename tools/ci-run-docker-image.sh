@@ -47,7 +47,7 @@ if [ "$1" == "--use-host-display" ]; then
 fi
 
 # workaround for chromium issues running as root
-shopts+=" export LANG=UTF-8; export QTWEBENGINE_CHROMIUM_FLAGS='--remote-debugging-port= --disable-gpu'; export QTWEBENGINE_DISABLE_SANDBOX=1;"
+shopts+=" export LANG=C.UTF-8; export QTWEBENGINE_CHROMIUM_FLAGS='--remote-debugging-port= --disable-gpu'; export QTWEBENGINE_DISABLE_SANDBOX=1;"
 
 # allow access to display
 xhost +local:docker
