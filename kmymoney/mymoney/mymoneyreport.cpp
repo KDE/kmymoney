@@ -435,13 +435,13 @@ void MyMoneyReport::setInvestmentsOnly(bool f)
 
 bool MyMoneyReport::isLegacyCapitalGainReport() const
 {
-    return queryColumns() == eMyMoney::Report::QueryColumn::CapitalGain
+    return (queryColumns() & eMyMoney::Report::QueryColumn::CapitalGain) != 0
         && (rowType() == eMyMoney::Report::RowType::AccountByTopAccount || rowType() == eMyMoney::Report::RowType::EquityType);
 }
 
 bool MyMoneyReport::isLegacyPerformanceReport() const
 {
-    return queryColumns() == eMyMoney::Report::QueryColumn::Performance
+    return (queryColumns() & eMyMoney::Report::QueryColumn::Performance) != 0
         && (rowType() == eMyMoney::Report::RowType::AccountByTopAccount || rowType() == eMyMoney::Report::RowType::EquityType);
 }
 
