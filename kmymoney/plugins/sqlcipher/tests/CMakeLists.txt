@@ -44,13 +44,13 @@ endif()
 #  1. As a POST_BUILD step on the test target. Build output is always streamed in
 #     the CI log, so the listing shows up even though the default `ctest`
 #     invocation (which we don't control in KDE CI) hides stdout of passing tests.
-#  2. As a CTest fixture required by test-qsqlcipher, so it also runs right before
+#  2. As a CTest fixture required by qsqlcipher-test, so it also runs right before
 #     the test. Its output is still only shown by ctest on failure or with
 #     `ctest -V` / `--test-output-size-passed`.
 if(WIN32 AND MSVC AND NOT BUILD_STATIC_PLUGINS)
   find_program(DUMPBIN_EXECUTABLE dumpbin)
   if(DUMPBIN_EXECUTABLE)
-    add_custom_command(TARGET test-qsqlcipher POST_BUILD
+    add_custom_command(TARGET qsqlcipher-test POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E echo "==== qsqlcipher.dll dependencies (dumpbin /dependents) ===="
       COMMAND ${DUMPBIN_EXECUTABLE} /dependents $<TARGET_FILE:qsqlcipher>
       COMMAND ${CMAKE_COMMAND} -E echo "==========================================================="
@@ -79,9 +79,9 @@ if errorlevel 1 echo sqlite3_key NOT found ^(vanilla SQLite^)\r
 exit /b 0\r
 ")
 
-    add_custom_command(TARGET test-qsqlcipher POST_BUILD
+    add_custom_command(TARGET qsqlcipher-test POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E echo "==== sqlite3.dll next to test exe: SQLCipher check (sqlite3_key export) ===="
-      COMMAND cmd /c "${_sqlcipher_check_bat}" "$<TARGET_FILE_DIR:test-qsqlcipher>/sqlite3.dll"
+      COMMAND cmd /c "${_sqlcipher_check_bat}" "$<TARGET_FILE_DIR:qsqlcipher-test>/sqlite3.dll"
       COMMAND ${CMAKE_COMMAND} -E echo "==========================================================================="
       VERBATIM)
 
@@ -91,7 +91,7 @@ exit /b 0\r
     )
     set_tests_properties(qsqlcipher-dumpbin PROPERTIES
       FIXTURES_SETUP QSQLCIPHER_DEPS)
-    set_tests_properties(test-qsqlcipher PROPERTIES
+    set_tests_properties(qsqlcipher-test PROPERTIES
       FIXTURES_REQUIRED QSQLCIPHER_DEPS)
   else()
     message(WARNING
