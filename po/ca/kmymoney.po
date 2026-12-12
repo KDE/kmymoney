@@ -10,14 +10,14 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:05+0000\n"
-"PO-Revision-Date: 2026-12-10 10:06+0100\n"
+"PO-Revision-Date: 2026-12-11 12:08+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 25.04.0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Accelerator-Marker: &\n"
 
@@ -2090,20 +2090,23 @@ msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
+"No hi ha parells de divises preferits. Introduïu-los primer a la pàgina de "
+"Cotitzacions en línia de la configuració, per exemple, USD>EUR."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:336
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:389
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions"
-msgstr "Fusiona operacions"
+msgstr "Fusiona les direccions"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
 msgstr ""
+"No hi ha cotitzacions emmagatzemades en la direcció oposada d'un parell "
+"preferit."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:378
 #, kde-format
@@ -2112,6 +2115,8 @@ msgid ""
 "%1>%2: %3 prices converted, %4 dropped because the preferred direction has a "
 "price for that day"
 msgstr ""
+"%1>%2: s'han convertit %3 cotitzacions, s'ha exclòs %4 perquè la direcció "
+"preferida té una cotització per a aquest dia"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:386
 #, kde-format
@@ -2123,12 +2128,17 @@ msgid ""
 "\n"
 "This cannot be undone. Do you want to continue?"
 msgstr ""
+"Les cotitzacions de la direcció oposada d'aquests parells es fusionaran en "
+"la direcció preferida:\n"
+"\n"
+"%1\n"
+"\n"
+"Això no es pot desfer. Voleu continuar?"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Unable to delete investment: %1"
+#, kde-format
 msgid "Unable to merge the prices: %1"
-msgstr "No s'ha pogut suprimir la inversió: %1"
+msgstr "No s'han pogut fusionar les cotitzacions: %1"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:446
 #, kde-format
@@ -2224,6 +2234,7 @@ msgstr "Cotitzacions en línia"
 #, kde-format
 msgid "Store the prices of a currency pair in one direction only"
 msgstr ""
+"Emmagatzema les cotitzacions d'un parell de divises només en una direcció"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:99
@@ -2233,13 +2244,15 @@ msgid ""
 "which is set on the Online Quotes page of the settings, to the preferred "
 "direction."
 msgstr ""
+"Mou les cotitzacions de la direcció oposada de cada parell de divises "
+"preferit, que s'estableix a la pàgina de Cotitzacions en línia de la "
+"configuració, a la direcció preferida."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:102
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions..."
-msgstr "Fusiona operacions"
+msgstr "Fusiona les direccions..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
@@ -3943,28 +3956,27 @@ msgctxt "@info:tooltip"
 msgid ""
 "'%1' is not a currency pair. Enter pairs like USD>EUR, separated by commas."
 msgstr ""
+"«%1» no és un parell de divises. Introduïu parells com USD>EUR, separats per "
+"comes."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:62
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "'%1' needs two different currencies."
-msgstr ""
+msgstr "«%1» necessita dues divises diferents."
 
 # skip-rule: punctuation-period-no
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:67
-#, fuzzy, kde-format
-#| msgid "(%1 occurrence.)"
-#| msgid_plural "(%1 occurrences.)"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "%1 is not a currency."
-msgstr "(%1 ocurrència)."
+msgstr "%1 no és una divisa."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
-#, fuzzy, kde-format
-#| msgid "  * The parent with id %1 does not exist anymore."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "The currency %1 does not exist in this file."
-msgstr "  * El pare amb ID %1 ja no existeix més."
+msgstr "La divisa %1 no existeix en aquest fitxer."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:121
 #, kde-format
@@ -3985,10 +3997,9 @@ msgstr ""
 "cotitzacions s'emmagatzemen en el fitxer, que després ha de guardar-se."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:186
-#, fuzzy, kde-format
-#| msgid "Unable to store user information: %1"
+#, kde-format
 msgid "Unable to store the preferred currency pairs: %1"
-msgstr "No s'ha pogut emmagatzemar la informació de l'usuari: %1"
+msgstr "No s'ha pogut emmagatzemar els parells de divises preferits: %1"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:236
 #, kde-format
@@ -4002,10 +4013,9 @@ msgstr "El perfil CSV ja existeix"
 
 #. i18n: ectx: property (text), widget (QLabel, m_preferredPairsLabel)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:21
-#, fuzzy, kde-format
-#| msgid "Preferred accounts"
+#, kde-format
 msgid "Preferred currency pairs:"
-msgstr "Comptes preferits"
+msgstr "Parells de divises preferits:"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:31
@@ -4016,12 +4026,17 @@ msgid ""
 "for the listed direction, and only the listed direction is updated online. "
 "The list is kept in the data file."
 msgstr ""
+"Les cotitzacions d'aquests parells de divises només s'emmagatzemen en la "
+"direcció llistada. Una cotització introduïda o carregada segons la direcció "
+"oposada s'inverteix i s'emmagatzema amb la direcció llistada, i només la "
+"direcció llistada s'actualitza en línia. La llista es manté en el fitxer de "
+"dades."
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:34
 #, kde-format
 msgid "e.g. USD>EUR, USD>GBP"
-msgstr ""
+msgstr "P. ex. USD>EUR, USD>GBP"
 
 #: kmymoney/dialogs/settings/ksettingsplugins.cpp:65
 #, kde-format

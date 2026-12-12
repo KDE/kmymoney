@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:05+0000\n"
-"PO-Revision-Date: 2026-12-10 06:29+0100\n"
+"PO-Revision-Date: 2026-12-11 19:52+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -2088,20 +2088,21 @@ msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
+"Ni prednostnih valutnih parov. Najprej jih vnesite na strani »Spletni "
+"tečaji« (Online Quotes) v nastavitvah, na primer USD>EUR."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:336
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:389
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions"
-msgstr "Zlij transakcije"
+msgstr "Zlij smeri"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
-msgstr ""
+msgstr "Ni shranjenih cen v nasprotni smeri priljubljenega para cen."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:378
 #, kde-format
@@ -2110,6 +2111,8 @@ msgid ""
 "%1>%2: %3 prices converted, %4 dropped because the preferred direction has a "
 "price for that day"
 msgstr ""
+"%1>%2: %3 cen pretvorjenih, %4 izpuščenih, ker ima prednostna smer za ta dan "
+"že določeno ceno"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:386
 #, kde-format
@@ -2121,12 +2124,16 @@ msgid ""
 "\n"
 "This cannot be undone. Do you want to continue?"
 msgstr ""
+"Cene za nasprotno smer teh parov bodo združene v želeno smer:\n"
+"\n"
+"%1\n"
+"\n"
+"Tega dejanja ni mogoče razveljaviti. Ali želite nadaljevati?"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Unable to delete investment: %1"
+#, kde-format
 msgid "Unable to merge the prices: %1"
-msgstr "Ni mogoče izbrisati naložbe: %1"
+msgstr "Ni mogoče združiti cen: %1"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:446
 #, kde-format
@@ -2221,7 +2228,7 @@ msgstr "Spletne navedbe"
 #: kmymoney/dialogs/kmymoneypricedlg.ui:96
 #, kde-format
 msgid "Store the prices of a currency pair in one direction only"
-msgstr ""
+msgstr "Cene valutnega para shranjujte samo v eni smeri"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:99
@@ -2231,13 +2238,14 @@ msgid ""
 "which is set on the Online Quotes page of the settings, to the preferred "
 "direction."
 msgstr ""
+"Premakne cene v nasprotni smeri za vsak izbrani valutni par – določen na "
+"strani »Spletne kotacije« (Online Quotes) v nastavitvah – v želeno smer."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:102
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions..."
-msgstr "Zlij transakcije"
+msgstr "Zlij smeri..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
@@ -3919,27 +3927,25 @@ msgctxt "@info:tooltip"
 msgid ""
 "'%1' is not a currency pair. Enter pairs like USD>EUR, separated by commas."
 msgstr ""
+"\"%1\" ni valutni par. Vnesite pare, kot je USD>EUR, ločene z vejicami."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:62
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "'%1' needs two different currencies."
-msgstr ""
+msgstr "'%1' potrebuje dve različni valuti."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:67
-#, fuzzy, kde-format
-#| msgid "(%1 occurrence.)"
-#| msgid_plural "(%1 occurrences.)"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "%1 is not a currency."
-msgstr "(%1 pojav)"
+msgstr "%1 ni valuta."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
-#, fuzzy, kde-format
-#| msgid "  * The parent with id %1 does not exist anymore."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "The currency %1 does not exist in this file."
-msgstr "  * Nadrejeni račun z identifikacijo %1 ne obstaja več."
+msgstr "Valuta %1 v tej datoteki ne obstaja."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:121
 #, kde-format
@@ -3960,10 +3966,9 @@ msgstr ""
 "datoteko, ki jo je nato treba shraniti."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:186
-#, fuzzy, kde-format
-#| msgid "Unable to store user information: %1"
+#, kde-format
 msgid "Unable to store the preferred currency pairs: %1"
-msgstr "Podatkov o uporabniku ni mogoče shraniti: %1"
+msgstr "Želenih valutnih parov ni mogoče shraniti: %1"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:236
 #, kde-format
@@ -3977,10 +3982,9 @@ msgstr "Profil CSV že obstaja"
 
 #. i18n: ectx: property (text), widget (QLabel, m_preferredPairsLabel)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:21
-#, fuzzy, kde-format
-#| msgid "Preferred accounts"
+#, kde-format
 msgid "Preferred currency pairs:"
-msgstr "Prednostni računi"
+msgstr "Prednostni pari valut:"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:31
@@ -3991,12 +3995,16 @@ msgid ""
 "for the listed direction, and only the listed direction is updated online. "
 "The list is kept in the data file."
 msgstr ""
+"Cene teh valutnih parov so shranjene le v navedeni smeri. Cena, vnesena ali "
+"naložena za nasprotno smer, se pretvori (obrne) in shrani za navedeno smer, "
+"pri čemer se v realnem času posodablja le navedena smer. Seznam je shranjen "
+"v podatkovni datoteki."
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:34
 #, kde-format
 msgid "e.g. USD>EUR, USD>GBP"
-msgstr ""
+msgstr "npr. USD>EUR, USD>GBP"
 
 #: kmymoney/dialogs/settings/ksettingsplugins.cpp:65
 #, kde-format
