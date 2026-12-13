@@ -9,11 +9,14 @@
 // QT Includes
 
 #include <QCheckBox>
+#include <QComboBox>
+#include <QFormLayout>
 #include <QIcon>
 #include <QLayout>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QTimeEdit>
 
 // ----------------------------------------------------------------------------
 // KDE Includes
@@ -98,6 +101,7 @@ public:
     QWidget* m_quotesWidget;
     QWidget* m_detailsWidget;
     QPushButton* m_acceptButton;
+    QWidget* m_autoUpdateWidget;
 };
 
 KSettingsOnlineQuotes::KSettingsOnlineQuotes(QWidget* parent)
@@ -124,6 +128,33 @@ KSettingsOnlineQuotes::KSettingsOnlineQuotes(QWidget* parent)
                                        "Updates the prices of all securities and currencies that have an online source once a day, while KMyMoney is open. "
                                        "The prices are stored in the file, which then needs to be saved."));
     layout->addWidget(autoUpdatePrices);
+
+    // the settings below only matter for the automatic update
+    d->m_autoUpdateWidget = new QWidget(this);
+    auto officialLayout = new QFormLayout(d->m_autoUpdateWidget);
+    officialLayout->setContentsMargins(0, 0, 0, 0);
+    auto officialSource = new QComboBox(d->m_autoUpdateWidget);
+    officialSource->setObjectName(QStringLiteral("kcfg_OfficialPriceSource"));
+    // the setting is the name of the source, an empty one stands for none
+    officialSource->setProperty("kcfg_property", QByteArray("currentText"));
+    officialSource->addItem(QString());
+    officialSource->addItems(KMMOnlineQuotesProfileManager::instance().profile(QStringLiteral("kmymoney5"))->quoteSources());
+    officialSource->setToolTip(i18nc("@info:tooltip",
+                                     "The exchange rates of this source, for example those of a central bank, replace the rates other online sources "
+                                     "delivered for the same day. Prices entered by hand are not changed. Leave empty if no source prevails."));
+    officialLayout->addRow(i18nc("@label:listbox", "Official source for exchange rates:"), officialSource);
+
+    auto officialTime = new QTimeEdit(d->m_autoUpdateWidget);
+    officialTime->setObjectName(QStringLiteral("kcfg_OfficialPriceTime"));
+    officialTime->setProperty("kcfg_property", QByteArray("dateTime"));
+    officialTime->setDisplayFormat(QStringLiteral("HH:mm"));
+    officialTime->setToolTip(i18nc("@info:tooltip",
+                                   "The automatic price update asks the official source once a day after this time, "
+                                   "in the local time of this computer. Choose a time after the source has published the rates of the day."));
+    officialLayout->addRow(i18nc("@label:spinbox", "Time of the official rate update:"), officialTime);
+    layout->addWidget(d->m_autoUpdateWidget);
+    connect(autoUpdatePrices, &QCheckBox::toggled, d->m_autoUpdateWidget, &QWidget::setEnabled);
+    d->m_autoUpdateWidget->setEnabled(autoUpdatePrices->isChecked());
 
     auto preferredPairsWidget = new QWidget(this);
     d->ui->setupUi(preferredPairsWidget);

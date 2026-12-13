@@ -29,6 +29,7 @@
 #include <QDesktopServices>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QFile>
 #include <QFileDialog>
 #include <QFlags>
 #include <QGridLayout>
@@ -46,6 +47,7 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QQueue>
+#include <QStandardPaths>
 #include <QStatusBar>
 #include <QTextBrowser>
 #include <QTimer>
@@ -271,6 +273,8 @@ public:
         , m_priceUpdater(nullptr)
         , m_priceUpdateTimer(nullptr)
         , m_priceUpdateFailures(0)
+        , m_officialPriceTimer(nullptr)
+        , m_officialPriceFailures(0)
         , m_autoSavePeriod(0)
         , m_inAutoSaving(false)
         , m_consistencyProblemReported(false)
@@ -363,6 +367,10 @@ public:
     QDate m_priceUpdateDoneDay; ///< day an update ended without a problem since the file was opened
     QDate m_priceUpdateFailureDay;
     int m_priceUpdateFailures;
+    QTimer* m_officialPriceTimer;
+    QDate m_officialPriceDoneDay;
+    QDate m_officialPriceFailureDay;
+    int m_officialPriceFailures;
 
     int m_autoSavePeriod;
     bool m_inAutoSaving;
@@ -761,6 +769,9 @@ public:
             m_priceUpdateDoneDay = QDate();
             m_priceUpdateFailureDay = QDate();
             m_priceUpdateFailures = 0;
+            m_officialPriceDoneDay = QDate();
+            m_officialPriceFailureDay = QDate();
+            m_officialPriceFailures = 0;
             QMetaObject::invokeMethod(q, "slotAutoUpdatePrices", Qt::QueuedConnection);
             break;
 
@@ -1227,6 +1238,9 @@ KMyMoneyApp::KMyMoneyApp(QWidget* parent)
     connect(d->m_priceUpdateTimer, &QTimer::timeout, this, &KMyMoneyApp::slotAutoUpdatePrices);
     connect(d->m_priceUpdater, &OnlinePriceUpdater::finished, this, &KMyMoneyApp::slotAutoUpdatePricesFinished);
     d->m_priceUpdateTimer->start();
+    d->m_officialPriceTimer = new QTimer(this);
+    d->m_officialPriceTimer->setSingleShot(true);
+    connect(d->m_officialPriceTimer, &QTimer::timeout, this, &KMyMoneyApp::slotOfficialPriceUpdate);
 
     // connect the WebConnect server
     connect(d->m_webConnect, &WebConnect::gotUrl, this, &KMyMoneyApp::webConnectUrl);
@@ -3671,6 +3685,12 @@ void KMyMoneyApp::slotUpdateConfiguration(const QString& dialogName)
     d->m_myMoneyView->slotSettingsChanged();
     KMyMoneyPlugin::updateConfiguration(pPlugins);
 
+    // apply changed settings of the price update right away, not only with the next regular check
+    d->m_officialPriceTimer->stop();
+    d->m_officialPriceDoneDay = QDate();
+    d->m_officialPriceFailures = 0;
+    QMetaObject::invokeMethod(this, "slotAutoUpdatePrices", Qt::QueuedConnection);
+
     // re-read autosave configuration
     d->m_autoSaveEnabled = KMyMoneySettings::autoSaveFile();
     d->m_autoSavePeriod = KMyMoneySettings::autoSavePeriod();
@@ -4299,6 +4319,26 @@ void KMyMoneyApp::slotCheckSchedules()
     }
 }
 
+namespace {
+void logReplacedPrices(const QStringList& replacements)
+{
+    if (replacements.isEmpty()) {
+        return;
+    }
+    const auto folder = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    QDir().mkpath(folder);
+    QFile log(QDir(folder).filePath(QStringLiteral("official-rates.log")));
+    if (!log.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
+        qWarning() << "Unable to write" << log.fileName();
+        return;
+    }
+    const auto now = QDateTime::currentDateTime().toString(Qt::ISODate);
+    for (const auto& replacement : replacements) {
+        log.write(QStringLiteral("%1 %2\n").arg(now, replacement).toUtf8());
+    }
+}
+}
+
 void KMyMoneyApp::slotAutoUpdatePrices()
 {
     if (!KMyMoneySettings::autoUpdatePrices() || !d->m_storageInfo.isOpened || d->m_priceUpdater->isRunning()) {
@@ -4308,21 +4348,85 @@ void KMyMoneyApp::slotAutoUpdatePrices()
     const auto today = QDate::currentDate();
     // the file knows when it got prices, the session knows when an update found nothing new
     if (d->m_priceUpdater->lastUpdateDate() == today || d->m_priceUpdateDoneDay == today) {
+        slotOfficialPriceUpdate();
         return;
     }
 
     // give up for today after three attempts without a result, for example when offline
     if (d->m_priceUpdateFailureDay == today && d->m_priceUpdateFailures >= 3) {
+        slotOfficialPriceUpdate();
         return;
     }
 
     statusBar()->showMessage(i18n("Updating prices online..."));
+    d->m_priceUpdater->setOfficialSource(KMyMoneySettings::officialPriceSource());
     d->m_priceUpdater->start();
+}
+
+void KMyMoneyApp::slotOfficialPriceUpdate()
+{
+    const auto source = KMyMoneySettings::officialPriceSource();
+    if (!KMyMoneySettings::autoUpdatePrices() || source.isEmpty() || !d->m_storageInfo.isOpened || d->m_priceUpdater->isRunning()) {
+        return;
+    }
+
+    const auto now = QDateTime::currentDateTime();
+    const auto today = now.date();
+    if (d->m_priceUpdater->lastOfficialUpdateDate() == today || d->m_officialPriceDoneDay == today) {
+        return;
+    }
+    if (d->m_officialPriceFailureDay == today && d->m_officialPriceFailures >= 3) {
+        return;
+    }
+
+    const auto due = KMyMoneySettings::officialPriceTime().time();
+    if (now.time() < due) {
+        d->m_officialPriceTimer->start(now.time().msecsTo(due) + 1000);
+        return;
+    }
+
+    statusBar()->showMessage(i18n("Requesting the official exchange rates..."));
+    d->m_priceUpdater->setOfficialSource(source);
+    d->m_priceUpdater->start(OnlinePriceUpdater::Run::Official);
 }
 
 void KMyMoneyApp::slotAutoUpdatePricesFinished(int updated, const QStringList& failed, bool storeFailed)
 {
     const auto today = QDate::currentDate();
+    if (d->m_priceUpdater->run() == OnlinePriceUpdater::Run::Official) {
+        if (!storeFailed && failed.isEmpty()) {
+            d->m_officialPriceDoneDay = today;
+            d->m_officialPriceFailures = 0;
+        } else {
+            if (d->m_officialPriceFailureDay != today) {
+                d->m_officialPriceFailureDay = today;
+                d->m_officialPriceFailures = 0;
+            }
+            ++d->m_officialPriceFailures;
+        }
+
+        const auto replacements = d->m_priceUpdater->replacements();
+        logReplacedPrices(replacements);
+        QString message;
+        if (storeFailed) {
+            message = i18n("The official exchange rates could not be stored because the file was busy.");
+        } else if (!failed.isEmpty()) {
+            message = i18n("The official exchange rates could not be retrieved.");
+        } else {
+            message = i18np("Stored %1 official exchange rate.", "Stored %1 official exchange rates.", updated);
+            if (!replacements.isEmpty()) {
+                message += QLatin1Char(' ')
+                    + i18np("%1 of them replaced another rate, see official-rates.log in the data folder.",
+                            "%1 of them replaced other rates, see official-rates.log in the data folder.",
+                            replacements.count());
+            }
+        }
+        statusBar()->showMessage(message, 20000);
+        return;
+    }
+    // the official rates follow the daily update, if their time has come
+    QMetaObject::invokeMethod(this, "slotOfficialPriceUpdate", Qt::QueuedConnection);
+
     if (!storeFailed && (updated > 0 || failed.isEmpty())) {
         // done for today, also if all prices already existed
         d->m_priceUpdateDoneDay = today;

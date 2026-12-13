@@ -230,3 +230,6 @@ install(FILES
         ${CMAKE_CURRENT_BINARY_DIR}/kmm_menuactionexchanger_export.h
   DESTINATION ${KDE_INSTALL_INCLUDEDIR}/kmymoney COMPONENT Devel)
 
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()

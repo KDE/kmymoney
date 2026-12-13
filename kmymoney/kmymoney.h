@@ -263,6 +263,12 @@ protected Q_SLOTS:
      * Updates the online prices once a day if the user has enabled it.
      */
     void slotAutoUpdatePrices();
+
+    /**
+     * Requests the exchange rates of the official source once a day after the
+     * configured time, if the user has chosen such a source.
+     */
+    void slotOfficialPriceUpdate();
     void slotAutoUpdatePricesFinished(int updated, const QStringList& failed, bool storeFailed);
 
     void slotDeleteTransactions();

@@ -3,6 +3,7 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
     http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+ <include>QTimeZone</include>
  <kcfgfile name="kmymoney/kmymoneyrc"/>
  <group name="General Options">
   <entry name="AutoFillTransaction" type="Int">
@@ -60,6 +61,14 @@
   <entry name="AutoUpdatePrices" type="Bool">
    <label>Update prices online once a day</label>
    <default>false</default>
+  </entry>
+  <entry name="OfficialPriceSource" type="String">
+   <label>Online quote source whose exchange rates replace those of other online sources</label>
+   <default></default>
+  </entry>
+  <entry name="OfficialPriceTime" type="DateTime">
+   <label>Local time of day after which the official exchange rates are requested</label>
+   <default code="true">QDateTime(QDate::currentDate(), QTime(16, 30), QTimeZone("Europe/Brussels")).toLocalTime()</default>
   </entry>
   <entry name="CheckSchedulePreview" type="Int">
    <label>Enter transactions this number of days in advance</label>

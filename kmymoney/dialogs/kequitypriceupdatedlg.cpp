@@ -46,6 +46,7 @@
 #include "kguiutils.h"
 #include "kmmonlinequotesprofilemanager.h"
 #include "kmmyesno.h"
+#include "kmymoneysettings.h"
 #include "kmymoneyutils.h"
 #include "menuenums.h"
 #include "mymoneyaccount.h"
@@ -57,6 +58,7 @@
 #include "mymoneystatement.h"
 #include "mymoneyutils.h"
 #include "onlinepricemodel.h"
+#include "onlinepriceupdater.h"
 #include "onlinesourcedelegate.h"
 #include "widgethintframe.h"
 
@@ -341,6 +343,11 @@ public:
                         price = pr.rate(pair.second).formatMoney(fromCurrency.tradingSymbol(), toCurrency.pricePrecision());
                         date = pr.date();
                         source = pr.source();
+                        // the official source is no source of its own for this pair
+                        const auto official = KMyMoneySettings::officialPriceSource();
+                        if (!official.isEmpty() && source == official) {
+                            source = OnlinePriceUpdater::ownSource(file->priceList().value(pair), official);
+                        }
                     }
                     m_onlinePriceModel.addOnlinePrice(id, symbol, i18n("%1 units for one %2", pair.first, pair.second), price, date, source);
                     m_filterModel->invalidate();
@@ -468,7 +475,17 @@ public:
             const auto source = m_filterModel->index(m_currentRow, OnlinePriceModel::Source).data().toString();
             const auto profileName = source.startsWith(m_fqName) ? m_fqName : QString();
             m_quote.setProfile(quoteProfile(profileName));
+
+            // A source asked for a pair of currencies may report a failure and then deliver the rate
+            // of the opposite direction, so a failure counts only if no quote follows.
+            m_failedId.clear();
+            m_gotQuote = false;
+            m_launching = true;
             m_quote.launch(symbol, id, source);
+            m_launching = false;
+            if (!m_gotQuote && !m_failedId.isEmpty()) {
+                slotQuoteFailed(m_failedId, m_failedSymbol);
+            }
         }
 
         // we've run past the end, reset to the default value.
@@ -512,6 +529,13 @@ public:
     void slotQuoteFailed(const QString& _kmmID, const QString& _webID)
     {
         Q_Q(KEquityPriceUpdateDlg);
+        if (m_launching) {
+            if (m_failedId.isEmpty()) {
+                m_failedId = _kmmID;
+                m_failedSymbol = _webID;
+            }
+            return;
+        }
         // Give the user some options
         int result;
         if (m_currentRow != -1) {
@@ -566,6 +590,7 @@ public:
     {
         if (m_currentRow != -1) {
             if (_price > 0.0f && _date.isValid()) {
+                m_gotQuote = true;
                 QDate date = _date;
                 if (date > QDate::currentDate())
                     date = QDate::currentDate();
@@ -609,6 +634,27 @@ public:
                 const auto dateString = MyMoneyUtils::dateToIsoString(date);
                 const auto key = QString("%1-%2-%3").arg(fromCurrencyId, toCurrencyId, dateString);
                 const auto source = modelData(m_currentRow, OnlinePriceModel::Source);
+
+                // an official exchange rate stays, unless the official source delivers a new one
+                if (_kmmID.contains(QLatin1Char(' '))) {
+                    const auto official = KMyMoneySettings::officialPriceSource();
+                    const auto existing = MyMoneyFile::instance()->price(fromCurrencyId, toCurrencyId, date, true);
+                    if (existing.isValid() && OnlinePriceUpdater::keepsOfficial(existing.source(), source, official)) {
+                        logStatusMessage(i18nc("@info Online price update %1 internal id, %2 date",
+                                               "Kept the official rate for %1 on %2",
+                                               _kmmID,
+                                               MyMoneyUtils::formatDate(date)));
+                        return;
+                    }
+                    if (existing.isValid() && !official.isEmpty() && source == official && existing.source() != official) {
+                        logStatusMessage(i18nc("@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date",
+                                               "The official rate for %1 replaces %2 (%3) on %4",
+                                               _kmmID,
+                                               existing.rate(toCurrencyId).formatMoney(toCurrency.tradingSymbol(), precision),
+                                               existing.source(),
+                                               MyMoneyUtils::formatDate(date)));
+                    }
+                }
                 m_prices.insert(key, MyMoneyPrice(fromCurrencyId, toCurrencyId, date, price, source));
 
                 // update model for the display purposes
@@ -665,6 +711,10 @@ public:
     QRegularExpression m_splitRegex;
     AlkOnlineQuote m_quote;
     int m_currentRow; // row of current item processed in model
+    bool m_launching = false; // a quote request is running
+    bool m_gotQuote = false; // it has delivered a quote
+    QString m_failedId; // and the failure it reported, if any
+    QString m_failedSymbol;
     OnlinePriceModel m_onlinePriceModel;
     QString m_fqName;
     QString m_kmmName;

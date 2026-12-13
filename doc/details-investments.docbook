@@ -862,6 +862,44 @@
 </para>
 </sect3>
 
+<sect3 id="details.investments.officialrates"><title>Official Source for Exchange Rates</title>
+<para>
+  Most online sources report the exchange rate of the moment they are asked. Some
+  institutions, such as central banks, publish one official rate per day. One of your
+  online sources can be selected as such an official source in the
+  <link linkend="details.settings.onlinequote">Online Quotes</link> settings.
+</para>
+
+<para>
+  With the automatic price update enabled, &kmymoney; then asks the official source for
+  your currency pairs once a day, after the time given in the settings, in addition to
+  the source of each pair. The official rate replaces the rate another online source
+  delivered for the same day, and is not replaced by such a source later. Prices entered
+  by hand or taken from transactions are not changed. Pairs the official source does not
+  cover keep their rates. Replaced rates are listed in the file
+  <filename>official-rates.log</filename> in the data folder of &kmymoney;.
+</para>
+
+<para>
+  As an example, the reference rates of the European Central Bank can be read with a new
+  online source with these settings:
+</para>
+
+<itemizedlist>
+  <listitem><para><guilabel>URL</guilabel>:
+    <literal>https://data-api.ecb.europa.eu/service/data/EXR/D.%2.%1.SP00.A?format=csvdata&amp;detail=dataonly&amp;lastNObservations=30</literal></para></listitem>
+  <listitem><para><guilabel>Data Format</guilabel>: <literal>CSV</literal></para></listitem>
+  <listitem><para><guilabel>Price</guilabel>: <literal>OBS_VALUE</literal></para></listitem>
+  <listitem><para><guilabel>Date</guilabel>: <literal>TIME_PERIOD</literal></para></listitem>
+  <listitem><para><guilabel>Date Format</guilabel>: <literal>%y-%m-%d</literal></para></listitem>
+</itemizedlist>
+
+<para>
+  It covers the currencies the bank publishes against the euro, in both directions. The
+  bank publishes the rates of a working day in the afternoon, Central European Time.
+</para>
+</sect3>
+
 <sect3><title>Adjusting a quote</title>
 <para>
   Some online sources do not report the price in a base quantity (&eg;, EUR) but in a

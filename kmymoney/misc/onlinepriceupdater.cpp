@@ -40,10 +40,14 @@ constexpr int dateRangeDays = 7;
 
 const QLatin1String financeQuoteName("Finance::Quote");
 const QLatin1String defaultProfileName("kmymoney5");
+const QLatin1String manualPriceSource("KMyMoney");
 const QLatin1String doNotUpdateSource("Do not update");
 const QLatin1String currencyPriceSource("KMyMoney Currency");
 // key in the data file for the day of the last update that stored prices
 const QLatin1String lastUpdateKey("kmm-last-auto-price-update");
+const QLatin1String lastOfficialUpdateKey("kmm-last-official-price-update");
+// an official run which was missed asks at most this many days back
+constexpr int maxOfficialRangeDays = 30;
 // the stored prices are retried when the file is busy, this often and this far apart
 constexpr int maxStoreAttempts = 12;
 constexpr int storeRetryInterval = 5000;
@@ -66,17 +70,6 @@ bool isUserSource(const QString& source)
     return source == QLatin1String("User") || source == i18nc("@info price source", "User");
 }
 
-// Whether the updater can fetch prices for this source. Prices that were imported (e.g. from
-// a CSV file) or are built in carry other source names and are left alone.
-bool isOnlineSource(const QString& source)
-{
-    if (source == currencyPriceSource || source.startsWith(financeQuoteName)) {
-        return true;
-    }
-    const auto profile = quoteProfile(QString());
-    return profile && profile->quoteSources().contains(source);
-}
-
 // whether the latest price of a pair allows the updater to fetch prices for it
 bool isUpdatable(const MyMoneyPrice& price)
 {
@@ -84,7 +77,7 @@ bool isUpdatable(const MyMoneyPrice& price)
         return true;
     }
     const auto source = price.source();
-    return !isDoNotUpdateSource(source) && (isUserSource(source) || isOnlineSource(source));
+    return !isDoNotUpdateSource(source) && (isUserSource(source) || OnlinePriceUpdater::isOnlineSource(source));
 }
 
 // the latest price stored for exactly this direction (no inversion of the opposite one)
@@ -112,6 +105,7 @@ OnlinePriceUpdater::OnlinePriceUpdater(QObject* parent)
     , m_launchDeferred(false)
     , m_currentFailed(false)
     , m_currentDone(false)
+    , m_run(Run::Daily)
 {
     m_timeout.setSingleShot(true);
     m_timeout.setInterval(quoteTimeout + 5000);
@@ -136,6 +130,69 @@ OnlinePriceUpdater::~OnlinePriceUpdater() = default;
 bool OnlinePriceUpdater::isRunning() const
 {
     return m_running;
+}
+
+OnlinePriceUpdater::Run OnlinePriceUpdater::run() const
+{
+    return m_run;
+}
+
+void OnlinePriceUpdater::setOfficialSource(const QString& source)
+{
+    m_officialSource = source;
+}
+
+QStringList OnlinePriceUpdater::replacements() const
+{
+    return m_replacements;
+}
+
+bool OnlinePriceUpdater::isOnlineSource(const QString& source)
+{
+    if (source == currencyPriceSource || source.startsWith(financeQuoteName)) {
+        return true;
+    }
+    return !source.isEmpty() && profileForSource(source)->quoteSources().contains(source);
+}
+
+bool OnlinePriceUpdater::officialReplaces(const QString& existingSource, const QString& officialSource, bool existingIsOnline)
+{
+    return !officialSource.isEmpty() && existingSource != officialSource && existingSource != manualPriceSource && existingIsOnline;
+}
+
+bool OnlinePriceUpdater::keepsOfficial(const QString& existingSource, const QString& newSource, const QString& officialSource)
+{
+    return !officialSource.isEmpty() && existingSource == officialSource && newSource != officialSource;
+}
+
+QString OnlinePriceUpdater::ownSource(const MyMoneyPriceEntries& entries, const QString& officialSource)
+{
+    for (auto it = entries.cend(); it != entries.cbegin();) {
+        --it;
+        const auto source = it.value().source();
+        if (officialSource.isEmpty() || source != officialSource) {
+            // a price entered by hand in the past does not say which source to ask
+            return (source == manualPriceSource || isUserSource(source)) ? QString(currencyPriceSource) : source;
+        }
+    }
+    return currencyPriceSource;
+}
+
+QString OnlinePriceUpdater::ownSourceOf(const MyMoneySecurityPair& pair, const MyMoneyPrice& latest) const
+{
+    if (!latest.isValid()) {
+        return currencyPriceSource;
+    }
+    if (m_officialSource.isEmpty() || latest.source() != m_officialSource) {
+        // a price entered by hand has no source the updater could ask
+        return isUserSource(latest.source()) ? QString(currencyPriceSource) : latest.source();
+    }
+    return ownSource(MyMoneyFile::instance()->priceList().value(pair), m_officialSource);
+}
+
+QDate OnlinePriceUpdater::lastOfficialUpdateDate() const
+{
+    return QDate::fromString(MyMoneyFile::instance()->value(lastOfficialUpdateKey), Qt::ISODate);
 }
 
 QDate OnlinePriceUpdater::lastUpdateDate() const
@@ -210,8 +267,7 @@ QList<OnlinePriceUpdater::Request> OnlinePriceUpdater::collectRequests() const
             }
         }
 
-        // a price entered by hand has no source the updater could ask
-        const auto source = (stored.isValid() && !isUserSource(stored.source())) ? stored.source() : QString(currencyPriceSource);
+        const auto source = ownSourceOf(pair, stored);
         requestedIds.insert(id);
         requests.append({id, QStringLiteral("%1 > %2").arg(pair.first, pair.second), QStringLiteral("%1 > %2").arg(pair.first, pair.second), source});
     };
@@ -320,13 +376,26 @@ MyMoneyPrice OnlinePriceUpdater::priceFromQuote(const QString& kmmId, const QDat
     return MyMoneyPrice(fromCurrency.id(), toCurrency.id(), date, price, source);
 }
 
-void OnlinePriceUpdater::start()
+void OnlinePriceUpdater::start(Run kind)
 {
-    if (m_running) {
+    if (m_running || (kind == Run::Official && m_officialSource.isEmpty())) {
         return;
     }
 
+    m_run = kind;
+    m_replacements.clear();
     m_requests = collectRequests();
+    if (kind == Run::Official) {
+        // the official source is only asked for exchange rates
+        QList<Request> pairs;
+        for (auto request : std::as_const(m_requests)) {
+            if (request.kmmId.contains(QLatin1Char(' '))) {
+                request.source = m_officialSource;
+                pairs.append(request);
+            }
+        }
+        m_requests = pairs;
+    }
     m_prices.clear();
     m_failed.clear();
     m_current = -1;
@@ -368,7 +437,15 @@ void OnlinePriceUpdater::launchNext()
     m_currentDone = false;
 
     m_quote.setProfile(profileForSource(request.source));
-    m_quote.setDateRange(QDate::currentDate().addDays(-dateRangeDays), QDate::currentDate());
+    const auto today = QDate::currentDate();
+    auto from = today.addDays(-dateRangeDays);
+    if (m_run == Run::Official) {
+        const auto last = lastOfficialUpdateDate();
+        if (last.isValid() && last < from) {
+            from = qMax(last, today.addDays(-maxOfficialRangeDays));
+        }
+    }
+    m_quote.setDateRange(from, today);
 
     // The quotes may be delivered while launch() is still running or later,
     // depending on the kind of source.
@@ -460,6 +537,10 @@ void OnlinePriceUpdater::finishCurrent()
 
 void OnlinePriceUpdater::finish()
 {
+    // the official source does not need to cover every pair, only a run without any rate has failed
+    if (m_run == Run::Official && !m_prices.isEmpty()) {
+        m_failed.clear();
+    }
     m_storeAttempts = 0;
     tryStore();
 }
@@ -501,14 +582,34 @@ bool OnlinePriceUpdater::storePrices(int& stored)
     try {
         MyMoneyFileTransaction ft;
 
-        // only add the missing days, an existing price is never replaced
+        // add the missing days, an existing price is only replaced by the official rate
         QList<MyMoneyPrice> toStore;
+        QList<MyMoneyPrice> toRemove;
+        QStringList replaced;
         for (const auto& price : std::as_const(m_prices)) {
             const MyMoneyPrice existing = file->price(price.from(), price.to(), price.date(), true);
             if (existing.isValid()) {
-                continue;
+                if (m_run != Run::Official || !officialReplaces(existing.source(), m_officialSource, isOnlineSource(existing.source()))) {
+                    continue;
+                }
+                // the stored rate may be the one for the opposite direction
+                if (existing.from() != price.from()) {
+                    toRemove.append(existing);
+                }
+                replaced.append(QStringLiteral("%1 > %2 %3: %4 (%5) -> %6 (%7)")
+                                    .arg(price.from(),
+                                         price.to(),
+                                         price.date().toString(Qt::ISODate),
+                                         existing.rate(price.to()).toString(),
+                                         existing.source(),
+                                         price.rate(price.to()).toString(),
+                                         price.source()));
             }
             toStore.append(price);
+        }
+
+        for (const auto& price : std::as_const(toRemove)) {
+            file->removePrice(price);
         }
 
         for (int i = 0; i < toStore.size(); ++i) {
@@ -520,9 +621,10 @@ bool OnlinePriceUpdater::storePrices(int& stored)
 
         // remember in the file that this was done today
         if (stored > 0) {
-            file->setValue(lastUpdateKey, QDate::currentDate().toString(Qt::ISODate));
+            file->setValue(m_run == Run::Official ? lastOfficialUpdateKey : lastUpdateKey, QDate::currentDate().toString(Qt::ISODate));
         }
         ft.commit();
+        m_replacements = replaced;
     } catch (const MyMoneyException&) {
         file->blockSignals(false);
         qDebug() << "Unable to add downloaded prices to storage";

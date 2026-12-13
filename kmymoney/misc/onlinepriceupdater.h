@@ -34,6 +34,12 @@
  * the days for which the file has no price yet: an existing price, entered
  * manually or downloaded earlier, is never replaced. The received prices are
  * stored in a single transaction once all quotes have been processed.
+ *
+ * The user may name one online source as the official one for exchange rates,
+ * see setOfficialSource(). An official run asks that source for the currency
+ * pairs. Its rate replaces the rate another online source delivered for the
+ * same day, and is never replaced by such a source. Prices which do not come
+ * from an online source are not touched.
  */
 class KMM_WEBCONNECT_EXPORT OnlinePriceUpdater : public QObject
 {
@@ -48,10 +54,53 @@ public:
         QString source; ///< name of the online source
     };
 
+    enum class Run {
+        Daily, ///< all prices from their own source, only missing days are stored
+        Official, ///< the currency pairs from the official source
+    };
+
     explicit OnlinePriceUpdater(QObject* parent = nullptr);
     ~OnlinePriceUpdater() override;
 
     bool isRunning() const;
+
+    /** The kind of the running or last run. */
+    Run run() const;
+
+    /**
+     * Names the online source whose exchange rates prevail, empty for none.
+     * Takes effect with the next start().
+     */
+    void setOfficialSource(const QString& source);
+
+    /** Describes the rates the last official run replaced, one entry for each. */
+    QStringList replacements() const;
+
+    /** Returns true if @a source is the name of an online quote source. */
+    static bool isOnlineSource(const QString& source);
+
+    /**
+     * Returns true if a rate of the official source takes the place of a stored one
+     * with the source @a existingSource. @a existingIsOnline tells whether that is
+     * an online source: prices entered by hand or taken from transactions stay.
+     */
+    static bool officialReplaces(const QString& existingSource, const QString& officialSource, bool existingIsOnline);
+
+    /**
+     * Returns true if the stored rate with @a existingSource must not be overwritten by
+     * one from @a newSource, because the stored one is the official rate.
+     */
+    static bool keepsOfficial(const QString& existingSource, const QString& newSource, const QString& officialSource);
+
+    /**
+     * Returns the source to ask for the quotes of a pair with the prices @a entries:
+     * that of the newest price which does not come from the official source, as that
+     * one is asked anyway.
+     */
+    static QString ownSource(const MyMoneyPriceEntries& entries, const QString& officialSource);
+
+    /** Returns the day on which an official run stored prices in the file, if any. */
+    QDate lastOfficialUpdateDate() const;
 
     /**
      * Returns the day on which an update stored prices in the file
@@ -61,9 +110,10 @@ public:
 
 public Q_SLOTS:
     /**
-     * Starts the update. Does nothing if an update is already running.
+     * Starts the update. Does nothing if an update is already running, or for an
+     * official run without an official source.
      */
-    void start();
+    void start(OnlinePriceUpdater::Run kind = OnlinePriceUpdater::Run::Daily);
 
     /**
      * Stops a running update without storing anything. Use this when the
@@ -112,6 +162,8 @@ private:
      */
     bool storePrices(int& stored);
 
+    QString ownSourceOf(const MyMoneySecurityPair& pair, const MyMoneyPrice& latest) const;
+
     AlkOnlineQuote m_quote;
     QTimer m_timeout;
     QTimer m_settle;
@@ -127,6 +179,9 @@ private:
     bool m_launchDeferred;
     bool m_currentFailed;
     bool m_currentDone;
+    Run m_run;
+    QString m_officialSource;
+    QStringList m_replacements;
 };
 
 #endif // ONLINEPRICEUPDATER_H
