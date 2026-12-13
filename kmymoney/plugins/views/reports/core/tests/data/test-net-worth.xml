@@ -3,10 +3,10 @@
 <KMYMONEY-FILE>
   <FILEINFO>
     <CREATION_DATE date=""/>
-    <LAST_MODIFIED_DATE date="2024-12-29T20:41:03+01:00"/>
+    <LAST_MODIFIED_DATE date="2026-12-12T13:29:36+01:00"/>
     <VERSION id="1"/>
-    <FIXVERSION date=""/>
-    <APPVERSION id="5.1.90-12fa993df"/>
+    <FIXVERSION id="12"/>
+    <APPVERSION id="5.2.70-a624392a7"/>
   </FILEINFO>
   <USER name="" email="">
     <ADDRESS street="" city="" state="" zip="" telephone="" country="" county="" zipcode="" postcode=""/>
@@ -63,7 +63,7 @@
     </TRANSACTION>
   </TRANSACTIONS>
   <KEYVALUEPAIRS>
-    <PAIR key="LastModificationDate" value="2024-12-29T20:41:03+01:00"/>
+    <PAIR key="LastModificationDate" value="2026-12-12T13:29:36+01:00"/>
     <PAIR key="kmm-baseCurrency" value="EUR"/>
     <PAIR key="kmm-id" value="{f8f47595-3cac-4ace-8579-b740638b1629}"/>
   </KEYVALUEPAIRS>
@@ -81,6 +81,11 @@
     </REPORT>
     <REPORT id="R000007" type="querytable 1.15" group="Net Worth" name="Account Balances by Type (Customized)" comment="Custom Report" convertcurrency="1" favorite="0" skipZero="0" datelock="userdefined" rowtype="accounttype" querycolumns="" tax="0" propBudgetDiff="0" investments="0" loans="0" hidetransactions="0" showcolumntotals="1" detail="none" includestransfers="0">
       <DATES from="2024-01-01" to="2024-12-31"/>
+    </REPORT>
+    <REPORT id="R000008" type="pivottable 1.16" group="Net Worth" name="Net Worth Today (Jan 3 2024)" comment="Custom Report" convertcurrency="1" favorite="0" skipZero="0" datelock="userdefined" rowtype="assetliability" includesactuals="0" includesforecast="0" includesprice="0" includesaverageprice="0" mixedtime="0" investments="0" showrowtotals="1" showcolumntotals="1" detail="top" includesmovingaverage="0" includeschedules="0" includestransfers="0" includeunused="0" columnsaredays="1" charttype="line" chartpalette="application" chartchgridlines="1" chartsvgridlines="1" chartdatalabels="1" chartbydefault="0" logYaxis="0" negexpenses="0" chartlinewidth="2" columntype="months" datalock="automatic" dataRangeStart="1" dataRangeEnd="10" dataMajorTick="1" dataMinorTick="0" yLabelsPrecision="2">
+      <ACCOUNTGROUP group="asset"/>
+      <ACCOUNTGROUP group="liability"/>
+      <DATES from="2024-01-03" to="2024-01-03"/>
     </REPORT>
   </REPORTS>
   <BUDGETS/>
