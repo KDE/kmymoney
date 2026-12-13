@@ -124,6 +124,7 @@ private:
     int m_storeAttempts;
     bool m_running;
     bool m_inLaunch;
+    bool m_launchDeferred;
     bool m_currentFailed;
     bool m_currentDone;
 };

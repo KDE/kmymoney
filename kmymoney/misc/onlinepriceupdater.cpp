@@ -109,6 +109,7 @@ OnlinePriceUpdater::OnlinePriceUpdater(QObject* parent)
     , m_storeAttempts(0)
     , m_running(false)
     , m_inLaunch(false)
+    , m_launchDeferred(false)
     , m_currentFailed(false)
     , m_currentDone(false)
 {
@@ -119,7 +120,8 @@ OnlinePriceUpdater::OnlinePriceUpdater(QObject* parent)
     m_retryStore.setSingleShot(true);
     m_retryStore.setInterval(storeRetryInterval);
 
-    m_quote.setTimeout(quoteTimeout);
+    // No timeout is set on m_quote: Alkimia leaves its timer behind after the download, and the
+    // application crashes when it fires. m_timeout gives up on a quote instead.
     m_quote.setUseSingleQuoteSignal(true);
 
     connect(&m_quote, &AlkOnlineQuote::quote, this, &OnlinePriceUpdater::slotQuote);
@@ -329,6 +331,7 @@ void OnlinePriceUpdater::start()
     m_failed.clear();
     m_current = -1;
     m_running = true;
+    m_launchDeferred = false;
     launchNext();
 }
 
@@ -345,6 +348,11 @@ void OnlinePriceUpdater::cancel()
 void OnlinePriceUpdater::launchNext()
 {
     if (!m_running) {
+        return;
+    }
+    // if a request was given up while it is still downloading, launching continues once it returns
+    if (m_inLaunch) {
+        m_launchDeferred = true;
         return;
     }
 
@@ -369,6 +377,11 @@ void OnlinePriceUpdater::launchNext()
     const bool launched = m_quote.launch(request.symbol, request.kmmId, request.source);
     m_inLaunch = false;
 
+    if (m_launchDeferred) {
+        m_launchDeferred = false;
+        QMetaObject::invokeMethod(this, &OnlinePriceUpdater::launchNext, Qt::QueuedConnection);
+        return;
+    }
     if (m_currentDone || !m_running) {
         return;
     }
