@@ -25,6 +25,7 @@ set(querytable_test_files
   test-499180.xml
   test-511104.xml
   test-516585-convert-currency.xml
+  test-524050.xml
   test-cash-flow.xml
   test-investment-multi-currency.xml
   test-investment-no-sold.xml
