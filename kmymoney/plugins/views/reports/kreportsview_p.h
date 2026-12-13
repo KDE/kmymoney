@@ -385,6 +385,7 @@ public:
                                          eMyMoney::Report::Origin::BuiltIn,
                                          i18n("Net Worth Today"),
                                          i18n("Default Report")));
+            list.back().setColumnsAreDays(true);
             list.push_back(MyMoneyReport(eMyMoney::Report::RowType::AssetLiability,
                                          static_cast<unsigned>(eMyMoney::Report::ColumnType::Years),
                                          TransactionFilter::Date::All,
