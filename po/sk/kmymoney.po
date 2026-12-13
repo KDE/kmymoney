@@ -14309,12 +14309,10 @@ msgid "Miscellaneous expense"
 msgstr "Rozličné výdavky"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
-#, fuzzy, kde-format
-#| msgctxt "%1"
-#| msgid "interest"
+#, kde-format
 msgctxt "Category name"
 msgid "Margin interest"
-msgstr "úrok"
+msgstr "Úrok z marže"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
 #, kde-format
