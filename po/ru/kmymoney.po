@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:05+0000\n"
-"PO-Revision-Date: 2026-12-10 07:48+0200\n"
+"PO-Revision-Date: 2026-12-12 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -2101,20 +2101,21 @@ msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
+"Предпочтительные валютные пары не заданы. Сначала укажите их на странице "
+"параметров «Онлайн котировки», например USD>EUR."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:336
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:389
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions"
-msgstr "Объединение операций"
+msgstr "Объединение направлений"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
-msgstr ""
+msgstr "Курсов, сохранённых в обратном направлении предпочтительной пары, нет."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:378
 #, kde-format
@@ -2123,6 +2124,8 @@ msgid ""
 "%1>%2: %3 prices converted, %4 dropped because the preferred direction has a "
 "price for that day"
 msgstr ""
+"%1>%2: преобразовано курсов — %3, отброшено — %4 (для этого дня уже есть "
+"курс в предпочтительном направлении)"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:386
 #, kde-format
@@ -2134,12 +2137,17 @@ msgid ""
 "\n"
 "This cannot be undone. Do you want to continue?"
 msgstr ""
+"Курсы обратного направления этих пар будут перенесены в предпочтительное "
+"направление:\n"
+"\n"
+"%1\n"
+"\n"
+"Это действие нельзя отменить. Продолжить?"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Unable to delete investment: %1"
+#, kde-format
 msgid "Unable to merge the prices: %1"
-msgstr "Невозможно удалить инвестицию: %1"
+msgstr "Невозможно объединить курсы: %1"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:446
 #, kde-format
@@ -2234,7 +2242,7 @@ msgstr "Онлайн котировки"
 #: kmymoney/dialogs/kmymoneypricedlg.ui:96
 #, kde-format
 msgid "Store the prices of a currency pair in one direction only"
-msgstr ""
+msgstr "Хранить курсы валютной пары только в одном направлении"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:99
@@ -2244,13 +2252,15 @@ msgid ""
 "which is set on the Online Quotes page of the settings, to the preferred "
 "direction."
 msgstr ""
+"Переносит курсы обратного направления каждой предпочтительной валютной пары "
+"(пары задаются на странице параметров «Онлайн котировки») в предпочтительное "
+"направление."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:102
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions..."
-msgstr "Объединение операций"
+msgstr "Объединить направления..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
@@ -3932,28 +3942,25 @@ msgstr "Расширения"
 msgctxt "@info:tooltip"
 msgid ""
 "'%1' is not a currency pair. Enter pairs like USD>EUR, separated by commas."
-msgstr ""
+msgstr "«%1» — не валютная пара. Введите пары вида USD>EUR через запятую."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:62
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "'%1' needs two different currencies."
-msgstr ""
+msgstr "В паре «%1» должны быть две разные валюты."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:67
-#, fuzzy, kde-format
-#| msgid "(%1 occurrence.)"
-#| msgid_plural "(%1 occurrences.)"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "%1 is not a currency."
-msgstr "(%1 повторение)"
+msgstr "%1 — не валюта."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
-#, fuzzy, kde-format
-#| msgid "  * The parent with id %1 does not exist anymore."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "The currency %1 does not exist in this file."
-msgstr "  * Родительский счёт с идентификатором %1 больше не существует."
+msgstr "Валюта %1 в этом файле отсутствует."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:121
 #, kde-format
@@ -3974,10 +3981,9 @@ msgstr ""
 "затем необходимо сохранить."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:186
-#, fuzzy, kde-format
-#| msgid "Unable to store user information: %1"
+#, kde-format
 msgid "Unable to store the preferred currency pairs: %1"
-msgstr "Невозможно сохранить данные пользователя: %1"
+msgstr "Невозможно сохранить предпочтительные валютные пары: %1"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:236
 #, kde-format
@@ -3991,10 +3997,9 @@ msgstr "Профиль CSV уже существует"
 
 #. i18n: ectx: property (text), widget (QLabel, m_preferredPairsLabel)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:21
-#, fuzzy, kde-format
-#| msgid "Preferred accounts"
+#, kde-format
 msgid "Preferred currency pairs:"
-msgstr "Предпочтительные счета"
+msgstr "Предпочтительные валютные пары:"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:31
@@ -4005,12 +4010,16 @@ msgid ""
 "for the listed direction, and only the listed direction is updated online. "
 "The list is kept in the data file."
 msgstr ""
+"Курсы этих валютных пар хранятся только в указанном направлении. Курс, "
+"введённый или загруженный для обратного направления, обращается и "
+"сохраняется для указанного направления, а через Интернет обновляется только "
+"указанное направление. Список хранится в файле данных."
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:34
 #, kde-format
 msgid "e.g. USD>EUR, USD>GBP"
-msgstr ""
+msgstr "например, USD>EUR, USD>GBP"
 
 #: kmymoney/dialogs/settings/ksettingsplugins.cpp:65
 #, kde-format

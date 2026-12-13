@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:05+0000\n"
-"PO-Revision-Date: 2026-12-04 00:01+0100\n"
+"PO-Revision-Date: 2026-12-13 00:50+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -2090,20 +2090,22 @@ msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
+"No existen pares de divisas preferidas. Introdúzcalos primero en la página "
+"de «Cotizaciones en línea» de las preferencias (por ejemplo, USD>EUR)."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:336
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:389
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions"
-msgstr "Combinar asientos"
+msgstr "Direcciones de combinación"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
 msgstr ""
+"No se guarda ningún precio en la dirección opuesta de un par preferido."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:378
 #, kde-format
@@ -2112,6 +2114,8 @@ msgid ""
 "%1>%2: %3 prices converted, %4 dropped because the preferred direction has a "
 "price for that day"
 msgstr ""
+"%1>%2: %3 precios convertidos, %4 descartados porque la dirección preferida "
+"tiene un precio para ese día"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:386
 #, kde-format
@@ -2123,12 +2127,17 @@ msgid ""
 "\n"
 "This cannot be undone. Do you want to continue?"
 msgstr ""
+"Los precios de la dirección opuesta de estos pares se combinarán en la "
+"dirección preferida:\n"
+"\n"
+"%1\n"
+"\n"
+"Esto no se puede deshacer. ¿Desea continuar?"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Unable to delete investment: %1"
+#, kde-format
 msgid "Unable to merge the prices: %1"
-msgstr "No se ha podido borrar la inversión: %1"
+msgstr "No se han podido combinar los precios: %1"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:446
 #, kde-format
@@ -2223,7 +2232,7 @@ msgstr "Cotizaciones en línea"
 #: kmymoney/dialogs/kmymoneypricedlg.ui:96
 #, kde-format
 msgid "Store the prices of a currency pair in one direction only"
-msgstr ""
+msgstr "Guardar los precios de un par de divisas solo en una dirección"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:99
@@ -2233,13 +2242,15 @@ msgid ""
 "which is set on the Online Quotes page of the settings, to the preferred "
 "direction."
 msgstr ""
+"Mueve los precios de la dirección opuesta de cada par de divisas preferido, "
+"que se define en la página de «Cotizaciones en línea» de las preferencias, a "
+"la dirección preferida."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:102
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions..."
-msgstr "Combinar asientos"
+msgstr "Direcciones de combinación…"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
@@ -3198,7 +3209,7 @@ msgstr "Nueva entrada de precio"
 #: kmymoney/wizards/newaccountwizard/kbrokeragepage.ui:61
 #, kde-format
 msgid "Currency"
-msgstr "Moneda"
+msgstr "Divisa"
 
 #. i18n: ectx: property (text), widget (QLabel, securityLabel)
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
@@ -3936,27 +3947,26 @@ msgctxt "@info:tooltip"
 msgid ""
 "'%1' is not a currency pair. Enter pairs like USD>EUR, separated by commas."
 msgstr ""
+"«%1» no es un par de divisas. Introduzca pares, como USD>EUR, separados por "
+"comas."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:62
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "'%1' needs two different currencies."
-msgstr ""
+msgstr "«%1» necesita dos divisas diferentes."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:67
-#, fuzzy, kde-format
-#| msgid "(%1 occurrence.)"
-#| msgid_plural "(%1 occurrences.)"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "%1 is not a currency."
-msgstr "(%1 aparición.)"
+msgstr "%1 no es una divisa."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
-#, fuzzy, kde-format
-#| msgid "  * The parent with id %1 does not exist anymore."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "The currency %1 does not exist in this file."
-msgstr "  * La madre con id %1 ya no existe."
+msgstr "La divisa %1 no existe en este archivo."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:121
 #, kde-format
@@ -3977,10 +3987,9 @@ msgstr ""
 "se almacenan en el archivo, que deberá guardarse posteriormente."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:186
-#, fuzzy, kde-format
-#| msgid "Unable to store user information: %1"
+#, kde-format
 msgid "Unable to store the preferred currency pairs: %1"
-msgstr "No ha sido posible guardar la información del usuario: %1"
+msgstr "No se han podido guardar los pares de divisas preferidos: %1"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:236
 #, kde-format
@@ -3994,10 +4003,9 @@ msgstr "El perfil de CSV ya existe"
 
 #. i18n: ectx: property (text), widget (QLabel, m_preferredPairsLabel)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:21
-#, fuzzy, kde-format
-#| msgid "Preferred accounts"
+#, kde-format
 msgid "Preferred currency pairs:"
-msgstr "Cuentas preferidas"
+msgstr "Pares de divisas preferidos:"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:31
@@ -4008,12 +4016,16 @@ msgid ""
 "for the listed direction, and only the listed direction is updated online. "
 "The list is kept in the data file."
 msgstr ""
+"Los precios de estos pares de divisas solo se guardan en la dirección que se "
+"muestra. Un precio introducido o cargado para la dirección opuesta se "
+"invierte y se guarda para la dirección que se muestra, y solo esta dirección "
+"se actualiza en línea. La lista se guarda en el archivo de datos."
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:34
 #, kde-format
 msgid "e.g. USD>EUR, USD>GBP"
-msgstr ""
+msgstr "por ejemplo, USD>EUR, USD>GBP"
 
 #: kmymoney/dialogs/settings/ksettingsplugins.cpp:65
 #, kde-format
@@ -18033,8 +18045,7 @@ msgid "Stacked Bar"
 msgstr "Barras acumuladas"
 
 #: kmymoney/plugins/views/reports/reporttabimpl.cpp:44
-#, fuzzy, kde-format
-#| msgid "Net Worth"
+#, kde-format
 msgctxt "type of graphic chart"
 msgid "Net Worth"
 msgstr "Valor neto"
@@ -26720,115 +26731,3 @@ msgstr "Procesar un informe específico"
 #, kde-format
 msgid "Only one of --csv and --html is supported"
 msgstr "Solo se permite una de las opciones --csv y --html"
-
-#~ msgid ""
-#~ "<i>Enter regular expressions which can be used to parse the data returned "
-#~ "from the URL entered above.  The symbol, price, and date must be found in "
-#~ "the quote data to be usable. You may also try the KMyMoney user's "
-#~ "mailinglist at <a href=\"mailto:kmymoney@kde.org\">kmymoney@kde.org</a> "
-#~ "to find what settings work for other users in your country.</i>"
-#~ msgstr ""
-#~ "<i>Introduzca expresiones regulares con las que procesar los datos "
-#~ "devueltos por el URL introducido anteriormente. El símbolo, precio y "
-#~ "fecha se deben encontrar en los datos de cotización para poderse usar. "
-#~ "También puede consultar la lista de usuarios de KMyMoney en <a href="
-#~ "\"mailto:kmymoney@kde.org\">kmymoney@kde.org</a> para encontrar las "
-#~ "configuraciones que están usando otros usuarios de su país.</i>"
-
-#~ msgid "Identifier"
-#~ msgstr "Identificador"
-
-#~ msgid ""
-#~ "Regular Expression to extract the identifier from the downloaded data"
-#~ msgstr ""
-#~ "Expresión regular para extraer el identificador de los datos descargados"
-
-#~ msgid "Regular Expression to extract the date from the downloaded data"
-#~ msgstr "Expresión regular para extraer la fecha de los datos descargados"
-
-#~ msgid "CSV URL"
-#~ msgstr "URL del CSV"
-
-#~ msgid "URL to be used to download the quote"
-#~ msgstr "URL desde la que descargar la cotización"
-
-#~ msgid ""
-#~ "Enter the URL from which stock quotes will be fetched.  <b>%1</b> will be "
-#~ "replaced with the symbol for the security being quoted. For currency "
-#~ "conversions, <b>%2</b> will be replaced with the currency to be quoted "
-#~ "and <b>%1</b> with the currency the quote is based on."
-#~ msgstr ""
-#~ "Introduzca la URL de la que tomar las cotizaciones de las acciones. <b>"
-#~ "%1</b> se sustituirá por el símbolo del valor bursátil para el que se "
-#~ "buscan cotizaciones. En conversiones de divisas, <b>%2</b> se sustituirá "
-#~ "por la divisa a la que convertir y <b>%1</b> por la divisa en la que se "
-#~ "basa la cotización."
-
-#~ msgid "Regular Expression to extract the price from the downloaded data"
-#~ msgstr "Expresión regular para extraer el precio de los datos descargados"
-
-#~ msgid ""
-#~ "<p>For easier processing of the data returned by the online source, "
-#~ "KMyMoney usually strips unused parts before it is parsed with the regular "
-#~ "expressions. If matching of the fields relies on those items, then use "
-#~ "this option to turn stripping off.</p>\n"
-#~ "\n"
-#~ "<p>The following items are usually removed by stripping:\n"
-#~ "\n"
-#~ "<ul>\n"
-#~ "<li>HTML tags such as <b>&lt;tag&gt;</b></li>\n"
-#~ "<li>& encoded characters such as <b>&amp;nbsp;</b></li>\n"
-#~ "<li>duplicate whitespace</li>\n"
-#~ "</ul>\n"
-#~ "</p>"
-#~ msgstr ""
-#~ "<p>Para un procesamiento más fácil de los datos devueltos por la fuente "
-#~ "en línea, KMyMoney generalmente descarte las partes no usadas antes de "
-#~ "procesarlos con las expresiones regulares. Si la coincidencia de los "
-#~ "campos depende de esos elementos, entonces use esta opción para "
-#~ "desactivar el descarte.</p>\n"
-#~ "\n"
-#~ "<p>Los siguientes elementos generalmente son eliminados por el descarte:\n"
-#~ "\n"
-#~ "<ul>\n"
-#~ "<li>Categorías de HTML tales como <b>&lt;tag&gt;</b></li>\n"
-#~ "<li>& caracteres codificados tales como <b>&amp;nbsp;</b></li>\n"
-#~ "<li>espacios en blanco duplicados</li>\n"
-#~ "</ul>\n"
-#~ "</p>"
-
-#~ msgid "Skip HTML stripping"
-#~ msgstr "Omitir descarte de HTML"
-
-#~ msgid "Identify by"
-#~ msgstr "Identificar por"
-
-#~ msgid "Create a new source entry for online quotes"
-#~ msgstr "Crear nueva fuente de cotizaciones en línea"
-
-#~ msgid "Use this to create a new entry for online quotes"
-#~ msgstr "Use esto para crear una nueva fuente de cotizaciones en línea"
-
-#~ msgctxt "@action create new quote source"
-#~ msgid "New"
-#~ msgstr "Nueva"
-
-#~ msgid "Delete the selected source entry"
-#~ msgstr "Borrar la entrada de la fuente seleccionada"
-
-#~ msgid "Use this to delete the selected online source entry"
-#~ msgstr "Use esto para borrar la entrada de la fuente en línea seleccionada"
-
-#~ msgid ""
-#~ "Dumps CSV profile used for importing downloaded prices, which can be "
-#~ "customized by user in CSV Importer."
-#~ msgstr ""
-#~ "Vuelca el perfil de CSV usado para importar los precios descargados, que "
-#~ "el usuario puede personalizar en el importador de CSV."
-
-#~ msgid "Dump CSV"
-#~ msgstr "Volcar CSV"
-
-#~ msgctxt "@action update quotes from online quote source"
-#~ msgid "Update"
-#~ msgstr "Actualizar"

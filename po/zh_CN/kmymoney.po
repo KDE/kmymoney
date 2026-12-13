@@ -51,7 +51,7 @@ msgstr "无效的对账单"
 #, kde-format
 msgctxt "@info Group name for accounts with no assigned institution"
 msgid "No institution"
-msgstr ""
+msgstr "无机构"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:670
 #, kde-format
@@ -297,12 +297,12 @@ msgctxt "@info %1 selected parent, %2 top level account"
 msgid ""
 "The selected parent account <b>%1</b> does not exist in the <b>%2</b> "
 "hierarchy."
-msgstr ""
+msgstr "选定的父账户 <b>%1</b> 在 <b>%2</b> 层级结构中不存在。"
 
 #: kmymoney/dialogs/accountcreator.cpp:98
 #, kde-format
 msgid "Account/category creation problem"
-msgstr ""
+msgstr "账户/类别创建问题"
 
 #: kmymoney/dialogs/accountcreator.cpp:109
 #, kde-format
@@ -427,7 +427,7 @@ msgstr[0] "已处理 %1 份对账单，结果如下："
 #, kde-format
 msgctxt "@title:window, this is a compound word (one noun)"
 msgid "Import summary"
-msgstr ""
+msgstr "导入摘要"
 
 #. i18n: ectx: property (text), widget (QPushButton, buttonSkip)
 #. i18n: ectx: property (text), widget (QPushButton, m_qbuttonCancel)
@@ -919,7 +919,7 @@ msgstr "将本次计划中将来所有的交易都设为此值"
 #, kde-format
 msgctxt "@info price source"
 msgid "User"
-msgstr ""
+msgstr "用户"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KCurrencyCalculator)
 #: kmymoney/dialogs/kcurrencycalculator.ui:17
@@ -1682,6 +1682,8 @@ msgid ""
 "loaded if you have used it for a successful price update. Otherwise, the old "
 "setting will be shown."
 msgstr ""
+"下次您打开此对话框时，只有在您成功使用该价格来源进行价格更新后，修改后的价格"
+"来源才会被加载。否则，将显示旧设置。"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KEquityPriceUpdateDlg)
 #: kmymoney/dialogs/kequitypriceupdatedlg.ui:15
@@ -1808,6 +1810,8 @@ msgid ""
 "sure to have a good backup before you save the results of this operation.</"
 "span></p></body></html>"
 msgstr ""
+"<html><head/><body><p><span style=\" font-weight:600; color:#ff0000;\">在保存"
+"此操作的结果之前，请确保已进行良好备份。</span></p></body></html>"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KImportVerifyDlg)
 #: kmymoney/dialogs/kimportverifydlg.ui:17
@@ -1995,10 +1999,9 @@ msgstr ""
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:389
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions"
-msgstr "合并交易"
+msgstr ""
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #, kde-format
@@ -2025,10 +2028,9 @@ msgid ""
 msgstr ""
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Unable to delete investment: %1"
+#, kde-format
 msgid "Unable to merge the prices: %1"
-msgstr "无法删除投资：%1"
+msgstr ""
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:446
 #, kde-format
@@ -2133,13 +2135,14 @@ msgid ""
 "which is set on the Online Quotes page of the settings, to the preferred "
 "direction."
 msgstr ""
+"将每个首选货币对在设置的“在线行情”页面上设置的相反方向的价格，移动到首选方"
+"向。"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:102
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions..."
-msgstr "合并交易"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
@@ -2228,7 +2231,7 @@ msgstr "因为已有交易分配至此账户，选项已被禁用"
 msgid ""
 "Option has been disabled because there is another account flagged to be an "
 "opening balance account for this currency"
-msgstr ""
+msgstr "选项已被禁用，因为此货币中已有另一个账户被标记为期初余额账户"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:627
 #, kde-format
@@ -2285,6 +2288,8 @@ msgid ""
 "therefore only be shown if it is used. Otherwise, it will be hidden in all "
 "accounts views."
 msgstr ""
+"您在KMyMoney配置对话框中选择了隐藏余额为零的账户。因此，您刚刚创建的账户只有"
+"在被使用时才会显示。否则，它在所有账户视图中都会被隐藏。"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:925
 #, kde-format
@@ -2301,6 +2306,8 @@ msgid ""
 "only be shown if it is used. Otherwise, it will be hidden in the accounts/"
 "categories view."
 msgstr ""
+"您已选择在KMyMoney配置对话框中隐藏未使用的类别。因此，您刚刚创建的类别只有在"
+"被使用时才会显示。否则，它将在账户/类别视图中被隐藏。"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:935
 #, kde-format
@@ -2362,6 +2369,8 @@ msgid ""
 "</p><p><i>The parent account will default to <b>%2</b> but can be changed in "
 "the following dialog</i>.</p>"
 msgstr ""
+"<p>帐户 <b>”%1”</b> 当前不存在。您想创建它吗？</p><p><i>父帐户将默认为 "
+"<b>”%2”</b>，但可以在以下对话框中进行更改</i></p>"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:1205
 #, kde-format
@@ -2846,6 +2855,9 @@ msgid ""
 "style=\" font-weight:600;\">favicon.ico</span>. You can override the "
 "location here.</p></body></html>"
 msgstr ""
+"<html><head/><body><p>如果留空，机构的图标将位于上方输入的网站URL的根目录下，"
+"名为<span style=\" font-weight:600;\">favicon.ico</span>。您可以在此处覆盖该"
+"位置。</p></body></html>"
 
 #: kmymoney/dialogs/kpayeereassigndlg.cpp:35
 msgid ""
@@ -2933,6 +2945,19 @@ msgid ""
 "\"><br />If you are uncertain what to choose here, then <span style=\" font-"
 "weight:600;\">XML</span> is probably your best choice.</p></body></html>"
 msgstr ""
+"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
+"REC-html40/strict.dtd\">\n"
+"<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css"
+"\">\n"
+"p, li { white-space: pre-wrap; }\n"
+"</style></head><body style=\" font-family:'Noto Sans'; font-size:10pt; font-"
+"weight:400; font-style:normal;\">\n"
+"<p align=\"justify\" style=\" margin: 0; -qt-block-indent:0; text-indent:0px;"
+"\">KMyMoney支持多种存储类型。存储类型的可用性取决于应用程序设置中插件的存在及"
+"其激活状态。p\n"
+"<p align=\"justify\" style=\" margin: 0; -qt-block-indent:0; text-indent:0px;"
+"\"><br />如果你不确定这里应该选择什么，那么<span style=\" font-weight:600;"
+"\">XML</span>可能是你的最佳选择。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: kmymoney/dialogs/ksaveasquestion.ui:68
@@ -2993,6 +3018,9 @@ msgid ""
 "checkbox below depending on your choice. The OK button becomes accessible "
 "once you have selected a tag or marked the checkbox."
 msgstr ""
+"要完成删除操作，请从可用标签中选择一个标签，该标签将在所选标签被删除前替换它"
+"们，或者根据您的选择标记下方的复选框。一旦您选择了标签或标记了复选框，就可以"
+"点击“确定”按钮。"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel2)
 #: kmymoney/dialogs/ktagreassigndlg.ui:79
@@ -3764,19 +3792,16 @@ msgid "'%1' needs two different currencies."
 msgstr ""
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:67
-#, fuzzy, kde-format
-#| msgid "(%1 occurrence.)"
-#| msgid_plural "(%1 occurrences.)"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "%1 is not a currency."
-msgstr "(%1 次重复.)"
+msgstr ""
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
-#, fuzzy, kde-format
-#| msgid "  * The parent with id %1 does not exist anymore."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "The currency %1 does not exist in this file."
-msgstr "  * id为%1的父账户不存在。"
+msgstr ""
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:121
 #, kde-format
@@ -3794,10 +3819,9 @@ msgid ""
 msgstr ""
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:186
-#, fuzzy, kde-format
-#| msgid "Unable to store user information: %1"
+#, kde-format
 msgid "Unable to store the preferred currency pairs: %1"
-msgstr "无法保存账户信息：%1"
+msgstr ""
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:236
 #, kde-format
@@ -3811,10 +3835,9 @@ msgstr "CSV 配置文件已存在"
 
 #. i18n: ectx: property (text), widget (QLabel, m_preferredPairsLabel)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:21
-#, fuzzy, kde-format
-#| msgid "Preferred accounts"
+#, kde-format
 msgid "Preferred currency pairs:"
-msgstr "偏好账户"
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:31
@@ -4089,7 +4112,7 @@ msgstr ""
 #: kmymoney/settings/kmymoney.kcfg:33
 #, kde-format
 msgid "Prevent changing reconciliation status by click on column C"
-msgstr ""
+msgstr "点击C列以防止更改对账状态"
 
 #. i18n: ectx: property (text), widget (QLabel, l2)
 #. i18n: ectx: label, entry (initialDateFieldCursorPosition), group (List Options)
@@ -5373,7 +5396,7 @@ msgstr "无法修改交易"
 msgid ""
 "At least one split of the selected transactions has been reconciled. Do you "
 "wish to change the transactions anyway?"
-msgstr ""
+msgstr "所选交易中至少有一部分已对账。您仍然希望更改这些交易吗？"
 
 #: kmymoney/kmymoney.cpp:2957
 #, kde-format
@@ -5420,6 +5443,9 @@ msgid ""
 "can make it visible again by going to the View menu and selecting <b>Show "
 "all accounts</b>.</qt>"
 msgstr ""
+"<qt>您已关闭此账户。由于您仍有交易引用该账户，因此它在系统中仍然存在，但不会"
+"在视图中显示。您可以通过转到“视图”菜单并选择<b>显示所有账户</b>来使其再次可"
+"见。</qt>"
 
 #: kmymoney/kmymoney.cpp:3232
 #, kde-format
@@ -8771,13 +8797,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title:column Entry date"
 msgid "Entry"
-msgstr ""
+msgstr "条目"
 
 #: kmymoney/mymoney/storage/journalmodel.cpp:72
 #, kde-format
 msgctxt "@title:column"
 msgid "Memo"
-msgstr ""
+msgstr "备注"
 
 #: kmymoney/mymoney/storage/journalmodel.cpp:73
 #, kde-format
@@ -11231,6 +11257,10 @@ msgid ""
 "The text delimiter does not normally need to be\n"
 "changed, except possibly when within a field."
 msgstr ""
+"字段分隔符应自动检测。\n"
+"尝试更改它将重置所有字段选择。\n"
+"文本定界符通常不需要\n"
+"已更改，但可能仅限于字段内部。"
 
 #. i18n: ectx: property (text), widget (QLabel, labelSet_fieldDelim)
 #: kmymoney/plugins/csv/import/separatorwizardpage.ui:107
@@ -12041,6 +12071,11 @@ msgid ""
 "href=\"https://icalendar.org/iCalendar-RFC-5545/3-6-1-event-component.html"
 "\">VEVENT</a> are needed.</p></body></html>"
 msgstr ""
+"<html><head/><body><p>编写iCalendar文件，以便Google日历能够识别其中的条目。默"
+"认情况下，iCalendar文件中会写入<a href=\"https://icalendar.org/iCalendar-"
+"RFC-5545/3-6-2-to-do-component.html\">VTODO</a>条目，但对于Google日历，需要写"
+"入<a href=\"https://icalendar.org/iCalendar-RFC-5545/3-6-1-event-component."
+"html\">VEVENT</a>类型的条目。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_createAlarm)
 #: kmymoney/plugins/icalendar/export/icalendarsettingsdecl.ui:47
@@ -12229,6 +12264,9 @@ msgid ""
 "characters inserted after each purpose field are distracting and are removed "
 "when this option is enabled.</p></body></html>"
 msgstr ""
+"<html><head/><body><p>一些机构会接受交易的多个目的字段，并将其视为一个整体。"
+"在这种情况下，每个目的字段后插入的换行符会让人分心，因此在启用此选项时会将其"
+"删除。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_removeLineBreaksFromMemo)
 #: kmymoney/plugins/kbanking/dialogs/kbaccountsettings.ui:211
@@ -12371,7 +12409,7 @@ msgstr "AqBanking 导入工具..."
 msgid ""
 "<qt>The given application account <b>%1</b> has not been mapped to an online "
 "account.</qt>"
-msgstr ""
+msgstr "<qt>给定的应用程序帐户 <b>”%1”</b> 尚未映射到在线帐户。</qt>"
 
 #: kmymoney/plugins/kbanking/kbanking.cpp:522
 #, kde-format
@@ -13186,6 +13224,9 @@ msgid ""
 "transaction amounts, e.g. if you need to reverse charges and payments "
 "because your institution provides them inverted.</p></body></html>"
 msgstr ""
+"<html><head/><body><p>如果您需要将导入的交易金额的符号反转，例如，由于您的机"
+"构提供的交易金额符号是反转的，因此您需要反转费用和付款的符号，请勾选此项。</"
+"p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: kmymoney/plugins/ofx/import/dialogs/konlinebankingstatusdecl.ui:492
@@ -14067,6 +14108,8 @@ msgid ""
 "turned off in case of <b>Other application</b>. Use the latter if you import "
 "files from other Personal Finance Management software."
 msgstr ""
+"选择<b>银行对账单</b>会启用自动分类匹配功能，而在<b>其他应用</b>的情况下，该"
+"功能会被关闭。如果您从其他个人财务管理软件导入文件，请使用后者。"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, m_typeComboBox)
 #: kmymoney/plugins/qif/import/kimportdlgdecl.ui:106
@@ -14274,6 +14317,8 @@ msgid ""
 "%1</b> which differs from the one found already on file. Please correct this "
 "manually once the import is done."
 msgstr ""
+"KMyMoney已将第二笔期初余额交易导入到<b>账户%1</b>中，该交易与文件中已存在的交"
+"易不同。请在导入完成后手动更正此错误。"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1002
 #, kde-format
@@ -14532,6 +14577,9 @@ msgid ""
 "Please report any problems to the developer mailing list at kmymoney-"
 "devel@kde.org"
 msgstr ""
+"数据库类型%1在KMyMoney环境中尚未经过全面测试。\n"
+"请确保您已对数据进行充分备份。\n"
+"请将任何问题报告至开发者邮件列表：kmymoney-devel@kde.org"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, KGenerateSqlDlg)
 #: kmymoney/plugins/sql/kgeneratesqldlg.ui:32
@@ -14608,6 +14656,9 @@ msgid ""
 "known response time problems. Please be patient; we are working on them.\n"
 "As always, please make sure you have adequate backups of your data."
 msgstr ""
+"此软件仍处于实验阶段，仍存在一些已知的响应时间问题。请耐心等待，我们正在努力"
+"解决这些问题。\n"
+"一如既往，请确保您已对数据进行充分备份。"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: kmymoney/plugins/sql/kselectdatabasedlg.ui:188
@@ -14651,6 +14702,8 @@ msgid ""
 "You're trying to open an encrypted database.\n"
 "Please provide a password in order to open it."
 msgstr ""
+"您正尝试打开一个加密的数据库。\n"
+"请提供一个密码以便打开它。"
 
 #: kmymoney/plugins/sql/mymoneystoragesql.cpp:180
 #, kde-format
@@ -15604,6 +15657,8 @@ msgid ""
 "This credit-transfer was sent to your bank at %1 therefore cannot be edited "
 "anymore. You may create a copy for editing."
 msgstr ""
+"此贷记转账已于%1发送至您的银行，因此无法再进行编辑。您可以创建一个副本以进行"
+"编辑。"
 
 #: kmymoney/plugins/views/onlinejoboutbox/konlinetransferform.cpp:288
 #, kde-format
@@ -17362,6 +17417,29 @@ msgid ""
 "              </p>\n"
 "            "
 msgstr ""
+"\n"
+"<p>\n"
+"              此选项仅适用于投资报告，这些\n"
+"              报告显示价格而非余额，而其他所有报告\n"
+"              显示的是余额。\n"
+"              </p>\n"
+"              <p>\n"
+"              仅当该日期存在实际价格时，选择此选项以包含价格。\n"
+"              如果没有，将显示 0。在图表中，该值将被跳过。\n"
+"              </p>\n"
+"              <p>\n"
+"              如果此选项关闭，则显示该期间最后一个存在的价格；如果\n"
+"              开启，则在表格中显示值为“0”，在图表中将针对缺失值\n"
+"              执行线性插值。\n"
+"              <br>示例：\n"
+"              <br>一月和三月有价格，但二月没有价格。\n"
+"              <ul>\n"
+"              <li><b>关闭</b>：将二月的价格显示为一月的最后价格\n"
+"              <li><b>开启</b>：在表格中值为“0”，在图表中将针对二月价格\n"
+"              执行线性插值\n"
+"              （因此在图表中会使用一月和三月价格来计算一种平均值）\n"
+"              </ul>\n"
+"              </p>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_skipZero)
 #: kmymoney/plugins/views/reports/reporttabgeneral.ui:103
@@ -17401,11 +17479,10 @@ msgid "Stacked Bar"
 msgstr ""
 
 #: kmymoney/plugins/views/reports/reporttabimpl.cpp:44
-#, fuzzy, kde-format
-#| msgid "Net Worth"
+#, kde-format
 msgctxt "type of graphic chart"
 msgid "Net Worth"
-msgstr "资产净值"
+msgstr ""
 
 #: kmymoney/plugins/views/reports/reporttabimpl.cpp:45
 #, kde-format
@@ -18003,6 +18080,10 @@ msgid ""
 ">Once confident with the result, feel free to delete the old file and rename "
 "the encrypted one to the old name.</p>"
 msgstr ""
+"<p>您已启用GPG加密支持。这意味着，新文件将以加密形式存储。</p><p>现有文件不会"
+"自动加密。要对现有文件进行加密，请使用<b>文件/另存为...</b>功能，并以不同的名"
+"称存储文件。<br/>确认结果无误后，请随意删除旧文件，并将加密后的文件重命名为旧"
+"文件名。</p>"
 
 #: kmymoney/plugins/xml/kcm_xmlstorage.cpp:215
 #, kde-format
@@ -18104,6 +18185,10 @@ msgid ""
 "\">KMyMoney web-site</a>. This time your data will not be encrypted with the "
 "KMyMoney recover key.</p>"
 msgstr ""
+"<p>您已选择使用KMyMoney恢复密钥来加密您的数据，但此时在您的密钥环中未找到ID为"
+"</p><p><center><b>”%1”</b></center></p><p>的密钥。请确保将此密钥导入到您的密"
+"钥环中。您可以在<a href=\"https://kmymoney.org/\">KMyMoney网站</a>上找到它。"
+"此时，您的数据将不会使用KMyMoney恢复密钥进行加密。</p>"
 
 #: kmymoney/plugins/xml/xmlstorage.cpp:128
 #: kmymoney/plugins/xml/xmlstorage.cpp:141
@@ -18157,6 +18242,9 @@ msgid_plural ""
 "%1 days. Please update the key from a keyserver using your GPG frontend (e."
 "g. KGPG)."
 msgstr[0] ""
+"您已将KMyMoney配置为使用GPG来保护您的数据，并且还使用KMyMoney恢复密钥对数据进"
+"行加密。此密钥将在%1天后过期。请使用您的GPG前端（例如KGPG）从密钥服务器更新密"
+"钥。"
 
 #: kmymoney/plugins/xml/xmlstorage.cpp:283
 #, kde-format
@@ -19359,6 +19447,8 @@ msgid ""
 "account. Please cancel if you intended to map the investment account, "
 "continue otherwise"
 msgstr ""
+"您尝试将经纪账户与在线账户进行关联。这通常是不明智的。一般来说，投资账户应与"
+"在线账户进行关联。如果您打算关联投资账户，请取消；否则请继续"
 
 #: kmymoney/views/kaccountsview.cpp:318
 #, kde-format
@@ -19506,6 +19596,8 @@ msgid ""
 "only the category itself? If you only delete the category itself, all its "
 "sub-categories will be made sub-categories of <b>%2</b>.</qt>"
 msgstr ""
+"<qt>您要删除类别 <b>%1</b> 及其所有子类别，还是仅删除该类别本身？如果仅删除该"
+"类别本身，其所有子类别将成为 <b>%2</b> 的子类别。</qt>"
 
 #: kmymoney/views/kcategoriesview.cpp:384
 #, kde-format
@@ -19563,6 +19655,8 @@ msgid ""
 "adjust the next due date after each such change.<br><i>Note:</i> This "
 "information will only be shown once for this schedule's edit session.</qt>"
 msgstr ""
+"<qt>您已更改了日程安排的频率。<br>请确保每次更改后都调整下一个截止日期。"
+"<br><i>注意：</i>在此日程安排的编辑会话中，此信息仅会显示一次。</qt>"
 
 #: kmymoney/views/keditscheduledlg.cpp:323
 #, kde-format
@@ -19596,6 +19690,9 @@ msgid ""
 "the last payment date is reset.  Do you want to reset the last payment date?"
 "</qt>"
 msgstr ""
+"<qt>您输入的计划交易日期为<b>“%1”</b>。由于该计划交易的上一次支付日期为"
+"<b>“%2”</b>，除非重置上次支付日期，否则KMyMoney会自动将计划交易日期调整到下一"
+"个日期。您是否要重置上次支付日期？</qt>"
 
 #: kmymoney/views/keditscheduledlg.cpp:692
 #, kde-format
@@ -19661,6 +19758,8 @@ msgid ""
 "transaction will be adjusted instead when the schedule is entered with a "
 "modified amount.</p></body></html>"
 msgstr ""
+"<html><head/><body><p>如果您不想修改多币种交易中类别侧的金额，请选择此项。当"
+"输入修改后的金额时，交易的汇率将会调整。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, keepMultiCurrencyAmount)
 #: kmymoney/views/keditscheduledlg.ui:238
@@ -20586,6 +20685,8 @@ msgid ""
 "least one payee must remain so that the transaction/scheduled transaction or "
 "loan account can be reassigned."
 msgstr ""
+"至少有一个交易/计划交易或贷款账户仍被某个收款人引用。目前您已选择了所有收款"
+"人。但是，至少要保留一个收款人，以便可以重新分配该交易/计划交易或贷款账户。"
 
 #: kmymoney/views/kpayeesview_p.h:633
 #, kde-format
@@ -20671,6 +20772,9 @@ msgid ""
 "KMyMoney will prompt you again next time it starts unless you manually enter "
 "it later."
 msgstr ""
+"您确定要阻止此预定交易被录入登记簿吗？\n"
+"\n"
+"除非您稍后手动输入，否则KMyMoney将在下次启动时再次提示您。"
 
 #: kmymoney/views/kscheduledview_p.h:256
 #, kde-format
@@ -20843,6 +20947,8 @@ msgid ""
 "values will be used in the resulting merged transaction.  If you want to use "
 "the other one press the exchange button on the right."
 msgstr ""
+"显示了要合并的两个选定交易。位于顶部的交易及其值将用于生成的合并交易中。如果"
+"您想使用另一个交易，请点击右侧的交换按钮。"
 
 #: kmymoney/views/ktransactionselectdlg.cpp:159
 #, kde-format
@@ -21258,6 +21364,8 @@ msgid ""
 "in the ledger, this cannot be reverted.</p><p>Are you sure you want to "
 "continue?</p>"
 msgstr ""
+"<p>您即将将对账状态设置为“冻结”。<br/>一旦存储到分类账中，此操作将无法撤销。"
+"</p><p>您确定要继续吗？</p>"
 
 #: kmymoney/views/newtransactioneditor.cpp:1716
 #, kde-format
@@ -21358,6 +21466,8 @@ msgid ""
 "KMyMoney has detected transactions matching your reconciliation data.\n"
 "Would you like KMyMoney to clear these transactions for you?"
 msgstr ""
+"KMyMoney 已检测到与您的对账数据相匹配的交易。\n"
+"您是否希望KMyMoney为您结算这些交易？"
 
 #: kmymoney/views/reconciliationledgerviewpage.cpp:257
 #, kde-format
@@ -21393,6 +21503,8 @@ msgid ""
 "The close button for this account has been removed because you are "
 "reconciling it. Finish, cancel or postpone the reconciliation to get it back."
 msgstr ""
+"此账户的关闭按钮已被移除，因为您正在对其进行对账。请完成、取消或推迟对账以恢"
+"复该按钮。"
 
 #: kmymoney/views/simpleledgerview.cpp:600
 #, kde-format
@@ -21400,7 +21512,7 @@ msgctxt "@label displayed when no ledger is open"
 msgid ""
 "This page shows the accounts ledger. Currently, no accounts exist so this "
 "text is shown instead."
-msgstr ""
+msgstr "此页面显示账户分类账。目前，尚不存在任何账户，因此显示此文本。"
 
 #: kmymoney/views/simpleledgerview.cpp:603
 #, kde-format
@@ -21421,6 +21533,7 @@ msgid ""
 "You cannot close this view because you are reconciling the account. Finish, "
 "cancel or postpone the reconciliation first."
 msgstr ""
+"由于您正在对账户进行对账，因此无法关闭此视图。请先完成、取消或推迟对账。"
 
 #: kmymoney/views/simpleledgerview.cpp:1086
 #, kde-format
@@ -21435,6 +21548,8 @@ msgid ""
 "<html><head/><body><p>Once an account or category is selected its "
 "transactions will be presented here.</p></body></html>"
 msgstr ""
+"<html><head/><body><p>一旦选择了一个账户或类别，其交易将会在此处展示。</p></"
+"body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, l3)
 #: kmymoney/views/simpleledgerview.ui:85
@@ -21444,6 +21559,8 @@ msgid ""
 "automatically after KMyMoney opened the file or database. Use the + button "
 "on the tabbar above to select an account.</p></body></html>"
 msgstr ""
+"<html><head/><body><p>在KMyMoney打开文件或数据库后，标记为收藏的账户将被自动"
+"打开。使用上方标签栏上的+按钮选择账户。</p></body></html>"
 
 #: kmymoney/views/splitdialog.cpp:319
 #, kde-format
@@ -21501,6 +21618,8 @@ msgid ""
 "keep them as a single split, press this button. The amount for identical "
 "categories will be added and stored in a single split for that category."
 msgstr ""
+"如果您有多个拆分条目属于同一类别，并且希望将它们合并为一个拆分条目，请按此按"
+"钮。相同类别的金额将被相加，并存储在该类别的单个拆分条目中。"
 
 #. i18n: ectx: property (text), widget (QPushButton, mergeButton)
 #: kmymoney/views/splitdialog.ui:665
@@ -21516,6 +21635,9 @@ msgid ""
 "'Unassigned' amount will be added or 'Overassigned' amount\n"
 "will be subtracted from the amount of the selected split."
 msgstr ""
+"将“未分配”或“分配过多”的金额应用于当前拆分。\n"
+"“未分配”金额将被添加或“超额分配”金额\n"
+"将从所选拆分的金额中减去。"
 
 #. i18n: ectx: property (text), widget (QPushButton, adjustUnassigned)
 #: kmymoney/views/splitdialog.ui:677
@@ -21662,7 +21784,7 @@ msgctxt "@info:tooltip Date range error"
 msgid ""
 "The date provided as start lies past the one provided for the end of the "
 "search. This will result in an empty set."
-msgstr ""
+msgstr "提供的开始日期晚于搜索结束日期。这将导致结果集为空。"
 
 #. i18n: ectx: property (text), widget (QLabel, TextLabel5)
 #: kmymoney/widgets/daterangedlg.ui:22
@@ -21699,6 +21821,16 @@ msgid ""
 "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 "\"><br /></p></body></html>"
 msgstr ""
+"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/"
+"REC-html40/strict.dtd\">\n"
+"<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css"
+"\">\n"
+"p, li { white-space: pre-wrap; }\n"
+"</style></head><body style=\" font-family:'Noto Sans'; font-size:10pt; font-"
+"weight:400; font-style:normal;\">\n"
+"<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; "
+"margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
+"\"><br /></p></body></html>"
 
 #. i18n: ectx: property (text), widget (QTreeWidget, m_accountList)
 #: kmymoney/widgets/kaccounttemplateselector.ui:109
@@ -22739,6 +22871,8 @@ msgid ""
 "date. If you requested an online quote it might be provided for a different "
 "date."
 msgstr ""
+"请确保为所选的开业日期输入正确的换算。如果您请求了在线报价，则该报价可能适用"
+"于其他日期。"
 
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.cpp:208
 #, kde-format
@@ -22919,7 +23053,7 @@ msgstr ""
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:203
 #, kde-format
 msgid "Conversion rate"
-msgstr ""
+msgstr "汇率"
 
 #. i18n: ectx: property (whatsThis), widget (AmountEdit, m_conversionRate)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:216
@@ -22929,19 +23063,21 @@ msgid ""
 "should be the price of the foreign currency in the base currency on the "
 "opening date of the account."
 msgstr ""
+"对于外币，需要提供一个初始转换率。这应该是账户开立日外币相对于基准货币的价"
+"格。"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_onlineQuote)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:226
 #, kde-format
 msgid "Online quote"
-msgstr ""
+msgstr "在线报价"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:259
 #, kde-format
 msgid ""
 "Mark this checkbox to include the account in the group of favorite accounts"
-msgstr ""
+msgstr "选中此复选框以将该账户包含在常用账户组中"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:262
@@ -22950,12 +23086,14 @@ msgid ""
 "Selecting the <b>Favorite Account</b> checkbox will allow preferred access "
 "to this account in some dialogs and views of KMyMoney."
 msgstr ""
+"选中<b>常用账户</b>复选框将允许在 KMyMoney 的某些对话框和视图中优先访问此账"
+"户。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:265
 #, kde-format
 msgid "Favorite account"
-msgstr ""
+msgstr "常用账户"
 
 #. i18n: ectx: property (text), widget (QLabel, qLabel14)
 #: kmymoney/wizards/newaccountwizard/kbrokeragepage.ui:27
@@ -23049,7 +23187,7 @@ msgstr "下次到期日早于开户日"
 #: kmymoney/wizards/newaccountwizard/kcreditcardschedulepage.cpp:116
 #, kde-format
 msgid "Next due date is invalid"
-msgstr ""
+msgstr "下一个到期日期无效"
 
 #: kmymoney/wizards/newaccountwizard/kcreditcardschedulepage.cpp:120
 #, kde-format
@@ -23394,7 +23532,7 @@ msgstr "下次利率变化到期"
 #, kde-format
 msgctxt "@info Missing parent account selection in new account wizard"
 msgid "No parent account selected"
-msgstr ""
+msgstr "未选择父账户"
 
 #. i18n: ectx: property (text), widget (QLabel, qLabel1)
 #: kmymoney/wizards/newaccountwizard/khierarchypage.ui:26
@@ -23468,6 +23606,13 @@ msgid ""
 "KMyMoney keeps this field only for documentation purposes and does not use "
 "it otherwise."
 msgstr ""
+"如果您知道国际银行账户号码（IBAN），可以在此字段中输入。通常，您所在机构的人"
+"员可以告诉您该号码，或者该号码会打印在您的对账单上。\n"
+"\n"
+"更多信息请参见https://en.wikipedia.org/wiki/"
+"International_Bank_Account_Number。\n"
+"\n"
+"KMyMoney仅将此字段用于记录目的，除此之外不作他用。"
 
 #: kmymoney/wizards/newaccountwizard/kloandetailspage.cpp:100
 #: kmymoney/wizards/newloanwizard/durationwizardpage.cpp:34
@@ -23815,7 +23960,7 @@ msgstr ""
 #: kmymoney/wizards/newloanwizard/assetaccountwizardpage.ui:42
 #, kde-format
 msgid "Do not create payout transaction"
-msgstr ""
+msgstr "不创建付款交易"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, m_refinanceLoan)
 #: kmymoney/wizards/newaccountwizard/kloanpayoutpage.ui:59
@@ -23975,13 +24120,13 @@ msgstr "无法创建账户：%1"
 #, kde-format
 msgctxt "Rounding method"
 msgid "HalfUp"
-msgstr ""
+msgstr "四舍五入"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:199
 #, kde-format
 msgctxt "Rounding method"
 msgid "HalfDown"
-msgstr ""
+msgstr "五舍六入"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:200
 #, kde-format
@@ -24005,13 +24150,13 @@ msgstr "向下取整"
 #, kde-format
 msgctxt "Rounding method"
 msgid "Truncate"
-msgstr ""
+msgstr "截断"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:204
 #, kde-format
 msgctxt "Rounding method"
 msgid "Promote"
-msgstr ""
+msgstr "进位"
 
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:247
 #, kde-format
@@ -24019,13 +24164,13 @@ msgctxt "@info Warning that security is used in multiple accounts"
 msgid ""
 "This security is used in multiple accounts. Changing the values below will "
 "be effective for all of them."
-msgstr ""
+msgstr "此证券在多个账户中使用。更改下方的值将对所有这些账户生效。"
 
 #. i18n: ectx: property (title), widget (KInvestmentDetailsWizardPage, KInvestmentDetailsWizardPage)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.ui:14
 #, kde-format
 msgid "Security details"
-msgstr ""
+msgstr "证券详情"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel3_2)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.ui:23
@@ -24075,7 +24220,7 @@ msgstr "XETRA"
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.ui:114
 #, kde-format
 msgid "This determines how many digits after decimal symbol price can have."
-msgstr ""
+msgstr "这决定了价格在小数点后可以有几位数字。"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel2_6)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.ui:127
@@ -24095,7 +24240,7 @@ msgstr "交易市场"
 msgid ""
 "This controls what to do with digit situated after precision digits in "
 "amount values."
-msgstr ""
+msgstr "这控制了在金额值的小数位之后的数字的处理方式。"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel2_2)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.ui:158
@@ -24128,12 +24273,14 @@ msgid ""
 "Identification\n"
 "number"
 msgstr ""
+"标识\n"
+"编号"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_createSymbolDuplicate)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.ui:259
 #, kde-format
 msgid "Create duplicate of the symbol"
-msgstr ""
+msgstr "创建代码副本"
 
 #. i18n: ectx: property (title), widget (KInvestmentTypeWizardPage, KInvestmentTypeWizardPage)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.ui:14
@@ -24145,7 +24292,7 @@ msgstr "投资类型"
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.ui:20
 #, kde-format
 msgid "This wizard allows you to create a new investment."
-msgstr ""
+msgstr "此向导允许您创建新投资。"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.ui:49
@@ -24155,6 +24302,8 @@ msgid ""
 "investment and select the type of investment. The following steps collect "
 "further details about the investment from you."
 msgstr ""
+"此流程的第一步需要您为投资提供一个账户名称，并选择投资类型。接下来的步骤将向"
+"您收集有关投资的更多详细信息。"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel2)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.ui:99
@@ -24165,7 +24314,7 @@ msgstr "投资的类型"
 #: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:72
 #, kde-format
 msgid "This wizard allows you to modify the selected investment."
-msgstr ""
+msgstr "此向导允许您修改选定的投资。"
 
 #: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:174
 #, kde-format
@@ -24176,19 +24325,19 @@ msgstr "添加新投资交易时发生了未知错误"
 #, kde-format
 msgctxt "@info:window"
 msgid "Investment detail wizard"
-msgstr ""
+msgstr "投资详情向导"
 
 #: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:218
 #, kde-format
 msgctxt "@info:window"
 msgid "Security detail wizard"
-msgstr ""
+msgstr "证券详情向导"
 
 #: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:221
 #, kde-format
 msgctxt "@info:tab Security edit wizard detail page"
 msgid "Security details"
-msgstr ""
+msgstr "证券详情"
 
 #: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:254
 #, kde-format
@@ -24196,6 +24345,8 @@ msgid ""
 "<qt>The security <b>%1</b> currently does not exist as sub-account of <b>%2</"
 "b>. Do you want to create it?</qt>"
 msgstr ""
+"<qt>安全项 <b>“%1”</b> 目前不存在于 <b>“%2”</b> 的子账户中。您是否要创建它？"
+"</qt>"
 
 #: kmymoney/wizards/newinvestmentwizard/knewinvestmentwizard.cpp:258
 #, kde-format
@@ -24244,10 +24395,9 @@ msgstr "代理商"
 
 #. i18n: ectx: property (text), widget (QLabel, m_onlineQuoteIdLabel)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:121
-#, fuzzy, kde-format
-#| msgid "Online Quotes"
+#, kde-format
 msgid "Online Quote Identifier"
-msgstr "在线报价"
+msgstr "在线报价标识符"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_onlineQuoteId)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:134
@@ -24256,6 +24406,8 @@ msgid ""
 "The symbol to use for online quotes, if it's different from the security "
 "default. For instance \"BRK-B\" for \"BRKB\". Leave empty to use the default."
 msgstr ""
+"如果在线报价使用的代码与证券默认代码不同，请在此输入。例如，对于 \"BRKB\" 可"
+"输入 \"BRK-B\"。留空则使用默认代码。"
 
 #: kmymoney/wizards/newloanwizard/additionalfeeswizardpage.cpp:42
 #, kde-format
@@ -24510,7 +24662,7 @@ msgstr "修改其他贷款信息"
 #: kmymoney/wizards/newloanwizard/editselectionwizardpage.ui:125
 #, kde-format
 msgid "Modify loan attributes"
-msgstr ""
+msgstr "修改贷款属性"
 
 #: kmymoney/wizards/newloanwizard/effectivedatewizardpage.cpp:44
 #, kde-format
@@ -24719,7 +24871,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Confirmation"
-msgstr ""
+msgstr "确认"
 
 #: kmymoney/wizards/newloanwizard/knewloanwizard.cpp:72
 #, kde-format
@@ -24833,13 +24985,13 @@ msgstr "请在下面输入去年最后一期对账单中的剩余贷款金额。
 #, kde-format
 msgctxt "@option:check Budget option"
 msgid "Treat as income"
-msgstr ""
+msgstr "视为收入"
 
 #: kmymoney/wizards/newloanwizard/loanattributeswizardpage.cpp:117
 #, kde-format
 msgctxt "@option:check Budget option"
 msgid "Treat as expense"
-msgstr ""
+msgstr "视为支出"
 
 #: kmymoney/wizards/newloanwizard/namewizardpage.cpp:49
 #, kde-format
@@ -25354,7 +25506,7 @@ msgstr "我有一个想要用 KMyMoney 管理的活期账户"
 #: kmymoney/wizards/newuserwizard/kaccountpage.ui:58
 #, kde-format
 msgid "The name of the institution that issued the account."
-msgstr ""
+msgstr "开设该账户的金融机构名称。"
 
 #. i18n: ectx: property (whatsThis), widget (KLineEdit, m_institutionNumberEdit)
 #: kmymoney/wizards/newuserwizard/kaccountpage.ui:65
@@ -25364,6 +25516,8 @@ msgid ""
 "sort code in the UK. Enter it here. If uncertain, leave the field blank. You "
 "can modify it later."
 msgstr ""
+"每个机构都有一个银行代码，在美国称为路由号码，在英国称为分类代码。请在此处输"
+"入。如果不确定，请将该字段留空。您可以在以后进行修改。"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel3)
 #: kmymoney/wizards/newuserwizard/kaccountpage.ui:72
@@ -25538,12 +25692,14 @@ msgid ""
 "after finishing this wizard, you can do so by checking this box. If not just "
 "click <b>Finish</b>."
 msgstr ""
+"如果您在完成此向导后想要查看或更改KMyMoney的任何首选项设置，可以通过勾选此框"
+"来实现。若不需要，只需点击<b>完成</b>即可。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_openConfigAfterFinished)
 #: kmymoney/wizards/newuserwizard/kpreferencepage.ui:32
 #, kde-format
 msgid "Configure preferences after finishing the wizard."
-msgstr ""
+msgstr "完成向导后配置首选项。"
 
 #. i18n: ectx: property (text), widget (QLabel, qLabel2)
 #: kmymoney/wizards/newuserwizard/kpreferencepage.ui:60
@@ -25553,6 +25709,8 @@ msgid ""
 "dialog. Just select the <b>Configure KMyMoney...</b> option in the "
 "<b>Settings</b> menu."
 msgstr ""
+"您可以通过配置对话框随时更改配置选项。只需在<b>设置</b>菜单中选择<b>配置"
+"KMyMoney...</b>选项即可。"
 
 #. i18n: ectx: property (text), widget (QLabel, qLabel2)
 #: kmymoney/wizards/wizardpages/accounts.ui:17
@@ -25608,161 +25766,59 @@ msgstr ""
 #: tools/kmmreport-export.cpp:116
 #, kde-format
 msgid "Export KMyMoney reports"
-msgstr ""
+msgstr "导出 KMyMoney 报表"
 
 #: tools/kmmreport-export.cpp:120
 #, kde-format
 msgid "Export in csv format (default)"
-msgstr ""
+msgstr "以 CSV 格式导出（默认）"
 
 #: tools/kmmreport-export.cpp:123
 #, kde-format
 msgid "Export in HTML format"
-msgstr ""
+msgstr "以 HTML 格式导出"
 
 #: tools/kmmreport-export.cpp:126
 #, kde-format
 msgid "Export in xml format"
-msgstr ""
+msgstr "以 XML 格式导出"
 
 #: tools/kmmreport-export.cpp:129
 #, kde-format
 msgid "Create reference file from output"
-msgstr ""
+msgstr "从输出创建参考文件"
 
 #: tools/kmmreport-export.cpp:132
 #, kde-format
 msgid "Use info table for exporting"
-msgstr ""
+msgstr "使用信息表进行导出"
 
 #: tools/kmmreport-export.cpp:135
 #, kde-format
 msgid "Use pivot table for exporting"
-msgstr ""
+msgstr "使用透视表进行导出"
 
 #: tools/kmmreport-export.cpp:138
 #, kde-format
 msgid "Use query table for exporting (default)"
-msgstr ""
+msgstr "使用查询表进行导出（默认）"
 
 #: tools/kmmreport-export.cpp:141
 #, kde-format
 msgid "List all custom reports"
-msgstr ""
+msgstr "列出所有自定义报表"
 
 #: tools/kmmreport-export.cpp:144
 #, kde-format
 msgid "Filename for generated output"
-msgstr ""
+msgstr "生成输出的文件名"
 
 #: tools/kmmreport-export.cpp:147
 #, kde-format
 msgid "Process a specific report"
-msgstr ""
+msgstr "处理特定报表"
 
 #: tools/kmmreport-export.cpp:160
 #, kde-format
 msgid "Only one of --csv and --html is supported"
-msgstr ""
-
-#~ msgid ""
-#~ "<i>Enter regular expressions which can be used to parse the data returned "
-#~ "from the URL entered above.  The symbol, price, and date must be found in "
-#~ "the quote data to be usable. You may also try the KMyMoney user's "
-#~ "mailinglist at <a href=\"mailto:kmymoney@kde.org\">kmymoney@kde.org</a> "
-#~ "to find what settings work for other users in your country.</i>"
-#~ msgstr ""
-#~ "输入解析从上面的地址返回数据用的正则表达式。必须能够从报价数据中找到代号、"
-#~ "价格和日期信息。 您也可以尝试从KMyMoney用户邮件列表<a href=\"mailto:"
-#~ "kmymoney2-user@lists.sourceforge.net\">kmymoney2-user@lists.sourceforge."
-#~ "net</a>里寻找您所在国家的用户是如何进行设置的。"
-
-#~ msgid "Identifier"
-#~ msgstr "标识符"
-
-#~ msgid ""
-#~ "Regular Expression to extract the identifier from the downloaded data"
-#~ msgstr "用于从下载数据中提取标识符的正则表达式"
-
-#~ msgid "Regular Expression to extract the date from the downloaded data"
-#~ msgstr "从下载数据中提取日期用的正则表达式"
-
-#~ msgid "CSV URL"
-#~ msgstr "CSV URL"
-
-#~ msgid "URL to be used to download the quote"
-#~ msgstr "用于下载报价的地址"
-
-#~ msgid ""
-#~ "Enter the URL from which stock quotes will be fetched.  <b>%1</b> will be "
-#~ "replaced with the symbol for the security being quoted. For currency "
-#~ "conversions, <b>%2</b> will be replaced with the currency to be quoted "
-#~ "and <b>%1</b> with the currency the quote is based on."
-#~ msgstr ""
-#~ "输入用于获取股票报价的 URL。由于安全原因，<b>%1</b> 会被替换为报价中的股票"
-#~ "代号。货币转换时，<b>%2</b> 会被替换为需报价的货币，<b>%1</b> 会被替换为报"
-#~ "价的基准货币。"
-
-#~ msgid "Regular Expression to extract the price from the downloaded data"
-#~ msgstr "从下载数据中提取价格用的正则表达式"
-
-#~ msgid ""
-#~ "<p>For easier processing of the data returned by the online source, "
-#~ "KMyMoney usually strips unused parts before it is parsed with the regular "
-#~ "expressions. If matching of the fields relies on those items, then use "
-#~ "this option to turn stripping off.</p>\n"
-#~ "\n"
-#~ "<p>The following items are usually removed by stripping:\n"
-#~ "\n"
-#~ "<ul>\n"
-#~ "<li>HTML tags such as <b>&lt;tag&gt;</b></li>\n"
-#~ "<li>& encoded characters such as <b>&amp;nbsp;</b></li>\n"
-#~ "<li>duplicate whitespace</li>\n"
-#~ "</ul>\n"
-#~ "</p>"
-#~ msgstr ""
-#~ "<p>为了更方便处理在线源返回的数据，KMyMoney 通常会使用正则表达式删除未使用"
-#~ "的部分，再进行解析。如果字段匹配需要以下内容，您可以通过此选项保留完整数"
-#~ "据。</p>\n"
-#~ "\n"
-#~ "<p>以下内容通常会被删除：\n"
-#~ "\n"
-#~ "<ul>\n"
-#~ "<li>HTML 标签，如 <b>&lt;tag&gt;</b></li>\n"
-#~ "<li>& 编码字符，如 <b>&amp;nbsp;</b></li>\n"
-#~ "<li>重复的空格</li>\n"
-#~ "</ul>\n"
-#~ "</p>"
-
-#~ msgid "Identify by"
-#~ msgstr "识别方式："
-
-#~ msgid "Create a new source entry for online quotes"
-#~ msgstr "为在线报价新建一个来源项"
-
-#~ msgid "Use this to create a new entry for online quotes"
-#~ msgstr "用它为在线报价新建一个来源项"
-
-#~ msgctxt "@action create new quote source"
-#~ msgid "New"
-#~ msgstr "新建"
-
-#~ msgid "Delete the selected source entry"
-#~ msgstr "删除选中的来源项"
-
-#~ msgid "Use this to delete the selected online source entry"
-#~ msgstr "用它来删除选中的在线源项"
-
-#~ msgid ""
-#~ "Dumps CSV profile used for importing downloaded prices, which can be "
-#~ "customized by user in CSV Importer."
-#~ msgstr ""
-#~ "转存 CSV 配置文件，该文件用于导入已下载的价格，且可在 CSV 导入工具中自定"
-#~ "义。"
-
-#~ msgid "Dump CSV"
-#~ msgstr "转存 CSV"
-
-#~ msgctxt "@action update quotes from online quote source"
-#~ msgid "Update"
-#~ msgstr "更新"
+msgstr "仅支持 --csv 和 --html 中的一个"

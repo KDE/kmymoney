@@ -2078,20 +2078,21 @@ msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
+"Nie sú žiadne uprednostňované menové páry. Najprv ich zadajte na stránke "
+"Online kurzy v nastaveniach, napríklad USD>EUR."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:336
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:389
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions"
-msgstr "Zlúčiť transakcie"
+msgstr "Zlúčiť smery"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
-msgstr ""
+msgstr "V opačnom smere uprednostňovaného páru nie sú uložené žiadne ceny."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:378
 #, kde-format
@@ -2100,6 +2101,8 @@ msgid ""
 "%1>%2: %3 prices converted, %4 dropped because the preferred direction has a "
 "price for that day"
 msgstr ""
+"%1>%2: %3 cien prevedených, %4 vynechaných, pretože uprednostňovaný smer má "
+"pre daný deň cenu"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:386
 #, kde-format
@@ -2111,12 +2114,16 @@ msgid ""
 "\n"
 "This cannot be undone. Do you want to continue?"
 msgstr ""
+"Ceny opačného smeru týchto párov sa zlúčia do uprednostňovaného smeru:\n"
+"\n"
+"%1\n"
+"\n"
+"Toto nemožno vrátiť späť. Chcete pokračovať?"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:417
-#, fuzzy, kde-format
-#| msgid "Unable to delete investment: %1"
+#, kde-format
 msgid "Unable to merge the prices: %1"
-msgstr "Nemožno vymazať investíciu: %1"
+msgstr "Ceny nemožno zlúčiť: %1"
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:446
 #, kde-format
@@ -2211,7 +2218,7 @@ msgstr "Úvodzovky"
 #: kmymoney/dialogs/kmymoneypricedlg.ui:96
 #, kde-format
 msgid "Store the prices of a currency pair in one direction only"
-msgstr ""
+msgstr "Ukladať ceny menového páru len v jednom smere"
 
 #. i18n: ectx: property (whatsThis), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:99
@@ -2221,13 +2228,15 @@ msgid ""
 "which is set on the Online Quotes page of the settings, to the preferred "
 "direction."
 msgstr ""
+"Presunie ceny opačného smeru každého uprednostňovaného menového páru, "
+"nastaveného na stránke Online kurzy v nastaveniach, do uprednostňovaného "
+"smeru."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:102
-#, fuzzy, kde-format
-#| msgid "Merge Transactions"
+#, kde-format
 msgid "Merge directions..."
-msgstr "Zlúčiť transakcie"
+msgstr "Zlúčiť smery..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
@@ -3910,28 +3919,25 @@ msgstr "Moduly"
 msgctxt "@info:tooltip"
 msgid ""
 "'%1' is not a currency pair. Enter pairs like USD>EUR, separated by commas."
-msgstr ""
+msgstr "„%1“ nie je menový pár. Zadajte páry ako USD>EUR oddelené čiarkami."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:62
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "'%1' needs two different currencies."
-msgstr ""
+msgstr "„%1“ potrebuje dve rôzne meny."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:67
-#, fuzzy, kde-format
-#| msgid "(%1 occurrence.)"
-#| msgid_plural "(%1 occurrences.)"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "%1 is not a currency."
-msgstr "(%1 výskyt.)"
+msgstr "%1 nie je mena."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
-#, fuzzy, kde-format
-#| msgid "  * The parent with id %1 does not exist anymore."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "The currency %1 does not exist in this file."
-msgstr "  * Rodič s id %1 už neexistuje."
+msgstr "Mena %1 v tomto súbore neexistuje."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:121
 #, kde-format
@@ -3952,10 +3958,9 @@ msgstr ""
 "potom treba uložiť."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:186
-#, fuzzy, kde-format
-#| msgid "Unable to store user information: %1"
+#, kde-format
 msgid "Unable to store the preferred currency pairs: %1"
-msgstr "Nemožno uložiť používateľskú informáciu: %1"
+msgstr "Uprednostňované menové páry nemožno uložiť: %1"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:236
 #, kde-format
@@ -3969,10 +3974,9 @@ msgstr "CSV Profil už existuje"
 
 #. i18n: ectx: property (text), widget (QLabel, m_preferredPairsLabel)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:21
-#, fuzzy, kde-format
-#| msgid "Preferred accounts"
+#, kde-format
 msgid "Preferred currency pairs:"
-msgstr "Preferovaný účet"
+msgstr "Uprednostňované menové páry:"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:31
@@ -3983,12 +3987,15 @@ msgid ""
 "for the listed direction, and only the listed direction is updated online. "
 "The list is kept in the data file."
 msgstr ""
+"Ceny týchto menových párov sa ukladajú len v uvedenom smere. Cena zadaná "
+"alebo načítaná pre opačný smer sa invertuje a uloží pre uvedený smer a "
+"online sa aktualizuje len uvedený smer. Zoznam sa uchováva v dátovom súbore."
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, m_preferredPairs)
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:34
 #, kde-format
 msgid "e.g. USD>EUR, USD>GBP"
-msgstr ""
+msgstr "napr. USD>EUR, USD>GBP"
 
 #: kmymoney/dialogs/settings/ksettingsplugins.cpp:65
 #, kde-format
@@ -14561,12 +14568,10 @@ msgid "Miscellaneous expense"
 msgstr "Rozličné výdavky"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
-#, fuzzy, kde-format
-#| msgctxt "%1"
-#| msgid "interest"
+#, kde-format
 msgctxt "Category name"
 msgid "Margin interest"
-msgstr "úrok"
+msgstr "Úrok z marže"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
 #, kde-format
@@ -17927,8 +17932,7 @@ msgid "Stacked Bar"
 msgstr "Skladaný stĺpec"
 
 #: kmymoney/plugins/views/reports/reporttabimpl.cpp:44
-#, fuzzy, kde-format
-#| msgid "Net Worth"
+#, kde-format
 msgctxt "type of graphic chart"
 msgid "Net Worth"
 msgstr "Čistá hodnota"
@@ -25099,10 +25103,9 @@ msgstr "Faktor"
 
 #. i18n: ectx: property (text), widget (QLabel, m_onlineQuoteIdLabel)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:121
-#, fuzzy, kde-format
-#| msgid "Online Quotes"
+#, kde-format
 msgid "Online Quote Identifier"
-msgstr "Úvodzovky"
+msgstr "Identifikátor online kurzu"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_onlineQuoteId)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:134
@@ -25111,6 +25114,9 @@ msgid ""
 "The symbol to use for online quotes, if it's different from the security "
 "default. For instance \"BRK-B\" for \"BRKB\". Leave empty to use the default."
 msgstr ""
+"Symbol, ktorý sa má použiť pre online kurzy, ak sa líši od predvoleného "
+"symbolu cenného papiera. Napríklad „BRK-B“ pre „BRKB“. Ak chcete použiť "
+"predvolený, nechajte prázdne."
 
 #: kmymoney/wizards/newloanwizard/additionalfeeswizardpage.cpp:42
 #, kde-format
