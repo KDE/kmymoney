@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"POT-Creation-Date: 2026-12-14 01:08+0000\n"
 "PO-Revision-Date: 2026-04-22 16:00+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish <http://weblate.amgelocalnet.duckdns.org/projects/kde-"
@@ -62,8 +62,8 @@ msgid "Error creating security record: %1"
 msgstr "Earráid ag cruthú taifead slándála: %1"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:670
-#: kmymoney/plugins/kbanking/kbanking.cpp:597
-#: kmymoney/plugins/kbanking/kbanking.cpp:619
+#: kmymoney/plugins/kbanking/kbanking.cpp:599
+#: kmymoney/plugins/kbanking/kbanking.cpp:621
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:59
 #, kde-format
 msgid "Error"
@@ -618,10 +618,10 @@ msgid "Backup location:"
 msgstr "Suíomh cúltaca:"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KBackupDlg)
-#: kmymoney/dialogs/kbackupdlg.ui:14 kmymoney/kmymoney.cpp:3800
-#: kmymoney/kmymoney.cpp:3870 kmymoney/kmymoney.cpp:3885
-#: kmymoney/kmymoney.cpp:3891 kmymoney/kmymoney.cpp:3903
-#: kmymoney/kmymoney.cpp:3905
+#: kmymoney/dialogs/kbackupdlg.ui:14 kmymoney/kmymoney.cpp:3820
+#: kmymoney/kmymoney.cpp:3890 kmymoney/kmymoney.cpp:3905
+#: kmymoney/kmymoney.cpp:3911 kmymoney/kmymoney.cpp:3923
+#: kmymoney/kmymoney.cpp:3925
 #, kde-format
 msgid "Backup"
 msgstr "Déan cúltaca"
@@ -1003,7 +1003,7 @@ msgid "Set all further occurrences &in this schedule to be these values."
 msgstr "Socraigh na luachanna seo do gach tarlú eile &sa sceideal seo."
 
 #: kmymoney/dialogs/kcurrencycalculator.cpp:421
-#: kmymoney/misc/onlinepriceupdater.cpp:66
+#: kmymoney/misc/onlinepriceupdater.cpp:70
 #: kmymoney/mymoney/mymoneyfile.cpp:3890
 #, kde-format
 msgctxt "@info price source"
@@ -1149,7 +1149,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, m_updateButton)
 #. i18n: ectx: label, entry (PriceHistoryUpdate), group (General Options)
 #: kmymoney/dialogs/kcurrencycalculator.ui:310
-#: kmymoney/settings/kmymoney.kcfg:100
+#: kmymoney/settings/kmymoney.kcfg:109
 #, kde-format
 msgid "Update price history"
 msgstr "Nuashonraigh stair praghsanna"
@@ -1697,35 +1697,35 @@ msgstr "Nuashonrú ón bhfoinse chéanna"
 msgid "Ask"
 msgstr "Iarr"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:233
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:235
 #, kde-format
 msgctxt "@action:button Configuration of price update"
 msgid "Configure"
 msgstr "Cumraigh"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:345
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:352
 #, kde-format
 msgid "%1 units for one %2"
 msgstr "%1 aonad le haghaidh %2 amháin"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:372
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:379
 #, kde-format
 msgid "[No identifier]"
 msgstr "[Gan aon aitheantóir]"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:488
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:505
 #, kde-format
 msgctxt "@info online update price info"
 msgid "No security selected."
 msgstr "Níl aon urrús roghnaithe."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:498
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:515
 #, kde-format
 msgctxt "@info online update price info"
 msgid "No Security to be updated."
 msgstr "Gan aon Slándáil le nuashonrú."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:522
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:546
 #, kde-format
 msgid ""
 "Failed to retrieve an exchange rate for %1 from %2. It will be skipped this "
@@ -1734,14 +1734,14 @@ msgstr ""
 "Theip ar ráta malairte a aisghabháil do %1 ó %2. Déanfar é a scipeáil an "
 "uair seo."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:523
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:533
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:556
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:547
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:557
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:580
 #, kde-format
 msgid "Price Update Failed"
 msgstr "Theip ar Nuashonrú Praghsanna"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:529
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:553
 #, kde-format
 msgid ""
 "Failed to retrieve a quote for %1 from %2.  Press <b>No</b> to remove the "
@@ -1754,25 +1754,38 @@ msgstr ""
 "aghaidh ag nuashonrú an urrúis seo le linn nuashonruithe praghais amach "
 "anseo nó <b>Cealaigh</b> chun an oibríocht nuashonraithe reatha a stopadh."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:555
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:579
 #, kde-format
 msgid "Cannot update security <b>%1</b>: %2"
 msgstr "Ní féidir slándáil <b>%1</b> a nuashonrú: %2"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:621
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:644
+#, kde-format
+msgctxt "@info Online price update %1 internal id, %2 date"
+msgid "Kept the official rate for %1 on %2"
+msgstr ""
+
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:651
+#, kde-format
+msgctxt ""
+"@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date"
+msgid "The official rate for %1 replaces %2 (%3) on %4"
+msgstr ""
+
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:667
 #, kde-format
 msgctxt ""
 "@info Online price update %1 online id, %2 internal id, %3 price, %4 date"
 msgid "Price for %1 updated to %3 for %4 (id %2)"
 msgstr "Praghas do %1 nuashonraithe go %3 do %4 (id %2)"
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:627
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:673
 #, kde-format
 msgctxt "@info Online price update %1 online id"
 msgid "Received an invalid price for %1, unable to update."
 msgstr "Fuarthas praghas neamhbhailí do %1, ní féidir é a nuashonrú."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:687
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:737
 #: kmymoney/dialogs/settings/ksettingsgeneral.cpp:62
 #: kmymoney/plugins/kbanking/dialogs/kbpickstartdate.cpp:37
 #: kmymoney/widgets/daterangedlg.cpp:64 kmymoney/widgets/daterangedlg.cpp:67
@@ -1783,7 +1796,7 @@ msgctxt "@info:tooltip"
 msgid "The date is invalid."
 msgstr "Tá an dáta neamhbhailí."
 
-#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:725
+#: kmymoney/dialogs/kequitypriceupdatedlg.cpp:775
 #, kde-format
 msgctxt "@info Persistence of price source"
 msgid ""
@@ -1872,7 +1885,7 @@ msgstr "Stádas:"
 #: kmymoney/plugins/csv/import/bankingwizardpage.ui:648
 #: kmymoney/plugins/csv/import/bankingwizardpage.ui:693
 #: kmymoney/plugins/views/reports/kreportsview.ui:95
-#: kmymoney/settings/kmymoney.kcfg:510 kmymoney/views/kinstitutionsview.ui:53
+#: kmymoney/settings/kmymoney.kcfg:519 kmymoney/views/kinstitutionsview.ui:53
 #: kmymoney/views/kinstitutionsview.ui:71
 #: kmymoney/views/kinstitutionsview.ui:81
 #: kmymoney/views/ktransactionselectdlg.ui:50
@@ -2003,8 +2016,8 @@ msgstr "Cuntais/Catagóirí"
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_4)
 #: kmymoney/dialogs/kmymoneyfileinfodlg.ui:148
 #: kmymoney/dialogs/settings/ksettingsgeneral.ui:516
-#: kmymoney/plugins/views/reports/kreportsview_p.h:436
-#: kmymoney/plugins/views/reports/kreportsview_p.h:953
+#: kmymoney/plugins/views/reports/kreportsview_p.h:437
+#: kmymoney/plugins/views/reports/kreportsview_p.h:954
 #: kmymoney/views/kpayeesview.ui:117 kmymoney/views/ktagsview.ui:121
 #: kmymoney/views/ktagsview.ui:127
 #, kde-format
@@ -2317,7 +2330,7 @@ msgstr "Iomlán do na scaireanna uile"
 msgid "VAT account"
 msgstr "Cuntas CBL"
 
-#: kmymoney/dialogs/knewaccountdlg.cpp:549 kmymoney/kmymoney.cpp:464
+#: kmymoney/dialogs/knewaccountdlg.cpp:549 kmymoney/kmymoney.cpp:472
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:378
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.cpp:73
@@ -2325,7 +2338,7 @@ msgstr "Cuntas CBL"
 msgid "Asset"
 msgstr "Sócmhainn"
 
-#: kmymoney/dialogs/knewaccountdlg.cpp:551 kmymoney/kmymoney.cpp:465
+#: kmymoney/dialogs/knewaccountdlg.cpp:551 kmymoney/kmymoney.cpp:473
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:386
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.cpp:75
@@ -2333,7 +2346,7 @@ msgstr "Sócmhainn"
 msgid "Liability"
 msgstr "Dliteanas"
 
-#: kmymoney/dialogs/knewaccountdlg.cpp:553 kmymoney/kmymoney.cpp:466
+#: kmymoney/dialogs/knewaccountdlg.cpp:553 kmymoney/kmymoney.cpp:474
 #: kmymoney/models/ledgerfilterbase.cpp:75 kmymoney/views/khomeview_p.h:1846
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:78
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
@@ -2342,7 +2355,7 @@ msgstr "Dliteanas"
 msgid "Income"
 msgstr "Ioncam"
 
-#: kmymoney/dialogs/knewaccountdlg.cpp:555 kmymoney/kmymoney.cpp:467
+#: kmymoney/dialogs/knewaccountdlg.cpp:555 kmymoney/kmymoney.cpp:475
 #: kmymoney/models/ledgerfilterbase.cpp:97
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:83
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
@@ -3337,7 +3350,7 @@ msgstr "Socruithe cló aonair do leabhair mhóra"
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #. i18n: ectx: label, entry (listCellFont), group (List Options)
 #: kmymoney/dialogs/settings/ksettingsfonts.ui:71
-#: kmymoney/settings/kmymoney.kcfg:342
+#: kmymoney/settings/kmymoney.kcfg:351
 #, kde-format
 msgid "Cell font"
 msgstr "Cló cealla"
@@ -3345,7 +3358,7 @@ msgstr "Cló cealla"
 #. i18n: ectx: property (text), widget (QLabel, textLabel2)
 #. i18n: ectx: label, entry (listHeaderFont), group (List Options)
 #: kmymoney/dialogs/settings/ksettingsfonts.ui:81
-#: kmymoney/settings/kmymoney.kcfg:345
+#: kmymoney/settings/kmymoney.kcfg:354
 #, kde-format
 msgid "Header font"
 msgstr "Cló ceanntásca"
@@ -3749,7 +3762,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_logImportedStatements)
 #. i18n: ectx: label, entry (logImportedStatements), group (List Options)
 #: kmymoney/dialogs/settings/ksettingsgeneral.ui:657
-#: kmymoney/settings/kmymoney.kcfg:332
+#: kmymoney/settings/kmymoney.kcfg:341
 #, kde-format
 msgid "Log imported statements"
 msgstr "Logáil ráitis allmhairithe"
@@ -3757,7 +3770,7 @@ msgstr "Logáil ráitis allmhairithe"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_logOfxTransactions)
 #. i18n: ectx: label, entry (logOfxTransactions), group (List Options)
 #: kmymoney/dialogs/settings/ksettingsgeneral.ui:664
-#: kmymoney/settings/kmymoney.kcfg:335
+#: kmymoney/settings/kmymoney.kcfg:344
 #, kde-format
 msgid "Log OFX transactions"
 msgstr "Logáil idirbhearta OFX"
@@ -3898,7 +3911,7 @@ msgstr "Socruithe deilbhíní aonair"
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #. i18n: ectx: label, entry (IconsTheme), group (List Options)
 #: kmymoney/dialogs/settings/ksettingsicons.ui:52
-#: kmymoney/settings/kmymoney.kcfg:348
+#: kmymoney/settings/kmymoney.kcfg:357
 #, kde-format
 msgid "Icon theme"
 msgstr "Téama deilbhín"
@@ -3964,20 +3977,20 @@ msgstr "Deilbhíní"
 msgid "Plugins"
 msgstr "Breiseáin"
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:57
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:60
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "'%1' is not a currency pair. Enter pairs like USD>EUR, separated by commas."
 msgstr ""
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:62
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:65
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "'%1' needs two different currencies."
 msgstr ""
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:67
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
 #, fuzzy, kde-format
 #| msgid "(%1 occurrence.)"
 #| msgid_plural "(%1 occurrences.)"
@@ -3985,20 +3998,20 @@ msgctxt "@info:tooltip"
 msgid "%1 is not a currency."
 msgstr "(%1 teagmhas.)"
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:70
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:73
 #, fuzzy, kde-format
 #| msgid "  * The parent with id %1 does not exist anymore."
 msgctxt "@info:tooltip"
 msgid "The currency %1 does not exist in this file."
 msgstr "  * Níl an tuismitheoir leis an aitheantas %1 ann a thuilleadh."
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:121
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:125
 #, kde-format
 msgctxt "@option:check"
 msgid "Update prices automatically once a day"
 msgstr ""
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:124
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:128
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -4007,19 +4020,49 @@ msgid ""
 "file, which then needs to be saved."
 msgstr ""
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:186
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:143
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"The exchange rates of this source, for example those of a central bank, "
+"replace the rates other online sources delivered for the same day. Prices "
+"entered by hand are not changed. Leave empty if no source prevails."
+msgstr ""
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Official source for exchange rates:"
+msgstr ""
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"The automatic price update asks the official source once a day after this "
+"time, in the local time of this computer. Choose a time after the source has "
+"published the rates of the day."
+msgstr ""
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:154
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Time of the official rate update:"
+msgstr ""
+
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:217
 #, fuzzy, kde-format
 #| msgid "Unable to store user information: %1"
 msgid "Unable to store the preferred currency pairs: %1"
 msgstr "Ní féidir faisnéis úsáideora a stóráil: %1"
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:236
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:267
 #, kde-format
 msgid "CSV profile <b>%1</b> already exists.<br>Do you want to overwrite it?"
 msgstr ""
 "Tá próifíl CSV <b>%1</b> ann cheana féin.<br>Ar mhaith leat é a athscríobh?"
 
-#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:239
+#: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:270
 #, kde-format
 msgid "CSV Profile Already Exists"
 msgstr "Tá Próifíl CSV ann cheana féin"
@@ -4084,7 +4127,7 @@ msgstr "Taispeáin eangach sa leabhar mór"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_TransactionForm)
 #. i18n: ectx: label, entry (TransactionForm), group (General Options)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:40
-#: kmymoney/settings/kmymoney.kcfg:104
+#: kmymoney/settings/kmymoney.kcfg:113
 #, kde-format
 msgid "Show transaction form"
 msgstr "Taispeáin foirm idirbhirt"
@@ -4135,7 +4178,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_LedgerLens)
 #. i18n: ectx: label, entry (LedgerLens), group (General Options)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:76
-#: kmymoney/settings/kmymoney.kcfg:96
+#: kmymoney/settings/kmymoney.kcfg:105
 #, kde-format
 msgid "Use the ledger lens"
 msgstr "Bain úsáid as lionsa an mhórleabhair"
@@ -4245,7 +4288,7 @@ msgstr "Iontráil sonraí"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoIncCheckNumber)
 #. i18n: ectx: label, entry (AutoIncCheckNumber), group (General Options)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:230
-#: kmymoney/settings/kmymoney.kcfg:21
+#: kmymoney/settings/kmymoney.kcfg:22
 #, kde-format
 msgid "Auto increment check number"
 msgstr "Uimhir seiceála uathoibríoch méadaithe"
@@ -4253,7 +4296,7 @@ msgstr "Uimhir seiceála uathoibríoch méadaithe"
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_FocusChangeIsEnter)
 #. i18n: ectx: label, entry (FocusChangeIsEnter), group (General Options)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:240
-#: kmymoney/settings/kmymoney.kcfg:84
+#: kmymoney/settings/kmymoney.kcfg:93
 #, kde-format
 msgid "Keep changes when selecting a different transaction/split"
 msgstr "Coinnigh athruithe agus idirbheart/roinnt dhifriúil á roghnú"
@@ -4320,7 +4363,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventClickOnReconciliation)
 #. i18n: ectx: label, entry (PreventClickOnReconciliation), group (General Options)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:290
-#: kmymoney/settings/kmymoney.kcfg:33
+#: kmymoney/settings/kmymoney.kcfg:34
 #, kde-format
 msgid "Prevent changing reconciliation status by click on column C"
 msgstr "Cosc a chur ar athrú stádais athmhuintearais trí chliceáil ar cholún C"
@@ -4328,7 +4371,7 @@ msgstr "Cosc a chur ar athrú stádais athmhuintearais trí chliceáil ar cholú
 #. i18n: ectx: property (text), widget (QLabel, l2)
 #. i18n: ectx: label, entry (initialDateFieldCursorPosition), group (List Options)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:299
-#: kmymoney/settings/kmymoney.kcfg:364
+#: kmymoney/settings/kmymoney.kcfg:373
 #, kde-format
 msgid "Initial cursor position within the date field"
 msgstr "Suíomh tosaigh an chúrsóra laistigh den réimse dáta"
@@ -4596,7 +4639,7 @@ msgstr "Seiceáil sceidil ag an am tosaithe"
 #. i18n: ectx: property (text), widget (QLabel, textLabel3)
 #. i18n: ectx: label, entry (CheckSchedulePreview), group (General Options)
 #: kmymoney/dialogs/settings/ksettingsschedules.ui:48
-#: kmymoney/settings/kmymoney.kcfg:65
+#: kmymoney/settings/kmymoney.kcfg:74
 #, kde-format
 msgid "Enter transactions this number of days in advance"
 msgstr "Cuir isteach idirbhearta an líon seo laethanta roimh ré"
@@ -4623,7 +4666,7 @@ msgstr "(Neamhní)"
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #. i18n: ectx: label, entry (SchedulePreview), group (General Options)
 #: kmymoney/dialogs/settings/ksettingsschedules.ui:148
-#: kmymoney/settings/kmymoney.kcfg:78
+#: kmymoney/settings/kmymoney.kcfg:87
 #, kde-format
 msgid "Number of days to preview schedules in ledger"
 msgstr ""
@@ -4900,7 +4943,7 @@ msgctxt "Roles in project"
 msgid "CSV import/export"
 msgstr "allmhairiú/onnmhairiú CSV"
 
-#: kmymoney/kmymoney.cpp:468 kmymoney/models/equitiesmodel.cpp:429
+#: kmymoney/kmymoney.cpp:476 kmymoney/models/equitiesmodel.cpp:429
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:416
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.cpp:78
@@ -4908,675 +4951,675 @@ msgstr "allmhairiú/onnmhairiú CSV"
 msgid "Equity"
 msgstr "Cothromas"
 
-#: kmymoney/kmymoney.cpp:514
+#: kmymoney/kmymoney.cpp:522
 #, kde-format
 msgid "The file has been changed, save it?"
 msgstr "Tá an comhad athraithe, an bhfuil tú ag iarraidh é a shábháil?"
 
-#: kmymoney/kmymoney.cpp:515
+#: kmymoney/kmymoney.cpp:523
 #, kde-format
 msgctxt "@title:window"
 msgid "Save file"
 msgstr "Sábháil comhad"
 
-#: kmymoney/kmymoney.cpp:702
+#: kmymoney/kmymoney.cpp:710
 #, kde-format
 msgid "Untitled"
 msgstr "Gan Teideal"
 
-#: kmymoney/kmymoney.cpp:792
+#: kmymoney/kmymoney.cpp:803
 #, kde-format
 msgid "Plugin responded with error during close."
 msgstr "D’fhreagair an breiseán le hearráid le linn dúnta."
 
-#: kmymoney/kmymoney.cpp:900
+#: kmymoney/kmymoney.cpp:911
 #, kde-format
 msgid "Unable to match the selected transactions"
 msgstr "Ní féidir na hidirbhearta roghnaithe a mheaitseáil"
 
-#: kmymoney/kmymoney.cpp:927
+#: kmymoney/kmymoney.cpp:938
 #, kde-format
 msgid "Unable to unmatch the selected transactions"
 msgstr "Ní féidir na hidirbhearta roghnaithe a dhí-mheaitseáil"
 
-#: kmymoney/kmymoney.cpp:1132
+#: kmymoney/kmymoney.cpp:1143
 #, kde-format
 msgctxt "@action New file/database"
 msgid "New book..."
 msgstr "Leabhar nua..."
 
-#: kmymoney/kmymoney.cpp:1311
+#: kmymoney/kmymoney.cpp:1325
 #, kde-format
 msgid "Copy to clipboard"
 msgstr "Cóipeáil chuig an ghearrthaisce"
 
-#: kmymoney/kmymoney.cpp:1312
+#: kmymoney/kmymoney.cpp:1326
 #, kde-format
 msgid "Save to file"
 msgstr "Sábháil chuig comhad"
 
-#: kmymoney/kmymoney.cpp:1446
+#: kmymoney/kmymoney.cpp:1460
 #, kde-format
 msgid "Backup..."
 msgstr "Déan cúltaca..."
 
-#: kmymoney/kmymoney.cpp:1447
+#: kmymoney/kmymoney.cpp:1461
 #, kde-format
 msgid "Statement file..."
 msgstr "Comhad ráitis..."
 
-#: kmymoney/kmymoney.cpp:1448 kmymoney/kmymoney.cpp:1449
+#: kmymoney/kmymoney.cpp:1462 kmymoney/kmymoney.cpp:1463
 #, kde-format
 msgid "Account Template..."
 msgstr "Teimpléad Cuntais..."
 
-#: kmymoney/kmymoney.cpp:1450
+#: kmymoney/kmymoney.cpp:1464
 #, kde-format
 msgid "Personal Data..."
 msgstr "Sonraí Pearsanta..."
 
-#: kmymoney/kmymoney.cpp:1452
+#: kmymoney/kmymoney.cpp:1466
 #, kde-format
 msgid "Dump Memory"
 msgstr "Cuimhne Dumpála"
 
-#: kmymoney/kmymoney.cpp:1454
+#: kmymoney/kmymoney.cpp:1468
 #, kde-format
 msgid "File-Information..."
 msgstr "Faisnéis Chomhaid..."
 
-#: kmymoney/kmymoney.cpp:1458
+#: kmymoney/kmymoney.cpp:1472
 #, kde-format
 msgid "Find transaction..."
 msgstr "Aimsigh idirbheart..."
 
-#: kmymoney/kmymoney.cpp:1462
+#: kmymoney/kmymoney.cpp:1476
 #, kde-format
 msgid "Show Transaction Detail"
 msgstr "Taispeáin Sonraí an Idirbhirt"
 
 #. i18n: ectx: label, entry (HideReconciledTransactions), group (List Options)
-#: kmymoney/kmymoney.cpp:1463 kmymoney/settings/kmymoney.kcfg:272
+#: kmymoney/kmymoney.cpp:1477 kmymoney/settings/kmymoney.kcfg:281
 #, kde-format
 msgid "Hide reconciled transactions"
 msgstr "Folaigh idirbhearta réitithe"
 
 #. i18n: ectx: label, entry (HideUnusedCategory), group (List Options)
-#: kmymoney/kmymoney.cpp:1464 kmymoney/settings/kmymoney.kcfg:244
+#: kmymoney/kmymoney.cpp:1478 kmymoney/settings/kmymoney.kcfg:253
 #, kde-format
 msgid "Hide unused categories"
 msgstr "Folaigh catagóirí neamhúsáidte"
 
 #. i18n: ectx: label, entry (ShowAllAccounts), group (List Options)
-#: kmymoney/kmymoney.cpp:1465 kmymoney/settings/kmymoney.kcfg:248
+#: kmymoney/kmymoney.cpp:1479 kmymoney/settings/kmymoney.kcfg:257
 #, kde-format
 msgid "Show all accounts"
 msgstr "Taispeáin na cuntais uile"
 
-#: kmymoney/kmymoney.cpp:1466
+#: kmymoney/kmymoney.cpp:1480
 #, fuzzy, kde-format
 #| msgid "Show accounts page"
 msgctxt "@action:inmenu Account sidebar"
 msgid "Show Account Sidebar"
 msgstr "Taispeáin leathanach na gcuntas"
 
-#: kmymoney/kmymoney.cpp:1470
+#: kmymoney/kmymoney.cpp:1484
 #, kde-format
 msgid "New institution..."
 msgstr "Institiúid nua..."
 
-#: kmymoney/kmymoney.cpp:1471
+#: kmymoney/kmymoney.cpp:1485
 #, kde-format
 msgid "Edit institution..."
 msgstr "Cuir institiúid in eagar..."
 
-#: kmymoney/kmymoney.cpp:1472
+#: kmymoney/kmymoney.cpp:1486
 #, kde-format
 msgid "Delete institution..."
 msgstr "Scrios an institiúid..."
 
-#: kmymoney/kmymoney.cpp:1476
+#: kmymoney/kmymoney.cpp:1490
 #, kde-format
 msgid "New account..."
 msgstr "Cuntas nua..."
 
-#: kmymoney/kmymoney.cpp:1477
+#: kmymoney/kmymoney.cpp:1491
 #, kde-format
 msgid "Open ledger"
 msgstr "Oscail an leabhar mór"
 
-#: kmymoney/kmymoney.cpp:1478
+#: kmymoney/kmymoney.cpp:1492
 #, kde-format
 msgid "Reconcile..."
 msgstr "Réiteach..."
 
-#: kmymoney/kmymoney.cpp:1479
+#: kmymoney/kmymoney.cpp:1493
 #, kde-format
 msgctxt "Finish reconciliation"
 msgid "Finish"
 msgstr "Críochnaigh"
 
-#: kmymoney/kmymoney.cpp:1480
+#: kmymoney/kmymoney.cpp:1494
 #, kde-format
 msgctxt "Postpone reconciliation"
 msgid "Postpone"
 msgstr "Cuir siar"
 
-#: kmymoney/kmymoney.cpp:1481
+#: kmymoney/kmymoney.cpp:1495
 #, kde-format
 msgctxt "Cancel reconciliation"
 msgid "Cancel"
 msgstr "Cealaigh"
 
-#: kmymoney/kmymoney.cpp:1482
+#: kmymoney/kmymoney.cpp:1496
 #, kde-format
 msgid "Report reconciliation"
 msgstr "Tuairiscigh réiteach"
 
-#: kmymoney/kmymoney.cpp:1483
+#: kmymoney/kmymoney.cpp:1497
 #, kde-format
 msgid "Edit account..."
 msgstr "Cuir cuntas in eagar..."
 
-#: kmymoney/kmymoney.cpp:1484
+#: kmymoney/kmymoney.cpp:1498
 #, kde-format
 msgid "Delete account..."
 msgstr "Scrios cuntas..."
 
-#: kmymoney/kmymoney.cpp:1485
+#: kmymoney/kmymoney.cpp:1499
 #, kde-format
 msgid "Close account"
 msgstr "Dún cuntas"
 
-#: kmymoney/kmymoney.cpp:1486
+#: kmymoney/kmymoney.cpp:1500
 #, kde-format
 msgid "Reopen account"
 msgstr "Athoscail cuntas"
 
-#: kmymoney/kmymoney.cpp:1487
+#: kmymoney/kmymoney.cpp:1501
 #, kde-format
 msgid "Transaction report"
 msgstr "Tuarascáil idirbhirt"
 
-#: kmymoney/kmymoney.cpp:1488
+#: kmymoney/kmymoney.cpp:1502
 #, kde-format
 msgid "Show balance chart..."
 msgstr "Taispeáin cairt iarmhéid..."
 
-#: kmymoney/kmymoney.cpp:1489
+#: kmymoney/kmymoney.cpp:1503
 #, kde-format
 msgid "Map account..."
 msgstr "Cuntas léarscáile..."
 
-#: kmymoney/kmymoney.cpp:1490
+#: kmymoney/kmymoney.cpp:1504
 #, kde-format
 msgid "Unmap account..."
 msgstr "Dímhapáil cuntas..."
 
-#: kmymoney/kmymoney.cpp:1491
+#: kmymoney/kmymoney.cpp:1505
 #, kde-format
 msgid "Update account..."
 msgstr "Nuashonraigh cuntas..."
 
-#: kmymoney/kmymoney.cpp:1492
+#: kmymoney/kmymoney.cpp:1506
 #, kde-format
 msgid "Update all accounts..."
 msgstr "Nuashonraigh gach cuntas..."
 
-#: kmymoney/kmymoney.cpp:1496
+#: kmymoney/kmymoney.cpp:1510
 #, kde-format
 msgid "New category..."
 msgstr "Catagóir nua..."
 
-#: kmymoney/kmymoney.cpp:1497
+#: kmymoney/kmymoney.cpp:1511
 #, kde-format
 msgid "Edit category..."
 msgstr "Cuir catagóir in eagar..."
 
-#: kmymoney/kmymoney.cpp:1498
+#: kmymoney/kmymoney.cpp:1512
 #, kde-format
 msgid "Delete category..."
 msgstr "Scrios catagóir..."
 
-#: kmymoney/kmymoney.cpp:1502
+#: kmymoney/kmymoney.cpp:1516
 #, kde-format
 msgid "Currencies..."
 msgstr "Airgeadraí..."
 
-#: kmymoney/kmymoney.cpp:1503
+#: kmymoney/kmymoney.cpp:1517
 #, kde-format
 msgid "Stock prices and exchange rates..."
 msgstr ""
 
-#: kmymoney/kmymoney.cpp:1504
+#: kmymoney/kmymoney.cpp:1518
 #, kde-format
 msgid "Update stock prices and exchange rates..."
 msgstr ""
 
-#: kmymoney/kmymoney.cpp:1505
+#: kmymoney/kmymoney.cpp:1519
 #, kde-format
 msgid "Consistency Check"
 msgstr "Seiceáil Chomhsheasmhachta"
 
-#: kmymoney/kmymoney.cpp:1506
+#: kmymoney/kmymoney.cpp:1520
 #, kde-format
 msgid "Performance-Test"
 msgstr "Tástáil Feidhmíochta"
 
-#: kmymoney/kmymoney.cpp:1507
+#: kmymoney/kmymoney.cpp:1521
 #, kde-format
 msgid "Calculator..."
 msgstr "Áireamhán..."
 
-#: kmymoney/kmymoney.cpp:1508
+#: kmymoney/kmymoney.cpp:1522
 #, fuzzy, kde-format
 #| msgid "Future transactions"
 msgid "Fix uncategorized transactions"
 msgstr "Idirbhearta sa todhchaí"
 
-#: kmymoney/kmymoney.cpp:1512
+#: kmymoney/kmymoney.cpp:1526
 #, kde-format
 msgid "Enable all messages"
 msgstr "Cumasaigh gach teachtaireacht"
 
-#: kmymoney/kmymoney.cpp:1516 kmymoney/views/kwelcomepage.cpp:81
+#: kmymoney/kmymoney.cpp:1530 kmymoney/views/kwelcomepage.cpp:81
 #, kde-format
 msgid "Get help from our community"
 msgstr "Faigh cabhair ónár bpobal"
 
-#: kmymoney/kmymoney.cpp:1517 kmymoney/views/kwelcomepage.cpp:83
+#: kmymoney/kmymoney.cpp:1531 kmymoney/views/kwelcomepage.cpp:83
 #, kde-format
 msgid "See what's new in this version"
 msgstr "Féach cad atá nua sa leagan seo"
 
-#: kmymoney/kmymoney.cpp:1518 kmymoney/views/kwelcomepage.cpp:79
+#: kmymoney/kmymoney.cpp:1532 kmymoney/views/kwelcomepage.cpp:79
 #, kde-format
 msgid "Visit our website"
 msgstr "Tabhair cuairt ar ár suíomh gréasáin"
 
-#: kmymoney/kmymoney.cpp:1522
+#: kmymoney/kmymoney.cpp:1536
 #, kde-format
 msgctxt "New transaction button"
 msgid "New transaction"
 msgstr "Idirbheart nua"
 
-#: kmymoney/kmymoney.cpp:1523
+#: kmymoney/kmymoney.cpp:1537
 #, kde-format
 msgctxt "Edit transaction button"
 msgid "Edit"
 msgstr "Cuir in Eagar"
 
-#: kmymoney/kmymoney.cpp:1524
+#: kmymoney/kmymoney.cpp:1538
 #, kde-format
 msgctxt "Enter transaction"
 msgid "Enter"
 msgstr "Iontráil"
 
-#: kmymoney/kmymoney.cpp:1525
+#: kmymoney/kmymoney.cpp:1539
 #, kde-format
 msgctxt "Edit split button"
 msgid "Edit splits"
 msgstr "Cuir scoilteanna in eagar"
 
-#: kmymoney/kmymoney.cpp:1526
+#: kmymoney/kmymoney.cpp:1540
 #, kde-format
 msgctxt "Cancel transaction edit"
 msgid "Cancel"
 msgstr "Cealaigh"
 
-#: kmymoney/kmymoney.cpp:1527
+#: kmymoney/kmymoney.cpp:1541
 #, kde-format
 msgctxt "Delete transaction"
 msgid "Delete"
 msgstr "Scrios"
 
-#: kmymoney/kmymoney.cpp:1528
+#: kmymoney/kmymoney.cpp:1542
 #, kde-format
 msgctxt "Duplicate transaction"
 msgid "Duplicate"
 msgstr "Dúblach"
 
-#: kmymoney/kmymoney.cpp:1529
+#: kmymoney/kmymoney.cpp:1543
 #, kde-format
 msgctxt "Add reversing transaction"
 msgid "Add reversing"
 msgstr "Cuir aisiompú leis"
 
-#: kmymoney/kmymoney.cpp:1530
+#: kmymoney/kmymoney.cpp:1544
 #, kde-format
 msgctxt "Accept 'imported' and 'matched' transaction"
 msgid "Accept"
 msgstr "Glac leis"
 
-#: kmymoney/kmymoney.cpp:1531
+#: kmymoney/kmymoney.cpp:1545
 #, kde-format
 msgctxt "Toggle reconciliation flag"
 msgid "Toggle"
 msgstr "Scorán"
 
-#: kmymoney/kmymoney.cpp:1532
+#: kmymoney/kmymoney.cpp:1546
 #, kde-format
 msgctxt "Mark transaction cleared"
 msgid "Cleared"
 msgstr "Glanta"
 
-#: kmymoney/kmymoney.cpp:1533
+#: kmymoney/kmymoney.cpp:1547
 #, kde-format
 msgctxt "Mark transaction reconciled"
 msgid "Reconciled"
 msgstr "Réitithe"
 
-#: kmymoney/kmymoney.cpp:1534
+#: kmymoney/kmymoney.cpp:1548
 #, kde-format
 msgctxt "Mark transaction not reconciled"
 msgid "Not reconciled"
 msgstr "Gan réiteach"
 
-#: kmymoney/kmymoney.cpp:1535
+#: kmymoney/kmymoney.cpp:1549
 #, kde-format
 msgctxt "Move transaction"
 msgid "Move transaction"
 msgstr "Bog idirbheart"
 
-#: kmymoney/kmymoney.cpp:1536
+#: kmymoney/kmymoney.cpp:1550
 #, kde-format
 msgctxt "Show transaction"
 msgid "Show transaction"
 msgstr "Taispeáin an t-idirbheart"
 
-#: kmymoney/kmymoney.cpp:1537
+#: kmymoney/kmymoney.cpp:1551
 #, kde-format
 msgctxt "Display transaction details"
 msgid "Show transaction details"
 msgstr "Taispeáin sonraí an idirbhirt"
 
-#: kmymoney/kmymoney.cpp:1539
+#: kmymoney/kmymoney.cpp:1553
 #, kde-format
 msgctxt "Open URL"
 msgid "Open URL"
 msgstr "Oscail URL"
 
-#: kmymoney/kmymoney.cpp:1540
+#: kmymoney/kmymoney.cpp:1554
 #, kde-format
 msgctxt "Select all transactions"
 msgid "Select all"
 msgstr "Roghnaigh gach rud"
 
-#: kmymoney/kmymoney.cpp:1541
+#: kmymoney/kmymoney.cpp:1555
 #, kde-format
 msgid "Go to account"
 msgstr "Féach ar chuntas"
 
-#: kmymoney/kmymoney.cpp:1542
+#: kmymoney/kmymoney.cpp:1556
 #, kde-format
 msgid "Go to payee"
 msgstr "Téigh chuig an íocaí"
 
-#: kmymoney/kmymoney.cpp:1543
+#: kmymoney/kmymoney.cpp:1557
 #, kde-format
 msgid "Create scheduled transaction..."
 msgstr "Cruthaigh idirbheart sceidealaithe..."
 
-#: kmymoney/kmymoney.cpp:1544
+#: kmymoney/kmymoney.cpp:1558
 #, kde-format
 msgid "Assign next number"
 msgstr "Sannadh an chéad uimhir eile"
 
-#: kmymoney/kmymoney.cpp:1545
+#: kmymoney/kmymoney.cpp:1559
 #, kde-format
 msgctxt "Combine transactions"
 msgid "Combine"
 msgstr "Comhcheangail"
 
-#: kmymoney/kmymoney.cpp:1546
+#: kmymoney/kmymoney.cpp:1560
 #, kde-format
 msgid "Move to today"
 msgstr "Bog go dtí an lá inniu"
 
-#: kmymoney/kmymoney.cpp:1547
+#: kmymoney/kmymoney.cpp:1561
 #, kde-format
 msgid "Copy splits"
 msgstr "Cóipeáil scoilteanna"
 
-#: kmymoney/kmymoney.cpp:1548
+#: kmymoney/kmymoney.cpp:1562
 #, kde-format
 msgid "Copy selected transactions"
 msgstr ""
 
-#: kmymoney/kmymoney.cpp:1549
+#: kmymoney/kmymoney.cpp:1563
 #, kde-format
 msgid "Show filter widget"
 msgstr "Taispeáin giuirléid scagaire"
 
-#: kmymoney/kmymoney.cpp:1551
+#: kmymoney/kmymoney.cpp:1565
 #, kde-format
 msgid "New investment..."
 msgstr "Infheistíocht nua..."
 
-#: kmymoney/kmymoney.cpp:1552
+#: kmymoney/kmymoney.cpp:1566
 #, kde-format
 msgid "Edit investment..."
 msgstr "Cuir infheistíocht in eagar..."
 
-#: kmymoney/kmymoney.cpp:1553
+#: kmymoney/kmymoney.cpp:1567
 #, kde-format
 msgid "Delete investment..."
 msgstr "Scrios infheistíocht..."
 
-#: kmymoney/kmymoney.cpp:1554
+#: kmymoney/kmymoney.cpp:1568
 #, kde-format
 msgid "Online price update..."
 msgstr "Nuashonrú praghais ar líne..."
 
-#: kmymoney/kmymoney.cpp:1555
+#: kmymoney/kmymoney.cpp:1569
 #, kde-format
 msgid "Manual price update..."
 msgstr "Nuashonrú praghais de láimh..."
 
-#: kmymoney/kmymoney.cpp:1556
+#: kmymoney/kmymoney.cpp:1570
 #, kde-format
 msgid "Edit security..."
 msgstr "Cuir slándáil in eagar..."
 
-#: kmymoney/kmymoney.cpp:1557
+#: kmymoney/kmymoney.cpp:1571
 #, kde-format
 msgid "Delete security..."
 msgstr "Scrios slándáil..."
 
-#: kmymoney/kmymoney.cpp:1560
+#: kmymoney/kmymoney.cpp:1574
 #, kde-format
 msgid "New schedule..."
 msgstr "Sceideal nua..."
 
-#: kmymoney/kmymoney.cpp:1561
+#: kmymoney/kmymoney.cpp:1575
 #, kde-format
 msgid "Edit scheduled transaction"
 msgstr "Cuir idirbheart sceidealaithe in eagar"
 
-#: kmymoney/kmymoney.cpp:1562
+#: kmymoney/kmymoney.cpp:1576
 #, fuzzy, kde-format
 #| msgid "Edit scheduled transaction"
 msgid "Edit scheduled transaction (detailed)"
 msgstr "Cuir idirbheart sceidealaithe in eagar"
 
-#: kmymoney/kmymoney.cpp:1563
+#: kmymoney/kmymoney.cpp:1577
 #, kde-format
 msgid "Delete scheduled transaction"
 msgstr "Scrios idirbheart sceidealaithe"
 
-#: kmymoney/kmymoney.cpp:1564
+#: kmymoney/kmymoney.cpp:1578
 #, kde-format
 msgid "Duplicate scheduled transaction"
 msgstr "Idirbheart sceidealaithe dúblach"
 
-#: kmymoney/kmymoney.cpp:1565
+#: kmymoney/kmymoney.cpp:1579
 #, kde-format
 msgid "Enter next transaction..."
 msgstr "Cuir isteach an chéad idirbheart eile..."
 
-#: kmymoney/kmymoney.cpp:1566
+#: kmymoney/kmymoney.cpp:1580
 #, kde-format
 msgid "Skip next transaction..."
 msgstr "Seachain an chéad idirbheart eile..."
 
-#: kmymoney/kmymoney.cpp:1567
+#: kmymoney/kmymoney.cpp:1581
 #, kde-format
 msgctxt "Display scheudule details"
 msgid "Show schedule details"
 msgstr "Taispeáin sonraí an sceidil"
 
-#: kmymoney/kmymoney.cpp:1570
+#: kmymoney/kmymoney.cpp:1584
 #, kde-format
 msgid "New payee..."
 msgstr "Íocaí nua..."
 
-#: kmymoney/kmymoney.cpp:1571
+#: kmymoney/kmymoney.cpp:1585
 #, kde-format
 msgid "Rename payee"
 msgstr "Athainmnigh an t-íocaí"
 
-#: kmymoney/kmymoney.cpp:1572
+#: kmymoney/kmymoney.cpp:1586
 #, kde-format
 msgid "Delete payee"
 msgstr "Scrios an íocaí"
 
-#: kmymoney/kmymoney.cpp:1573
+#: kmymoney/kmymoney.cpp:1587
 #, kde-format
 msgid "Merge payees"
 msgstr "Íocaithe a chumasc"
 
-#: kmymoney/kmymoney.cpp:1575
+#: kmymoney/kmymoney.cpp:1589
 #, kde-format
 msgid "New tag..."
 msgstr "Clib nua..."
 
-#: kmymoney/kmymoney.cpp:1576
+#: kmymoney/kmymoney.cpp:1590
 #, kde-format
 msgid "Rename tag"
 msgstr "Athainmnigh an clib"
 
-#: kmymoney/kmymoney.cpp:1577
+#: kmymoney/kmymoney.cpp:1591
 #, kde-format
 msgid "Delete tag"
 msgstr "Scrios clib"
 
-#: kmymoney/kmymoney.cpp:1579
+#: kmymoney/kmymoney.cpp:1593
 #, kde-format
 msgid "Open report"
 msgstr "Oscail an tuarascáil"
 
-#: kmymoney/kmymoney.cpp:1580
+#: kmymoney/kmymoney.cpp:1594
 #: kmymoney/plugins/views/reports/kbalancechartdlg.cpp:243
 #, kde-format
 msgid "New report"
 msgstr "Tuarascáil nua"
 
-#: kmymoney/kmymoney.cpp:1581
+#: kmymoney/kmymoney.cpp:1595
 #, kde-format
 msgid "Copy report"
 msgstr "Cóipeáil tuairisce"
 
-#: kmymoney/kmymoney.cpp:1582
+#: kmymoney/kmymoney.cpp:1596
 #: kmymoney/plugins/views/reports/kbalancechartdlg.cpp:241
 #, kde-format
 msgid "Configure report"
 msgstr "Cumraigh an tuarascáil"
 
-#: kmymoney/kmymoney.cpp:1583
+#: kmymoney/kmymoney.cpp:1597
 #, kde-format
 msgid "Export report"
 msgstr "Tuarascáil easpórtála"
 
-#: kmymoney/kmymoney.cpp:1584
+#: kmymoney/kmymoney.cpp:1598
 #, kde-format
 msgid "Delete report"
 msgstr "Scrios an tuarascáil"
 
-#: kmymoney/kmymoney.cpp:1585
+#: kmymoney/kmymoney.cpp:1599
 #, kde-format
 msgid "Close report"
 msgstr "Dún an tuarascáil"
 
-#: kmymoney/kmymoney.cpp:1586
+#: kmymoney/kmymoney.cpp:1600
 #, kde-format
 msgid "Toggle chart"
 msgstr "Scoránaigh an chairt"
 
 #. i18n: ectx: property (text), widget (QToolButton, editTabOrderButton)
-#: kmymoney/kmymoney.cpp:1587 kmymoney/views/investtransactioneditor.ui:307
+#: kmymoney/kmymoney.cpp:1601 kmymoney/views/investtransactioneditor.ui:307
 #: kmymoney/views/newspliteditor.ui:69
 #: kmymoney/views/newtransactioneditor.ui:120
 #, kde-format
 msgid "Edit tab order"
 msgstr "Cuir ord na dtab in eagar"
 
-#: kmymoney/kmymoney.cpp:1589
+#: kmymoney/kmymoney.cpp:1603
 #, kde-format
 msgid "Ledger Quick Open"
 msgstr "Oscailt Thapa an Leabhar Mór"
 
-#: kmymoney/kmymoney.cpp:1591
+#: kmymoney/kmymoney.cpp:1605
 #, kde-format
 msgid "Test new feature"
 msgstr "Tástáil gné nua"
 
-#: kmymoney/kmymoney.cpp:1593
+#: kmymoney/kmymoney.cpp:1607
 #, kde-format
 msgid "Debug Traces"
 msgstr "Rianta Dífhabhtaithe"
 
-#: kmymoney/kmymoney.cpp:1594
+#: kmymoney/kmymoney.cpp:1608
 #, kde-format
 msgid "Debug Timers"
 msgstr "Amadóirí Dífhabhtaithe"
 
-#: kmymoney/kmymoney.cpp:1633
+#: kmymoney/kmymoney.cpp:1647
 #, kde-format
 msgctxt "Match transactions"
 msgid "Match"
 msgstr "Mheaitseáil"
 
-#: kmymoney/kmymoney.cpp:1634
+#: kmymoney/kmymoney.cpp:1648
 #, kde-format
 msgctxt "Unmatch transactions"
 msgid "Unmatch"
 msgstr "Dí-mheaitseáil"
 
-#: kmymoney/kmymoney.cpp:1763
+#: kmymoney/kmymoney.cpp:1777
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Start reconciling the currently selected account"
 msgstr "Tosaigh ag réiteach an chuntais atá roghnaithe faoi láthair"
 
-#: kmymoney/kmymoney.cpp:1764
+#: kmymoney/kmymoney.cpp:1778
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Postpone the current reconciliation"
 msgstr "Cuir an réiteach reatha ar athló"
 
-#: kmymoney/kmymoney.cpp:1765
+#: kmymoney/kmymoney.cpp:1779
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Finish the current reconciliation"
 msgstr "Críochnaigh an réiteach reatha"
 
-#: kmymoney/kmymoney.cpp:1766
+#: kmymoney/kmymoney.cpp:1780
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Cancel the current reconciliation"
 msgstr "Cealaigh an réiteach reatha"
 
-#: kmymoney/kmymoney.cpp:1889
+#: kmymoney/kmymoney.cpp:1903
 #, kde-format
 msgid "View back"
 msgstr "Féach ar ais"
 
-#: kmymoney/kmymoney.cpp:1890
+#: kmymoney/kmymoney.cpp:1904
 #, kde-format
 msgid "View forward"
 msgstr "Féach ar aghaidh"
 
-#: kmymoney/kmymoney.cpp:2282
+#: kmymoney/kmymoney.cpp:2296
 #, kde-format
 msgid ""
 "At least one split of the selected transactions has been reconciled. Do you "
@@ -5585,12 +5628,12 @@ msgstr ""
 "Tá ar a laghad scoilt amháin de na hidirbhearta roghnaithe réitithe. Ar "
 "mhaith leat na hidirbhearta a scriosadh ar aon nós?"
 
-#: kmymoney/kmymoney.cpp:2284
+#: kmymoney/kmymoney.cpp:2298
 #, kde-format
 msgid "Transaction already reconciled"
 msgstr "Idirbheart réitithe cheana féin"
 
-#: kmymoney/kmymoney.cpp:2289
+#: kmymoney/kmymoney.cpp:2303
 #, kde-format
 msgid "Do you really want to delete the selected transaction?"
 msgid_plural "Do you really want to delete all %1 selected transactions?"
@@ -5609,17 +5652,17 @@ msgstr[4] ""
 "An bhfuil tú cinnte gur mian leat na %1 idirbheart roghnaithe go léir a "
 "scriosadh?"
 
-#: kmymoney/kmymoney.cpp:2293
+#: kmymoney/kmymoney.cpp:2307
 #, kde-format
 msgid "Delete transaction"
 msgstr "Scrios an t-idirbheart"
 
-#: kmymoney/kmymoney.cpp:2374
+#: kmymoney/kmymoney.cpp:2388
 #, kde-format
 msgid "Unable to duplicate transaction(s)"
 msgstr "Ní féidir idirbheart(anna) a dhúbailt"
 
-#: kmymoney/kmymoney.cpp:2393 kmymoney/mymoney/splitmodel.cpp:198
+#: kmymoney/kmymoney.cpp:2407 kmymoney/mymoney/splitmodel.cpp:198
 #: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:294
 #: kmymoney/widgets/amountedit.cpp:351 kmymoney/widgets/creditdebitedit.cpp:128
 #: kmymoney/widgets/creditdebitedit.cpp:129
@@ -5630,18 +5673,18 @@ msgctxt "@info:placeholder amount widget"
 msgid "calculated"
 msgstr "ríomhaithe"
 
-#: kmymoney/kmymoney.cpp:2498
+#: kmymoney/kmymoney.cpp:2512
 #, kde-format
 msgctxt "@action:button"
 msgid "Close"
 msgstr "Dún"
 
-#: kmymoney/kmymoney.cpp:2811
+#: kmymoney/kmymoney.cpp:2825
 #, kde-format
 msgid "Unable to modify transaction"
 msgstr "Ní féidir an t-idirbheart a mhodhnú"
 
-#: kmymoney/kmymoney.cpp:2955
+#: kmymoney/kmymoney.cpp:2969
 #, kde-format
 msgid ""
 "At least one split of the selected transactions has been reconciled. Do you "
@@ -5650,13 +5693,13 @@ msgstr ""
 "Tá ar a laghad scoilt amháin de na hidirbhearta roghnaithe réitithe. Ar "
 "mhaith leat na hidirbhearta a athrú ar aon nós?"
 
-#: kmymoney/kmymoney.cpp:2957
+#: kmymoney/kmymoney.cpp:2971
 #, kde-format
 msgctxt "@title:window Warning dialog"
 msgid "Transaction already reconciled"
 msgstr "Idirbheart réitithe cheana féin"
 
-#: kmymoney/kmymoney.cpp:2962
+#: kmymoney/kmymoney.cpp:2976
 #, kde-format
 msgid "Do you really want to change the selected transaction?"
 msgid_plural "Do you really want to change all %1 selected transactions?"
@@ -5675,18 +5718,18 @@ msgstr[4] ""
 "An bhfuil tú cinnte gur mian leat na %1 idirbheart roghnaithe go léir a "
 "athrú?"
 
-#: kmymoney/kmymoney.cpp:2966
+#: kmymoney/kmymoney.cpp:2980
 #, kde-format
 msgctxt "@title:window Confirmation dialog"
 msgid "Change transaction"
 msgstr "Athraigh an t-idirbheart"
 
-#: kmymoney/kmymoney.cpp:3096
+#: kmymoney/kmymoney.cpp:3110
 #, kde-format
 msgid "Unable to accept transaction"
 msgstr "Ní féidir glacadh leis an idirbheart"
 
-#: kmymoney/kmymoney.cpp:3146
+#: kmymoney/kmymoney.cpp:3160
 #, kde-format
 msgid ""
 "KMyMoney has detected some overdue scheduled transactions for the account <b>"
@@ -5696,12 +5739,12 @@ msgstr ""
 "chuntas <b>%1</b>. Ar mhaith leat na hidirbhearta sceidealaithe sin a "
 "iontráil anois?"
 
-#: kmymoney/kmymoney.cpp:3149
+#: kmymoney/kmymoney.cpp:3163
 #, kde-format
 msgid "Scheduled transactions found"
 msgstr "Idirbhearta sceidealaithe aimsithe"
 
-#: kmymoney/kmymoney.cpp:3230
+#: kmymoney/kmymoney.cpp:3244
 #, kde-format
 msgid ""
 "<qt>You have closed this account. It remains in the system because you have "
@@ -5714,17 +5757,17 @@ msgstr ""
 "leat é a dhéanamh le feiceáil arís trí dhul go dtí an roghchlár Amharc agus "
 "<b>Taispeáin gach cuntas</b> a roghnú.</qt>"
 
-#: kmymoney/kmymoney.cpp:3232
+#: kmymoney/kmymoney.cpp:3246
 #, kde-format
 msgid "Information"
 msgstr "Eolas"
 
-#: kmymoney/kmymoney.cpp:3336 kmymoney/kmymoney.cpp:3435
+#: kmymoney/kmymoney.cpp:3350 kmymoney/kmymoney.cpp:3449
 #, kde-format
 msgid "No KMyMoneyFile open"
 msgstr "Níl aon chomhad KMyMoney oscailte"
 
-#: kmymoney/kmymoney.cpp:3372 kmymoney/kmymoney.cpp:3374
+#: kmymoney/kmymoney.cpp:3386 kmymoney/kmymoney.cpp:3388
 #: kmymoney/plugins/gnc/import/mymoneygncreader.cpp:1472
 #: kmymoney/plugins/xml/xmlstorage.cpp:700
 #, kde-format
@@ -5732,65 +5775,65 @@ msgctxt "Application is ready to use"
 msgid "Ready."
 msgstr "Réidh."
 
-#: kmymoney/kmymoney.cpp:3439
+#: kmymoney/kmymoney.cpp:3453
 #, kde-format
 msgid "Viewing personal data..."
 msgstr "Ag féachaint ar shonraí pearsanta..."
 
-#: kmymoney/kmymoney.cpp:3452
+#: kmymoney/kmymoney.cpp:3466
 #, kde-format
 msgid "Edit Personal Data"
 msgstr "Cuir Sonraí Pearsanta in Eagar"
 
-#: kmymoney/kmymoney.cpp:3467
+#: kmymoney/kmymoney.cpp:3481
 #, kde-format
 msgid "Unable to store user information: %1"
 msgstr "Ní féidir faisnéis úsáideora a stóráil: %1"
 
-#: kmymoney/kmymoney.cpp:3475
+#: kmymoney/kmymoney.cpp:3489
 #, kde-format
 msgid "Importing account templates."
 msgstr "Ag allmhairiú teimpléid chuntais."
 
-#: kmymoney/kmymoney.cpp:3489
+#: kmymoney/kmymoney.cpp:3503
 #, kde-format
 msgid "Unable to import template(s)"
 msgstr "Ní féidir teimpléad(í) a allmhairiú"
 
-#: kmymoney/kmymoney.cpp:3497
+#: kmymoney/kmymoney.cpp:3511
 #, kde-format
 msgid "Exporting account templates."
 msgstr "Ag easpórtáil teimpléid chuntais."
 
-#: kmymoney/kmymoney.cpp:3503
+#: kmymoney/kmymoney.cpp:3517
 #, kde-format
 msgid "Save as..."
 msgstr "Sábháil mar..."
 
-#: kmymoney/kmymoney.cpp:3503
+#: kmymoney/kmymoney.cpp:3517
 #, kde-format
 msgid "KMyMoney template files (*.kmt);;All files (*)"
 msgstr "Comhaid teimpléid KMyMoney (*.kmt);;Gach comhad (*)"
 
-#: kmymoney/kmymoney.cpp:3534
+#: kmymoney/kmymoney.cpp:3548
 #, kde-format
 msgctxt "@title:window Error display"
 msgid "Template export"
 msgstr "Easpórtáil teimpléid"
 
-#: kmymoney/kmymoney.cpp:3552
+#: kmymoney/kmymoney.cpp:3566
 #, kde-format
 msgid "The file <b>%1</b> already exists. Do you really want to overwrite it?"
 msgstr ""
 "Tá an comhad <b>%1</b> ann cheana féin. An bhfuil tú cinnte gur mhaith leat "
 "é a athscríobh?"
 
-#: kmymoney/kmymoney.cpp:3554 kmymoney/plugins/csv/export/csvexporter.cpp:109
+#: kmymoney/kmymoney.cpp:3568 kmymoney/plugins/csv/export/csvexporter.cpp:109
 #, kde-format
 msgid "File already exists"
 msgstr "Tá an comhad ann cheana"
 
-#: kmymoney/kmymoney.cpp:3592
+#: kmymoney/kmymoney.cpp:3606
 #, kde-format
 msgid ""
 "This will hide the menu bar completely. You can show it again by typing %1."
@@ -5798,12 +5841,12 @@ msgstr ""
 "Cuirfidh sé seo an barra roghchláir i bhfolach go hiomlán. Is féidir leat é "
 "a thaispeáint arís trí %1 a chlóscríobh."
 
-#: kmymoney/kmymoney.cpp:3593
+#: kmymoney/kmymoney.cpp:3607
 #, kde-format
 msgid "Hide menu bar"
 msgstr "Folaigh an barra roghchláir"
 
-#: kmymoney/kmymoney.cpp:3706
+#: kmymoney/kmymoney.cpp:3726
 #, kde-format
 msgid ""
 "The file must be saved first before it can be backed up.  Do you want to "
@@ -5812,13 +5855,13 @@ msgstr ""
 "Caithfear an comhad a shábháil ar dtús sula bhféadfar cúltaca de a dhéanamh. "
 "Ar mhaith leat leanúint ar aghaidh?"
 
-#: kmymoney/kmymoney.cpp:3708
+#: kmymoney/kmymoney.cpp:3728
 #, kde-format
 msgctxt "@title:window"
 msgid "Confirmation of backup"
 msgstr "Deimhniú cúltaca"
 
-#: kmymoney/kmymoney.cpp:3724
+#: kmymoney/kmymoney.cpp:3744
 #, kde-format
 msgid ""
 "The current implementation of the backup functionality only supports local "
@@ -5827,69 +5870,69 @@ msgstr ""
 "Ní thacaíonn an cur i bhfeidhm reatha den fheidhmiúlacht chúltaca ach le "
 "comhaid áitiúla mar chomhaid foinse. Is é '%1' do chomhad foinse reatha."
 
-#: kmymoney/kmymoney.cpp:3727
+#: kmymoney/kmymoney.cpp:3747
 #, kde-format
 msgid "Local files only"
 msgstr "Comhaid áitiúla amháin"
 
-#: kmymoney/kmymoney.cpp:3766
+#: kmymoney/kmymoney.cpp:3786
 #, kde-format
 msgid "Mounting %1"
 msgstr "%1 á fheistiú"
 
-#: kmymoney/kmymoney.cpp:3800
+#: kmymoney/kmymoney.cpp:3820
 #, kde-format
 msgid "Backup file for today exists on that device. Replace?"
 msgstr "Tá comhad cúltaca don lá inniu ar an ngléas sin. Athsholáthar?"
 
-#: kmymoney/kmymoney.cpp:3800
+#: kmymoney/kmymoney.cpp:3820
 #, kde-format
 msgid "&Replace"
 msgstr "&Ionadaigh"
 
-#: kmymoney/kmymoney.cpp:3808
+#: kmymoney/kmymoney.cpp:3828
 #, kde-format
 msgctxt "@info Error during backup"
 msgid "Unable to create backup directory '%1'."
 msgstr "Ní féidir eolaire cúltaca '%1' a chruthú."
 
-#: kmymoney/kmymoney.cpp:3813
+#: kmymoney/kmymoney.cpp:3833
 #, kde-format
 msgid "Writing %1"
 msgstr "%1 á scríobh"
 
-#: kmymoney/kmymoney.cpp:3834
+#: kmymoney/kmymoney.cpp:3854
 #, kde-format
 msgid "Unmounting %1"
 msgstr "Ag dífheistiú %1"
 
-#: kmymoney/kmymoney.cpp:3870
+#: kmymoney/kmymoney.cpp:3890
 #, kde-format
 msgid "Error mounting device"
 msgstr "Earráid ag gléasadh gléas"
 
-#: kmymoney/kmymoney.cpp:3884 kmymoney/kmymoney.cpp:3901
+#: kmymoney/kmymoney.cpp:3904 kmymoney/kmymoney.cpp:3921
 #, kde-format
 msgctxt "Backup done"
 msgid "Done"
 msgstr "Déanta"
 
-#: kmymoney/kmymoney.cpp:3885 kmymoney/kmymoney.cpp:3903
+#: kmymoney/kmymoney.cpp:3905 kmymoney/kmymoney.cpp:3923
 #, kde-format
 msgid "File successfully backed up"
 msgstr "Cúltaca déanta den chomhad go rathúil"
 
-#: kmymoney/kmymoney.cpp:3891
+#: kmymoney/kmymoney.cpp:3911
 #, kde-format
 msgid "Error copying file to device"
 msgstr "Earráid ag cóipeáil comhaid chuig gléas"
 
-#: kmymoney/kmymoney.cpp:3905
+#: kmymoney/kmymoney.cpp:3925
 #, kde-format
 msgid "Error unmounting device"
 msgstr "Earráid ag dífheistiú an fheiste"
 
-#: kmymoney/kmymoney.cpp:3953
+#: kmymoney/kmymoney.cpp:3973
 #, kde-format
 msgid ""
 "This account is a liability and if the opening balance represents money "
@@ -5906,31 +5949,31 @@ msgstr ""
 "Cliceáil Níl le do thoil chun an méid a fhágáil mar %2,\n"
 "Cliceáil Cealaigh le do thoil chun cruthú an chuntais a chur ar ceal."
 
-#: kmymoney/kmymoney.cpp:3963
+#: kmymoney/kmymoney.cpp:3983
 #, kde-format
 msgctxt "@title:window"
 msgid "Opening balance for liability"
 msgstr "Iarmhéid tosaigh le haghaidh dliteanais"
 
-#: kmymoney/kmymoney.cpp:3974
+#: kmymoney/kmymoney.cpp:3994
 #: kmymoney/wizards/newloanwizard/interestcategorywizardpage.cpp:98
 #, kde-format
 msgid "Unable to add account: %1"
 msgstr "Ní féidir cuntas a chur leis: %1"
 
-#: kmymoney/kmymoney.cpp:4092
+#: kmymoney/kmymoney.cpp:4112
 #, kde-format
 msgid "Running consistency check..."
 msgstr "Seiceáil chomhsheasmhachta á rith..."
 
-#: kmymoney/kmymoney.cpp:4099
+#: kmymoney/kmymoney.cpp:4119
 #, fuzzy, kde-format
 #| msgid "Consistency check result"
 msgctxt "@info:title "
 msgid "Consistency check results"
 msgstr "Toradh seiceála comhsheasmhachta"
 
-#: kmymoney/kmymoney.cpp:4103
+#: kmymoney/kmymoney.cpp:4123
 #, kde-format
 msgid ""
 "This is the consistency check log, use the context menu to copy or save it."
@@ -5938,25 +5981,25 @@ msgstr ""
 "Seo é log seiceála comhsheasmhachta, bain úsáid as an roghchlár comhthéacs "
 "chun é a chóipeáil nó a shábháil."
 
-#: kmymoney/kmymoney.cpp:4112
+#: kmymoney/kmymoney.cpp:4132
 #, fuzzy, kde-format
 #| msgid "Close"
 msgctxt "@action:button close consistency check"
 msgid "Close"
 msgstr "Dún"
 
-#: kmymoney/kmymoney.cpp:4116
+#: kmymoney/kmymoney.cpp:4136
 #, kde-format
 msgctxt "@action:button refresh consistency check"
 msgid "Refresh"
 msgstr ""
 
-#: kmymoney/kmymoney.cpp:4159
+#: kmymoney/kmymoney.cpp:4179
 #, kde-format
 msgid "Consistency check failed: %1"
 msgstr "Theip ar an seiceáil comhsheasmhachta: %1"
 
-#: kmymoney/kmymoney.cpp:4183
+#: kmymoney/kmymoney.cpp:4203
 #, kde-format
 msgid ""
 "The consistency check has found no issues in your data. Details are "
@@ -5965,7 +6008,7 @@ msgstr ""
 "Níor aimsíodh aon fhadhbanna i do shonraí sa tseiceáil chomhsheasmhachta. "
 "Cuirtear sonraí i láthair thíos."
 
-#: kmymoney/kmymoney.cpp:4186
+#: kmymoney/kmymoney.cpp:4206
 #, kde-format
 msgid ""
 "The consistency check has found some issues in your data. Details are "
@@ -5976,18 +6019,56 @@ msgstr ""
 "Cuirtear sonraí i láthair thíos. Caithfidh an t-úsáideoir na fadhbanna sin "
 "nárbh fhéidir a cheartú go huathoibríoch a réiteach."
 
-#: kmymoney/kmymoney.cpp:4271
+#: kmymoney/kmymoney.cpp:4291
 #, kde-format
 msgid "Checking for overdue scheduled transactions..."
 msgstr "Ag seiceáil le haghaidh idirbhearta sceidealaithe atá thar téarma..."
 
-#: kmymoney/kmymoney.cpp:4319
+#: kmymoney/kmymoney.cpp:4361
 #, fuzzy, kde-format
 #| msgid "Updating price policy"
 msgid "Updating prices online..."
 msgstr "Nuashonrú ar an mbeartas praghais"
 
-#: kmymoney/kmymoney.cpp:4338
+#: kmymoney/kmymoney.cpp:4388
+#, kde-format
+msgid "Requesting the official exchange rates..."
+msgstr ""
+
+#: kmymoney/kmymoney.cpp:4412
+#, kde-format
+msgid ""
+"The official exchange rates could not be stored because the file was busy."
+msgstr ""
+
+#: kmymoney/kmymoney.cpp:4414
+#, kde-format
+msgid "The official exchange rates could not be retrieved."
+msgstr ""
+
+#: kmymoney/kmymoney.cpp:4416
+#, kde-format
+msgid "Stored %1 official exchange rate."
+msgid_plural "Stored %1 official exchange rates."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+
+#: kmymoney/kmymoney.cpp:4419
+#, kde-format
+msgid ""
+"%1 of them replaced another rate, see official-rates.log in the data folder."
+msgid_plural ""
+"%1 of them replaced other rates, see official-rates.log in the data folder."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+
+#: kmymoney/kmymoney.cpp:4442
 #, fuzzy, kde-format
 #| msgid "Updating price policy"
 msgid "Updated %1 price online."
@@ -5998,13 +6079,13 @@ msgstr[2] "Nuashonrú ar an mbeartas praghais"
 msgstr[3] "Nuashonrú ar an mbeartas praghais"
 msgstr[4] "Nuashonrú ar an mbeartas praghais"
 
-#: kmymoney/kmymoney.cpp:4338
+#: kmymoney/kmymoney.cpp:4442
 #, fuzzy, kde-format
 #| msgid "Online price update..."
 msgid "Online prices are up to date."
 msgstr "Nuashonrú praghais ar líne..."
 
-#: kmymoney/kmymoney.cpp:4341
+#: kmymoney/kmymoney.cpp:4445
 #, kde-format
 msgid "%1 quote could not be retrieved: %2"
 msgid_plural "%1 quotes could not be retrieved: %2"
@@ -6014,12 +6095,12 @@ msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 
-#: kmymoney/kmymoney.cpp:4344
+#: kmymoney/kmymoney.cpp:4448
 #, kde-format
 msgid "The online prices could not be stored because the file was busy."
 msgstr ""
 
-#: kmymoney/kmymoney.cpp:4482
+#: kmymoney/kmymoney.cpp:4586
 #, kde-format
 msgid ""
 "You must first select a KMyMoney file before you can import a statement."
@@ -6027,12 +6108,12 @@ msgstr ""
 "Ní mór duit comhad KMyMoney a roghnú ar dtús sula bhféadann tú ráiteas a "
 "allmhairiú."
 
-#: kmymoney/kmymoney.cpp:4488
+#: kmymoney/kmymoney.cpp:4592
 #, kde-format
 msgid "Importing a statement via Web Connect"
 msgstr "Ráiteas a allmhairiú trí Web Connect"
 
-#: kmymoney/kmymoney.cpp:4502
+#: kmymoney/kmymoney.cpp:4606
 #, kde-format
 msgctxt "%1 file location, %2 plugin name"
 msgid ""
@@ -6042,57 +6123,57 @@ msgstr ""
 "Ní féidir %1 a iompórtáil ag baint úsáide as breiseán %2. Thug an breiseán "
 "an earráid seo a leanas ar ais: %3"
 
-#: kmymoney/kmymoney.cpp:4506 kmymoney/plugins/ofx/import/ofximporter.cpp:1048
+#: kmymoney/kmymoney.cpp:4610 kmymoney/plugins/ofx/import/ofximporter.cpp:1048
 #, kde-format
 msgid "Importing error"
 msgstr "Earráid allmhairithe"
 
-#: kmymoney/kmymoney.cpp:4533
+#: kmymoney/kmymoney.cpp:4637
 #, kde-format
 msgid "All messages have been enabled."
 msgstr "Tá gach teachtaireacht cumasaithe."
 
-#: kmymoney/kmymoney.cpp:4533
+#: kmymoney/kmymoney.cpp:4637
 #, kde-format
 msgid "All messages"
 msgstr "Gach teachtaireacht"
 
-#: kmymoney/kmymoney.cpp:4569
+#: kmymoney/kmymoney.cpp:4673
 #, kde-format
 msgid "Auto saving..."
 msgstr "Sábháil uathoibríoch..."
 
-#: kmymoney/kmymoney.cpp:4690
+#: kmymoney/kmymoney.cpp:4794
 #, kde-format
 msgid "Creating new document..."
 msgstr "Cáipéis nua á cruthú..."
 
-#: kmymoney/kmymoney.cpp:4750
+#: kmymoney/kmymoney.cpp:4854
 #, kde-format
 msgid "Couldn't create a new file."
 msgstr "Níorbh fhéidir comhad nua a chruthú."
 
-#: kmymoney/kmymoney.cpp:4761
+#: kmymoney/kmymoney.cpp:4865
 #, kde-format
 msgid "Open a file."
 msgstr "Oscail comhad."
 
-#: kmymoney/kmymoney.cpp:4775
+#: kmymoney/kmymoney.cpp:4879
 #, kde-format
 msgid "Couldn't find any plugin for opening storage."
 msgstr "Ní bhfuarthas aon bhreiseán le haghaidh stóras a oscailt."
 
-#: kmymoney/kmymoney.cpp:4779
+#: kmymoney/kmymoney.cpp:4883
 #, kde-format
 msgid "All files (*)"
 msgstr "Gach comhad (*)"
 
-#: kmymoney/kmymoney.cpp:4792
+#: kmymoney/kmymoney.cpp:4896
 #, kde-format
 msgid "Loading file..."
 msgstr "Comhad á lódáil..."
 
-#: kmymoney/kmymoney.cpp:4801
+#: kmymoney/kmymoney.cpp:4905
 #, kde-format
 msgid ""
 "<p><b>%1</b> is either an invalid filename or the file does not exist. You "
@@ -6101,23 +6182,23 @@ msgstr ""
 "Is ainm comhaid neamhbhailí é <p><b>%1</b> nó níl an comhad ann. Is féidir "
 "leat comhad eile a oscailt nó ceann nua a chruthú.</p>"
 
-#: kmymoney/kmymoney.cpp:4803
+#: kmymoney/kmymoney.cpp:4907
 #, kde-format
 msgid "File not found"
 msgstr "Níor aimsíodh an comhad"
 
-#: kmymoney/kmymoney.cpp:4835
+#: kmymoney/kmymoney.cpp:4939
 #, kde-format
 msgctxt "@title:window"
 msgid "Problem opening storage"
 msgstr "Fadhb le hoscailt stórais"
 
-#: kmymoney/kmymoney.cpp:4841
+#: kmymoney/kmymoney.cpp:4945
 #, kde-format
 msgid "Cannot open file as requested."
 msgstr "Ní féidir an comhad a oscailt mar a iarradh."
 
-#: kmymoney/kmymoney.cpp:4848
+#: kmymoney/kmymoney.cpp:4952
 #, kde-format
 msgid ""
 "Could not read your data source. Please check the KMyMoney settings that the "
@@ -6126,33 +6207,33 @@ msgstr ""
 "Níorbh fhéidir do fhoinse sonraí a léamh. Seiceáil le do thoil i socruithe "
 "KMyMoney go bhfuil an breiseán riachtanach cumasaithe."
 
-#: kmymoney/kmymoney.cpp:4859
+#: kmymoney/kmymoney.cpp:4963
 #, kde-format
 msgid "Saving file..."
 msgstr "Comhad á shábháil..."
 
-#: kmymoney/kmymoney.cpp:4871
+#: kmymoney/kmymoney.cpp:4975
 #, kde-format
 msgid "Failed to save your data."
 msgstr "Theip ar do shonraí a shábháil."
 
-#: kmymoney/kmymoney.cpp:4877
+#: kmymoney/kmymoney.cpp:4981
 #, kde-format
 msgid "Couldn't find suitable plugin to save your data."
 msgstr ""
 "Níorbh fhéidir breiseán oiriúnach a aimsiú chun do chuid sonraí a shábháil."
 
-#: kmymoney/kmymoney.cpp:4883
+#: kmymoney/kmymoney.cpp:4987
 #, kde-format
 msgid "Saving file as...."
 msgstr "Ag sábháil comhaid mar...."
 
-#: kmymoney/kmymoney.cpp:4899
+#: kmymoney/kmymoney.cpp:5003
 #, kde-format
 msgid "Couldn't find any plugin for saving data."
 msgstr "Ní bhfuarthas aon bhreiseán le haghaidh sonraí a shábháil."
 
-#: kmymoney/kmymoney.cpp:4927
+#: kmymoney/kmymoney.cpp:5031
 #, kde-format
 msgid "Failed to save your storage."
 msgstr "Theip ar do stóráil a shábháil."
@@ -6362,7 +6443,7 @@ msgid "Budget"
 msgstr "Buiséad"
 
 #: kmymoney/kmymoneyutils.cpp:122
-#: kmymoney/plugins/views/reports/kreportsview_p.h:504
+#: kmymoney/plugins/views/reports/kreportsview_p.h:505
 #, kde-format
 msgid "Cash Flow"
 msgstr "Sreabhadh Airgid"
@@ -12904,29 +12985,29 @@ msgstr "An chéad dáta féideartha"
 msgid "Pick &date"
 msgstr "Roghnaigh &dáta"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:310
+#: kmymoney/plugins/kbanking/kbanking.cpp:311
 #: kmymoney/plugins/ofx/import/ofximporter.cpp:895
 #, kde-format
 msgid "Online settings"
 msgstr "Socruithe ar líne"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:316
+#: kmymoney/plugins/kbanking/kbanking.cpp:317
 #, kde-format
 msgid "KBanking module not correctly initialized"
 msgstr "Níor cuireadh modúl KBanking i gceart ar bun"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:334
+#: kmymoney/plugins/kbanking/kbanking.cpp:335
 #, kde-format
 msgid "Configure Aq&Banking..."
 msgstr "Cumraigh Aq&Banking..."
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:341
+#: kmymoney/plugins/kbanking/kbanking.cpp:343
 #, kde-format
 msgid "AqBanking importer..."
 msgstr "Allmhaireoir AqBanking..."
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:516
-#: kmymoney/plugins/kbanking/kbanking.cpp:762
+#: kmymoney/plugins/kbanking/kbanking.cpp:518
+#: kmymoney/plugins/kbanking/kbanking.cpp:764
 #, kde-format
 msgid ""
 "<qt>The given application account <b>%1</b> has not been mapped to an online "
@@ -12935,13 +13016,13 @@ msgstr ""
 "<qt>Níl an cuntas feidhmchláir seo <b>%1</b> mapáilte chuig cuntas ar líne.</"
 "qt>"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:522
+#: kmymoney/plugins/kbanking/kbanking.cpp:524
 #, kde-format
 msgid "Account Not Mapped"
 msgstr "Cuntas Gan Mapáil"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:594
-#: kmymoney/plugins/kbanking/kbanking.cpp:616
+#: kmymoney/plugins/kbanking/kbanking.cpp:596
+#: kmymoney/plugins/kbanking/kbanking.cpp:618
 #, kde-format
 msgid ""
 "<qt>Could not enqueue the job.\n"
@@ -12950,12 +13031,12 @@ msgstr ""
 "<qt>Níorbh fhéidir an post a chur sa scuaine.\n"
 "</qt>"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:1538
+#: kmymoney/plugins/kbanking/kbanking.cpp:1540
 #, kde-format
 msgid "Error importing statement. Do you want to continue?"
 msgstr "Earráid ag iompórtáil an ráitis. Ar mhaith leat leanúint ar aghaidh?"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:1539
+#: kmymoney/plugins/kbanking/kbanking.cpp:1541
 #: kmymoney/plugins/views/reports/kreportsview.cpp:568
 #, kde-format
 msgid "Critical Error"
@@ -15850,63 +15931,63 @@ msgstr "Ainm"
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
 #: kmymoney/plugins/views/forecast/kforecastview.ui:272
-#: kmymoney/plugins/views/reports/kreportsview_p.h:802
+#: kmymoney/plugins/views/reports/kreportsview_p.h:803
 #, kde-format
 msgid "Forecast"
 msgstr "Réamhaisnéis"
 
 #. i18n: ectx: label, entry (forecastMethod), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:11
-#: kmymoney/settings/kmymoney.kcfg:462
+#: kmymoney/settings/kmymoney.kcfg:471
 #, kde-format
 msgid "Method to calculate forecast"
 msgstr "Modh chun réamhaisnéis a ríomh"
 
 #. i18n: ectx: label, entry (forecastDays), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:15
-#: kmymoney/settings/kmymoney.kcfg:466
+#: kmymoney/settings/kmymoney.kcfg:475
 #, kde-format
 msgid "Days to forecast"
 msgstr "Laethanta le réamhaisnéis"
 
 #. i18n: ectx: label, entry (forecastAccountCycle), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:21
-#: kmymoney/settings/kmymoney.kcfg:472
+#: kmymoney/settings/kmymoney.kcfg:481
 #, kde-format
 msgid "Days of normal account cycle"
 msgstr "Laethanta de ghnáththimthriall cuntais"
 
 #. i18n: ectx: label, entry (forecastCycles), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:27
-#: kmymoney/settings/kmymoney.kcfg:478
+#: kmymoney/settings/kmymoney.kcfg:487
 #, kde-format
 msgid "Number of historic cycles to use in forecast"
 msgstr "Líon na dtimthriallta stairiúla le húsáid sa réamhaisnéis"
 
 #. i18n: ectx: label, entry (beginForecastDay), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:33
-#: kmymoney/settings/kmymoney.kcfg:484
+#: kmymoney/settings/kmymoney.kcfg:493
 #, kde-format
 msgid "Day of month to start forecast"
 msgstr "Lá na míosa le tosú ar an réamhaisnéis"
 
 #. i18n: ectx: label, entry (historyMethod), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:39
-#: kmymoney/settings/kmymoney.kcfg:490
+#: kmymoney/settings/kmymoney.kcfg:499
 #, kde-format
 msgid "Method to calculate history-based forecast"
 msgstr "Modh chun réamhaisnéis stairbhunaithe a ríomh"
 
 #. i18n: ectx: label, entry (skipOpeningDate), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:43
-#: kmymoney/settings/kmymoney.kcfg:494
+#: kmymoney/settings/kmymoney.kcfg:503
 #, kde-format
 msgid "Skip opening date when fetching transactions"
 msgstr "Seachain dáta oscailte agus idirbhearta á n-aisghabháil"
 
 #. i18n: ectx: label, entry (includeFutureTransactions), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:47
-#: kmymoney/settings/kmymoney.kcfg:498
+#: kmymoney/settings/kmymoney.kcfg:507
 #, kde-format
 msgid "Include future transaction when using Schedule Forecast"
 msgstr ""
@@ -15914,7 +15995,7 @@ msgstr ""
 
 #. i18n: ectx: label, entry (includeScheduledTransactions), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:51
-#: kmymoney/settings/kmymoney.kcfg:502
+#: kmymoney/settings/kmymoney.kcfg:511
 #, kde-format
 msgid "Include scheduled transactions when using Schedule Forecast"
 msgstr ""
@@ -17312,52 +17393,52 @@ msgstr "Ioncam agus Costais Ioncam agus Costais an Mhí seo"
 #: kmymoney/plugins/views/reports/kreportsview_p.h:364
 #: kmymoney/plugins/views/reports/kreportsview_p.h:380
 #: kmymoney/plugins/views/reports/kreportsview_p.h:387
-#: kmymoney/plugins/views/reports/kreportsview_p.h:394
-#: kmymoney/plugins/views/reports/kreportsview_p.h:401
-#: kmymoney/plugins/views/reports/kreportsview_p.h:411
-#: kmymoney/plugins/views/reports/kreportsview_p.h:423
-#: kmymoney/plugins/views/reports/kreportsview_p.h:431
-#: kmymoney/plugins/views/reports/kreportsview_p.h:445
-#: kmymoney/plugins/views/reports/kreportsview_p.h:454
-#: kmymoney/plugins/views/reports/kreportsview_p.h:461
-#: kmymoney/plugins/views/reports/kreportsview_p.h:468
-#: kmymoney/plugins/views/reports/kreportsview_p.h:476
-#: kmymoney/plugins/views/reports/kreportsview_p.h:484
-#: kmymoney/plugins/views/reports/kreportsview_p.h:491
-#: kmymoney/plugins/views/reports/kreportsview_p.h:500
-#: kmymoney/plugins/views/reports/kreportsview_p.h:511
-#: kmymoney/plugins/views/reports/kreportsview_p.h:523
-#: kmymoney/plugins/views/reports/kreportsview_p.h:532
-#: kmymoney/plugins/views/reports/kreportsview_p.h:541
-#: kmymoney/plugins/views/reports/kreportsview_p.h:550
-#: kmymoney/plugins/views/reports/kreportsview_p.h:559
-#: kmymoney/plugins/views/reports/kreportsview_p.h:568
-#: kmymoney/plugins/views/reports/kreportsview_p.h:577
-#: kmymoney/plugins/views/reports/kreportsview_p.h:586
-#: kmymoney/plugins/views/reports/kreportsview_p.h:599
-#: kmymoney/plugins/views/reports/kreportsview_p.h:613
-#: kmymoney/plugins/views/reports/kreportsview_p.h:634
-#: kmymoney/plugins/views/reports/kreportsview_p.h:655
-#: kmymoney/plugins/views/reports/kreportsview_p.h:671
-#: kmymoney/plugins/views/reports/kreportsview_p.h:692
-#: kmymoney/plugins/views/reports/kreportsview_p.h:701
-#: kmymoney/plugins/views/reports/kreportsview_p.h:709
-#: kmymoney/plugins/views/reports/kreportsview_p.h:718
-#: kmymoney/plugins/views/reports/kreportsview_p.h:731
-#: kmymoney/plugins/views/reports/kreportsview_p.h:741
-#: kmymoney/plugins/views/reports/kreportsview_p.h:755
-#: kmymoney/plugins/views/reports/kreportsview_p.h:764
-#: kmymoney/plugins/views/reports/kreportsview_p.h:774
-#: kmymoney/plugins/views/reports/kreportsview_p.h:783
-#: kmymoney/plugins/views/reports/kreportsview_p.h:792
-#: kmymoney/plugins/views/reports/kreportsview_p.h:810
-#: kmymoney/plugins/views/reports/kreportsview_p.h:819
-#: kmymoney/plugins/views/reports/kreportsview_p.h:829
-#: kmymoney/plugins/views/reports/kreportsview_p.h:838
-#: kmymoney/plugins/views/reports/kreportsview_p.h:856
-#: kmymoney/plugins/views/reports/kreportsview_p.h:864
-#: kmymoney/plugins/views/reports/kreportsview_p.h:872
-#: kmymoney/plugins/views/reports/kreportsview_p.h:880
+#: kmymoney/plugins/views/reports/kreportsview_p.h:395
+#: kmymoney/plugins/views/reports/kreportsview_p.h:402
+#: kmymoney/plugins/views/reports/kreportsview_p.h:412
+#: kmymoney/plugins/views/reports/kreportsview_p.h:424
+#: kmymoney/plugins/views/reports/kreportsview_p.h:432
+#: kmymoney/plugins/views/reports/kreportsview_p.h:446
+#: kmymoney/plugins/views/reports/kreportsview_p.h:455
+#: kmymoney/plugins/views/reports/kreportsview_p.h:462
+#: kmymoney/plugins/views/reports/kreportsview_p.h:469
+#: kmymoney/plugins/views/reports/kreportsview_p.h:477
+#: kmymoney/plugins/views/reports/kreportsview_p.h:485
+#: kmymoney/plugins/views/reports/kreportsview_p.h:492
+#: kmymoney/plugins/views/reports/kreportsview_p.h:501
+#: kmymoney/plugins/views/reports/kreportsview_p.h:512
+#: kmymoney/plugins/views/reports/kreportsview_p.h:524
+#: kmymoney/plugins/views/reports/kreportsview_p.h:533
+#: kmymoney/plugins/views/reports/kreportsview_p.h:542
+#: kmymoney/plugins/views/reports/kreportsview_p.h:551
+#: kmymoney/plugins/views/reports/kreportsview_p.h:560
+#: kmymoney/plugins/views/reports/kreportsview_p.h:569
+#: kmymoney/plugins/views/reports/kreportsview_p.h:578
+#: kmymoney/plugins/views/reports/kreportsview_p.h:587
+#: kmymoney/plugins/views/reports/kreportsview_p.h:600
+#: kmymoney/plugins/views/reports/kreportsview_p.h:614
+#: kmymoney/plugins/views/reports/kreportsview_p.h:635
+#: kmymoney/plugins/views/reports/kreportsview_p.h:656
+#: kmymoney/plugins/views/reports/kreportsview_p.h:672
+#: kmymoney/plugins/views/reports/kreportsview_p.h:693
+#: kmymoney/plugins/views/reports/kreportsview_p.h:702
+#: kmymoney/plugins/views/reports/kreportsview_p.h:710
+#: kmymoney/plugins/views/reports/kreportsview_p.h:719
+#: kmymoney/plugins/views/reports/kreportsview_p.h:732
+#: kmymoney/plugins/views/reports/kreportsview_p.h:742
+#: kmymoney/plugins/views/reports/kreportsview_p.h:756
+#: kmymoney/plugins/views/reports/kreportsview_p.h:765
+#: kmymoney/plugins/views/reports/kreportsview_p.h:775
+#: kmymoney/plugins/views/reports/kreportsview_p.h:784
+#: kmymoney/plugins/views/reports/kreportsview_p.h:793
+#: kmymoney/plugins/views/reports/kreportsview_p.h:811
+#: kmymoney/plugins/views/reports/kreportsview_p.h:820
+#: kmymoney/plugins/views/reports/kreportsview_p.h:830
+#: kmymoney/plugins/views/reports/kreportsview_p.h:839
+#: kmymoney/plugins/views/reports/kreportsview_p.h:857
+#: kmymoney/plugins/views/reports/kreportsview_p.h:865
+#: kmymoney/plugins/views/reports/kreportsview_p.h:873
+#: kmymoney/plugins/views/reports/kreportsview_p.h:881
 #, kde-format
 msgid "Default Report"
 msgstr "Tuarascáil Réamhshocraithe"
@@ -17403,273 +17484,273 @@ msgstr "Glanfhiúchas de réir Míosa"
 msgid "Net Worth Today"
 msgstr "Glanfhiúchas Inniu"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:393
+#: kmymoney/plugins/views/reports/kreportsview_p.h:394
 #, kde-format
 msgid "Net Worth By Year"
 msgstr "Glanfhiúchas de réir Bliana"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:400
+#: kmymoney/plugins/views/reports/kreportsview_p.h:401
 #, kde-format
 msgid "7-day Cash Flow Forecast"
 msgstr "Réamhaisnéis Sreabhadh Airgid 7 Lá"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:410
+#: kmymoney/plugins/views/reports/kreportsview_p.h:411
 #, kde-format
 msgid "Net Worth Graph"
 msgstr "Graf Glanfhiúchais"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:422
+#: kmymoney/plugins/views/reports/kreportsview_p.h:423
 #, kde-format
 msgid "Account Balances by Institution"
 msgstr "Iarmhéideanna Cuntais de réir Institiúide"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:430
+#: kmymoney/plugins/views/reports/kreportsview_p.h:431
 #, kde-format
 msgid "Account Balances by Type"
 msgstr "Iarmhéideanna Cuntais de réir Cineáil"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:444
+#: kmymoney/plugins/views/reports/kreportsview_p.h:445
 #, kde-format
 msgid "Transactions by Account"
 msgstr "Idirbhearta de réir Cuntais"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:453
+#: kmymoney/plugins/views/reports/kreportsview_p.h:454
 #, kde-format
 msgid "Transactions by Category"
 msgstr "Idirbhearta de réir Catagóire"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:460
+#: kmymoney/plugins/views/reports/kreportsview_p.h:461
 #, kde-format
 msgid "Transactions by Payee"
 msgstr "Idirbhearta ag Íocaí"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:467
+#: kmymoney/plugins/views/reports/kreportsview_p.h:468
 #, kde-format
 msgid "Transactions by Tag"
 msgstr "Idirbhearta de réir Clib"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:475
+#: kmymoney/plugins/views/reports/kreportsview_p.h:476
 #, kde-format
 msgid "Transactions by Month"
 msgstr "Idirbhearta de réir Míosa"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:483
+#: kmymoney/plugins/views/reports/kreportsview_p.h:484
 #, kde-format
 msgid "Transactions by Week"
 msgstr "Idirbhearta de réir Seachtaine"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:490
+#: kmymoney/plugins/views/reports/kreportsview_p.h:491
 #, kde-format
 msgid "Loan Transactions"
 msgstr "Idirbhearta Iasachta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:499
+#: kmymoney/plugins/views/reports/kreportsview_p.h:500
 #, kde-format
 msgid "Transactions by Reconciliation Status"
 msgstr "Idirbhearta de réir Stádas Athmhuintearais"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:510
+#: kmymoney/plugins/views/reports/kreportsview_p.h:511
 #, kde-format
 msgid "Cash Flow Transactions This Month"
 msgstr "Idirbhearta Sreabhadh Airgid an Mhí seo"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:515
+#: kmymoney/plugins/views/reports/kreportsview_p.h:516
 #: kmymoney/views/kmymoneyview.cpp:194
 #, kde-format
 msgid "Investments"
 msgstr "Infheistíochtaí"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:522
+#: kmymoney/plugins/views/reports/kreportsview_p.h:523
 #, kde-format
 msgid "Investment Transactions"
 msgstr "Idirbhearta Infheistíochta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:531
+#: kmymoney/plugins/views/reports/kreportsview_p.h:532
 #, kde-format
 msgid "Investment Holdings by Account"
 msgstr "Sealúchais Infheistíochta de réir Cuntais"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:540
+#: kmymoney/plugins/views/reports/kreportsview_p.h:541
 #, kde-format
 msgid "Investment Holdings by Type"
 msgstr "Sealúchais Infheistíochta de réir Cineáil"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:549
+#: kmymoney/plugins/views/reports/kreportsview_p.h:550
 #, kde-format
 msgid "Investment Performance by Account"
 msgstr "Feidhmíocht Infheistíochta de réir Cuntais"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:558
+#: kmymoney/plugins/views/reports/kreportsview_p.h:559
 #, kde-format
 msgid "Investment Performance by Type"
 msgstr "Feidhmíocht Infheistíochta de réir Cineál"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:567
+#: kmymoney/plugins/views/reports/kreportsview_p.h:568
 #, kde-format
 msgid "Investment Capital Gains by Account"
 msgstr "Gnóthachain Chaipitil Infheistíochta de réir Cuntais"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:576
+#: kmymoney/plugins/views/reports/kreportsview_p.h:577
 #, kde-format
 msgid "Investment Capital Gains by Type"
 msgstr "Gnóthachain Chaipitil Infheistíochta de réir Cineáil"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:585
+#: kmymoney/plugins/views/reports/kreportsview_p.h:586
 #, kde-format
 msgid "Investment Holdings Pie"
 msgstr "Pie Sealúchais Infheistíochta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:598
+#: kmymoney/plugins/views/reports/kreportsview_p.h:599
 #, kde-format
 msgid "Investment Worth Graph"
 msgstr "Graf Luach Infheistíochta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:612
+#: kmymoney/plugins/views/reports/kreportsview_p.h:613
 #, kde-format
 msgid "Investment Price Graph"
 msgstr "Graf Praghas Infheistíochta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:633
+#: kmymoney/plugins/views/reports/kreportsview_p.h:634
 #, kde-format
 msgid "Investment Moving Average Price Graph"
 msgstr "Graf Meánphraghas Bogtha Infheistíochta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:654
+#: kmymoney/plugins/views/reports/kreportsview_p.h:655
 #, kde-format
 msgid "Investment Moving Average"
 msgstr "Meán Bogtha Infheistíochta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:670
+#: kmymoney/plugins/views/reports/kreportsview_p.h:671
 #, kde-format
 msgid "Investment Moving Average vs Actual"
 msgstr "Meán Bogtha Infheistíochta vs Iarbhír"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:684
+#: kmymoney/plugins/views/reports/kreportsview_p.h:685
 #, kde-format
 msgid "Taxes"
 msgstr "Cánacha"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:691
+#: kmymoney/plugins/views/reports/kreportsview_p.h:692
 #, kde-format
 msgid "Tax Transactions by Category"
 msgstr "Idirbhearta Cánach de réir Catagóire"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:700
+#: kmymoney/plugins/views/reports/kreportsview_p.h:701
 #, kde-format
 msgid "Tax Transactions by Payee"
 msgstr "Idirbhearta Cánach de réir Íocaí"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:708
+#: kmymoney/plugins/views/reports/kreportsview_p.h:709
 #, kde-format
 msgid "Tax Transactions by Category Last Fiscal Year"
 msgstr "Idirbhearta Cánach de réir Catagóire an Bhliain Fhioscach Deiridh"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:717
+#: kmymoney/plugins/views/reports/kreportsview_p.h:718
 #, kde-format
 msgid "Tax Transactions by Payee Last Fiscal Year"
 msgstr "Idirbhearta Cánach de réir Íocaí an Bhliain Fhioscach Deiridh"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:723
+#: kmymoney/plugins/views/reports/kreportsview_p.h:724
 #, kde-format
 msgid "Budgeting"
 msgstr "Buiséadú"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:730
+#: kmymoney/plugins/views/reports/kreportsview_p.h:731
 #, kde-format
 msgid "Budgeted vs. Actual This Year"
 msgstr "Buiséadaithe vs. Iarbhír na Bliana seo"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:740
+#: kmymoney/plugins/views/reports/kreportsview_p.h:741
 #, kde-format
 msgid "Budgeted vs. Actual This Year (YTM)"
 msgstr "Buiséadaithe vs. Iarbhír na Bliana seo (YTM)"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:754
+#: kmymoney/plugins/views/reports/kreportsview_p.h:755
 #: kmymoney/plugins/views/reports/reportsview.cpp:181
 #, kde-format
 msgid "Monthly Budgeted vs. Actual"
 msgstr "Buiséad Míosúil vs. Iarbhír"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:763
+#: kmymoney/plugins/views/reports/kreportsview_p.h:764
 #, kde-format
 msgid "Yearly Budgeted vs. Actual"
 msgstr "Buiséadaithe Bliantúla vs. Iarbhír"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:773
+#: kmymoney/plugins/views/reports/kreportsview_p.h:774
 #, kde-format
 msgid "Monthly Budget"
 msgstr "Buiséad Míosúil"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:782
+#: kmymoney/plugins/views/reports/kreportsview_p.h:783
 #, kde-format
 msgid "Yearly Budget"
 msgstr "Buiséad Bliantúil"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:791
+#: kmymoney/plugins/views/reports/kreportsview_p.h:792
 #, kde-format
 msgid "Yearly Budgeted vs Actual Graph"
 msgstr "Graf Buiséadaithe Bliantúil vs Graf Iarbhír"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:809
+#: kmymoney/plugins/views/reports/kreportsview_p.h:810
 #, kde-format
 msgid "Forecast By Month"
 msgstr "Réamhaisnéis de réir Míosa"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:818
+#: kmymoney/plugins/views/reports/kreportsview_p.h:819
 #, kde-format
 msgid "Forecast Next Quarter"
 msgstr "Réamhaisnéis don Ráithe Seo Chugainn"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:828
+#: kmymoney/plugins/views/reports/kreportsview_p.h:829
 #, kde-format
 msgid "Income and Expenses Forecast This Year"
 msgstr "Réamhaisnéis Ioncaim agus Caiteachais na Bliana seo"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:837
+#: kmymoney/plugins/views/reports/kreportsview_p.h:838
 #, kde-format
 msgid "Net Worth Forecast Graph"
 msgstr "Graf Réamhaisnéise Glanfhiúchais"
 
 #. i18n: ectx: attribute (title), widget (QWizardPage, NewGeneralInfoWizardPage)
 #. i18n: ectx: property (title), widget (QWizardPage, CheckingStartWizardPage)
-#: kmymoney/plugins/views/reports/kreportsview_p.h:848
+#: kmymoney/plugins/views/reports/kreportsview_p.h:849
 #: kmymoney/wizards/endingbalancedlg/checkingstartwizardpage.ui:14
 #: kmymoney/wizards/newloanwizard/newgeneralinfowizardpage.ui:6
 #, kde-format
 msgid "General Information"
 msgstr "Eolas Ginearálta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:855
+#: kmymoney/plugins/views/reports/kreportsview_p.h:856
 #, kde-format
 msgid "Schedule Information"
 msgstr "Eolas Sceidil"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:863
+#: kmymoney/plugins/views/reports/kreportsview_p.h:864
 #, kde-format
 msgid "Schedule Summary Information"
 msgstr "Achoimre ar an Sceideal"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:871
+#: kmymoney/plugins/views/reports/kreportsview_p.h:872
 #, kde-format
 msgid "Account Information"
 msgstr "Eolas faoin Chuntas"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:879
+#: kmymoney/plugins/views/reports/kreportsview_p.h:880
 #, kde-format
 msgid "Loan Information"
 msgstr "Faisnéis Iasachta"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:885
+#: kmymoney/plugins/views/reports/kreportsview_p.h:886
 #, kde-format
 msgid "Charts"
 msgstr "Cairteacha"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:951
+#: kmymoney/plugins/views/reports/kreportsview_p.h:952
 #, kde-format
 msgid "%1 YTD Account Transactions"
 msgstr "%1 Idirbheart Cuntais YTD"
 
-#: kmymoney/plugins/views/reports/kreportsview_p.h:952
+#: kmymoney/plugins/views/reports/kreportsview_p.h:953
 #: kmymoney/plugins/views/reports/reportsview.cpp:83
 #: kmymoney/plugins/views/reports/reportsview.cpp:124
 #: kmymoney/plugins/views/reports/reportsview.cpp:182
@@ -17846,7 +17927,7 @@ msgstr "Leithead líne na gcairteacha"
 #. i18n: ectx: label, entry (LineWidth), group (Chart Settings)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_LineWidth)
 #: kmymoney/plugins/views/reports/reportsviewsettings.ui:66
-#: kmymoney/settings/kmymoney.kcfg:443
+#: kmymoney/settings/kmymoney.kcfg:452
 #, kde-format
 msgid "Line width for diagrams, in pixels"
 msgstr "Leithead líne do léaráidí, i bpicteilíní"
@@ -19273,13 +19354,13 @@ msgid "Also encrypt with KMyMoney's recover key"
 msgstr "Criptigh le heochair aisghabhála KMyMoney freisin"
 
 #. i18n: ectx: label, entry (AutoFillTransaction), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:9
+#: kmymoney/settings/kmymoney.kcfg:10
 #, kde-format
 msgid "Auto fill with previous transaction data"
 msgstr "Líonadh uathoibríoch le sonraí idirbhearta roimhe seo"
 
 #. i18n: ectx: label, entry (AutoFillDifference), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:13
+#: kmymoney/settings/kmymoney.kcfg:14
 #, kde-format
 msgid "Treat two transactions as identical, if amount differs by less than"
 msgstr ""
@@ -19287,7 +19368,7 @@ msgstr ""
 "idir an méid is lú ná"
 
 #. i18n: ectx: label, entry (AutoFillUseMemos), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:17
+#: kmymoney/settings/kmymoney.kcfg:18
 #, kde-format
 msgid "When auto fill with previous transaction data use the memos"
 msgstr ""
@@ -19295,13 +19376,13 @@ msgstr ""
 "as na meamraim"
 
 #. i18n: ectx: label, entry (AutoSaveFile), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:25
+#: kmymoney/settings/kmymoney.kcfg:26
 #, kde-format
 msgid "Autosave file periodically"
 msgstr "Uathshábháil an comhad go tréimhsiúil"
 
 #. i18n: ectx: label, entry (AutoReconciliation), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:29
+#: kmymoney/settings/kmymoney.kcfg:30
 #, kde-format
 msgid ""
 "Automatically find which transactions match the given reconciliation data"
@@ -19310,136 +19391,150 @@ msgstr ""
 "réitigh tugtha"
 
 #. i18n: ectx: label, entry (AutoBackupCopies), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:37
+#: kmymoney/settings/kmymoney.kcfg:38
 #, kde-format
 msgid "Number of backup files to keep"
 msgstr "Líon na gcomhad cúltaca le coinneáil"
 
 #. i18n: ectx: label, entry (BackupExtension), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:43
+#: kmymoney/settings/kmymoney.kcfg:44
 #, kde-format
 msgid "Character or string appended to backup filename"
 msgstr "Carachtar nó teaghrán curtha le hainm comhaid cúltaca"
 
 #. i18n: ectx: label, entry (AutoSavePeriod), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:47
+#: kmymoney/settings/kmymoney.kcfg:48
 #, kde-format
 msgid "Autosave interval in minutes"
 msgstr "Eatramh uathshábháilte i nóiméid"
 
 #. i18n: ectx: label, entry (AutoSaveOnClose), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:53
+#: kmymoney/settings/kmymoney.kcfg:54
 #, kde-format
 msgid "Autosave file upon close"
 msgstr "Uathshábháil an comhad tar éis dó a bheith dúnta"
 
 #. i18n: ectx: label, entry (CheckSchedule), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:57
+#: kmymoney/settings/kmymoney.kcfg:58
 #, kde-format
 msgid "Check schedules upon startup"
 msgstr "Seiceáil sceidil ag an tús"
 
 #. i18n: ectx: label, entry (AutoUpdatePrices), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:61
+#: kmymoney/settings/kmymoney.kcfg:62
 #, fuzzy, kde-format
 #| msgid "Updating price policy"
 msgid "Update prices online once a day"
 msgstr "Nuashonrú ar an mbeartas praghais"
 
+#. i18n: ectx: label, entry (OfficialPriceSource), group (General Options)
+#: kmymoney/settings/kmymoney.kcfg:66
+#, kde-format
+msgid ""
+"Online quote source whose exchange rates replace those of other online "
+"sources"
+msgstr ""
+
+#. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
+#: kmymoney/settings/kmymoney.kcfg:70
+#, kde-format
+msgid "Local time of day after which the official exchange rates are requested"
+msgstr ""
+
 #. i18n: ectx: label, entry (ExternalCalculator), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:71
+#: kmymoney/settings/kmymoney.kcfg:80
 #, kde-format
 msgid "Name of external calculator program"
 msgstr "Ainm an chláir áireamháin sheachtraigh"
 
 #. i18n: ectx: label, entry (HolidayRegion), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:74
+#: kmymoney/settings/kmymoney.kcfg:83
 #, kde-format
 msgid "Name of region used for non-processing days"
 msgstr "Ainm an réigiúin a úsáidtear le haghaidh laethanta neamhphróiseála"
 
 #. i18n: ectx: label, entry (EnterMovesBetweenFields), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:88
+#: kmymoney/settings/kmymoney.kcfg:97
 #, kde-format
 msgid "Using the Enter key moves between the fields"
 msgstr "Bogann tú idir na réimsí trí úsáid a bhaint as an eochair Iontráil"
 
 #. i18n: ectx: label, entry (TabMovesBetweenDateParts), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:92
+#: kmymoney/settings/kmymoney.kcfg:101
 #, kde-format
 msgid "Using the TAB key moves between the date parts"
 msgstr "Úsáid an eochair TAB chun bogadh idir na codanna dáta"
 
 #. i18n: ectx: label, entry (ShowAccountsAfterOpen), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:108
+#: kmymoney/settings/kmymoney.kcfg:117
 #, kde-format
 msgid "Select which accounts to show in ledger after file open"
 msgstr ""
 "Roghnaigh cé na cuntais le taispeáint sa leabhar mór tar éis comhad a oscailt"
 
 #. i18n: ectx: label, entry (StartLastViewSelected), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:112
+#: kmymoney/settings/kmymoney.kcfg:121
 #, kde-format
 msgid "Start with last selected view or homepage"
 msgstr ""
 "Tosaigh leis an radharc nó leis an leathanach baile deireanach a roghnaíodh"
 
 #. i18n: ectx: label, entry (LastViewSelected), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:116
+#: kmymoney/settings/kmymoney.kcfg:125
 #, kde-format
 msgid "The last selected view"
 msgstr "An radharc roghnaithe deireanach"
 
 #. i18n: ectx: label, entry (WriteDataEncrypted), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:120
+#: kmymoney/settings/kmymoney.kcfg:129
 #, kde-format
 msgid "Use GPG to encrypt data file"
 msgstr "Úsáid GPG chun comhad sonraí a chriptiú"
 
 #. i18n: ectx: label, entry (EncryptRecover), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:124
+#: kmymoney/settings/kmymoney.kcfg:133
 #, kde-format
 msgid "Also encrypt against recover key"
 msgstr "Criptigh i gcoinne eochair aisghabhála freisin"
 
 #. i18n: ectx: label, entry (GpgRecipient), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:128
+#: kmymoney/settings/kmymoney.kcfg:137
 #, kde-format
 msgid "GPG User ID (deprecated)"
 msgstr "ID Úsáideora GPG (as feidhm)"
 
 #. i18n: ectx: label, entry (GpgRecipientList), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:131
+#: kmymoney/settings/kmymoney.kcfg:140
 #, kde-format
 msgid "GPG User ID"
 msgstr "Aitheantas Úsáideora GPG"
 
 #. i18n: ectx: label, entry (ExpertMode), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:134
+#: kmymoney/settings/kmymoney.kcfg:143
 #, kde-format
 msgid "Run in expert (accountant) mode"
 msgstr "Rith i mód saineolaí (cuntasóra)"
 
 #. i18n: ectx: label, entry (syncLedgerInvestment), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:138
+#: kmymoney/settings/kmymoney.kcfg:147
 #, kde-format
 msgid "Synchronize account in ledger and investment view"
 msgstr "Sioncrónaigh cuntas sa leabhar mór agus sa radharc infheistíochta"
 
 #. i18n: ectx: label, entry (viewType), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:142
+#: kmymoney/settings/kmymoney.kcfg:151
 #, kde-format
 msgid "The type of the KMyMoney view"
 msgstr "Cineál an radhairc KMyMoney"
 
 #. i18n: ectx: label, entry (firstTimeRun), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:146
+#: kmymoney/settings/kmymoney.kcfg:155
 #, kde-format
 msgid "First time switch to start new user wizard"
 msgstr "Athraigh an chéad uair chun draoi úsáideora nua a thosú"
 
 #. i18n: ectx: label, entry (stringMatchFromStart), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:150
+#: kmymoney/settings/kmymoney.kcfg:159
 #, kde-format
 msgid ""
 "Match strings in auto-completion only from the first letter on. A substring "
@@ -19449,31 +19544,31 @@ msgstr ""
 "bhfuarthas fo-theaghrán taobh thiar den chéad litir."
 
 #. i18n: ectx: label, entry (stdTransactionFormTabOrder), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:154
+#: kmymoney/settings/kmymoney.kcfg:163
 #, kde-format
 msgid "Tab order of edit widgets in transaction form"
 msgstr "Ord cluaisíní giuirléidí eagarthóireachta i bhfoirm idirbhirt"
 
 #. i18n: ectx: label, entry (stdTransactionRegisterTabOrder), group (General Options)
-#: kmymoney/settings/kmymoney.kcfg:158
+#: kmymoney/settings/kmymoney.kcfg:167
 #, kde-format
 msgid "Tab order of edit widgets in register"
 msgstr "Ord cluaisíní giuirléidí eagarthóireachta sa chlár"
 
 #. i18n: ectx: label, entry (ItemList), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:164
+#: kmymoney/settings/kmymoney.kcfg:173
 #, kde-format
 msgid "Order of items on homepage"
 msgstr "Ord na míreanna ar an leathanach baile"
 
 #. i18n: ectx: label, entry (ZoomFactor), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:168
+#: kmymoney/settings/kmymoney.kcfg:177
 #, kde-format
 msgid "Zoom factor used for home view HTML page"
 msgstr "Fachtóir súmála a úsáidtear don leathanach HTML radhairc baile"
 
 #. i18n: ectx: label, entry (RememberZoomFactor), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:172
+#: kmymoney/settings/kmymoney.kcfg:181
 #, kde-format
 msgid "Remember (manually adjusted) zoom factor in home view on program end."
 msgstr ""
@@ -19481,13 +19576,13 @@ msgstr ""
 "ag deireadh an chláir."
 
 #. i18n: ectx: label, entry (ShowLimitInfo), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:176
+#: kmymoney/settings/kmymoney.kcfg:185
 #, kde-format
 msgid "Show account limit information on the Homepage"
 msgstr "Taispeáin faisnéis faoi theorainn an chuntais ar an Leathanach Baile"
 
 #. i18n: ectx: label, entry (ShowBalanceStatusOfOnlineAccounts), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:180
+#: kmymoney/settings/kmymoney.kcfg:189
 #, kde-format
 msgid ""
 "Show balance status on the Homepage for accounts where data imports include "
@@ -19497,7 +19592,7 @@ msgstr ""
 "faisnéis iarmhéid san áireamh sna sonraí a allmhairítear."
 
 #. i18n: ectx: label, entry (ShowCountOfUnmarkedTransactions), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:184
+#: kmymoney/settings/kmymoney.kcfg:193
 #, kde-format
 msgid "Show number of not marked transactions per account on the Homepage [!M]"
 msgstr ""
@@ -19505,7 +19600,7 @@ msgstr ""
 "Leathanach Baile [!M]"
 
 #. i18n: ectx: label, entry (ShowCountOfClearedTransactions), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:188
+#: kmymoney/settings/kmymoney.kcfg:197
 #, kde-format
 msgid "Show number of cleared transactions per account on the Homepage [C]"
 msgstr ""
@@ -19513,7 +19608,7 @@ msgstr ""
 "Leathanach Baile [C]"
 
 #. i18n: ectx: label, entry (ShowCountOfNotReconciledTransactions), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:192
+#: kmymoney/settings/kmymoney.kcfg:201
 #, kde-format
 msgid ""
 "Show number of not reconciled (not marked + cleared) transactions per "
@@ -19523,139 +19618,139 @@ msgstr ""
 "glanta) in aghaidh an chuntais ar an Leathanach Baile [!R]"
 
 #. i18n: ectx: label, entry (ShowDateOfLastReconciliation), group (Homepage Options)
-#: kmymoney/settings/kmymoney.kcfg:196
+#: kmymoney/settings/kmymoney.kcfg:205
 #, kde-format
 msgid "Show date of last reconciliation on the Homepage"
 msgstr "Taispeáin dáta an réitigh dheireanaigh ar an Leathanach Baile"
 
 #. i18n: ectx: label, entry (useCustomColors), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:202
+#: kmymoney/settings/kmymoney.kcfg:211
 #, kde-format
 msgid "Use custom colors"
 msgstr "Úsáid dathanna saincheaptha"
 
 #. i18n: ectx: label, entry (transactionImportedColor), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:206
+#: kmymoney/settings/kmymoney.kcfg:215
 #, kde-format
 msgid "Background color for imported transactions"
 msgstr "Dath cúlra le haghaidh idirbheart allmhairithe"
 
 #. i18n: ectx: label, entry (transactionImportedText), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:210
+#: kmymoney/settings/kmymoney.kcfg:219
 #, kde-format
 msgid "Text color for imported transactions"
 msgstr "Dath téacs le haghaidh idirbheart allmhairithe"
 
 #. i18n: ectx: label, entry (transactionMatchedColor), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:214
+#: kmymoney/settings/kmymoney.kcfg:223
 #, kde-format
 msgid "Background color for matched transactions"
 msgstr "Dath cúlra le haghaidh idirbhearta meaitseáilte"
 
 #. i18n: ectx: label, entry (transactionMatchedText), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:218
+#: kmymoney/settings/kmymoney.kcfg:227
 #, kde-format
 msgid "Text color for matched transactions"
 msgstr "Dath téacs le haghaidh idirbhearta meaitseáilte"
 
 #. i18n: ectx: label, entry (transactionErroneousColor), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:222
+#: kmymoney/settings/kmymoney.kcfg:231
 #, kde-format
 msgid "List color for erroneous transactions"
 msgstr "Dath liosta le haghaidh idirbheart earráideach"
 
 #. i18n: ectx: label, entry (missingConversionRateColor), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:226
+#: kmymoney/settings/kmymoney.kcfg:235
 #, kde-format
 msgid "List color for missing conversion rate"
 msgstr "Dath liosta le haghaidh ráta comhshó atá ar iarraidh"
 
 #. i18n: ectx: label, entry (groupMarkerColor), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:230
+#: kmymoney/settings/kmymoney.kcfg:239
 #, kde-format
 msgid "Background color for group marker"
 msgstr "Dath cúlra don mharcóir grúpa"
 
 #. i18n: ectx: label, entry (groupMarkerText), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:234
+#: kmymoney/settings/kmymoney.kcfg:243
 #, kde-format
 msgid "Text color for group marker"
 msgstr "Dath téacs don mharcóir grúpa"
 
 #. i18n: ectx: label, entry (fieldRequiredColor), group (Color Options)
-#: kmymoney/settings/kmymoney.kcfg:238
+#: kmymoney/settings/kmymoney.kcfg:247
 #, kde-format
 msgid "Background color for required fields"
 msgstr "Dath cúlra do réimsí riachtanacha"
 
 #. i18n: ectx: label, entry (ShowCategoriesInAccountsView), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:252
+#: kmymoney/settings/kmymoney.kcfg:261
 #, kde-format
 msgid "Show categories in the accounts view"
 msgstr "Taispeáin catagóirí san amharc cuntas"
 
 #. i18n: ectx: label, entry (HideZeroBalanceEquities), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:256
+#: kmymoney/settings/kmymoney.kcfg:265
 #, kde-format
 msgid "Hide zero balance equities"
 msgstr "Folaigh cothromais nialasacha"
 
 #. i18n: ectx: label, entry (HideZeroBalanceAccounts), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:260
+#: kmymoney/settings/kmymoney.kcfg:269
 #, kde-format
 msgid "Hide zero balance accounts from Accounts"
 msgstr "Folaigh cuntais nialasacha ó Chuntais"
 
 #. i18n: ectx: label, entry (HideZeroBalanceAccountsHome), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:264
+#: kmymoney/settings/kmymoney.kcfg:273
 #, kde-format
 msgid "Hide zero balance accounts from Home"
 msgstr "Folaigh cuntais iarmhéid nialasacha ón mBaile"
 
 #. i18n: ectx: label, entry (HideFinishedSchedules), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:268
+#: kmymoney/settings/kmymoney.kcfg:277
 #, kde-format
 msgid "Hide finished schedules"
 msgstr "Folaigh sceidil chríochnaithe"
 
 #. i18n: ectx: label, entry (ShowRegisterDetailed), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:276
+#: kmymoney/settings/kmymoney.kcfg:285
 #, kde-format
 msgid "Show all register entries in full detail"
 msgstr "Taispeáin gach iontráil chláraithe go mion"
 
 #. i18n: ectx: label, entry (ShowAllSplits), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:280
+#: kmymoney/settings/kmymoney.kcfg:289
 #, kde-format
 msgid "Show all split details in register"
 msgstr "Taispeáin na sonraí scoilte go léir sa chlár"
 
 #. i18n: ectx: label, entry (ShowPlannedScheduleDates), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:284
+#: kmymoney/settings/kmymoney.kcfg:293
 #, kde-format
 msgid "Show schedules with planned date"
 msgstr "Taispeáin sceidil leis an dáta pleanáilte"
 
 #. i18n: ectx: label, entry (ShowGrid), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:288
+#: kmymoney/settings/kmymoney.kcfg:297
 #, kde-format
 msgid "Show a grid in the register"
 msgstr "Taispeáin eangach sa chlár"
 
 #. i18n: ectx: label, entry (ShowLedgerFilter), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:292
+#: kmymoney/settings/kmymoney.kcfg:301
 #, kde-format
 msgid "Show the filter widget when an account is opened"
 msgstr "Taispeáin an giuirléid scagaire nuair a osclaítear cuntas"
 
 #. i18n: ectx: label, entry (ShowFancyMarker), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:296
+#: kmymoney/settings/kmymoney.kcfg:305
 #, kde-format
 msgid "Show fancy group markers"
 msgstr "Taispeáin marcóirí grúpa deasa"
 
 #. i18n: ectx: label, entry (ShowFiscalMarker), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:300
+#: kmymoney/settings/kmymoney.kcfg:309
 #, kde-format
 msgid "Show fancy markers for previous and current fiscal year"
 msgstr ""
@@ -19663,61 +19758,61 @@ msgstr ""
 "fhioscach reatha"
 
 #. i18n: ectx: label, entry (ShowReconciliationMarker), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:304
+#: kmymoney/settings/kmymoney.kcfg:313
 #, kde-format
 msgid "Show reconciliation entries with date and balance"
 msgstr "Taispeáin iontrálacha réitigh leis an dáta agus an t-iarmhéid"
 
 #. i18n: ectx: label, entry (FiscalYearBegin), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:313
+#: kmymoney/settings/kmymoney.kcfg:322
 #, kde-format
 msgid "Starting month of the fiscal year"
 msgstr "Mí tosaigh na bliana fioscaí"
 
 #. i18n: ectx: label, entry (FiscalYearBeginDay), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:319
+#: kmymoney/settings/kmymoney.kcfg:328
 #, kde-format
 msgid "Starting day of the fiscal year"
 msgstr "Lá tosaigh na bliana fioscaí"
 
 #. i18n: ectx: label, entry (StartDate), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:325
+#: kmymoney/settings/kmymoney.kcfg:334
 #, kde-format
 msgid "Start date"
 msgstr "Dáta tosaigh"
 
 #. i18n: ectx: label, entry (logPath), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:329
+#: kmymoney/settings/kmymoney.kcfg:338
 #, kde-format
 msgid "Log file path"
 msgstr "Cosán comhaid loga"
 
 #. i18n: ectx: label, entry (useSystemFont), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:338
+#: kmymoney/settings/kmymoney.kcfg:347
 #, kde-format
 msgid "Use system font"
 msgstr "Úsáid cló an chórais"
 
 #. i18n: ectx: label, entry (sortNormalView), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:352
+#: kmymoney/settings/kmymoney.kcfg:361
 #, kde-format
 msgid "Sort order of register in normal view"
 msgstr "Ord sórtála an chláir sa ghnáthamharc"
 
 #. i18n: ectx: label, entry (sortReconcileView), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:356
+#: kmymoney/settings/kmymoney.kcfg:365
 #, kde-format
 msgid "Sort order of register in reconcile view"
 msgstr ""
 
 #. i18n: ectx: label, entry (sortSearchView), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:360
+#: kmymoney/settings/kmymoney.kcfg:369
 #, kde-format
 msgid "Sort order of register in search dialog"
 msgstr "Ord sórtála an chláir sa dialóg cuardaigh"
 
 #. i18n: ectx: label, entry (defaultReconciliationState), group (List Options)
-#: kmymoney/settings/kmymoney.kcfg:373
+#: kmymoney/settings/kmymoney.kcfg:382
 #, kde-format
 msgid ""
 "Default reconciliation state for transactions entered during reconciliation"
@@ -19726,7 +19821,7 @@ msgstr ""
 "réitigh"
 
 #. i18n: ectx: label, entry (matchInterval), group (Import options)
-#: kmymoney/settings/kmymoney.kcfg:379
+#: kmymoney/settings/kmymoney.kcfg:388
 #, kde-format
 msgid "Number of days (plus/minus) to search for matching transactions"
 msgstr ""
@@ -19734,79 +19829,79 @@ msgstr ""
 "comhoiriúnacha"
 
 #. i18n: ectx: label, entry (KeepOriginalPayeeInfo), group (Import options)
-#: kmymoney/settings/kmymoney.kcfg:383
+#: kmymoney/settings/kmymoney.kcfg:392
 #, kde-format
 msgid "Where to place the original payee info in the memo field"
 msgstr "Cá háit le faisnéis bhunaidh an íocaí a chur sa réimse meabhráin"
 
 #. i18n: ectx: label, entry (askForPayeeCategory), group (Import options)
-#: kmymoney/settings/kmymoney.kcfg:392
+#: kmymoney/settings/kmymoney.kcfg:401
 #, kde-format
 msgid "During import, ask for a new payee's default category"
 msgstr "Le linn an allmhairithe, iarr catagóir réamhshocraithe nua an íocaí"
 
 #. i18n: ectx: label, entry (lastUsedPostDate), group (Internal Options)
-#: kmymoney/settings/kmymoney.kcfg:399
+#: kmymoney/settings/kmymoney.kcfg:408
 #, kde-format
 msgid "Post date last entered by the user"
 msgstr "Dáta an phoist a iontráladh an t-úsáideoir go deireanach"
 
 #. i18n: ectx: label, entry (qifCash), group (QIF Options)
-#: kmymoney/settings/kmymoney.kcfg:405
+#: kmymoney/settings/kmymoney.kcfg:414
 #, kde-format
 msgid "additional names for cash account"
 msgstr "ainmneacha breise le haghaidh cuntas airgid"
 
 #. i18n: ectx: label, entry (qifBank), group (QIF Options)
-#: kmymoney/settings/kmymoney.kcfg:409
+#: kmymoney/settings/kmymoney.kcfg:418
 #, kde-format
 msgid "additional names for checking account"
 msgstr "ainmneacha breise le haghaidh cuntas seiceála"
 
 #. i18n: ectx: label, entry (qifCreditCard), group (QIF Options)
-#: kmymoney/settings/kmymoney.kcfg:413
+#: kmymoney/settings/kmymoney.kcfg:422
 #, kde-format
 msgid "additional names for credit card account"
 msgstr "ainmneacha breise le haghaidh cuntas cárta creidmheasa"
 
 #. i18n: ectx: label, entry (qifAsset), group (QIF Options)
-#: kmymoney/settings/kmymoney.kcfg:417
+#: kmymoney/settings/kmymoney.kcfg:426
 #, kde-format
 msgid "additional names for asset account"
 msgstr "ainmneacha breise le haghaidh cuntas sócmhainne"
 
 #. i18n: ectx: label, entry (qifOpeningBalance), group (QIF Options)
-#: kmymoney/settings/kmymoney.kcfg:421
+#: kmymoney/settings/kmymoney.kcfg:430
 #, kde-format
 msgid "additional names for opening balance payee"
 msgstr "ainmneacha breise don íocaí iarmhéid tosaigh"
 
 #. i18n: ectx: label, entry (qifInvoice), group (QIF Options)
-#: kmymoney/settings/kmymoney.kcfg:425
+#: kmymoney/settings/kmymoney.kcfg:434
 #, kde-format
 msgid "additional names for invoice accounts"
 msgstr "ainmneacha breise le haghaidh cuntais sonraisc"
 
 #. i18n: ectx: label, entry (showAccountsExpanded), group (Account View Settings)
-#: kmymoney/settings/kmymoney.kcfg:431
+#: kmymoney/settings/kmymoney.kcfg:440
 #, kde-format
 msgid "Show accounts view expanded when loaded"
 msgstr "Taispeáin radharc na gcuntas leathnaithe nuair a luchtófar é"
 
 #. i18n: ectx: label, entry (MaximumLegendItems), group (Chart Settings)
-#: kmymoney/settings/kmymoney.kcfg:437
+#: kmymoney/settings/kmymoney.kcfg:446
 #, kde-format
 msgid "Maximum quantity of legend items to display on charts"
 msgstr "Uasmhéid míreanna finscéalta le taispeáint ar chairteacha"
 
 #. i18n: ectx: label, entry (ChartsPalette), group (Chart Settings)
-#: kmymoney/settings/kmymoney.kcfg:449
+#: kmymoney/settings/kmymoney.kcfg:458
 #, kde-format
 msgid "The palette used to render charts"
 msgstr "An pailéad a úsáidtear chun cairteacha a rindreáil"
 
 #. i18n: ectx: label, entry (CssFileDefault), group (Chart Settings)
-#: kmymoney/settings/kmymoney.kcfg:455
+#: kmymoney/settings/kmymoney.kcfg:464
 #, kde-format
 msgid "Name of default CSS file"
 msgstr "Ainm an chomhaid CSS réamhshocraithe"
