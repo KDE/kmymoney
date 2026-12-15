@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2026-12-12 07:49+0200\n"
+"PO-Revision-Date: 2026-12-14 07:59+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -1750,14 +1750,14 @@ msgstr "Не удалось обновить информацию об акти�
 #, kde-format
 msgctxt "@info Online price update %1 internal id, %2 date"
 msgid "Kept the official rate for %1 on %2"
-msgstr ""
+msgstr "Оставлен официальный курс для %1 на %2"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:651
 #, kde-format
 msgctxt ""
 "@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date"
 msgid "The official rate for %1 replaces %2 (%3) on %4"
-msgstr ""
+msgstr "Официальный курс для %1 на %4 заменяет курс %2 (%3)"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:667
 #, kde-format
@@ -2115,7 +2115,7 @@ msgid ""
 "of the settings first, for example USD>EUR."
 msgstr ""
 "Предпочтительные валютные пары не заданы. Сначала укажите их на странице "
-"параметров «Онлайн котировки», например USD>EUR."
+"параметров «Онлайн-котировки», например USD>EUR."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:336
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:371
@@ -2249,7 +2249,7 @@ msgstr "Изменить"
 #: kmymoney/dialogs/settings/ksettingskmymoney.cpp:65
 #, kde-format
 msgid "Online Quotes"
-msgstr "Онлайн котировки"
+msgstr "Онлайн-котировки"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:96
@@ -2266,7 +2266,7 @@ msgid ""
 "direction."
 msgstr ""
 "Переносит курсы обратного направления каждой предпочтительной валютной пары "
-"(пары задаются на странице параметров «Онлайн котировки») в предпочтительное "
+"(пары задаются на странице параметров «Онлайн-котировки») в предпочтительное "
 "направление."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
@@ -4001,13 +4001,16 @@ msgid ""
 "replace the rates other online sources delivered for the same day. Prices "
 "entered by hand are not changed. Leave empty if no source prevails."
 msgstr ""
+"Курсы обмена из этого источника (например, центрального банка) заменяют "
+"курсы, полученные за тот же день из других онлайн-источников. Курсы, "
+"введённые вручную, не изменяются. Оставьте поле пустым, если ни один "
+"источник не имеет приоритета."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Official source for exchange rates:"
-msgstr "Курсы акций и курсы обмена…"
+msgstr "Официальный источник курсов обмена:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
 #, kde-format
@@ -4017,12 +4020,15 @@ msgid ""
 "time, in the local time of this computer. Choose a time after the source has "
 "published the rates of the day."
 msgstr ""
+"При автоматическом обновлении цен запрос к официальному источнику "
+"отправляется раз в день после этого времени (по местному времени "
+"компьютера). Выберите время, к которому источник уже публикует курсы за день."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:154
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Time of the official rate update:"
-msgstr ""
+msgstr "Время обновления официального курса:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:217
 #, kde-format
@@ -5969,35 +5975,30 @@ msgid "Updating prices online..."
 msgstr "Обновление цен из онлайн-источников…"
 
 #: kmymoney/kmymoney.cpp:4388
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Requesting the official exchange rates..."
-msgstr "Курсы акций и курсы обмена…"
+msgstr "Запрос официальных курсов обмена…"
 
 #: kmymoney/kmymoney.cpp:4412
-#, fuzzy, kde-format
-#| msgid "The online prices could not be stored because the file was busy."
+#, kde-format
 msgid ""
 "The official exchange rates could not be stored because the file was busy."
 msgstr ""
-"Не удалось сохранить цены из онлайн-источников, поскольку файл был занят."
+"Не удалось сохранить официальные курсы обмена, поскольку файл был занят."
 
 #: kmymoney/kmymoney.cpp:4414
-#, fuzzy, kde-format
-#| msgid "%1 quote could not be retrieved: %2"
-#| msgid_plural "%1 quotes could not be retrieved: %2"
+#, kde-format
 msgid "The official exchange rates could not be retrieved."
-msgstr "Не удалось получить %1 котировку: %2"
+msgstr "Не удалось получить официальные курсы обмена."
 
 #: kmymoney/kmymoney.cpp:4416
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Stored %1 official exchange rate."
 msgid_plural "Stored %1 official exchange rates."
-msgstr[0] "Курсы акций и курсы обмена…"
-msgstr[1] "Курсы акций и курсы обмена…"
-msgstr[2] "Курсы акций и курсы обмена…"
-msgstr[3] "Курсы акций и курсы обмена…"
+msgstr[0] "Сохранён %1 официальный курс обмена."
+msgstr[1] "Сохранено %1 официальных курса обмена."
+msgstr[2] "Сохранено %1 официальных курсов обмена."
+msgstr[3] "Сохранён один официальный курс обмена."
 
 #: kmymoney/kmymoney.cpp:4419
 #, kde-format
@@ -6006,9 +6007,13 @@ msgid ""
 msgid_plural ""
 "%1 of them replaced other rates, see official-rates.log in the data folder."
 msgstr[0] ""
+"%1 из них заменил другой курс, см. official-rates.log в папке данных."
 msgstr[1] ""
+"%1 из них заменили другие курсы, см. official-rates.log в папке данных."
 msgstr[2] ""
+"%1 из них заменили другие курсы, см. official-rates.log в папке данных."
 msgstr[3] ""
+"Один из них заменил другой курс, см. official-rates.log в папке данных."
 
 #: kmymoney/kmymoney.cpp:4442
 #, kde-format
@@ -11915,7 +11920,7 @@ msgstr "Спрашивать об инвестиционном счёте для
 #: kmymoney/plugins/gnc/import/kgncimportoptionsdlg.ui:81
 #, kde-format
 msgid "Online price quotes"
-msgstr "Онлайн котировки"
+msgstr "Онлайн-котировки"
 
 #. i18n: ectx: property (text), widget (QCheckBox, checkFinanceQuote)
 #: kmymoney/plugins/gnc/import/kgncimportoptionsdlg.ui:87
@@ -11997,7 +12002,7 @@ msgstr "Источник котировок: %1"
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.ui:20
 #, kde-format
 msgid "Online Quotes - Select price source"
-msgstr "Онлайн котировки — выберите источник котировок"
+msgstr "Онлайн-котировки — выберите источник котировок"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel4)
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.ui:46
@@ -12813,7 +12818,7 @@ msgstr "Номер счёта"
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:88
 #, kde-format
 msgid "Online Accounts"
-msgstr "Онлайн счета"
+msgstr "Онлайн-счета"
 
 #. i18n: ectx: property (text), widget (QPushButton, assignButton)
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:125
@@ -19181,12 +19186,14 @@ msgid ""
 "Online quote source whose exchange rates replace those of other online "
 "sources"
 msgstr ""
+"Источник онлайн-котировок, курсы обмена из которого заменяют курсы из других "
+"онлайн-источников"
 
 #. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:70
 #, kde-format
 msgid "Local time of day after which the official exchange rates are requested"
-msgstr ""
+msgstr "Местное время, после которого запрашиваются официальные курсы обмена"
 
 #. i18n: ectx: label, entry (ExternalCalculator), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:80
@@ -23938,7 +23945,7 @@ msgstr ""
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:226
 #, kde-format
 msgid "Online quote"
-msgstr "Онлайн котировки"
+msgstr "Онлайн-котировки"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:259

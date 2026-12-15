@@ -702,6 +702,69 @@
 > para mais informações. </para>
 </sect3>
 
+<sect3 id="details.investments.officialrates"
+><title
+>Fonte oficial de taxas de câmbio</title>
+<para
+>A maioria das fontes online informa a taxa de câmbio vigente no momento da consulta. Algumas instituições, como os bancos centrais, publicam uma taxa oficial por dia. Uma de suas fontes online pode ser definida como essa fonte oficial nas configurações de <link linkend="details.settings.onlinequote"
+>Cotações online</link
+>. </para>
+
+<para
+>Com a atualização automática de preços ativada, o &kmymoney; consulta a fonte oficial para os seus pares de moedas uma vez por dia — após o horário definido nas configurações —, além de considerar a fonte específica de cada par. A cotação oficial substitui a cotação fornecida por outra fonte online para o mesmo dia e não é substituída posteriormente por essa outra fonte. Preços inseridos manualmente ou extraídos de transações não são alterados. Pares não cobertos pela fonte oficial mantêm suas cotações. As cotações substituídas são registradas no arquivo <filename
+>official-rates.log</filename
+>, localizado na pasta de dados do &kmymoney;. </para>
+
+<para
+>Como exemplo, as taxas de referência do Banco Central Europeu podem ser consultadas por meio de uma nova fonte online, com as seguintes configurações: </para>
+
+<itemizedlist>
+  <listitem
+><para
+><guilabel
+>URL</guilabel
+>: <literal
+>https://data-api.ecb.europa.eu/service/data/EXR/D.%2.%1.SP00.A?format=csvdata&amp;detail=dataonly&amp;lastNObservations=30</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Formato de dados</guilabel
+>: <literal
+>CSV</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Preço</guilabel
+>: <literal
+>OBS_VALUE</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Data</guilabel
+>: <literal
+>TIME_PERIOD</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Formato de data</guilabel
+>: <literal
+>%y-%m-%d</literal
+></para
+></listitem>
+</itemizedlist>
+
+<para
+>Abrange as moedas para as quais o banco divulga cotações em relação ao euro, em ambas as direções. O banco publica as taxas referentes a um dia útil durante o período da tarde, no horário da Europa Central. </para>
+</sect3>
+
 <sect3
 ><title
 >Ajustar uma cotação</title>

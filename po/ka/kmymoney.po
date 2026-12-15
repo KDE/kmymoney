@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2026-12-12 06:23+0100\n"
+"PO-Revision-Date: 2026-12-14 05:48+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -3857,11 +3857,10 @@ msgid ""
 msgstr ""
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Official source for exchange rates:"
-msgstr "აქციების ფასი და გაცვლითი კურსი..."
+msgstr "გაცვლის კურსების ოფიციალური წყარო:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
 #, kde-format
@@ -5741,10 +5740,9 @@ msgid "Updating prices online..."
 msgstr "მიმდინარეობს ფასების განახლება ინტერნეტიდან..."
 
 #: kmymoney/kmymoney.cpp:4388
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Requesting the official exchange rates..."
-msgstr "აქციების ფასი და გაცვლითი კურსი..."
+msgstr "ოფიციალური გაცვლის კურსების მოთხოვნა..."
 
 #: kmymoney/kmymoney.cpp:4412
 #, kde-format
@@ -5758,12 +5756,11 @@ msgid "The official exchange rates could not be retrieved."
 msgstr ""
 
 #: kmymoney/kmymoney.cpp:4416
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Stored %1 official exchange rate."
 msgid_plural "Stored %1 official exchange rates."
-msgstr[0] "აქციების ფასი და გაცვლითი კურსი..."
-msgstr[1] "აქციების ფასი და გაცვლითი კურსი..."
+msgstr[0] "დამახსოვრებულია %1 ოფიციალური გაცვლის კურსი."
+msgstr[1] "დამახსოვრებულია %1 ოფიციალური გაცვლის კურსი."
 
 #: kmymoney/kmymoney.cpp:4419
 #, kde-format

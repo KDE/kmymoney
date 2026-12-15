@@ -704,6 +704,69 @@
 > voor meer informatie. </para>
 </sect3>
 
+<sect3 id="details.investments.officialrates"
+><title
+>Officiële bron voor wisselkoersen</title>
+<para
+>De meeste online bronnen vermelden de wisselkoers die op het moment van de opvraging geldt. Sommige instellingen, zoals centrale banken, publiceren één officiële koers per dag. Een van uw online bronnen kan in de instellingen voor <link linkend="details.settings.onlinequote"
+>Online koersen</link
+> worden aangewezen als een dergelijke officiële bron. </para>
+
+<para
+>Wanneer het automatisch koers bijwerken is ingeschakeld, vraagt ​​&kmymoney; eenmaal per dag — op het tijdstip dat in de instellingen is opgegeven — de officiële koers op voor uw valutaparen, aanvullend op de bron die voor elk paar is ingesteld. De officiële koers vervangt de koers die voor dezelfde dag door een andere online bron was geleverd, en wordt vervolgens niet meer door een dergelijke bron overschreven. Koersen die handmatig zijn ingevoerd of uit transacties zijn afgeleid, blijven ongewijzigd. Voor valutaparen waarvoor geen officiële koers beschikbaar is, blijven de bestaande koersen behouden. Vervangen koersen worden genoteerd in het bestand <filename
+>official-rates.log</filename
+> in de gegevensmap van &kmymoney;. </para>
+
+<para
+>De referentierentes van de Europese Centrale Bank kunnen bijvoorbeeld worden ingelezen via een nieuwe online bron met de volgende instellingen: </para>
+
+<itemizedlist>
+  <listitem
+><para
+><guilabel
+>URL</guilabel
+>: <literal
+>https://data-api.ecb.europa.eu/service/data/EXR/D.%2.%1.SP00.A?format=csvdata&amp;detail=dataonly&amp;lastNObservations=30</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Gegevensformaat</guilabel
+>: <literal
+>CSV</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Koers</guilabel
+>: <literal
+>OBS_VALUE</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Datum</guilabel
+>: <literal
+>TIME_PERIOD</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Datumformaat</guilabel
+>: <literal
+>%y-%m-%d</literal
+></para
+></listitem>
+</itemizedlist>
+
+<para
+>Het heeft betrekking op de valuta's waarvoor de bank wisselkoersen ten opzichte van de euro publiceert, in beide richtingen. De bank publiceert de koersen van een werkdag in de middag, Midden-Europese Tijd. </para>
+</sect3>
+
 <sect3
 ><title
 >Een koers aanpassen</title>

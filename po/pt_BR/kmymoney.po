@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2026-12-11 08:28-0300\n"
+"PO-Revision-Date: 2026-12-14 14:31-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -1745,14 +1745,14 @@ msgstr "Não foi possível atualizar o título <b>%1</b>: %2"
 #, kde-format
 msgctxt "@info Online price update %1 internal id, %2 date"
 msgid "Kept the official rate for %1 on %2"
-msgstr ""
+msgstr "Manteve a taxa oficial de %1 em %2"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:651
 #, kde-format
 msgctxt ""
 "@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date"
 msgid "The official rate for %1 replaces %2 (%3) on %4"
-msgstr ""
+msgstr "A taxa oficial para %1 substitui %2 (%3) em %4"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:667
 #, kde-format
@@ -3999,13 +3999,16 @@ msgid ""
 "replace the rates other online sources delivered for the same day. Prices "
 "entered by hand are not changed. Leave empty if no source prevails."
 msgstr ""
+"As taxas de câmbio provenientes desta fonte — por exemplo, as de um banco "
+"central — substituem as taxas fornecidas por outras fontes online para o "
+"mesmo dia. Preços inseridos manualmente não são alterados. Deixe em branco "
+"caso não haja uma fonte predominante."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Official source for exchange rates:"
-msgstr "Preços das ações e taxas de câmbio..."
+msgstr "Fonte oficial de taxas de câmbio:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
 #, kde-format
@@ -4015,12 +4018,16 @@ msgid ""
 "time, in the local time of this computer. Choose a time after the source has "
 "published the rates of the day."
 msgstr ""
+"A atualização automática de preços consulta a fonte oficial uma vez por dia, "
+"após o horário definido (considerando o horário local deste computador). "
+"Escolha um horário posterior àquele em que a fonte publica as cotações do "
+"dia."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:154
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Time of the official rate update:"
-msgstr ""
+msgstr "Hora da atualização da taxa oficial:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:217
 #, kde-format
@@ -5966,33 +5973,29 @@ msgid "Updating prices online..."
 msgstr "Atualizando preços online..."
 
 #: kmymoney/kmymoney.cpp:4388
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Requesting the official exchange rates..."
-msgstr "Preços das ações e taxas de câmbio..."
+msgstr "Solicitando as taxas de câmbio oficiais..."
 
 #: kmymoney/kmymoney.cpp:4412
-#, fuzzy, kde-format
-#| msgid "The online prices could not be stored because the file was busy."
+#, kde-format
 msgid ""
 "The official exchange rates could not be stored because the file was busy."
 msgstr ""
-"Os preços online não puderam ser armazenados porque o arquivo estava ocupado."
+"As taxas de câmbio oficiais não puderam ser armazenadas porque o arquivo "
+"estava ocupado."
 
 #: kmymoney/kmymoney.cpp:4414
-#, fuzzy, kde-format
-#| msgid "%1 quote could not be retrieved: %2"
-#| msgid_plural "%1 quotes could not be retrieved: %2"
+#, kde-format
 msgid "The official exchange rates could not be retrieved."
-msgstr "Não foi possível recuperar %1 cotação: %2"
+msgstr "Não foi possível obter as taxas de câmbio oficiais."
 
 #: kmymoney/kmymoney.cpp:4416
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Stored %1 official exchange rate."
 msgid_plural "Stored %1 official exchange rates."
-msgstr[0] "Preços das ações e taxas de câmbio..."
-msgstr[1] "Preços das ações e taxas de câmbio..."
+msgstr[0] "%1 taxa de câmbio oficial armazenada."
+msgstr[1] "%1 taxas de câmbio oficial armazenadas."
 
 #: kmymoney/kmymoney.cpp:4419
 #, kde-format
@@ -6001,7 +6004,11 @@ msgid ""
 msgid_plural ""
 "%1 of them replaced other rates, see official-rates.log in the data folder."
 msgstr[0] ""
+"%1 deles substituíram outra taxa; consulte official-rates.log na pasta de "
+"dados."
 msgstr[1] ""
+"%1 deles substituíram outra taxas; consulte official-rates.log na pasta de "
+"dados."
 
 #: kmymoney/kmymoney.cpp:4442
 #, kde-format
@@ -19148,12 +19155,15 @@ msgid ""
 "Online quote source whose exchange rates replace those of other online "
 "sources"
 msgstr ""
+"Fonte de cotações online cujas taxas de câmbio substituem as de outras "
+"fontes online"
 
 #. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:70
 #, kde-format
 msgid "Local time of day after which the official exchange rates are requested"
 msgstr ""
+"Horário local a partir do qual são solicitadas as taxas de câmbio oficiais"
 
 #. i18n: ectx: label, entry (ExternalCalculator), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:80

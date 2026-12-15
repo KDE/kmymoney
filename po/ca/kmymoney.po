@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2026-12-11 12:08+0100\n"
+"PO-Revision-Date: 2026-12-14 11:46+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -1743,14 +1743,14 @@ msgstr "No s'ha pogut actualitzar el títol <b>%1</b>: %2"
 #, kde-format
 msgctxt "@info Online price update %1 internal id, %2 date"
 msgid "Kept the official rate for %1 on %2"
-msgstr ""
+msgstr "Manté el canvi oficial de %1 a %2"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:651
 #, kde-format
 msgctxt ""
 "@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date"
 msgid "The official rate for %1 replaces %2 (%3) on %4"
-msgstr ""
+msgstr "El canvi oficial de %1 substitueix %2 (%3) a %4"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:667
 #, kde-format
@@ -4017,13 +4017,15 @@ msgid ""
 "replace the rates other online sources delivered for the same day. Prices "
 "entered by hand are not changed. Leave empty if no source prevails."
 msgstr ""
+"Els tipus de canvis d'aquesta font, per exemple els d'un banc central, "
+"substitueixen els tipus d'altres fonts en línia lliurades el mateix dia. Els "
+"preus introduïts a mà no es modifiquen. Deixeu-ho buit si no preval cap font."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Official source for exchange rates:"
-msgstr "Cotització dels valors i els tipus de canvi..."
+msgstr "Font oficial dels tipus de canvis:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
 #, kde-format
@@ -4033,12 +4035,15 @@ msgid ""
 "time, in the local time of this computer. Choose a time after the source has "
 "published the rates of the day."
 msgstr ""
+"L'actualització automàtica de preus demana a la font oficial un cop al dia "
+"després d'aquesta hora, en l'hora local d'aquest ordinador. Trieu una hora "
+"després que la font hagi publicat els canvis del dia."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:154
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Time of the official rate update:"
-msgstr ""
+msgstr "Hora d'actualització dels canvis oficials:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:217
 #, kde-format
@@ -5991,34 +5996,29 @@ msgid "Updating prices online..."
 msgstr "S'estan actualitzant les cotitzacions en línia..."
 
 #: kmymoney/kmymoney.cpp:4388
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Requesting the official exchange rates..."
-msgstr "Cotització dels valors i els tipus de canvi..."
+msgstr "S'estan sol·licitant els tipus de canvis oficials..."
 
 #: kmymoney/kmymoney.cpp:4412
-#, fuzzy, kde-format
-#| msgid "The online prices could not be stored because the file was busy."
+#, kde-format
 msgid ""
 "The official exchange rates could not be stored because the file was busy."
 msgstr ""
-"No s'han pogut emmagatzemar les cotitzacions en línia perquè el fitxer "
+"No s'han pogut emmagatzemar els tipus de canvis oficials perquè el fitxer "
 "estava ocupat."
 
 #: kmymoney/kmymoney.cpp:4414
-#, fuzzy, kde-format
-#| msgid "%1 quote could not be retrieved: %2"
-#| msgid_plural "%1 quotes could not be retrieved: %2"
+#, kde-format
 msgid "The official exchange rates could not be retrieved."
-msgstr "No s'ha pogut recuperar %1 cotització: %2"
+msgstr "No s'han pogut recuperar els tipus de canvis oficials."
 
 #: kmymoney/kmymoney.cpp:4416
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Stored %1 official exchange rate."
 msgid_plural "Stored %1 official exchange rates."
-msgstr[0] "Cotització dels valors i els tipus de canvi..."
-msgstr[1] "Cotització dels valors i els tipus de canvi..."
+msgstr[0] "S'ha emmagatzemat %1 tipus de canvi oficial."
+msgstr[1] "S'han emmagatzemat %1 tipus de canvis oficials."
 
 #: kmymoney/kmymoney.cpp:4419
 #, kde-format
@@ -6027,7 +6027,11 @@ msgid ""
 msgid_plural ""
 "%1 of them replaced other rates, see official-rates.log in the data folder."
 msgstr[0] ""
+"%1 d'ells ha reemplaçat un altre canvi, vegeu official-rates.log a la "
+"carpeta de dades."
 msgstr[1] ""
+"%1 d'ells han reemplaçat altres canvis, vegeu official-rates.log a la "
+"carpeta de dades."
 
 #: kmymoney/kmymoney.cpp:4442
 #, kde-format
@@ -19242,12 +19246,16 @@ msgid ""
 "Online quote source whose exchange rates replace those of other online "
 "sources"
 msgstr ""
+"Font de cotització en línia els tipus de canvi de la qual substitueixen els "
+"d'altres fonts en línia"
 
 #. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:70
 #, kde-format
 msgid "Local time of day after which the official exchange rates are requested"
 msgstr ""
+"Hora local del dia després de la qual se sol·liciten els tipus de canvi "
+"oficials"
 
 #. i18n: ectx: label, entry (ExternalCalculator), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:80

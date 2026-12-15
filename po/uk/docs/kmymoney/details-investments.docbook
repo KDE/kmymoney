@@ -690,6 +690,69 @@
 >. </para>
 </sect3>
 
+<sect3 id="details.investments.officialrates"
+><title
+>Офіційне джерело обмінних курсів</title>
+<para
+>Більшість інтернет-джерел надають курс валют, актуальний на момент запиту. Деякі установи, наприклад центральні банки, оприлюднюють один офіційний курс на день. Одне з ваших інтернет-джерел можна визначити як таке офіційне джерело у параметрах <link linkend="details.settings.onlinequote"
+>Інтернет-курсів</link
+>. </para>
+
+<para
+>Якщо увімкнено автоматичне оновлення курсів, &kmymoney; раз на день — після часу, зазначеного у параметрах програми — запитує в офіційного джерела дані про ваші валютні пари (на додачу до джерела, визначеного для кожної окремої пари). Офіційний курс замінює курс, отриманий з іншого інтернет-джерела для того самого дня, і надалі не може бути замінений даними з того іншого джерела. Курси, введені вручну або отримані з операцій, залишаються без змін. Для валютних пар, які не охоплюються офіційним джерелом, курси залишаються незмінними. Інформація про замінені курси записується у файл <filename
+>official-rates.log</filename
+>, який зберігається у теці даних &kmymoney;. </para>
+
+<para
+>Наприклад, довідкові курси Європейського центрального банку можна переглянути у новому інтернет-джерелі з такими параметрами: </para>
+
+<itemizedlist>
+  <listitem
+><para
+><guilabel
+>Адреса</guilabel
+>: <literal
+>https://data-api.ecb.europa.eu/service/data/EXR/D.%2.%1.SP00.A?format=csvdata&amp;detail=dataonly&amp;lastNObservations=30</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Формат даних</guilabel
+>: <literal
+>CSV</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Курс</guilabel
+>: <literal
+>OBS_VALUE</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Дата</guilabel
+>: <literal
+>TIME_PERIOD</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Формат даних</guilabel
+>: <literal
+>%y-%m-%d</literal
+></para
+></listitem>
+</itemizedlist>
+
+<para
+>Це стосується валют, курси яких банк оприлюднює відносно євро — в обох напрямках. Банк оприлюднює курси за робочий день у другій половині дня за центральноєвропейським часом. </para>
+</sect3>
+
 <sect3
 ><title
 >Коригування курсу</title>

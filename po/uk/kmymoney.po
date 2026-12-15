@@ -9,9 +9,9 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2026-12-11 13:41+0200\n"
+"PO-Revision-Date: 2026-12-14 10:02+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
-"Language-Team: Ukrainian <kde-i18n-uk@kde.org>\n"
+"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1756,14 +1756,14 @@ msgstr "Не вдалося оновити дані цінного паперу 
 #, kde-format
 msgctxt "@info Online price update %1 internal id, %2 date"
 msgid "Kept the official rate for %1 on %2"
-msgstr ""
+msgstr "Збережено офіційний курс для %1 на %2"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:651
 #, kde-format
 msgctxt ""
 "@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date"
 msgid "The official rate for %1 replaces %2 (%3) on %4"
-msgstr ""
+msgstr "Офіційний курс для %1 замінює %2 (%3) на %4"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:667
 #, kde-format
@@ -4021,13 +4021,16 @@ msgid ""
 "replace the rates other online sources delivered for the same day. Prices "
 "entered by hand are not changed. Leave empty if no source prevails."
 msgstr ""
+"Обмінні курси з цього джерела (наприклад, від центрального банку) замінюють "
+"курси, отримані з інших інтернет-джерел для того самого дня. Курси, введені "
+"вручну, не змінюються. Залиште поле порожнім, якщо жодне джерело не є "
+"пріоритетним."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Official source for exchange rates:"
-msgstr "Курси акцій та обміну валют…"
+msgstr "Офіційне джерело обмінних курсів:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
 #, kde-format
@@ -4037,12 +4040,15 @@ msgid ""
 "time, in the local time of this computer. Choose a time after the source has "
 "published the rates of the day."
 msgstr ""
+"Автоматичне оновлення курсів виконує запит до офіційного джерела один раз на "
+"день — після зазначеного часу (за місцевим часом цього комп’ютера). Оберіть "
+"час, що настає після того, як джерело оприлюднить курси на поточний день."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:154
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Time of the official rate update:"
-msgstr ""
+msgstr "Час оновлення офіційного курсу:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:217
 #, kde-format
@@ -5990,34 +5996,30 @@ msgid "Updating prices online..."
 msgstr "Оновлюємо ціни з інтернету…"
 
 #: kmymoney/kmymoney.cpp:4388
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Requesting the official exchange rates..."
-msgstr "Курси акцій та обміну валют…"
+msgstr "Запит щодо офіційних курсів обміну валют…"
 
 #: kmymoney/kmymoney.cpp:4412
-#, fuzzy, kde-format
-#| msgid "The online prices could not be stored because the file was busy."
+#, kde-format
 msgid ""
 "The official exchange rates could not be stored because the file was busy."
-msgstr "Не вдалося зберегти ціни з інтернету, оскільки файл зайнято."
+msgstr ""
+"Не вдалося зберегти офіційні обмінні курси валют, оскільки файл зайнято."
 
 #: kmymoney/kmymoney.cpp:4414
-#, fuzzy, kde-format
-#| msgid "%1 quote could not be retrieved: %2"
-#| msgid_plural "%1 quotes could not be retrieved: %2"
+#, kde-format
 msgid "The official exchange rates could not be retrieved."
-msgstr "%1 курс не вдалося отримати: %2"
+msgstr "Не вдалося отримати офіційні обмінні курси валют."
 
 #: kmymoney/kmymoney.cpp:4416
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Stored %1 official exchange rate."
 msgid_plural "Stored %1 official exchange rates."
-msgstr[0] "Курси акцій та обміну валют…"
-msgstr[1] "Курси акцій та обміну валют…"
-msgstr[2] "Курси акцій та обміну валют…"
-msgstr[3] "Курси акцій та обміну валют…"
+msgstr[0] "Збережено %1 офіційний курс валют."
+msgstr[1] "Збережено %1 офіційних курси валют."
+msgstr[2] "Збережено %1 офіційних курсів валют."
+msgstr[3] "Збережено %1 офіційний курс валют."
 
 #: kmymoney/kmymoney.cpp:4419
 #, kde-format
@@ -6025,10 +6027,10 @@ msgid ""
 "%1 of them replaced another rate, see official-rates.log in the data folder."
 msgid_plural ""
 "%1 of them replaced other rates, see official-rates.log in the data folder."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%1 замінено іншими курсами, див. official-rates.log у теці даних."
+msgstr[1] "%1 замінено іншими курсами, див. official-rates.log у теці даних."
+msgstr[2] "%1 замінено іншими курсами, див. official-rates.log у теці даних."
+msgstr[3] "%1 замінено іншим курсом, див. official-rates.log у теці даних."
 
 #: kmymoney/kmymoney.cpp:4442
 #, kde-format
@@ -19281,12 +19283,16 @@ msgid ""
 "Online quote source whose exchange rates replace those of other online "
 "sources"
 msgstr ""
+"Джерело курсів в інтернеті, чиї обмінні курси замінюють курси з інших "
+"інтернет-джерел"
 
 #. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:70
 #, kde-format
 msgid "Local time of day after which the official exchange rates are requested"
 msgstr ""
+"Місцевий час доби, після якого має бути надіслано запит щодо офіційних "
+"обмінних курсів"
 
 #. i18n: ectx: label, entry (ExternalCalculator), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:80

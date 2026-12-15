@@ -678,6 +678,69 @@
 > per a obtenir més informació. </para>
 </sect3>
 
+<sect3 id="details.investments.officialrates"
+><title
+>Font oficial de tipus de canvis</title>
+<para
+>La majoria de fonts en línia informen del tipus de canvi del moment en què se'ls demana. Algunes institucions, com els bancs centrals, publiquen un canvi oficial al dia. Es pot seleccionar una de les vostres fonts en línia com a font oficial a la configuració <link linkend="details.settings.onlinequote"
+>Cotitzacions en línia</link
+>. </para>
+
+<para
+>Amb l'actualització automàtica de preus activada, llavors el &kmymoney; demana a la font oficial els parells de divises un cop al dia, després de l'hora indicada a la configuració, a més de la font de cada parell. El canvi oficial substitueix el canvi d'una altra font en línia lliurada el mateix dia, i aquesta font no el reemplaçarà més tard. Els preus introduïts a mà o extrets de les transaccions no es modifiquen. Els parells que la font oficial no cobreix mantenen els seus canvis. Els canvis reemplaçats es llisten al fitxer <filename
+>official-rates.log</filename
+> a la carpeta de dades del &kmymoney;. </para>
+
+<para
+>A tall d'exemple, els canvis de referència del Banc Central Europeu es poden llegir amb una font en línia nova amb aquests paràmetres: </para>
+
+<itemizedlist>
+  <listitem
+><para
+><guilabel
+>URL</guilabel
+>: <literal
+>https://data-api.ecb.europa.eu/service/data/EXR/D.%2.%1.SP00.A?format=csvdata&amp;detail=dataonly&amp;lastNObservations=30</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Format de dades</guilabel
+>: <literal
+>CSV</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Cotització</guilabel
+>: <literal
+>OBS_VALUE</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Data</guilabel
+>: <literal
+>TIME_PERIOD</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Format de les dates</guilabel
+>: <literal
+>%y-%m-%d</literal
+></para
+></listitem>
+</itemizedlist>
+
+<para
+>Cobreix les monedes que el banc publica contra l'euro, en totes dues direccions. El banc publica els canvis en una jornada laboral a la tarda, hora central europea. </para>
+</sect3>
+
 <sect3
 ><title
 >Ajustar una cotització</title>

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2026-12-11 19:52+0100\n"
+"PO-Revision-Date: 2026-12-14 09:38+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -1735,14 +1735,14 @@ msgstr "Ni mogoče posodobiti vrednostnega papirja <b>%1</b>: %2"
 #, kde-format
 msgctxt "@info Online price update %1 internal id, %2 date"
 msgid "Kept the official rate for %1 on %2"
-msgstr ""
+msgstr "Uradni tečaj za %1 na %2 je ohranjen"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:651
 #, kde-format
 msgctxt ""
 "@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date"
 msgid "The official rate for %1 replaces %2 (%3) on %4"
-msgstr ""
+msgstr "Uradni tečaj za %1 nadomešča %2 (%3) na %4"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:667
 #, kde-format
@@ -3986,13 +3986,15 @@ msgid ""
 "replace the rates other online sources delivered for the same day. Prices "
 "entered by hand are not changed. Leave empty if no source prevails."
 msgstr ""
+"Menjalni tečaji tega vira, na primer tečaji centralne banke, nadomeščajo "
+"tečaje drugih spletnih virov, ki so na voljo za isti dan. Ročno vnesene cene "
+"se ne spremenijo. Pustite prazno, če noben vir ne prevlada."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Official source for exchange rates:"
-msgstr "Cene delnic in menjalni tečaji..."
+msgstr "Uradni vir za menjalne tečaje:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
 #, kde-format
@@ -4002,12 +4004,15 @@ msgid ""
 "time, in the local time of this computer. Choose a time after the source has "
 "published the rates of the day."
 msgstr ""
+"Samodejna posodobitev cen enkrat dnevno po tem času, po lokalnem času tega "
+"računalnika, vpraša uradni vir. Izberite čas po tem, ko vir objavi dnevne "
+"tečaje."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:154
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Time of the official rate update:"
-msgstr ""
+msgstr "Čas posodobitve uradnega tečaja:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:217
 #, kde-format
@@ -5951,34 +5956,31 @@ msgid "Updating prices online..."
 msgstr "Posodabljanje cen na spletu..."
 
 #: kmymoney/kmymoney.cpp:4388
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Requesting the official exchange rates..."
-msgstr "Cene delnic in menjalni tečaji..."
+msgstr "Zahteva za uradne menjalne tečaje..."
 
 #: kmymoney/kmymoney.cpp:4412
-#, fuzzy, kde-format
-#| msgid "The online prices could not be stored because the file was busy."
+#, kde-format
 msgid ""
 "The official exchange rates could not be stored because the file was busy."
-msgstr "Spletnih cen ni bilo mogoče shraniti, ker je bila datoteka zasedena."
+msgstr ""
+"Uradnih menjalnih tečajev ni bilo mogoče shraniti, ker je bila datoteka "
+"zasedena."
 
 #: kmymoney/kmymoney.cpp:4414
-#, fuzzy, kde-format
-#| msgid "%1 quote could not be retrieved: %2"
-#| msgid_plural "%1 quotes could not be retrieved: %2"
+#, kde-format
 msgid "The official exchange rates could not be retrieved."
-msgstr "%1 ponudb ni bilo mogoče pridobiti: %2"
+msgstr "Uradnih menjalnih tečajev ni bilo mogoče pridobiti."
 
 #: kmymoney/kmymoney.cpp:4416
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Stored %1 official exchange rate."
 msgid_plural "Stored %1 official exchange rates."
-msgstr[0] "Cene delnic in menjalni tečaji..."
-msgstr[1] "Cene delnic in menjalni tečaji..."
-msgstr[2] "Cene delnic in menjalni tečaji..."
-msgstr[3] "Cene delnic in menjalni tečaji..."
+msgstr[0] "Shranjenih %1 uradnih menjalnih tečajev."
+msgstr[1] "Shranjen %1 uradni menjalni tečaj."
+msgstr[2] "Shranjena %1 uradna menjalna tečaja."
+msgstr[3] "Shranjeni %1 uradni menjalni tečaji."
 
 #: kmymoney/kmymoney.cpp:4419
 #, kde-format
@@ -5987,9 +5989,17 @@ msgid ""
 msgid_plural ""
 "%1 of them replaced other rates, see official-rates.log in the data folder."
 msgstr[0] ""
+"%1 od njih je nadomestilo druge tečaje, glejte datoteko official-rates.log v "
+"mapi s podatki."
 msgstr[1] ""
+"%1 od njih je nadomestil druge tečaje, glejte datoteko official-rates.log v "
+"mapi s podatki."
 msgstr[2] ""
+"%1 od njih sta nadomestila druga tečaja, glejte datoteko official-rates.log "
+"v mapi s podatki."
 msgstr[3] ""
+"%1 od njih so nadomestili druge tečaje, glejte datoteko official-rates.log v "
+"mapi s podatki."
 
 #: kmymoney/kmymoney.cpp:4442
 #, kde-format
@@ -19141,12 +19151,14 @@ msgid ""
 "Online quote source whose exchange rates replace those of other online "
 "sources"
 msgstr ""
+"Spletni vir kotacij, katerega menjalni tečaji nadomeščajo tečaje drugih "
+"spletnih virov"
 
 #. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:70
 #, kde-format
 msgid "Local time of day after which the official exchange rates are requested"
-msgstr ""
+msgstr "Lokalni čas dneva, po katerem se zahtevajo uradni menjalni tečaji"
 
 #. i18n: ectx: label, entry (ExternalCalculator), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:80

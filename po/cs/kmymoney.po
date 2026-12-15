@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: cs\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2026-12-13 22:51+0100\n"
+"PO-Revision-Date: 2026-12-14 13:42+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -1731,14 +1731,14 @@ msgstr "Nelze aktualizovat cenný papír <b>%1</b>: %2"
 #, kde-format
 msgctxt "@info Online price update %1 internal id, %2 date"
 msgid "Kept the official rate for %1 on %2"
-msgstr ""
+msgstr "Zachovat oficiální kurz %1 na %2"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:651
 #, kde-format
 msgctxt ""
 "@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date"
 msgid "The official rate for %1 replaces %2 (%3) on %4"
-msgstr ""
+msgstr "Oficiální kurz pro %1 nahrazuje %2 (%3) na %4"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:667
 #, kde-format
@@ -3980,13 +3980,15 @@ msgid ""
 "replace the rates other online sources delivered for the same day. Prices "
 "entered by hand are not changed. Leave empty if no source prevails."
 msgstr ""
+"Směnné kurzy z tohoto zdroje, například kurzy centrální banky, nahrazují "
+"kurzy, které pro stejný den poskytují jiné online zdroje. Ručně zadané ceny "
+"se nemění. Pokud není k dispozici žádný zdroj, ponechte pole prázdné."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Official source for exchange rates:"
-msgstr "Ceny akcií a směnné kurzy..."
+msgstr "Oficiální zdroj směnných kurzů:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
 #, kde-format
@@ -3996,12 +3998,15 @@ msgid ""
 "time, in the local time of this computer. Choose a time after the source has "
 "published the rates of the day."
 msgstr ""
+"Funkce automatické aktualizace cen se po tomto čase, v místním čase tohoto "
+"počítače, jednou denně dotazuje oficiálního zdroje. Vyberte čas, který "
+"nastane až poté, co zdroj zveřejní denní kurzy."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:154
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Time of the official rate update:"
-msgstr ""
+msgstr "Čas oficiální aktualizace kurzu:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:217
 #, kde-format
@@ -5941,33 +5946,30 @@ msgid "Updating prices online..."
 msgstr "Probíhá online aktualizace cen..."
 
 #: kmymoney/kmymoney.cpp:4388
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Requesting the official exchange rates..."
-msgstr "Ceny akcií a směnné kurzy..."
+msgstr "Načítání oficiálních směnných kurzů..."
 
 #: kmymoney/kmymoney.cpp:4412
-#, fuzzy, kde-format
-#| msgid "The online prices could not be stored because the file was busy."
+#, kde-format
 msgid ""
 "The official exchange rates could not be stored because the file was busy."
-msgstr "Online ceny se nepodařilo uložit, protože soubor byl právě používán."
+msgstr ""
+"Oficiální směnné kurzy se nepodařilo uložit, protože soubor byl právě "
+"používán."
 
 #: kmymoney/kmymoney.cpp:4414
-#, fuzzy, kde-format
-#| msgid "%1 quote could not be retrieved: %2"
-#| msgid_plural "%1 quotes could not be retrieved: %2"
+#, kde-format
 msgid "The official exchange rates could not be retrieved."
-msgstr "%1 cenu se nepodařilo načíst: %2"
+msgstr "Oficiální směnné kurzy se nepodařilo načíst."
 
 #: kmymoney/kmymoney.cpp:4416
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Stored %1 official exchange rate."
 msgid_plural "Stored %1 official exchange rates."
-msgstr[0] "Ceny akcií a směnné kurzy..."
-msgstr[1] "Ceny akcií a směnné kurzy..."
-msgstr[2] "Ceny akcií a směnné kurzy..."
+msgstr[0] "Uložen %1 oficiální směnný kurz."
+msgstr[1] "Uloženy %1 oficiální směnné kurzy."
+msgstr[2] "Uloženo %1 oficiálních směnných kurzů."
 
 #: kmymoney/kmymoney.cpp:4419
 #, kde-format
@@ -5976,8 +5978,11 @@ msgid ""
 msgid_plural ""
 "%1 of them replaced other rates, see official-rates.log in the data folder."
 msgstr[0] ""
+"%1 z nich nahradil jiný kurz; viz soubor official-rates.log ve složce data."
 msgstr[1] ""
+"%1 z nich nahradily jiné kurzy; viz soubor official-rates.log ve složce data."
 msgstr[2] ""
+"%1 z nich nahradilo jiné kurzy; viz soubor official-rates.log ve složce data."
 
 #: kmymoney/kmymoney.cpp:4442
 #, kde-format
@@ -19111,12 +19116,13 @@ msgid ""
 "Online quote source whose exchange rates replace those of other online "
 "sources"
 msgstr ""
+"Zdroj online nabídek, jehož směnné kurzy nahrazují kurzy jiných online zdrojů"
 
 #. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:70
 #, kde-format
 msgid "Local time of day after which the official exchange rates are requested"
-msgstr ""
+msgstr "Místní čas, po jehož uplynutí se načítají oficiální směnné kurzy"
 
 #. i18n: ectx: label, entry (ExternalCalculator), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:80
