@@ -1,7 +1,7 @@
 Date,Category,Account,Memo,Rate,Amount,Balance
 "checking (EUR)"
 "2023-01-01","Opening Balance","checking (EUR)",""," 1.0000",""," 0.00"
-"2023-01-01","Transfer from Opening Balances (EUR)","checking (EUR)",""," 1.0000"," 10,123.00"," 10,123.00"
+"2023-01-01","Transfer from Opening Balances (USD)","checking (EUR)",""," 1.0000"," 10,123.00"," 10,123.00"
 "2024-01-01","expense (EUR)","checking (EUR)",""," 1.0000"," -10,124.00"," -1.00"
 "2024-01-02","income (EUR)","checking (EUR)",""," 1.0000"," 20,124.00"," 20,123.00"
 "2024-01-03","Transfer to liabilities (EUR)","checking (EUR)",""," 1.0000"," -30,124.00"," -10,001.00"
@@ -15,7 +15,7 @@ Date,Category,Account,Memo,Rate,Amount,Balance
 Total checking (EUR),,,,," 91,731.04",
 "checking (USD)"
 "2023-01-01","Opening Balance","checking (USD)",""," 1.0000",""," 0.00"
-"2023-01-01","Transfer from Opening Balances (USD)","checking (USD)",""," 0.8641"," 8,747.08"," 8,747.08"
+"2023-01-01","Transfer from Opening Balances (EUR)","checking (USD)",""," 0.8641"," 8,747.08"," 8,747.08"
 "2024-01-04","expense (USD)","checking (USD)",""," 0.8641"," -34,670.35"," -25,923.27"
 "2024-01-05","income (USD)","checking (USD)",""," 0.8641"," 43,311.16"," 17,387.89"
 "2024-01-06","Transfer to liabilities (USD)","checking (USD)",""," 0.8641"," -51,951.96"," -34,564.07"
@@ -29,13 +29,13 @@ Total checking (EUR),,,,," 91,731.04",
 Total checking (USD),,,,," -199,917.65",
 "liabilities (EUR)"
 "2023-01-01","Opening Balance","liabilities (EUR)",""," 1.0000",""," 0.00"
-"2023-02-01","Transfer to Opening Balances (USD)","liabilities (EUR)",""," 1.0000"," -10,223.00"," -10,223.00"
+"2023-02-01","Transfer to Opening Balances (EUR)","liabilities (EUR)",""," 1.0000"," -10,223.00"," -10,223.00"
 "2024-01-03","Transfer from checking (EUR)","liabilities (EUR)",""," 1.0000"," 30,124.00"," 19,901.00"
 "2024-10-14","Closing Balance","liabilities (EUR)",""," 1.0000",""," 19,901.00"
 Total liabilities (EUR),,,,," 19,901.00",
 "liabilities (USD)"
 "2023-01-01","Opening Balance","liabilities (USD)",""," 1.0000",""," 0.00"
-"2023-02-01","Transfer to Opening Balances (EUR)","liabilities (USD)",""," 0.8641"," -8,833.49"," -8,833.49"
+"2023-02-01","Transfer to Opening Balances (USD)","liabilities (USD)",""," 0.8641"," -8,833.49"," -8,833.49"
 "2024-01-06","Transfer from checking (USD)","liabilities (USD)",""," 0.8641"," 51,951.96"," 43,118.47"
 "2024-02-03","Transfer from checking (EUR)","liabilities (USD)",""," 0.8641"," 30,224.00"," 73,342.47"
 "2024-02-06","Transfer from checking (USD)","liabilities (USD)",""," 0.8641"," 52,038.37"," 125,380.84"

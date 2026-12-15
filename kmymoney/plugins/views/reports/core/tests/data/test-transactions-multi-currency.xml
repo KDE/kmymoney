@@ -61,12 +61,12 @@
     <ACCOUNT id="A000006" parentaccount="AStd::Expense" lastreconciled="" lastmodified="2026-02-22" institution="" opened="1900-01-01" number="" type="13" name="expense (USD)" description="" currency="USD"/>
     <ACCOUNT id="A000007" parentaccount="AStd::Income" lastreconciled="" lastmodified="2026-02-22" institution="" opened="1900-01-01" number="" type="12" name="income (USD)" description="" currency="USD"/>
     <ACCOUNT id="A000008" parentaccount="AStd::Liability" lastreconciled="" lastmodified="2026-02-23" institution="" opened="2023-01-01" number="" type="10" name="liabilities (USD)" description="" currency="USD"/>
-    <ACCOUNT id="A000010" parentaccount="AStd::Equity" lastreconciled="" lastmodified="2026-02-23" institution="" opened="2023-01-01" number="" type="16" name="Opening Balances (EUR)" description="" currency="USD">
+    <ACCOUNT id="A000010" parentaccount="AStd::Equity" lastreconciled="" lastmodified="2026-02-23" institution="" opened="2023-01-01" number="" type="16" name="Opening Balances (USD)" description="" currency="USD">
       <KEYVALUEPAIRS>
         <PAIR key="OpeningBalanceAccount" value="Yes"/>
       </KEYVALUEPAIRS>
     </ACCOUNT>
-    <ACCOUNT id="A000011" parentaccount="AStd::Equity" lastreconciled="" lastmodified="2026-02-23" institution="" opened="2023-01-01" number="" type="16" name="Opening Balances (USD)" description="" currency="EUR">
+    <ACCOUNT id="A000011" parentaccount="AStd::Equity" lastreconciled="" lastmodified="2026-02-23" institution="" opened="2023-01-01" number="" type="16" name="Opening Balances (EUR)" description="" currency="EUR">
       <KEYVALUEPAIRS>
         <PAIR key="OpeningBalanceAccount" value="Yes"/>
       </KEYVALUEPAIRS>
