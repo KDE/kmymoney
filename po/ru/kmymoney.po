@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 04:07+0000\n"
-"PO-Revision-Date: 2026-12-01 07:53+0200\n"
+"PO-Revision-Date: 2026-12-14 07:59+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -2123,7 +2123,7 @@ msgstr "Изменить"
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.ui:20
 #, kde-format
 msgid "Online Quotes"
-msgstr "Онлайн котировки"
+msgstr "Онлайн-котировки"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:96
@@ -11593,7 +11593,7 @@ msgstr "Спрашивать об инвестиционном счёте для
 #: kmymoney/plugins/gnc/import/kgncimportoptionsdlg.ui:81
 #, kde-format
 msgid "Online price quotes"
-msgstr "Онлайн котировки"
+msgstr "Онлайн-котировки"
 
 #. i18n: ectx: property (text), widget (QCheckBox, checkFinanceQuote)
 #: kmymoney/plugins/gnc/import/kgncimportoptionsdlg.ui:87
@@ -11675,7 +11675,7 @@ msgstr "Источник котировок: %1"
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.ui:20
 #, kde-format
 msgid "Online Quotes - Select price source"
-msgstr "Онлайн котировки — выберите источник котировок"
+msgstr "Онлайн-котировки — выберите источник котировок"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel4)
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.ui:46
@@ -12478,7 +12478,7 @@ msgstr "Номер счёта"
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:88
 #, kde-format
 msgid "Online Accounts"
-msgstr "Онлайн счета"
+msgstr "Онлайн-счета"
 
 #. i18n: ectx: property (text), widget (QPushButton, assignButton)
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:125
@@ -23369,7 +23369,7 @@ msgstr ""
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:226
 #, kde-format
 msgid "Online quote"
-msgstr "Онлайн котировки"
+msgstr "Онлайн-котировки"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:259
