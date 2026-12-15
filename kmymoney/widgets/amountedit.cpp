@@ -11,6 +11,7 @@
 
 #include <QDebug>
 #include <QFrame>
+#include <QInputMethodEvent>
 #include <QKeyEvent>
 #include <QLocale>
 #include <QStyle>
@@ -179,6 +180,65 @@ public:
 
         PopupPositioner pos(q, m_calculatorFrame, PopupPositioner::BottemLeft);
         m_calculator->setFocus();
+    }
+
+    /**
+     * Checks if the character with the code @a key should open
+     * the calculator. This is the case for the arithmetic operators
+     * with the following exceptions:
+     *
+     * - '+' and '-' do not open the calculator when the widget is empty
+     * - '-' does not open the calculator when the cursor is at the
+     *   beginning and the text does not start with a '-' sign (the
+     *   user is about to enter a negative value)
+     *
+     * @param key the key code (e.g. Qt::Key_Plus) which for the
+     *            operators equals the unicode value of the character
+     * @returns @c true if the calculator should be opened
+     */
+    bool isCalculatorOperator(int key) const
+    {
+        Q_Q(const AmountEdit);
+        switch (key) {
+        case Qt::Key_Plus:
+        case Qt::Key_Minus:
+            if (q->text().isEmpty()) {
+                return false;
+            }
+            if (key == Qt::Key_Minus) {
+                if (q->cursorPosition() == 0 && q->text().at(0) != QLatin1Char('-')) {
+                    return false;
+                }
+            }
+            return true;
+
+        case Qt::Key_Slash:
+        case Qt::Key_Asterisk:
+        case Qt::Key_Percent:
+            return true;
+
+        default:
+            break;
+        }
+        return false;
+    }
+
+    /**
+     * In case all text is selected and the user enters the decimal
+     * separator (@a key), the widget is filled with a leading "0".
+     * The outcome of this will be that the widget then contains "0."
+     * once the separator is inserted.
+     *
+     * @param key the key code / unicode value of the entered character
+     */
+    void makeSureToHaveLeadingZero(int key)
+    {
+        Q_Q(AmountEdit);
+        if (key == MyMoneyMoney::decimalSeparator().unicode()) {
+            if (q->selectedText() == q->text()) {
+                q->QLineEdit::setText(QLatin1String("0"));
+            }
+        }
     }
 
     void updateLineEditSize(QWidget* widget, int w, int h)
@@ -560,41 +620,14 @@ void AmountEdit::keyPressEvent(QKeyEvent* event)
         }
     };
 
-    auto makeSureToHaveLeadingZero = [&](QKeyEvent* ev) {
-        // in case all text is selected and the user presses the decimal point
-        // we fill the widget with the leading "0". The outcome of this will be
-        // that the widget then contains "0.".
-        if (ev->key() == MyMoneyMoney::decimalSeparator().unicode()) {
-            if (selectedText() == text()) {
-                QLineEdit::setText(QLatin1String("0"));
-            }
-        }
-    };
-
     Q_D(AmountEdit);
     if (!isReadOnly()) {
-        switch (event->key()) {
-        case Qt::Key_Plus:
-        case Qt::Key_Minus:
-            if (text().length() == 0) {
-                break;
-            }
-            // in case of '-' we do not enter the calculator when
-            // the current position is the beginning and there is
-            // no '-' sign at the first position.
-            if (event->key() == Qt::Key_Minus) {
-                if (cursorPosition() == 0 && text().at(0) != '-') {
-                    break;
-                }
-            }
-            // intentional fall through
-
-        case Qt::Key_Slash:
-        case Qt::Key_Asterisk:
-        case Qt::Key_Percent:
+        if (d->isCalculatorOperator(event->key())) {
             d->calculatorOpen(event);
             return;
+        }
 
+        switch (event->key()) {
         case Qt::Key_Return:
         case Qt::Key_Escape:
         case Qt::Key_Enter:
@@ -629,7 +662,7 @@ void AmountEdit::keyPressEvent(QKeyEvent* event)
                                    event->isAutoRepeat(),
                                    event->count());
 
-                makeSureToHaveLeadingZero(&newEvent);
+                d->makeSureToHaveLeadingZero(newEvent.key());
                 QLineEdit::keyPressEvent(&newEvent);
 
                 // in case the key was not handled by the base class
@@ -642,7 +675,7 @@ void AmountEdit::keyPressEvent(QKeyEvent* event)
                 event->setAccepted(newEvent.isAccepted());
                 return;
             }
-            makeSureToHaveLeadingZero(event);
+            d->makeSureToHaveLeadingZero(event->key());
             break;
         }
     }
@@ -664,6 +697,32 @@ void AmountEdit::keyPressEvent(QKeyEvent* event)
     // allows shortcuts to be handled in upstream
     // widgets.
     event->setAccepted(event->isAccepted() || (text() != oldContent));
+}
+
+void AmountEdit::inputMethodEvent(QInputMethodEvent* event)
+{
+    Q_D(AmountEdit);
+    // When an input method (e.g. ibus on Wayland) is active, printable
+    // characters are not delivered as QKeyEvent but as QInputMethodEvent
+    // carrying the character in its commit string. In this case we
+    // apply the same special handling as in keyPressEvent().
+    // We only deal with simple commits of a single character here, all
+    // other (composing) cases are left to the base class.
+    if (!isReadOnly() && event->preeditString().isEmpty() && event->replacementLength() == 0 && event->commitString().length() == 1) {
+        const auto ch = event->commitString().at(0);
+        const int key = ch.unicode();
+
+        if (d->isCalculatorOperator(key)) {
+            // the calculator expects a key event, so we create one
+            QKeyEvent keyEvent(QEvent::KeyPress, key, Qt::NoModifier, event->commitString());
+            d->calculatorOpen(&keyEvent);
+            event->accept();
+            return;
+        }
+
+        d->makeSureToHaveLeadingZero(key);
+    }
+    QLineEdit::inputMethodEvent(event);
 }
 
 void AmountEdit::setPrecision(const int prec, bool forceUpdate)

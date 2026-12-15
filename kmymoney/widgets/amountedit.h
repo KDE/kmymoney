@@ -353,6 +353,13 @@ protected:
      */
     virtual void keyPressEvent(QKeyEvent* event) override;
 
+    /**
+     * Overridden to support calculator button when characters
+     * are delivered by an input method (e.g. ibus on Wayland)
+     * instead of key press events.
+     */
+    virtual void inputMethodEvent(QInputMethodEvent* event) override;
+
 protected:
     AmountEditPrivate * const d_ptr;
     Q_DECLARE_PRIVATE(AmountEdit)
