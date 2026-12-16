@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2025-12-07 00:37+0700\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <kde-i18n-doc@kde.org>\n"
@@ -5455,8 +5455,8 @@ msgid "Unable to duplicate transaction(s)"
 msgstr "ບໍ່ສາມາດເຮັດຊ້ຳທຸລະກຳໄດ້"
 
 #: kmymoney/kmymoney.cpp:2407 kmymoney/mymoney/splitmodel.cpp:198
-#: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:294
-#: kmymoney/widgets/amountedit.cpp:351 kmymoney/widgets/creditdebitedit.cpp:128
+#: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:354
+#: kmymoney/widgets/amountedit.cpp:411 kmymoney/widgets/creditdebitedit.cpp:128
 #: kmymoney/widgets/creditdebitedit.cpp:129
 #: kmymoney/widgets/creditdebitedit.cpp:160
 #: kmymoney/widgets/creditdebitedit.cpp:161
@@ -22041,14 +22041,14 @@ msgstr "ລາຍການລຳດັບແທັບ..."
 msgid "Tab Order Editor"
 msgstr "ຕົວແກ້ໄຂລຳດັບແທັບ"
 
-#: kmymoney/widgets/amountedit.cpp:275
+#: kmymoney/widgets/amountedit.cpp:335
 #, kde-format
 msgctxt "@info:tooltip Swap currencies for entry/display"
 msgid ""
 "Value are presented in %1. Press this button to switch the currency to %2."
 msgstr "ຄ່າຖືກສະແດງເປັນ %1. ກົດປຸ່ມນີ້ເພື່ອປ່ຽນສະກຸນເງິນເປັນ %2."
 
-#: kmymoney/widgets/amountedit.cpp:282
+#: kmymoney/widgets/amountedit.cpp:342
 #, kde-format
 msgctxt "@info:tooltip Swap currencies for entry/display"
 msgid "Values are presented in %1."

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pt\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
 "PO-Revision-Date: 2023-07-13 00:39+0100\n"
 "Last-Translator: Jose Jorge <jjorge@free.fr>\n"
 "Language-Team: português <pt@li.org>\n"
@@ -5763,8 +5763,8 @@ msgid "Unable to duplicate transaction(s)"
 msgstr "Não foi possível duplicar as transacções"
 
 #: kmymoney/kmymoney.cpp:2407 kmymoney/mymoney/splitmodel.cpp:198
-#: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:294
-#: kmymoney/widgets/amountedit.cpp:351 kmymoney/widgets/creditdebitedit.cpp:128
+#: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:354
+#: kmymoney/widgets/amountedit.cpp:411 kmymoney/widgets/creditdebitedit.cpp:128
 #: kmymoney/widgets/creditdebitedit.cpp:129
 #: kmymoney/widgets/creditdebitedit.cpp:160
 #: kmymoney/widgets/creditdebitedit.cpp:161
@@ -22907,7 +22907,7 @@ msgstr "Lista da Ordem das Páginas..."
 msgid "Tab Order Editor"
 msgstr "Editor da Ordem das Páginas"
 
-#: kmymoney/widgets/amountedit.cpp:275
+#: kmymoney/widgets/amountedit.cpp:335
 #, kde-format
 msgctxt "@info:tooltip Swap currencies for entry/display"
 msgid ""
@@ -22916,7 +22916,7 @@ msgstr ""
 "Os valores são apresentados em %1. Carregue neste botão para mudar a moeda "
 "para %2."
 
-#: kmymoney/widgets/amountedit.cpp:282
+#: kmymoney/widgets/amountedit.cpp:342
 #, kde-format
 msgctxt "@info:tooltip Swap currencies for entry/display"
 msgid "Values are presented in %1."

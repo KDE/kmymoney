@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:08+0000\n"
-"PO-Revision-Date: 2026-12-11 17:45+0300\n"
+"POT-Creation-Date: 2026-12-16 01:04+0000\n"
+"PO-Revision-Date: 2026-12-15 20:23+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -1717,14 +1717,14 @@ msgstr "<b>%1</b> menkul kıymeti güncellenemedi: %2"
 #, kde-format
 msgctxt "@info Online price update %1 internal id, %2 date"
 msgid "Kept the official rate for %1 on %2"
-msgstr ""
+msgstr "%1 için %2 tarihindeki resmî kuru tut"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:651
 #, kde-format
 msgctxt ""
 "@info Online price update %1 internal id, %2 old rate, %3 its source, %4 date"
 msgid "The official rate for %1 replaces %2 (%3) on %4"
-msgstr ""
+msgstr "%1 için olan resmî kur, %4 tarihindeki %2 (%3) kurunun yerine geçer"
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:667
 #, kde-format
@@ -3960,13 +3960,16 @@ msgid ""
 "replace the rates other online sources delivered for the same day. Prices "
 "entered by hand are not changed. Leave empty if no source prevails."
 msgstr ""
+"Bu kaynağın döviz kurları, örneğin bir merkez bankasının döviz kurları, aynı "
+"gün için diğer çevrim içi kaynakların sunduğu kurların yerini alır. Elle "
+"girilen fiyatlar değiştirilmez. Herhangi bir kaynak geçerli değilse boş "
+"bırakın."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:145
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Official source for exchange rates:"
-msgstr "Hisse Senedi Fiyatları ve Döviz Kurları…"
+msgstr "Döviz kurları için resmî kaynak:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:152
 #, kde-format
@@ -3976,12 +3979,15 @@ msgid ""
 "time, in the local time of this computer. Choose a time after the source has "
 "published the rates of the day."
 msgstr ""
+"Otomatik fiyat güncellemesi bu saatten sonra günde bir kez, bu bilgisayarın "
+"yerel saatine göre resmî kaynağa sorar. Kaynağın günün oranlarını "
+"yayınlamasından sonraki bir zamanı seçin."
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:154
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Time of the official rate update:"
-msgstr ""
+msgstr "Resmî kur güncellemesinin saati:"
 
 #: kmymoney/dialogs/settings/ksettingsonlinequotes.cpp:217
 #, kde-format
@@ -5567,8 +5573,8 @@ msgid "Unable to duplicate transaction(s)"
 msgstr "İşlem(ler) çoğaltılamıyor"
 
 #: kmymoney/kmymoney.cpp:2407 kmymoney/mymoney/splitmodel.cpp:198
-#: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:294
-#: kmymoney/widgets/amountedit.cpp:351 kmymoney/widgets/creditdebitedit.cpp:128
+#: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:354
+#: kmymoney/widgets/amountedit.cpp:411 kmymoney/widgets/creditdebitedit.cpp:128
 #: kmymoney/widgets/creditdebitedit.cpp:129
 #: kmymoney/widgets/creditdebitedit.cpp:160
 #: kmymoney/widgets/creditdebitedit.cpp:161
@@ -5917,32 +5923,27 @@ msgid "Updating prices online..."
 msgstr "Fiyatlar çevrim içi güncelleniyor…"
 
 #: kmymoney/kmymoney.cpp:4388
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Requesting the official exchange rates..."
-msgstr "Hisse Senedi Fiyatları ve Döviz Kurları…"
+msgstr "Resmî döviz kurları isteniyor…"
 
 #: kmymoney/kmymoney.cpp:4412
-#, fuzzy, kde-format
-#| msgid "The online prices could not be stored because the file was busy."
+#, kde-format
 msgid ""
 "The official exchange rates could not be stored because the file was busy."
-msgstr "Çevrim içi fiyatlar depolanamadı; çünkü dosya meşgûldü."
+msgstr "Resmî döviz kurları depolanamadı; çünkü dosya meşgûldü."
 
 #: kmymoney/kmymoney.cpp:4414
-#, fuzzy, kde-format
-#| msgid "%1 quote could not be retrieved: %2"
-#| msgid_plural "%1 quotes could not be retrieved: %2"
+#, kde-format
 msgid "The official exchange rates could not be retrieved."
-msgstr "%1 kur alınamadı: %2"
+msgstr "Resmî döviz kurları alınamadı."
 
 #: kmymoney/kmymoney.cpp:4416
-#, fuzzy, kde-format
-#| msgid "Stock prices and exchange rates..."
+#, kde-format
 msgid "Stored %1 official exchange rate."
 msgid_plural "Stored %1 official exchange rates."
-msgstr[0] "Hisse Senedi Fiyatları ve Döviz Kurları…"
-msgstr[1] "Hisse Senedi Fiyatları ve Döviz Kurları…"
+msgstr[0] "%1 resmî döviz kuru depolandı."
+msgstr[1] "%1 resmî döviz kuru depolandı."
 
 #: kmymoney/kmymoney.cpp:4419
 #, kde-format
@@ -5951,7 +5952,11 @@ msgid ""
 msgid_plural ""
 "%1 of them replaced other rates, see official-rates.log in the data folder."
 msgstr[0] ""
+"Onlardan %1 tanesi başka bir kurun yerine geçti; veri klasöründeki official-"
+"rates.log dosyasına bakın."
 msgstr[1] ""
+"Onlardan %1 tanesi başka bir kurun yerine geçti; veri klasöründeki official-"
+"rates.log dosyasına bakın."
 
 #: kmymoney/kmymoney.cpp:4442
 #, kde-format
@@ -19034,12 +19039,13 @@ msgid ""
 "Online quote source whose exchange rates replace those of other online "
 "sources"
 msgstr ""
+"Döviz kurları diğer çevrim içi kaynakların yerini alan çevrim içi kur kaynağı"
 
 #. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:70
 #, kde-format
 msgid "Local time of day after which the official exchange rates are requested"
-msgstr ""
+msgstr "Resmî döviz kurlarının talep edildiği günün yerel saati"
 
 #. i18n: ectx: label, entry (ExternalCalculator), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:80
@@ -22418,7 +22424,7 @@ msgstr "Sekme Sırası Listesi…"
 msgid "Tab Order Editor"
 msgstr "Fiyat Sırası Düzenleyicisi"
 
-#: kmymoney/widgets/amountedit.cpp:275
+#: kmymoney/widgets/amountedit.cpp:335
 #, kde-format
 msgctxt "@info:tooltip Swap currencies for entry/display"
 msgid ""
@@ -22427,7 +22433,7 @@ msgstr ""
 "Değerler %1 olarak sunulur. Para birimini %2 olarak değiştirmek için bu "
 "düğmeye basın."
 
-#: kmymoney/widgets/amountedit.cpp:282
+#: kmymoney/widgets/amountedit.cpp:342
 #, kde-format
 msgctxt "@info:tooltip Swap currencies for entry/display"
 msgid "Values are presented in %1."
