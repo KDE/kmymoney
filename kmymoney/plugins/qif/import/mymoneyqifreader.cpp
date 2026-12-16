@@ -81,6 +81,12 @@ public:
     bool isTransfer(QString& name, const QString& leftDelim, const QString& rightDelim);
 
     /**
+     * Returns the equity account to book cash adjustments in @a currency against and
+     * creates it if necessary. Its opening date will not be later than @a date.
+     */
+    MyMoneyAccount cashAdjustmentsAccount(const MyMoneySecurity& currency, const QDate& date) const;
+
+    /**
      * Converts the QIF specific N-record of investment transactions into
      * a category name
      */
@@ -230,6 +236,47 @@ bool MyMoneyQifReader::Private::isTransfer(QString& tmp, const QString& leftDeli
         return true;
     }
     return false;
+}
+
+MyMoneyAccount MyMoneyQifReader::Private::cashAdjustmentsAccount(const MyMoneySecurity& currency, const QDate& date) const
+{
+    auto file = MyMoneyFile::instance();
+
+    // Make sure the opening balances account exists. Versions which don't know about
+    // the marker used below would otherwise take this account for it.
+    file->openingBalanceAccount(currency);
+
+    MyMoneyAccount account;
+    QList<MyMoneyAccount> candidates;
+    file->accountList(candidates, file->equity().accountList(), true);
+    for (const auto& candidate : qAsConst(candidates)) {
+        if (candidate.value("CashAdjustmentsAccount") == QLatin1String("Yes") && candidate.currencyId() == currency.id()) {
+            account = candidate;
+            break;
+        }
+    }
+
+    MyMoneyFileTransaction ft;
+    if (account.id().isEmpty()) {
+        auto name = i18nc("Name of equity account for imported cash adjustments", "Cash Adjustments");
+        if (currency.id() != file->baseCurrency().id())
+            name += QStringLiteral(" (%1)").arg(currency.id());
+
+        account.setName(name);
+        account.setAccountType(eMyMoney::Account::Type::Equity);
+        account.setCurrencyId(currency.id());
+        account.setOpeningDate(date);
+        account.setValue("CashAdjustmentsAccount", "Yes");
+
+        auto equity = file->equity();
+        file->addAccount(account, equity);
+    } else if (account.openingDate() > date) {
+        account.setOpeningDate(date);
+        file->modifyAccount(account);
+    }
+    ft.commit();
+
+    return account;
 }
 
 eMyMoney::Split::State MyMoneyQifReader::Private::reconcileState(const QString& state) const
@@ -1610,7 +1657,17 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
         tr.m_eAction = (eMyMoney::Transaction::Action::None);
         MyMoneyStatement::Split s2;
         tmp = extractLine('L');
-        if (d->isTransfer(tmp, m_qifProfile.accountDelimiter().at(0), m_qifProfile.accountDelimiter().mid(1, 1))) {
+        const auto delimiters = m_qifProfile.accountDelimiter();
+        const bool selfTransfer = !m_account.name().isEmpty() && tmp.startsWith(delimiters.left(1) + m_account.name() + delimiters.mid(1, 1));
+        if (selfTransfer) {
+            // Quicken writes cash adjustments as a transfer from the account to itself.
+            // Posting them as a transfer would put both splits into the brokerage account.
+            // They are not opening balances, so don't use that account either, see openingBalanceTransaction().
+            const auto currency = MyMoneyFile::instance()->security(m_account.currencyId());
+            const auto adjustments = d->cashAdjustmentsAccount(currency, tr.m_datePosted);
+            s2.m_accountId = adjustments.id();
+            s2.m_strCategoryName = adjustments.name();
+        } else if (d->isTransfer(tmp, m_qifProfile.accountDelimiter().at(0), m_qifProfile.accountDelimiter().mid(1, 1))) {
             s2.m_accountId = transferAccount(tmp);
             s2.m_strCategoryName = tmp;
         } else {

@@ -4,15 +4,22 @@
 */
 
 #include <KLocalizedString>
+#include <QApplication>
 #include <QFile>
 #include <QSignalSpy>
+#include <QStandardPaths>
 #include <QTest>
+#include <QTimer>
 #include <QUrl>
 
+#include "mymoneyaccount.h"
+#include "mymoneyenums.h"
 #include "mymoneyfile.h"
 #include "mymoneyqifreader.h"
 #include "mymoneysecurity.h"
+#include "mymoneysplit.h"
 #include "mymoneystatement.h"
+#include "mymoneytransaction.h"
 
 class MyMoneyQifReaderTest : public QObject
 {
@@ -21,13 +28,27 @@ class MyMoneyQifReaderTest : public QObject
 private Q_SLOTS:
     void initTestCase();
     void importsStatementBalance();
+    void booksSelfTransferAgainstCashAdjustments();
+    void reimportDoesNotSeeSelfTransferAsOpeningBalance();
+    void keepsUnmarkedOpeningBalancesAccount();
+
+private:
+    void resetFile();
+    QList<MyMoneyStatement> readSelfTransferFile();
 };
 
 void MyMoneyQifReaderTest::initTestCase()
 {
+    // keep the test away from the configuration of the user
+    QStandardPaths::setTestModeEnabled(true);
     QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("kmymoney"));
 
+    resetFile();
+}
+
+void MyMoneyQifReaderTest::resetFile()
+{
     auto file = MyMoneyFile::instance();
     file->unload();
 
@@ -62,6 +83,134 @@ void MyMoneyQifReaderTest::importsStatementBalance()
     QCOMPARE(statement.m_closingBalance, MyMoneyMoney(123456, 100));
 
     QCOMPARE(statement.m_dateEnd, QDate(2025, 12, 31));
+}
+
+QList<MyMoneyStatement> MyMoneyQifReaderTest::readSelfTransferFile()
+{
+    MyMoneyQifReader reader;
+
+    reader.setInputDateFormat("%d/%m/%yyyy");
+    reader.setURL(QUrl::fromLocalFile(QFINDTESTDATA("data/bug-530420.qif")));
+
+    QSignalSpy statementsSpy(&reader, &MyMoneyQifReader::statementsReady);
+
+    if (!reader.startImport() || (statementsSpy.isEmpty() && !statementsSpy.wait()))
+        return {};
+
+    return statementsSpy.at(0).at(0).value<QList<MyMoneyStatement>>();
+}
+
+void MyMoneyQifReaderTest::booksSelfTransferAgainstCashAdjustments()
+{
+    resetFile();
+
+    const auto statements = readSelfTransferFile();
+    QCOMPARE(statements.count(), 1);
+
+    const auto transactions = statements.constFirst().m_listTransactions;
+    QCOMPARE(transactions.count(), 4);
+
+    const auto file = MyMoneyFile::instance();
+    const auto adjustments = file->subAccountByName(file->equity(), QStringLiteral("Cash Adjustments"));
+    QVERIFY(!adjustments.id().isEmpty());
+    QCOMPARE(adjustments.accountType(), eMyMoney::Account::Type::Equity);
+    QVERIFY(file->openingBalanceAccount(file->baseCurrency()).id() != adjustments.id());
+
+    // XIn and XOut naming their own account must not post both sides to the brokerage account
+    const QList<MyMoneyMoney> amounts{MyMoneyMoney(500, 1), MyMoneyMoney(-20, 1), MyMoneyMoney(30, 1)};
+    for (int i = 0; i < amounts.count(); ++i) {
+        const auto& transaction = transactions.at(i);
+        QCOMPARE(transaction.m_amount, amounts.at(i));
+        QCOMPARE(transaction.m_listSplits.count(), 1);
+
+        const auto& split = transaction.m_listSplits.constFirst();
+        QCOMPARE(split.m_amount, -amounts.at(i));
+        QCOMPARE(split.m_accountId, adjustments.id());
+        QVERIFY(adjustments.openingDate() <= transaction.m_datePosted);
+    }
+
+    // not even if the user deletes the opening balances account
+    MyMoneyFileTransaction ft;
+    file->removeAccount(file->openingBalanceAccount(file->baseCurrency()));
+    ft.commit();
+    QVERIFY(file->openingBalanceAccount(file->baseCurrency()).id() != adjustments.id());
+
+    // a transfer from another account is not affected
+    QCOMPARE(transactions.at(3).m_listSplits.constFirst().m_accountId, file->accountByName("TestChecking").id());
+}
+
+void MyMoneyQifReaderTest::reimportDoesNotSeeSelfTransferAsOpeningBalance()
+{
+    resetFile();
+
+    const auto statements = readSelfTransferFile();
+    QCOMPARE(statements.count(), 1);
+
+    const auto file = MyMoneyFile::instance();
+    const auto brokerageId = file->accountByName(file->accountByName("TestInvest").brokerageName()).id();
+    QVERIFY(!brokerageId.isEmpty());
+
+    // enter the transactions into the file, as the statement reader does
+    MyMoneyFileTransaction ft;
+    for (const auto& imported : statements.constFirst().m_listTransactions) {
+        MyMoneyTransaction transaction;
+        transaction.setPostDate(imported.m_datePosted);
+        transaction.setCommodity(file->baseCurrency().id());
+
+        const auto addSplit = [&](const QString& accountId, const MyMoneyMoney& amount) {
+            MyMoneySplit split;
+            split.setAccountId(accountId);
+            split.setValue(amount);
+            split.setShares(amount);
+            transaction.addSplit(split);
+        };
+        addSplit(brokerageId, imported.m_amount);
+        for (const auto& split : imported.m_listSplits)
+            addSplit(split.m_accountId, split.m_amount);
+        file->addTransaction(transaction);
+    }
+    ft.commit();
+
+    // the importer reports a conflicting opening balance in a modal message box
+    int messageBoxes = 0;
+    QTimer closer;
+    connect(&closer, &QTimer::timeout, this, [&]() {
+        if (auto box = QApplication::activeModalWidget()) {
+            ++messageBoxes;
+            box->close();
+        }
+    });
+    closer.start(50);
+
+    QCOMPARE(readSelfTransferFile().count(), 1);
+    QCOMPARE(messageBoxes, 0);
+
+    // this is also what QIF export and reports rely on
+    QVERIFY(file->openingBalanceTransaction(file->account(brokerageId)).isEmpty());
+}
+
+void MyMoneyQifReaderTest::keepsUnmarkedOpeningBalancesAccount()
+{
+    resetFile();
+
+    // older or anonymized files can have an opening balances account with another name and without marker
+    const auto file = MyMoneyFile::instance();
+    MyMoneyAccount opening;
+    opening.setName(QStringLiteral("Renamed"));
+    opening.setAccountType(eMyMoney::Account::Type::Equity);
+    opening.setCurrencyId(file->baseCurrency().id());
+
+    MyMoneyFileTransaction ft;
+    auto equity = file->equity();
+    file->addAccount(opening, equity);
+    ft.commit();
+
+    const auto statements = readSelfTransferFile();
+    QCOMPARE(statements.count(), 1);
+
+    QVERIFY(statements.constFirst().m_listTransactions.constFirst().m_listSplits.constFirst().m_accountId != opening.id());
+
+    QCOMPARE(file->openingBalanceAccount(file->baseCurrency()).id(), opening.id());
 }
 
 QTEST_MAIN(MyMoneyQifReaderTest)
