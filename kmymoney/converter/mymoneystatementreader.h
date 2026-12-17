@@ -138,6 +138,30 @@ private:
                                               const MyMoneySplit& importedSplit);
     void addTransaction(MyMoneyTransaction & transaction);
 
+    /**
+     * A transfer within a split transaction is also found in the file as a transfer of its own
+     * in the other account. If that account has been imported before, this has created a
+     * transaction which cannot be found by the amount of @a accountSplit. Match such
+     * transactions with the respective splits of the already added @a transaction.
+     */
+    void matchTransfersInSplit(const MyMoneyTransaction& transaction, const MyMoneySplit& accountSplit);
+
+    /**
+     * The counterpart of matchTransfersInSplit() for a @a transfer which is imported after the other
+     * account, either with a different date or as a part of a split transaction. The earlier transaction
+     * closest in date is used, which can be a split transaction or a plain transfer.
+     *
+     * @return true if the transfer has been matched or has already been imported
+     */
+    bool matchTransferImportedLater(MyMoneyTransaction& transfer, const MyMoneySplit& transferSplit);
+
+    /**
+     * Matches @a transfer with @a split of @a splitTransaction, which keeps its date. Number and state
+     * of the transfer are only taken over where @a split has none. The split is marked as joined,
+     * which remains when the match is accepted.
+     */
+    void matchTransferToSplit(MyMoneyTransaction splitTransaction, MyMoneySplit split, const MyMoneyTransaction& transfer, const MyMoneySplit& transferSplit);
+
     /** Asks the user whether to enter a schedule transaction to match it with imported one
      * @param matchedSchedule the schedule which matches the imported transaction
      * @param importedSplit the split of the imported transaction which matches the split of the schedule
