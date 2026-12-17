@@ -2368,7 +2368,8 @@ MyMoneyAccount MyMoneyFile::openingBalanceAccount_internal(const MyMoneySecurity
     // of the application has been changed)
     if (acc.id().isEmpty()) {
         for (it = accounts.cbegin(); it != accounts.cend(); ++it) {
-            if ((it->accountType() == eMyMoney::Account::Type::Equity) && (it->currencyId() == security.id())) {
+            if ((it->accountType() == eMyMoney::Account::Type::Equity) && (it->currencyId() == security.id())
+                && (it->value("CashAdjustmentsAccount") != QLatin1String("Yes"))) {
                 acc = *it;
                 break;
             }
