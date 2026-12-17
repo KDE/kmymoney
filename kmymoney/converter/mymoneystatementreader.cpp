@@ -1463,6 +1463,10 @@ void MyMoneyStatementReader::processTransactionEntry(const MyMoneyStatement::Tra
         if (result != TransactionMatchFinder::MatchNotFound) {
             MyMoneyTransaction matchedTransaction = existingTrMatchFinder.getMatchedTransaction();
             MyMoneySplit matchedSplit = existingTrMatchFinder.getMatchedSplit();
+            // on the same date, too, a split transaction needs the details which are only known to the transfer
+            if (result == TransactionMatchFinder::MatchPrecise && matchedTransaction.isImported() && matchedTransaction.splitCount() > 2
+                && statementTransactionUnderImport.m_listSplits.count() == 1 && matchTransferImportedLater(transactionUnderImport, s1))
+                return;
             // don't match with just imported transaction, unless it is the other half of this transfer
             // Quicken can give slightly different dates to either split in a transfer and we still want
             // to match those.
@@ -1471,6 +1475,9 @@ void MyMoneyStatementReader::processTransactionEntry(const MyMoneyStatement::Tra
                 handleMatchingOfExistingTransaction(matchedTransaction, matchedSplit, transactionUnderImport, s1, result);
                 return;
             }
+            // the finder stops at the first candidate, which is not necessarily the other half of this transfer
+            if (statementTransactionUnderImport.m_listSplits.count() == 1 && matchTransferImportedLater(transactionUnderImport, s1))
+                return;
         }
 
         addTransaction(transactionUnderImport);
@@ -1481,10 +1488,14 @@ void MyMoneyStatementReader::processTransactionEntry(const MyMoneyStatement::Tra
             const auto schedule = scheduledTrMatchFinder.getMatchedSchedule();
             const auto split = scheduledTrMatchFinder.getMatchedSplit();
             if (confirmAndMatchScheduledTransaction(schedule, split, transactionUnderImport, s1)) {
-                break;
+                return;
             }
             scheduleMatch = scheduledTrMatchFinder.findNextMatch();
         }
+
+        // only use splits found in the statement, not those filled in from earlier transactions
+        if (statementTransactionUnderImport.m_listSplits.count() > 1)
+            matchTransfersInSplit(transactionUnderImport, s1);
 
     } catch (const MyMoneyException& e) {
         QString message(i18n("Problem adding or matching imported transaction with id '%1': %2", statementTransactionUnderImport.m_strBankID, e.what()));
@@ -1755,6 +1766,158 @@ void MyMoneyStatementReader::addTransaction(MyMoneyTransaction& transaction)
 
     file->addTransaction(transaction);
     d->transactionsAdded++;
+}
+
+void MyMoneyStatementReader::matchTransfersInSplit(const MyMoneyTransaction& transaction, const MyMoneySplit& accountSplit)
+{
+    const auto file = MyMoneyFile::instance();
+    const auto postDate = transaction.postDate();
+    const auto matchWindow = KMyMoneySettings::matchInterval();
+
+    const auto splits = file->transaction(transaction.id()).splits();
+    for (const auto& split : splits) {
+        if (split.accountId() == accountSplit.accountId() || !file->account(split.accountId()).isAssetLiability())
+            continue;
+
+        MyMoneyTransactionFilter filter(split.accountId());
+        filter.setDateFilter(postDate.addDays(-matchWindow), postDate.addDays(matchWindow));
+        QList<MyMoneyTransaction> candidates;
+        file->transactionList(candidates, filter);
+
+        MyMoneyTransaction transfer;
+        MyMoneySplit transferSplit;
+        qint64 closest = matchWindow + 1;
+        for (const auto& candidate : std::as_const(candidates)) {
+            if (candidate.id() == transaction.id() || !candidate.isImported() || candidate.splitCount() != 2)
+                continue;
+
+            const auto candidateSplits = candidate.splits();
+            const bool isFirst = candidateSplits.at(0).accountId() == split.accountId();
+            const auto& ownSide = candidateSplits.at(isFirst ? 0 : 1);
+            const auto& otherSide = candidateSplits.at(isFirst ? 1 : 0);
+
+            // only the side of the other account has been imported, the side of this account is still open
+            if (ownSide.bankID().isEmpty() || !otherSide.bankID().isEmpty() || ownSide.isMatched() || otherSide.isMatched())
+                continue;
+            if (otherSide.accountId() != accountSplit.accountId() || ownSide.shares() != split.shares() || otherSide.shares() != -split.shares())
+                continue;
+            if (!ownSide.payeeId().isEmpty() && !split.payeeId().isEmpty() && ownSide.payeeId() != split.payeeId())
+                continue;
+            if (file->referencesClosedAccount(candidate))
+                continue;
+
+            const auto distance = qAbs(candidate.postDate().daysTo(postDate));
+            if (distance < closest) {
+                closest = distance;
+                transfer = candidate;
+                transferSplit = ownSide;
+            }
+        }
+        if (transfer.id().isEmpty())
+            continue;
+
+        const auto target = file->transaction(transaction.id());
+        matchTransferToSplit(target, target.splitById(split.id()), transfer, transferSplit);
+    }
+}
+
+bool MyMoneyStatementReader::matchTransferImportedLater(MyMoneyTransaction& transfer, const MyMoneySplit& transferSplit)
+{
+    if (transfer.splitCount() != 2)
+        return false;
+
+    const auto file = MyMoneyFile::instance();
+    const auto transferSplits = transfer.splits();
+    const auto& otherSide = transferSplits.at(transferSplits.at(0).accountId() == transferSplit.accountId() ? 1 : 0);
+    if (!file->account(otherSide.accountId()).isAssetLiability() || otherSide.shares() != -transferSplit.shares())
+        return false;
+
+    const auto postDate = transfer.postDate();
+    const auto matchWindow = KMyMoneySettings::matchInterval();
+    MyMoneyTransactionFilter filter(transferSplit.accountId());
+    filter.setDateFilter(postDate.addDays(-matchWindow), postDate.addDays(matchWindow));
+    QList<MyMoneyTransaction> candidates;
+    file->transactionList(candidates, filter);
+
+    MyMoneyTransaction target;
+    MyMoneySplit targetSplit;
+    qint64 closest = matchWindow + 1;
+    for (const auto& candidate : std::as_const(candidates)) {
+        const auto splits = candidate.splits();
+        // A split joined with a transfer has got its bank id from there, so it is marked and doesn't tell where the transaction
+        // came from. isMatched() can't be used for this, as it is reset when the match is accepted. If more than one unmarked
+        // split has a bank id, e.g. after matching by hand, the origin is unknown.
+        QStringList origins;
+        for (const auto& split : splits) {
+            if (!split.bankID().isEmpty() && split.value("kmm-joined-transfer").isEmpty())
+                origins << split.accountId();
+        }
+        const bool fromOtherAccount = candidate.isImported() && origins.count() == 1 && origins.constFirst() == otherSide.accountId();
+
+        for (const auto& split : splits) {
+            if (split.accountId() != transferSplit.accountId() || split.shares() != transferSplit.shares())
+                continue;
+            // look at all candidates, as the transfer could have been matched to a later one in a previous import
+            if (!split.bankID().isEmpty() && split.bankID() == transferSplit.bankID()) {
+                d->transactionsDuplicate++;
+                return true;
+            }
+            if (!fromOtherAccount || !split.bankID().isEmpty() || split.isMatched())
+                continue;
+            if (!split.payeeId().isEmpty() && !transferSplit.payeeId().isEmpty() && split.payeeId() != transferSplit.payeeId())
+                continue;
+            if (file->referencesClosedAccount(candidate))
+                continue;
+
+            const auto distance = qAbs(candidate.postDate().daysTo(postDate));
+            if (distance < closest) {
+                closest = distance;
+                target = candidate;
+                targetSplit = split;
+            }
+        }
+    }
+    if (target.id().isEmpty())
+        return false;
+
+    if (target.splitCount() == 2) {
+        // a plain transfer needs no special care
+        handleMatchingOfExistingTransaction(target, targetSplit, transfer, transferSplit, TransactionMatchFinder::MatchImprecise);
+    } else {
+        addTransaction(transfer);
+        matchTransferToSplit(target, targetSplit, transfer, transferSplit);
+    }
+    return true;
+}
+
+void MyMoneyStatementReader::matchTransferToSplit(MyMoneyTransaction splitTransaction,
+                                                  MyMoneySplit split,
+                                                  const MyMoneyTransaction& transfer,
+                                                  const MyMoneySplit& transferSplit)
+{
+    const auto file = MyMoneyFile::instance();
+    const auto postDate = splitTransaction.postDate();
+
+    TransactionMatcher matcher;
+    matcher.match(splitTransaction, split, transfer, transferSplit, true);
+    d->transactionsMatched++;
+
+    // keep the split transaction as it has all the details, but take over what is only known to the transfer.
+    // This is done after matching, so that unmatching restores the state.
+    auto matched = file->transaction(splitTransaction.id());
+    auto matchedSplit = matched.splitById(split.id());
+    matchedSplit.setValue("kmm-joined-transfer", QStringLiteral("yes"));
+    if (split.number().isEmpty())
+        matchedSplit.setNumber(transferSplit.number());
+    if (split.reconcileFlag() == eMyMoney::Split::State::NotReconciled && transferSplit.reconcileFlag() != eMyMoney::Split::State::NotReconciled) {
+        matchedSplit.setReconcileFlag(transferSplit.reconcileFlag());
+        matchedSplit.setReconcileDate(transferSplit.reconcileDate());
+    }
+    matched.modifySplit(matchedSplit);
+
+    // the matcher uses the date of the transfer, which must not move the other splits
+    matched.setPostDate(postDate);
+    file->modifyTransaction(matched);
 }
 
 bool MyMoneyStatementReader::askUserToEnterScheduleForMatching(const MyMoneySchedule& matchedSchedule,
