@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 03:57+0000\n"
+"POT-Creation-Date: 2026-12-18 04:24+0000\n"
 "PO-Revision-Date: 2026-12-03 09:17+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -61,8 +61,8 @@ msgid "Error creating security record: %1"
 msgstr "خطأ أثناء إنشاء سجلّ الأمن: %1"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:670
-#: kmymoney/plugins/kbanking/kbanking.cpp:597
-#: kmymoney/plugins/kbanking/kbanking.cpp:619
+#: kmymoney/plugins/kbanking/kbanking.cpp:599
+#: kmymoney/plugins/kbanking/kbanking.cpp:621
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:59
 #, kde-format
 msgid "Error"
@@ -586,10 +586,10 @@ msgid "Backup location:"
 msgstr "موقع النسخ الاحتياطي:"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KBackupDlg)
-#: kmymoney/dialogs/kbackupdlg.ui:14 kmymoney/kmymoney.cpp:3665
-#: kmymoney/kmymoney.cpp:3735 kmymoney/kmymoney.cpp:3750
-#: kmymoney/kmymoney.cpp:3756 kmymoney/kmymoney.cpp:3768
-#: kmymoney/kmymoney.cpp:3770
+#: kmymoney/dialogs/kbackupdlg.ui:14 kmymoney/kmymoney.cpp:3669
+#: kmymoney/kmymoney.cpp:3739 kmymoney/kmymoney.cpp:3754
+#: kmymoney/kmymoney.cpp:3760 kmymoney/kmymoney.cpp:3772
+#: kmymoney/kmymoney.cpp:3774
 #, kde-format
 msgid "Backup"
 msgstr "انسخ احتياطيًّا"
@@ -5387,17 +5387,17 @@ msgctxt "@info:tooltip"
 msgid "Cancel the current reconciliation"
 msgstr "ألغِ التسوية الحالية"
 
-#: kmymoney/kmymoney.cpp:1805
+#: kmymoney/kmymoney.cpp:1809
 #, kde-format
 msgid "View back"
 msgstr "اعرض السابق"
 
-#: kmymoney/kmymoney.cpp:1806
+#: kmymoney/kmymoney.cpp:1810
 #, kde-format
 msgid "View forward"
 msgstr "اعرض التالي"
 
-#: kmymoney/kmymoney.cpp:2198
+#: kmymoney/kmymoney.cpp:2202
 #, kde-format
 msgid ""
 "At least one split of the selected transactions has been reconciled. Do you "
@@ -5406,12 +5406,12 @@ msgstr ""
 "واحد على الأقل من تجزئات المعاملات المحددة قد سوّاه. أتريد حذف المعاملات على "
 "أيّ حال؟"
 
-#: kmymoney/kmymoney.cpp:2200
+#: kmymoney/kmymoney.cpp:2204
 #, kde-format
 msgid "Transaction already reconciled"
 msgstr "المعاملة سوّيت بالفعل"
 
-#: kmymoney/kmymoney.cpp:2205
+#: kmymoney/kmymoney.cpp:2209
 #, kde-format
 msgid "Do you really want to delete the selected transaction?"
 msgid_plural "Do you really want to delete all %1 selected transactions?"
@@ -5422,28 +5422,28 @@ msgstr[3] "هل تريد حقًّا حذف الـ %1 معاملات المحدّ
 msgstr[4] "هل تريد حقًّا حذف الـ %1 معاملة المحدّدة؟"
 msgstr[5] "هل تريد حقًّا حذف الـ %1 معاملة المحدّدة؟"
 
-#: kmymoney/kmymoney.cpp:2209
+#: kmymoney/kmymoney.cpp:2213
 #, kde-format
 msgid "Delete transaction"
 msgstr "احذف المعاملة"
 
-#: kmymoney/kmymoney.cpp:2290
+#: kmymoney/kmymoney.cpp:2294
 #, kde-format
 msgid "Unable to duplicate transaction(s)"
 msgstr "تعذَّر تكرار المعاملة/المعاملات"
 
-#: kmymoney/kmymoney.cpp:2402
+#: kmymoney/kmymoney.cpp:2406
 #, kde-format
 msgctxt "@action:button"
 msgid "Close"
 msgstr "أغلِق"
 
-#: kmymoney/kmymoney.cpp:2679
+#: kmymoney/kmymoney.cpp:2683
 #, kde-format
 msgid "Unable to modify transaction"
 msgstr "تعذَّر تعديل المعاملة"
 
-#: kmymoney/kmymoney.cpp:2823
+#: kmymoney/kmymoney.cpp:2827
 #, kde-format
 msgid ""
 "At least one split of the selected transactions has been reconciled. Do you "
@@ -5452,13 +5452,13 @@ msgstr ""
 "واحد على الأقل من تجزئات المعاملات المحددة قد سوّاه. أتريد تغيير المعاملات "
 "على أي حال؟"
 
-#: kmymoney/kmymoney.cpp:2825
+#: kmymoney/kmymoney.cpp:2829
 #, kde-format
 msgctxt "@title:window Warning dialog"
 msgid "Transaction already reconciled"
 msgstr "المعاملة سوّيت بالفعل"
 
-#: kmymoney/kmymoney.cpp:2830
+#: kmymoney/kmymoney.cpp:2834
 #, kde-format
 msgid "Do you really want to change the selected transaction?"
 msgid_plural "Do you really want to change all %1 selected transactions?"
@@ -5469,18 +5469,18 @@ msgstr[3] "أتريد تغيير كل %1 معاملات المحددة حقًّ�
 msgstr[4] "أتريد تغيير كل %1 معاملة المحددة حقًّا؟"
 msgstr[5] "أتريد تغيير كل %1 معاملة المحددة حقًّا؟"
 
-#: kmymoney/kmymoney.cpp:2834
+#: kmymoney/kmymoney.cpp:2838
 #, kde-format
 msgctxt "@title:window Confirmation dialog"
 msgid "Change transaction"
 msgstr "غيِّر المعاملة"
 
-#: kmymoney/kmymoney.cpp:2964
+#: kmymoney/kmymoney.cpp:2968
 #, kde-format
 msgid "Unable to accept transaction"
 msgstr "تعذّر قبول المعاملة"
 
-#: kmymoney/kmymoney.cpp:3014
+#: kmymoney/kmymoney.cpp:3018
 #, kde-format
 msgid ""
 "KMyMoney has detected some overdue scheduled transactions for the account <b>"
@@ -5489,12 +5489,12 @@ msgstr ""
 "«أموالك» اكتشف بعض المعاملات المجدولة المتأخرة للحساب <b>%1</b>. أتريد إدخال "
 "تلك المعاملات المجدولة الآن؟"
 
-#: kmymoney/kmymoney.cpp:3017
+#: kmymoney/kmymoney.cpp:3021
 #, kde-format
 msgid "Scheduled transactions found"
 msgstr "عُثر على معاملات مجدولة"
 
-#: kmymoney/kmymoney.cpp:3098
+#: kmymoney/kmymoney.cpp:3102
 #, kde-format
 msgid ""
 "<qt>You have closed this account. It remains in the system because you have "
@@ -5506,17 +5506,17 @@ msgstr ""
 "العروض. يمكنك إظهاره ثانيةً بالانتقال إلى قائمة عرض واختيار <b>أظهر كل "
 "الحسابات</b>.</qt>"
 
-#: kmymoney/kmymoney.cpp:3100
+#: kmymoney/kmymoney.cpp:3104
 #, kde-format
 msgid "Information"
 msgstr "معلومات"
 
-#: kmymoney/kmymoney.cpp:3204 kmymoney/kmymoney.cpp:3303
+#: kmymoney/kmymoney.cpp:3208 kmymoney/kmymoney.cpp:3307
 #, kde-format
 msgid "No KMyMoneyFile open"
 msgstr "لا ملف «أموالك» مفتوح"
 
-#: kmymoney/kmymoney.cpp:3240 kmymoney/kmymoney.cpp:3242
+#: kmymoney/kmymoney.cpp:3244 kmymoney/kmymoney.cpp:3246
 #: kmymoney/plugins/gnc/import/mymoneygncreader.cpp:1472
 #: kmymoney/plugins/xml/xmlstorage.cpp:700
 #, kde-format
@@ -5524,87 +5524,87 @@ msgctxt "Application is ready to use"
 msgid "Ready."
 msgstr "جاهز."
 
-#: kmymoney/kmymoney.cpp:3307
+#: kmymoney/kmymoney.cpp:3311
 #, kde-format
 msgid "Viewing personal data..."
 msgstr "يعرض البيانات الشخصية..."
 
-#: kmymoney/kmymoney.cpp:3320
+#: kmymoney/kmymoney.cpp:3324
 #, kde-format
 msgid "Edit Personal Data"
 msgstr "حرّر البيانات الشخصية"
 
-#: kmymoney/kmymoney.cpp:3335
+#: kmymoney/kmymoney.cpp:3339
 #, kde-format
 msgid "Unable to store user information: %1"
 msgstr "تعذّر تخزين بيانات المستخدم: %1"
 
-#: kmymoney/kmymoney.cpp:3343
+#: kmymoney/kmymoney.cpp:3347
 #, kde-format
 msgid "Importing account templates."
 msgstr "يستورد قوالب الحساب."
 
-#: kmymoney/kmymoney.cpp:3357
+#: kmymoney/kmymoney.cpp:3361
 #, kde-format
 msgid "Unable to import template(s)"
 msgstr "تعذّر استيراد القالب/القوالب"
 
-#: kmymoney/kmymoney.cpp:3365
+#: kmymoney/kmymoney.cpp:3369
 #, kde-format
 msgid "Exporting account templates."
 msgstr "يصدّر قوالب الحساب."
 
-#: kmymoney/kmymoney.cpp:3371
+#: kmymoney/kmymoney.cpp:3375
 #, kde-format
 msgid "Save as..."
 msgstr "احفظ كـ..."
 
-#: kmymoney/kmymoney.cpp:3371
+#: kmymoney/kmymoney.cpp:3375
 #, kde-format
 msgid "KMyMoney template files (*.kmt);;All files (*)"
 msgstr "ملفّات قوالب «أموالك» (*.kmt);;كلّ الملفّات (*)"
 
-#: kmymoney/kmymoney.cpp:3402
+#: kmymoney/kmymoney.cpp:3406
 #, kde-format
 msgctxt "@title:window Error display"
 msgid "Template export"
 msgstr "تصدير القالب"
 
-#: kmymoney/kmymoney.cpp:3420
+#: kmymoney/kmymoney.cpp:3424
 #, kde-format
 msgid "The file <b>%1</b> already exists. Do you really want to overwrite it?"
 msgstr "الملف <b>%1</b> موجود فعلًا. أتود حقًّا الكتابة فوقه؟"
 
-#: kmymoney/kmymoney.cpp:3422 kmymoney/plugins/csv/export/csvexporter.cpp:109
+#: kmymoney/kmymoney.cpp:3426 kmymoney/plugins/csv/export/csvexporter.cpp:109
 #, kde-format
 msgid "File already exists"
 msgstr "الملف موجود فعلًا"
 
-#: kmymoney/kmymoney.cpp:3460
+#: kmymoney/kmymoney.cpp:3464
 #, kde-format
 msgid ""
 "This will hide the menu bar completely. You can show it again by typing %1."
 msgstr "هذا سيُخفي شريط القائمة تمامًا. يمكنك إظهاره ثانيةً بالضغط على %1."
 
-#: kmymoney/kmymoney.cpp:3461
+#: kmymoney/kmymoney.cpp:3465
 #, kde-format
 msgid "Hide menu bar"
 msgstr "أخفِ شريط القائمة"
 
-#: kmymoney/kmymoney.cpp:3571
+#: kmymoney/kmymoney.cpp:3575
 #, kde-format
 msgid ""
 "The file must be saved first before it can be backed up.  Do you want to "
 "continue?"
 msgstr "يجب حفظ الملف أولًا قبل نسخه احتياطيًّا. هل تريد المتابعة؟"
 
-#: kmymoney/kmymoney.cpp:3573
+#: kmymoney/kmymoney.cpp:3577
 #, kde-format
 msgctxt "@title:window"
 msgid "Confirmation of backup"
 msgstr "تأكيد النسخ الاحتياطي"
 
-#: kmymoney/kmymoney.cpp:3589
+#: kmymoney/kmymoney.cpp:3593
 #, kde-format
 msgid ""
 "The current implementation of the backup functionality only supports local "
@@ -5613,69 +5613,69 @@ msgstr ""
 "تنفيذ وظيفة النّسخ الاحتياطيّ الحاليّ يدعم فقط الملفّات المحليّة كملفّات مصدر. "
 "الملفّ المحليّ الحاليّ هو ’%1‘."
 
-#: kmymoney/kmymoney.cpp:3592
+#: kmymoney/kmymoney.cpp:3596
 #, kde-format
 msgid "Local files only"
 msgstr "الملفات المحلية فقط"
 
-#: kmymoney/kmymoney.cpp:3631
+#: kmymoney/kmymoney.cpp:3635
 #, kde-format
 msgid "Mounting %1"
 msgstr "يوصل %1"
 
-#: kmymoney/kmymoney.cpp:3665
+#: kmymoney/kmymoney.cpp:3669
 #, kde-format
 msgid "Backup file for today exists on that device. Replace?"
 msgstr "ملف النسخ الاحتياطي لليوم موجود فعلًا على ذاك الجهاز. أأستبدله؟"
 
-#: kmymoney/kmymoney.cpp:3665
+#: kmymoney/kmymoney.cpp:3669
 #, kde-format
 msgid "&Replace"
 msgstr "ا&ستبدل"
 
-#: kmymoney/kmymoney.cpp:3673
+#: kmymoney/kmymoney.cpp:3677
 #, kde-format
 msgctxt "@info Error during backup"
 msgid "Unable to create backup directory '%1'."
 msgstr "تعذّر إنشاء مجلد النسخ الاحتياطي ’%1‘."
 
-#: kmymoney/kmymoney.cpp:3678
+#: kmymoney/kmymoney.cpp:3682
 #, kde-format
 msgid "Writing %1"
 msgstr "يكتب %1"
 
-#: kmymoney/kmymoney.cpp:3699
+#: kmymoney/kmymoney.cpp:3703
 #, kde-format
 msgid "Unmounting %1"
 msgstr "يزيل وصل %1"
 
-#: kmymoney/kmymoney.cpp:3735
+#: kmymoney/kmymoney.cpp:3739
 #, kde-format
 msgid "Error mounting device"
 msgstr "خطأ في وصل الأجهزة"
 
-#: kmymoney/kmymoney.cpp:3749 kmymoney/kmymoney.cpp:3766
+#: kmymoney/kmymoney.cpp:3753 kmymoney/kmymoney.cpp:3770
 #, kde-format
 msgctxt "Backup done"
 msgid "Done"
 msgstr "تمّ"
 
-#: kmymoney/kmymoney.cpp:3750 kmymoney/kmymoney.cpp:3768
+#: kmymoney/kmymoney.cpp:3754 kmymoney/kmymoney.cpp:3772
 #, kde-format
 msgid "File successfully backed up"
 msgstr "الملف نُسخ احتياطيًّا بنجاح"
 
-#: kmymoney/kmymoney.cpp:3756
+#: kmymoney/kmymoney.cpp:3760
 #, kde-format
 msgid "Error copying file to device"
 msgstr "خطأ في نسخ الملف إلى الجهاز"
 
-#: kmymoney/kmymoney.cpp:3770
+#: kmymoney/kmymoney.cpp:3774
 #, kde-format
 msgid "Error unmounting device"
 msgstr "خطأ في إزالة وصل الجهاز"
 
-#: kmymoney/kmymoney.cpp:3818
+#: kmymoney/kmymoney.cpp:3822
 #, kde-format
 msgid ""
 "This account is a liability and if the opening balance represents money "
@@ -5692,36 +5692,36 @@ msgstr ""
 "اضغط على لا لترك المبلغ كما هو %2،\n"
 "اضغط على إلغاء لإجهاض إنشاء الحساب."
 
-#: kmymoney/kmymoney.cpp:3828
+#: kmymoney/kmymoney.cpp:3832
 #, kde-format
 msgctxt "@title:window"
 msgid "Opening balance for liability"
 msgstr "رصيد افتتاحي للخصم"
 
-#: kmymoney/kmymoney.cpp:3839
+#: kmymoney/kmymoney.cpp:3843
 #: kmymoney/wizards/newloanwizard/interestcategorywizardpage.cpp:98
 #, kde-format
 msgid "Unable to add account: %1"
 msgstr "تعذّر إضافة الحساب: %1"
 
-#: kmymoney/kmymoney.cpp:3909
+#: kmymoney/kmymoney.cpp:3913
 #, kde-format
 msgid "Running consistency check..."
 msgstr "يشغّل فحص الاتّساق..."
 
-#: kmymoney/kmymoney.cpp:3916
+#: kmymoney/kmymoney.cpp:3920
 #, kde-format
 msgid "Consistency check failed: %1"
 msgstr "فشل فحص الاتّساق: %1"
 
-#: kmymoney/kmymoney.cpp:3926
+#: kmymoney/kmymoney.cpp:3930
 #, kde-format
 msgid ""
 "The consistency check has found no issues in your data. Details are "
 "presented below."
 msgstr "لم يجد فحص الاتّساق أيّة مشاكل في البيانات. التّفاصيل معروضة أسفله."
 
-#: kmymoney/kmymoney.cpp:3929
+#: kmymoney/kmymoney.cpp:3933
 #, kde-format
 msgid ""
 "The consistency check has found some issues in your data. Details are "
@@ -5731,28 +5731,28 @@ msgstr ""
 "وجد فحص الاتّساق بعض المشاكل في البيانات. التّفاصيل معروضة أسفله. المشاكل التي "
 "لا يمكن حلّها آليًّا يجب أن يحلّها المستخدم."
 
-#: kmymoney/kmymoney.cpp:3933
+#: kmymoney/kmymoney.cpp:3937
 #, kde-format
 msgid "Consistency check result"
 msgstr "نتيجة فحص الاتّساق"
 
-#: kmymoney/kmymoney.cpp:3998
+#: kmymoney/kmymoney.cpp:4002
 #, kde-format
 msgid "Checking for overdue scheduled transactions..."
 msgstr "يدقق المعاملات المجدولة المتأخرة..."
 
-#: kmymoney/kmymoney.cpp:4162
+#: kmymoney/kmymoney.cpp:4166
 #, kde-format
 msgid ""
 "You must first select a KMyMoney file before you can import a statement."
 msgstr "عليك أولًا تحديد ملف «أموالك» قبل استيراد بيان."
 
-#: kmymoney/kmymoney.cpp:4168
+#: kmymoney/kmymoney.cpp:4172
 #, kde-format
 msgid "Importing a statement via Web Connect"
 msgstr "يستورد بيانًا عبر اتصال الويب"
 
-#: kmymoney/kmymoney.cpp:4182
+#: kmymoney/kmymoney.cpp:4186
 #, kde-format
 msgctxt "%1 file location, %2 plugin name"
 msgid ""
@@ -5760,57 +5760,57 @@ msgid ""
 "error: %3"
 msgstr "تعذّر استيراد %1 باستخدام الملحقة %2. أرجعت الملحقة الخطأ التالي: %3"
 
-#: kmymoney/kmymoney.cpp:4186 kmymoney/plugins/ofx/import/ofximporter.cpp:1048
+#: kmymoney/kmymoney.cpp:4190 kmymoney/plugins/ofx/import/ofximporter.cpp:1048
 #, kde-format
 msgid "Importing error"
 msgstr "خطأ استيراد"
 
-#: kmymoney/kmymoney.cpp:4213
+#: kmymoney/kmymoney.cpp:4217
 #, kde-format
 msgid "All messages have been enabled."
 msgstr "مُكِّنت جميع الرسائل."
 
-#: kmymoney/kmymoney.cpp:4213
+#: kmymoney/kmymoney.cpp:4217
 #, kde-format
 msgid "All messages"
 msgstr "كل الرسائل"
 
-#: kmymoney/kmymoney.cpp:4249
+#: kmymoney/kmymoney.cpp:4253
 #, kde-format
 msgid "Auto saving..."
 msgstr "يحفظ آليًّا..."
 
-#: kmymoney/kmymoney.cpp:4370
+#: kmymoney/kmymoney.cpp:4374
 #, kde-format
 msgid "Creating new document..."
 msgstr "ينشئ مستند جديد..."
 
-#: kmymoney/kmymoney.cpp:4430
+#: kmymoney/kmymoney.cpp:4434
 #, kde-format
 msgid "Couldn't create a new file."
 msgstr "لم أستطع إنشاء ملف جديد."
 
-#: kmymoney/kmymoney.cpp:4441
+#: kmymoney/kmymoney.cpp:4445
 #, kde-format
 msgid "Open a file."
 msgstr "افتح ملف."
 
-#: kmymoney/kmymoney.cpp:4455
+#: kmymoney/kmymoney.cpp:4459
 #, kde-format
 msgid "Couldn't find any plugin for opening storage."
 msgstr "لم أستطع إيجاد أي ملحقة لفتح التخزين."
 
-#: kmymoney/kmymoney.cpp:4459
+#: kmymoney/kmymoney.cpp:4463
 #, kde-format
 msgid "All files (*)"
 msgstr "كلّ الملفّات (*)"
 
-#: kmymoney/kmymoney.cpp:4472
+#: kmymoney/kmymoney.cpp:4476
 #, kde-format
 msgid "Loading file..."
 msgstr "يحمّل الملف..."
 
-#: kmymoney/kmymoney.cpp:4481
+#: kmymoney/kmymoney.cpp:4485
 #, kde-format
 msgid ""
 "<p><b>%1</b> is either an invalid filename or the file does not exist. You "
@@ -5819,23 +5819,23 @@ msgstr ""
 "<p><b>%1</b> اسم ملف غير صالح أو الملف غير موجود. يمكنك فتح ملف آخر أو إنشاء "
 "واحد جديد.</p>"
 
-#: kmymoney/kmymoney.cpp:4483
+#: kmymoney/kmymoney.cpp:4487
 #, kde-format
 msgid "File not found"
 msgstr "الملف غير موجود"
 
-#: kmymoney/kmymoney.cpp:4515
+#: kmymoney/kmymoney.cpp:4519
 #, kde-format
 msgctxt "@title:window"
 msgid "Problem opening storage"
 msgstr "مشكلة في فتح التخزين"
 
-#: kmymoney/kmymoney.cpp:4521
+#: kmymoney/kmymoney.cpp:4525
 #, kde-format
 msgid "Cannot open file as requested."
 msgstr "لا أستطيع فتح الملف كما طلبت."
 
-#: kmymoney/kmymoney.cpp:4528
+#: kmymoney/kmymoney.cpp:4532
 #, kde-format
 msgid ""
 "Could not read your data source. Please check the KMyMoney settings that the "
@@ -5844,32 +5844,32 @@ msgstr ""
 "لا أستطيع قراءة مصدر بياناتك. اضبط إعدادات «أموالك» بأن تكون الملحقة اللازمة "
 "مفعلة."
 
-#: kmymoney/kmymoney.cpp:4539
+#: kmymoney/kmymoney.cpp:4543
 #, kde-format
 msgid "Saving file..."
 msgstr "يحفظ الملف..."
 
-#: kmymoney/kmymoney.cpp:4551
+#: kmymoney/kmymoney.cpp:4555
 #, kde-format
 msgid "Failed to save your data."
 msgstr "فشل حفظ بياناتك."
 
-#: kmymoney/kmymoney.cpp:4557
+#: kmymoney/kmymoney.cpp:4561
 #, kde-format
 msgid "Couldn't find suitable plugin to save your data."
 msgstr "لم أستطع إيجاد ملحقة مناسبة لحفظ بياناتك."
 
-#: kmymoney/kmymoney.cpp:4563
+#: kmymoney/kmymoney.cpp:4567
 #, kde-format
 msgid "Saving file as...."
 msgstr "يحفظ الملف باسم..."
 
-#: kmymoney/kmymoney.cpp:4579
+#: kmymoney/kmymoney.cpp:4583
 #, kde-format
 msgid "Couldn't find any plugin for saving data."
 msgstr "لم أستطع إيجاد أي ملحقة لحفظ البيانات."
 
-#: kmymoney/kmymoney.cpp:4607
+#: kmymoney/kmymoney.cpp:4611
 #, kde-format
 msgid "Failed to save your storage."
 msgstr "فشل حفظ تخزينك."
@@ -12423,42 +12423,42 @@ msgstr "&أوّل تاريخ ممكن"
 msgid "Pick &date"
 msgstr "انت&قِ تاريخًا"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:310
+#: kmymoney/plugins/kbanking/kbanking.cpp:311
 #: kmymoney/plugins/ofx/import/ofximporter.cpp:895
 #, kde-format
 msgid "Online settings"
 msgstr "إعدادات الإنترنت"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:316
+#: kmymoney/plugins/kbanking/kbanking.cpp:317
 #, kde-format
 msgid "KBanking module not correctly initialized"
 msgstr "وحدة KBacking لم تُهيّء بشكل صحيح"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:334
+#: kmymoney/plugins/kbanking/kbanking.cpp:335
 #, kde-format
 msgid "Configure Aq&Banking..."
 msgstr "اضبط Aq&Banking..."
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:341
+#: kmymoney/plugins/kbanking/kbanking.cpp:343
 #, kde-format
 msgid "AqBanking importer..."
 msgstr "مستورد AqBanking..."
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:516
-#: kmymoney/plugins/kbanking/kbanking.cpp:762
+#: kmymoney/plugins/kbanking/kbanking.cpp:518
+#: kmymoney/plugins/kbanking/kbanking.cpp:764
 #, kde-format
 msgid ""
 "<qt>The given application account <b>%1</b> has not been mapped to an online "
 "account.</qt>"
 msgstr "<qt>حساب التّطبيق المعطى <b>%1</b> لم يربط بحساب متصل.</qt>"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:522
+#: kmymoney/plugins/kbanking/kbanking.cpp:524
 #, kde-format
 msgid "Account Not Mapped"
 msgstr "لم يربط الحساب"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:594
-#: kmymoney/plugins/kbanking/kbanking.cpp:616
+#: kmymoney/plugins/kbanking/kbanking.cpp:596
+#: kmymoney/plugins/kbanking/kbanking.cpp:618
 #, kde-format
 msgid ""
 "<qt>Could not enqueue the job.\n"
@@ -12467,12 +12467,12 @@ msgstr ""
 "<qt>لم يمكن إدراج الوظيفة في طابور.\n"
 "</qt>"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:1541
+#: kmymoney/plugins/kbanking/kbanking.cpp:1543
 #, kde-format
 msgid "Error importing statement. Do you want to continue?"
 msgstr "خطأ أثناء استيراد البيان. أتريد المتابعة؟"
 
-#: kmymoney/plugins/kbanking/kbanking.cpp:1542
+#: kmymoney/plugins/kbanking/kbanking.cpp:1544
 #: kmymoney/plugins/views/reports/kreportsview.cpp:542
 #, kde-format
 msgid "Critical Error"
@@ -19913,7 +19913,7 @@ msgstr "عدد المعاملات المتبقيّة:"
 msgid "Date of final transaction:"
 msgstr "تاريخ المعاملة الأخيرة:"
 
-#: kmymoney/views/kenterscheduledlg.cpp:232
+#: kmymoney/views/kenterscheduledlg.cpp:238
 #, kde-format
 msgid ""
 "<p>Please check that all the details in the following dialog are correct and "
@@ -19927,7 +19927,7 @@ msgstr ""
 "على كلّ حدوثات الجدول المتعاقبة. (ستُسأل عمّا تريد فعله بعد نقر ”حسنًا“ في "
 "الحواريّ الآتي)</p>"
 
-#: kmymoney/views/kenterscheduledlg.cpp:235
+#: kmymoney/views/kenterscheduledlg.cpp:241
 #, kde-format
 msgid "Enter scheduled transaction"
 msgstr "إدخال معاملة مجدولة"
