@@ -130,6 +130,13 @@ void MyMoneyTransactionFilter::clearCategoryFilter()
     d->m_categories.clear();
 }
 
+void MyMoneyTransactionFilter::clearTagFilter()
+{
+    Q_D(MyMoneyTransactionFilter);
+    d->m_filterSet.setFlag(tagFilterActive, false);
+    d->m_tags.clear();
+}
+
 void MyMoneyTransactionFilter::setTextFilter(const QRegularExpression& text, bool isRegExp, bool invert)
 {
     Q_D(MyMoneyTransactionFilter);
@@ -431,27 +438,8 @@ QVector<MyMoneySplit> MyMoneyTransactionFilter::matchingSplits(const MyMoneyTran
                             continue;
                     }
 
-                    // check the tag list
-                    if (filter.testFlag(tagFilterActive)) {
-                        const auto tags = s.tagIdList();
-                        if (!d->m_tags.isEmpty()) {
-                            if (tags.isEmpty()) {
-                                continue;
-                            } else {
-                                auto found = false;
-                                for (const auto& tag : tags) {
-                                    if (d->m_tags.contains(tag)) {
-                                        found = true;
-                                        break;
-                                    }
-                                }
-
-                                if (!found)
-                                    continue;
-                            }
-                        } else if (!tags.isEmpty())
-                            continue;
-                    }
+                    if (!matchTags(s))
+                        continue;
 
                     // check the type list
                     if (filter.testFlag(typeFilterActive) && !d->m_types.isEmpty() && !d->m_types.contains(splitType(transaction, s, acc)))
@@ -560,6 +548,21 @@ bool MyMoneyTransactionFilter::matchText(const MyMoneySplit& s, const MyMoneyAcc
         return d->m_invertText;
     }
     return true;
+}
+
+bool MyMoneyTransactionFilter::matchTags(const MyMoneySplit& split) const
+{
+    Q_D(const MyMoneyTransactionFilter);
+    if (!d->m_filterSet.testFlag(tagFilterActive))
+        return true;
+    const auto tags = split.tagIdList();
+    if (d->m_tags.isEmpty())
+        return tags.isEmpty();
+    for (const auto& tag : tags) {
+        if (d->m_tags.contains(tag))
+            return true;
+    }
+    return false;
 }
 
 bool MyMoneyTransactionFilter::matchAmount(const MyMoneySplit& s) const

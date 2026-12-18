@@ -45,6 +45,12 @@ private Q_SLOTS:
     void testFilterBasics();
     void testMultipleCurrencies();
     void testAdvancedFilter();
+    void testCategoryTagFilter_data();
+    void testCategoryTagFilter();
+    void testCategoryTagFilterIsolation_data();
+    void testCategoryTagFilterIsolation();
+    void testCategoryTagFilterSchedulesAndTransfers_data();
+    void testCategoryTagFilterSchedulesAndTransfers();
     void testColumnType();
     void testInvestment();
     void testBudget();
