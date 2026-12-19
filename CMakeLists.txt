@@ -11,6 +11,7 @@ set(KF6_MIN_VERSION 6.1)
 set(KF5_MIN_VERSION 5.91)
 set(QT6_MIN_VERSION 6.7)
 set(QT5_MIN_VERSION 5.15.2)
+set(KF6_DOC_DEP_VERSION 6.25.0)
 set(KDE5_MIN_LEVEL 5.82)
 set(KDE6_MIN_LEVEL ${KF6_MIN_VERSION})
 
@@ -246,7 +247,7 @@ if(BUILD_WITH_QT6)
 else()
     set(KF_ACTIVITIES Activities)
 endif()
-find_package(KF${QT_MAJOR_VERSION} ${KF_MIN_VERSION} OPTIONAL_COMPONENTS DocTools Holidays Contacts ${KF_ACTIVITIES})
+find_package(KF${QT_MAJOR_VERSION} ${KF_MIN_VERSION} OPTIONAL_COMPONENTS Holidays Contacts ${KF_ACTIVITIES})
 if (DEFINED AKONADI_MIN_VERSION)
   # Akonadi 23.04 moved to KPim5 prefix, deprecating KF5
   set(PIMPREFIX KPim${QT_MAJOR_VERSION})
@@ -453,6 +454,27 @@ option(ENABLE_DOCBOOK_HTML_INSTALL "Install manuals in HTML format" OFF)
 # Setup translations
 ki18n_install(po)
 
+# set the default for documentation generation based on the
+# available KF6DocTools version
+if (NOT ENABLE_DOCS)
+    find_package(KF${QT_MAJOR_VERSION}DocTools ${KF_MIN_VERSION})
+    if (${KF${QT_MAJOR_VERSION}DocTools_VERSION} VERSION_LESS ${KF6_DOC_DEP_VERSION})
+        set(ENABLE_DOCS_DEFAULT OFF)
+    else()
+        set(ENABLE_DOCS_DEFAULT ON)
+    endif()
+else()
+    set(ENABLE_DOCS_DEFAULT ${ENABLE_DOCS})
+endif()
+
+option(ENABLE_DOCS "Generate documentation (default=${ENABLE_DOCS_DEFAULT})" ${ENABLE_DOCS_DEFAULT})
+
+# generate documentation if not disabled
+if (ENABLE_DOCS)
+    # make sure we have the right version of doctools around, fail if not
+    find_package(KF${QT_MAJOR_VERSION}DocTools ${KF6_DOC_DEP_VERSION} REQUIRED)
+endif()
+
 ######################### Settings ##########################
 
 # If no build type is set, use "Release with Debug Info"
@@ -610,7 +632,8 @@ add_feature_info("QtDesigner" USE_QT_DESIGNER "Qt-Designer library support (for 
 
 option(KMM_I18N_GENERATION
   "Generate i18n messages and documentation (default=ON)" ON)
-add_feature_info("Internationalization" KMM_I18N_GENERATION "Generation of i18n files (messages and docs)")
+add_feature_info("Internationalization" KMM_I18N_GENERATION "Generation of i18n files (messages)")
+add_feature_info("Documentation" ENABLE_DOCS "Generation of documentation")
 
 option(USE_ALKIMIA_WEBVIEW
   "Compile using alkimia's web view module to speed up report display (default=OFF)" OFF)
@@ -628,7 +651,7 @@ endif()
 
 add_subdirectory( tools )
 add_subdirectory( kmymoney )
-if(KF${QT_MAJOR_VERSION}DocTools_FOUND)
+if (ENABLE_DOCS)
   add_subdirectory( doc )
   if (${KMM_I18N_GENERATION})
     kdoctools_install( po )
