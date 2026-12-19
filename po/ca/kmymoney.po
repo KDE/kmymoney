@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-18 04:24+0000\n"
-"PO-Revision-Date: 2026-12-05 13:51+0100\n"
+"PO-Revision-Date: 2026-12-18 13:12+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -14438,7 +14438,7 @@ msgstr "Tipus QIF %1 desconegut"
 #, kde-format
 msgctxt "Name of equity account for imported cash adjustments"
 msgid "Cash Adjustments"
-msgstr ""
+msgstr "Ajustos de caixa"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
 #, kde-format
