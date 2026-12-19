@@ -49,6 +49,8 @@ class KMM_BASE_WIDGETS_EXPORT KMyMoneyDateEdit : public KDateComboBox
     Q_OBJECT
     Q_PROPERTY(QDate date READ date WRITE setDate)
 
+    friend class KMyMoneyDateEditPrivate;
+
 public:
     typedef enum {
         ChangeFocus,
@@ -150,6 +152,13 @@ protected:
     void focusInEvent(QFocusEvent* event) override;
     void connectNotify(const QMetaMethod& signal) override;
 
+    /**
+     * Overridden to support calculator button when characters
+     * are delivered by an input method (e.g. ibus on Wayland)
+     * instead of key press events.
+     */
+    virtual void inputMethodEvent(QInputMethodEvent* event) override;
+
 private:
     KMyMoneyDateEditPrivate* d;
 };
@@ -157,6 +166,7 @@ private:
 class KMM_BASE_WIDGETS_EXPORT KMyMoneyDateEditSettings
 {
     friend KMyMoneyDateEdit;
+    friend KMyMoneyDateEditPrivate;
 
 public:
     static KMyMoneyDateEditSettings* instance();

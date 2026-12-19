@@ -386,6 +386,69 @@ public:
         }
     }
 
+    void processKeyPress(QKeyEvent* keyEvent)
+    {
+        const auto pos = q->lineEdit()->cursorPosition();
+        auto dropKey(false);
+
+        auto selectNextPart = [&](QDateTimeEdit::Section section) {
+            const auto part(partBySection(section));
+            if (part < 2) {
+                selectSection(m_sections[part + 1]);
+            }
+        };
+
+        if (keyEvent->text().length() > 0) {
+            const auto ch(keyEvent->text().at(0));
+
+            // prevent two delimiters in a row and simply
+            // fake an overwrite and select the next section
+            if (isValidDelimiter(ch)) {
+                if (isDelimiterAtPos(pos)) {
+                    selectNextPart(sectionByCursorPos());
+                    dropKey = true;
+                }
+            } else if (ch.toLower() == QLatin1Char('t')) {
+                setDate(QDate::currentDate());
+                Q_EMIT q->dateValidityChanged(QDate::currentDate());
+                selectSection(m_settings->initialSection);
+                dropKey = true;
+            }
+        }
+
+        if (!dropKey) {
+            const auto oldDate(fixupDate());
+            const auto oldSection(sectionByCursorPos());
+            q->QComboBox::keyPressEvent(keyEvent);
+            const auto newDate(fixupDate());
+            const auto newSection(sectionByCursorPos());
+
+            if (newDate.isValid()) {
+                if (!oldDate.isValid() || (oldDate.day() != newDate.day())) {
+                    m_originalDay = newDate.day();
+                }
+                // in case the section did not change, we check if the current
+                // value in the section is unambiguous. That is the case for
+                // a day > 4 or a month > 1. In that case we switch to the
+                // next section.
+                if ((newSection == oldSection) && (newDate != oldDate)) {
+                    if (oldSection == QDateTimeEdit::DaySection) {
+                        if (newDate.day() > 4) {
+                            selectNextPart(oldSection);
+                        }
+                    } else if (oldSection == QDateTimeEdit::MonthSection) {
+                        if (newDate.day() > 1) {
+                            selectNextPart(oldSection);
+                        }
+                    }
+                }
+                if ((keyEvent->modifiers() == Qt::NoModifier) && (oldSection != newSection)) {
+                    selectSection(newSection);
+                }
+            }
+        }
+    }
+
     KMyMoneyDateEdit* q;
     QVector<QChar> m_validDelims;
     QVector<QChar> m_invalidDelims;
@@ -534,7 +597,6 @@ void KMyMoneyDateEdit::focusInEvent(QFocusEvent* event)
 
 void KMyMoneyDateEdit::keyPressEvent(QKeyEvent* keyEvent)
 {
-    auto dropKey(false);
     const auto pos = lineEdit()->cursorPosition();
     const auto key = keyEvent->key();
     QDate date;
@@ -677,39 +739,7 @@ void KMyMoneyDateEdit::keyPressEvent(QKeyEvent* keyEvent)
         break;
 
     default:
-        if (keyEvent->text().length() > 0) {
-            const auto ch(keyEvent->text().at(0));
-
-            // prevent two delimiters in a row and simply
-            // fake an overwrite and select the next section
-            if (d->isValidDelimiter(ch)) {
-                if (d->isDelimiterAtPos(pos)) {
-                    const auto section(d->sectionByCursorPos());
-                    const auto part(d->partBySection(section));
-                    if (part < 2) {
-                        d->selectSection(d->m_sections[part + 1]);
-                    }
-                    dropKey = true;
-                }
-            }
-        }
-
-        if (!dropKey) {
-            const auto oldDate(d->fixupDate());
-            const auto oldSection(d->sectionByCursorPos());
-            QComboBox::keyPressEvent(keyEvent);
-            const auto newDate(d->fixupDate());
-            const auto newSection(d->sectionByCursorPos());
-
-            if (newDate.isValid()) {
-                if (!oldDate.isValid() || (oldDate.day() != newDate.day())) {
-                    d->m_originalDay = newDate.day();
-                }
-                if ((keyEvent->modifiers() == Qt::NoModifier) && (oldSection != newSection)) {
-                    d->selectSection(newSection);
-                }
-            }
-        }
+        d->processKeyPress(keyEvent);
         break;
 
     case Qt::Key_Escape:
@@ -749,14 +779,26 @@ bool KMyMoneyDateEdit::event(QEvent* e)
             }
         }
     }
-    if (e->type() == QEvent::InputMethod) {
-        const auto inputMethod = static_cast<QInputMethodEvent*>(e);
-        if (inputMethod->commitString().toLower() == QLatin1String("t")) {
-            d->setDate(QDate::currentDate());
-            Q_EMIT dateValidityChanged(QDate::currentDate());
-            d->selectSection(d->m_settings->initialSection);
-            return true;
-        }
-    }
     return KDateComboBox::event(e);
+}
+
+void KMyMoneyDateEdit::inputMethodEvent(QInputMethodEvent* event)
+{
+    // When an input method (e.g. ibus on Wayland) is active, printable
+    // characters are not delivered as QKeyEvent but as QInputMethodEvent
+    // carrying the character in its commit string. In this case we
+    // apply the same special handling as in keyPressEvent().
+    // We only deal with simple commits of a single character here, all
+    // other (composing) cases are left to the base class.
+    if (!lineEdit()->isReadOnly() && event->preeditString().isEmpty() && event->replacementLength() == 0 && event->commitString().length() == 1) {
+        const auto ch = event->commitString().at(0);
+        const int key = ch.unicode();
+
+        QKeyEvent keyEvent(QEvent::KeyPress, key, Qt::NoModifier, event->commitString());
+        d->processKeyPress(&keyEvent);
+        event->accept();
+        return;
+    }
+
+    KDateComboBox::inputMethodEvent(event);
 }
