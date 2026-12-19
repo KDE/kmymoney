@@ -32,6 +32,7 @@
 // Project Includes
 
 #include "costcentermodel.h"
+#include "exchangeratetooltip.h"
 #include "icons.h"
 #include "idfilter.h"
 #include "journalmodel.h"
@@ -127,6 +128,7 @@ public:
     bool checkForValidTransaction(bool doUserInteraction = true);
     bool isDatePostOpeningDate(const QDate& date, const QString& accountId);
     bool postdateChanged(const QDate& date);
+    void updateRateToolTip();
     bool costCenterChanged(int costCenterIndex);
     void payeeChanged(int payeeIndex);
     Q_SLOT void autoFillTransaction(const QString& payeeId);
@@ -214,7 +216,16 @@ void NewTransactionEditor::Private::updateWidgetAccess()
         ui->creditDebitEdit->setToolTip(tip);
     } else {
         ui->categoryCombo->setToolTip(QString());
-        ui->creditDebitEdit->setToolTip(QString());
+        updateRateToolTip();
+    }
+}
+
+// Tells in the tooltip of the amount how its exchange rate relates to the price list,
+// but keeps the one of a protected widget.
+void NewTransactionEditor::Private::updateRateToolTip()
+{
+    if (!counterAccountIsClosed) {
+        ui->creditDebitEdit->setToolTip(exchangeRateToolTip(ui->creditDebitEdit, ui->dateEdit->date()));
     }
 }
 
@@ -343,6 +354,7 @@ bool NewTransactionEditor::Private::postdateChanged(const QDate& date)
             break;
         }
     }
+    updateRateToolTip();
     return rc;
 }
 
@@ -474,6 +486,7 @@ bool NewTransactionEditor::Private::categoryChanged(const QString& accountId)
     }
     checkForValidAmount();
     enableTagContainer(splitModel.rowCount() == 1);
+    updateRateToolTip();
     return rc;
 }
 
@@ -521,6 +534,7 @@ bool NewTransactionEditor::Private::amountChanged()
     }
     updateVAT(ValueChanged);
     checkForValidAmount();
+    updateRateToolTip();
     return rc;
 }
 

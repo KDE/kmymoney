@@ -31,6 +31,7 @@
 #include "accountsmodel.h"
 #include "costcentermodel.h"
 #include "creditdebitedit.h"
+#include "exchangeratetooltip.h"
 #include "icons.h"
 #include "journalmodel.h"
 #include "kcurrencycalculator.h"
@@ -116,6 +117,7 @@ struct NewSplitEditor::Private {
     bool categoryChanged(const QString& accountId);
     bool numberChanged(const QString& newNumber);
     bool amountChanged();
+    void updateRateToolTip();
     void createCategory();
     void createPayee();
     void createTag();
@@ -246,6 +248,7 @@ bool NewSplitEditor::Private::categoryChanged(const QString& accountId)
         WidgetHintFrame::show(ui->accountCombo, i18nc("@info:tooltip category combo in split editor", "A category assignment is required for a split."));
         rc = false;
     }
+    updateRateToolTip();
     return rc;
 }
 
@@ -285,7 +288,17 @@ bool NewSplitEditor::Private::amountChanged()
         shares = -shares;
         value = -value;
     }
+    updateRateToolTip();
     return true;
+}
+
+// Tells in the tooltip of the amount how its exchange rate relates to the price list,
+// but keeps the one of a protected widget.
+void NewSplitEditor::Private::updateRateToolTip()
+{
+    if (!protectClosedAccount) {
+        ui->creditDebitEdit->setToolTip(exchangeRateToolTip(ui->creditDebitEdit, postDate));
+    }
 }
 
 void NewSplitEditor::Private::createCategory()
@@ -533,6 +546,7 @@ void NewSplitEditor::setAmountPlaceHolderText(const QAbstractItemModel* model)
 void NewSplitEditor::setPostDate(const QDate& date)
 {
     d->postDate = date;
+    d->updateRateToolTip();
 }
 
 void NewSplitEditor::setShowValuesInverted(bool inverse)
@@ -648,6 +662,7 @@ void NewSplitEditor::setShares(const MyMoneyMoney& amount)
 {
     d->shares = amount;
     d->ui->creditDebitEdit->setShares(amount);
+    d->updateRateToolTip();
     d->setInitialFocus();
 }
 
@@ -660,6 +675,7 @@ void NewSplitEditor::setValue(const MyMoneyMoney& amount)
 {
     d->value = amount;
     d->ui->creditDebitEdit->setValue(amount);
+    d->updateRateToolTip();
     d->setInitialFocus();
 }
 
@@ -912,7 +928,7 @@ void NewSplitEditor::setProtectClosedAccount(bool protect)
         d->ui->creditDebitEdit->setToolTip(tip);
     } else {
         d->ui->accountCombo->setToolTip(QString());
-        d->ui->creditDebitEdit->setToolTip(QString());
+        d->updateRateToolTip();
     }
 }
 

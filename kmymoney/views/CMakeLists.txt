@@ -1,5 +1,6 @@
 ############# next target (views) STATIC ###################
 set(libviews_a_SOURCES
+  exchangeratetooltip.cpp
   kaccountsview.cpp
   kcategoriesview.cpp
   accountdelegate.cpp
@@ -91,3 +92,7 @@ target_link_libraries(views PUBLIC
 
 # we rely on some of the dialogs to be generated
 add_dependencies(views newinvestmentwizard newaccountwizard newloanwizard endingbalancedlg)
+
+if(BUILD_TESTING)
+  add_subdirectory( tests )
+endif()
