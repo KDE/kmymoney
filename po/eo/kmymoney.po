@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:04+0000\n"
+"POT-Creation-Date: 2026-12-19 01:00+0000\n"
 "PO-Revision-Date: 2025-02-15 14:15+0100\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: Esperanto <kde-i18n-doc@kde.org>\n"
@@ -16044,12 +16044,12 @@ msgstr "Averaĝa"
 #: kmymoney/plugins/views/reports/core/kreportchartview.cpp:78
 #: kmymoney/plugins/views/reports/core/listtable.cpp:318
 #: kmymoney/plugins/views/reports/core/listtable.cpp:319
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1635
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1774
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1824
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1901
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2079
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2150
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1645
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1784
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1834
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1911
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2089
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2160
 #, kde-format
 msgctxt "Total balance"
 msgid "Total"
@@ -16312,8 +16312,8 @@ msgstr "Ferma Bilanco"
 
 #: kmymoney/plugins/views/reports/core/listtable.cpp:322
 #: kmymoney/plugins/views/reports/core/listtable.cpp:323
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1848
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2187
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1858
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2197
 #, kde-format
 msgid "Grand Total"
 msgstr "Plena tuto"
@@ -16688,62 +16688,62 @@ msgid "Yes"
 msgstr "Jes"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, m_typeBox)
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:412
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:425
 #: kmymoney/widgets/ktransactionfilter.ui:648
 #, kde-format
 msgid "Transfers"
 msgstr "Translokigoj"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:612
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:622
 #, kde-format
 msgctxt "@title:column Report heading"
 msgid "Opening"
 msgstr "Malfermo"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1621
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:1888
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1631
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:1898
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Account"
 msgstr "Konto"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2406
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2416
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Actual"
 msgstr "Fakta"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2411
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2421
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Budget"
 msgstr "Buĝeto"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2416
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2426
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Difference"
 msgstr "Diferenco"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2421
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2431
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Forecast"
 msgstr "Prognozo"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2426
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2436
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Moving Average"
 msgstr "Movanta Mezumo"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2431
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2441
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Moving Average Price"
 msgstr "Mova Meza Prezo"
 
-#: kmymoney/plugins/views/reports/core/pivottable.cpp:2436
+#: kmymoney/plugins/views/reports/core/pivottable.cpp:2446
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Price"
