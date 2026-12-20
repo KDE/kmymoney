@@ -195,11 +195,11 @@
 > <imagedata fileref="ledgers_view.png" format="PNG"/> </imageobject
 > <textobject
 > <phrase
->Вид журналов</phrase
+>Книга учёта</phrase
 > </textobject
 > </inlinemediaobject
 > </guiicon
-> Журналы: операции по каждому счёту. </para>
+> Книга учёта: операции по каждому счёту. </para>
   </listitem>
 
   <listitem>
@@ -535,7 +535,7 @@
 
 <para
 >Теперь, когда в &kmymoney; есть один или несколько счетов, сводка по счетам показывается в главном виде. Операции можно создавать вручную в <link linkend="details.ledgers"
->виде журналов</link
+>книге учёта</link
 > или настраивать автоматические операции в <link linkend="details.schedules"
 >виде запланированных операций</link
 >. </para>
@@ -675,7 +675,7 @@
 >Чтобы сверить счёт, сначала выберите счёт — либо в представлении <guiicon
 >Счета</guiicon
 >, либо в представлении <guiicon
->Журналы</guiicon
+>Книга учёта</guiicon
 >. Затем щёлкните по значку <guiicon
 >Сверить</guiicon
 > на панели инструментов, если он виден, или выберите пункт меню <menuchoice

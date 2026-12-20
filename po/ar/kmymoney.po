@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:00+0000\n"
-"PO-Revision-Date: 2026-12-17 10:56+0400\n"
+"POT-Creation-Date: 2026-12-20 01:01+0000\n"
+"PO-Revision-Date: 2026-12-19 07:22+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -14632,7 +14632,7 @@ msgstr "نوع QIF ‏%1 مجهول"
 #, kde-format
 msgctxt "Name of equity account for imported cash adjustments"
 msgid "Cash Adjustments"
-msgstr ""
+msgstr "التعديلات النقدية"
 
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
 #, kde-format
@@ -19665,6 +19665,31 @@ msgctxt "@action:inmenu Account sidebar"
 msgid "Show on right"
 msgstr "أظهر على اليمين"
 
+#: kmymoney/views/exchangeratetooltip.cpp:52
+#, kde-format
+msgctxt "@info:tooltip %1 rate, %2 currency to, %3 currency from"
+msgid ""
+"Exchange rate %1 %2 per %3. The price list has no price for this date, the "
+"rate was entered by hand."
+msgstr ""
+
+#: kmymoney/views/exchangeratetooltip.cpp:63
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 source, %5 date"
+msgid "Exchange rate %1 %2 per %3, taken from the price list: %4 of %5."
+msgstr ""
+
+#: kmymoney/views/exchangeratetooltip.cpp:72
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 rate of price "
+"list, %5 source, %6 date"
+msgid ""
+"Exchange rate %1 %2 per %3. It differs from the price list (%4 from %5 of "
+"%6), the rate was entered by hand."
+msgstr ""
+
 #: kmymoney/views/investactivities.cpp:288
 #, kde-format
 msgctxt "@label:textbox"
@@ -19753,7 +19778,7 @@ msgstr "دخل الفائدة"
 
 #: kmymoney/views/investtransactioneditor.cpp:311
 #: kmymoney/views/multitransactioneditor.cpp:232
-#: kmymoney/views/newtransactioneditor.cpp:341
+#: kmymoney/views/newtransactioneditor.cpp:352
 #, kde-format
 msgid "The posting date is prior to the opening date of account <b>%1</b>."
 msgstr "تاريخ النّشر سابق لتاريخ افتتاح الحساب <b>%1</b>."
@@ -21827,13 +21852,13 @@ msgid "Balance: %1"
 msgstr "الرصيد: %1"
 
 #: kmymoney/views/multitransactioneditor.cpp:210
-#: kmymoney/views/newtransactioneditor.cpp:324
+#: kmymoney/views/newtransactioneditor.cpp:335
 #, kde-format
 msgid "The posting date is invalid."
 msgstr "تاريخ النشر غير صحيح."
 
 #: kmymoney/views/multitransactioneditor.cpp:246
-#: kmymoney/views/newtransactioneditor.cpp:368
+#: kmymoney/views/newtransactioneditor.cpp:380
 #, kde-format
 msgid ""
 "A cost center assignment is required for a transaction in the selected "
@@ -21895,13 +21920,13 @@ msgstr ""
 msgid "Clear memo"
 msgstr "امحُ مذكرة"
 
-#: kmymoney/views/newspliteditor.cpp:177
+#: kmymoney/views/newspliteditor.cpp:179
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid "The cost center this transaction should be assigned to."
 msgstr "مركز التكلفة الذي يجب تعيين هذه المعاملة له."
 
-#: kmymoney/views/newspliteditor.cpp:190
+#: kmymoney/views/newspliteditor.cpp:192
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid ""
@@ -21909,31 +21934,31 @@ msgid ""
 "category."
 msgstr "يتطلب تعيين مركز تكلفة للمعاملة في الفئة المحددة."
 
-#: kmymoney/views/newspliteditor.cpp:201
+#: kmymoney/views/newspliteditor.cpp:203
 #, kde-format
 msgctxt "@info:tooltip category combo in split editor"
 msgid "The category this split should be assigned to."
 msgstr "الفئة التي يجب أن تعين لها هذه التجزئة."
 
-#: kmymoney/views/newspliteditor.cpp:246
+#: kmymoney/views/newspliteditor.cpp:248
 #, kde-format
 msgctxt "@info:tooltip category combo in split editor"
 msgid "A category assignment is required for a split."
 msgstr "يتطلب تعيين فئة للتجزئة."
 
-#: kmymoney/views/newspliteditor.cpp:255
+#: kmymoney/views/newspliteditor.cpp:258
 #, kde-format
 msgid "The check number used for this transaction."
 msgstr "رقم الشيك المستخدم في هذه المعاملة."
 
-#: kmymoney/views/newspliteditor.cpp:264
-#: kmymoney/views/newtransactioneditor.cpp:486
+#: kmymoney/views/newspliteditor.cpp:267
+#: kmymoney/views/newtransactioneditor.cpp:499
 #, kde-format
 msgid "The check number <b>%1</b> has already been used in this account."
 msgstr "رقم الشيك <b>%1</b> استخدم بالفعل في هذا الحساب."
 
-#: kmymoney/views/newspliteditor.cpp:910
-#: kmymoney/views/newtransactioneditor.cpp:212
+#: kmymoney/views/newspliteditor.cpp:926
+#: kmymoney/views/newtransactioneditor.cpp:214
 #, kde-format
 msgctxt "@info:tooltip Protected"
 msgid ""
@@ -21959,44 +21984,44 @@ msgstr "الدافع/المستلم"
 msgid "Costcenter"
 msgstr "مركز التكلفة"
 
-#: kmymoney/views/newtransactioneditor.cpp:182
+#: kmymoney/views/newtransactioneditor.cpp:184
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "This widget is disabled because you need to select a category first."
 msgstr "هذه الأداة معطلة لأنك تحتاج إلى تحديد فئة أولًا."
 
-#: kmymoney/views/newtransactioneditor.cpp:185
+#: kmymoney/views/newtransactioneditor.cpp:187
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Use this widget to add tags for this transaction."
 msgstr "استخدم هذه الأداة لإضافة وسوم لهذه المعاملة."
 
-#: kmymoney/views/newtransactioneditor.cpp:188
+#: kmymoney/views/newtransactioneditor.cpp:190
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Please use the split editor to assign tags."
 msgstr "الرجاء استخدام محرر التجزئة لتعيين الوسوم."
 
-#: kmymoney/views/newtransactioneditor.cpp:261
+#: kmymoney/views/newtransactioneditor.cpp:272
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The transaction is missing a category assignment."
 msgstr "المعاملة تفتقر إلى تعيين فئة."
 
-#: kmymoney/views/newtransactioneditor.cpp:265
+#: kmymoney/views/newtransactioneditor.cpp:276
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The amount entered is different from the sum of all splits by %1."
 msgstr "المبلغ الذي أدخل مختلف عن مجموع كل التجزئات بـ %1."
 
-#: kmymoney/views/newtransactioneditor.cpp:644
+#: kmymoney/views/newtransactioneditor.cpp:658
 #, kde-format
 msgctxt "@title:window Autofill selection dialog"
 msgid "Select autofill transaction"
 msgstr "اختر معاملة ملء آلي"
 
 #. i18n: ectx: property (text), widget (QLabel, linkLabel)
-#: kmymoney/views/newtransactioneditor.cpp:1171
+#: kmymoney/views/newtransactioneditor.cpp:1185
 #: kmymoney/views/newtransactioneditor.ui:327
 #: kmymoney/views/newtransactionform.cpp:103
 #: kmymoney/views/newtransactionform.ui:179
@@ -22004,7 +22029,7 @@ msgstr "اختر معاملة ملء آلي"
 msgid "Link"
 msgstr "رابط"
 
-#: kmymoney/views/newtransactioneditor.cpp:1367
+#: kmymoney/views/newtransactioneditor.cpp:1381
 #, kde-format
 msgctxt "@info Question for confirmation of operation"
 msgid ""
@@ -22015,7 +22040,7 @@ msgstr ""
 "<p>أنت على وشك تعيين حالة التسوية إلى ”مجمدة“<br/>بمجرد تخزينها في دفتر "
 "الأستاذ، لا يمكن التراجع عن ذلك.</p><p>هل تريد المتابعة؟</p>"
 
-#: kmymoney/views/newtransactioneditor.cpp:1716
+#: kmymoney/views/newtransactioneditor.cpp:1730
 #, kde-format
 msgid ""
 "Do you want to replace memo<p><i>%1</i></p>with memo<p><i>%2</i></p>in the "
@@ -22024,7 +22049,7 @@ msgstr ""
 "هل تريد استبدال المذكرة<p><i>%1</i></p>بمذكرة<p><i>%2</i></p>في التجزئة "
 "الأخرى؟"
 
-#: kmymoney/views/newtransactioneditor.cpp:1717
+#: kmymoney/views/newtransactioneditor.cpp:1731
 #, kde-format
 msgid "Copy memo"
 msgstr "انسخ المذكرة"
@@ -22679,8 +22704,8 @@ msgstr "استخدم هذا الزر لتخطّي المعاملة"
 msgid "&Close"
 msgstr "أ&غلق"
 
-#: kmymoney/widgets/kmymoneydateedit.cpp:492
-#: kmymoney/widgets/kmymoneydateedit.cpp:612
+#: kmymoney/widgets/kmymoneydateedit.cpp:555
+#: kmymoney/widgets/kmymoneydateedit.cpp:674
 #, kde-format
 msgctxt "@info"
 msgid "The date you entered is invalid"

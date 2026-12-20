@@ -408,7 +408,7 @@
 ></term>
     <listitem>
       <para
->Скрывает сверенные операции в журнале.</para>
+>Скрывает сверенные операции в книге учёта.</para>
     </listitem>
   </varlistentry>
 
@@ -1050,7 +1050,7 @@
 ><guimenu
 >Операция</guimenu
 ><guimenuitem
->Установить соответствие</guimenuitem
+>Сопоставить</guimenuitem
 > </menuchoice
 ></term>
     <listitem>
@@ -1065,7 +1065,7 @@
 ><guimenu
 >Операция</guimenu
 ><guimenuitem
->Отменить соответствие</guimenuitem
+>Отменить сопоставление</guimenuitem
 > </menuchoice
 ></term>
     <listitem>
@@ -1106,7 +1106,7 @@
 ></term>
     <listitem>
       <para
->Выбирает все операции в журнале.</para>
+>Выбирает все операции в книге учёта.</para>
     </listitem>
   </varlistentry>
 

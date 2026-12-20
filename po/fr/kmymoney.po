@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:00+0000\n"
+"POT-Creation-Date: 2026-12-20 01:01+0000\n"
 "PO-Revision-Date: 2026-08-22 10:06+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -19983,6 +19983,31 @@ msgctxt "@action:inmenu Account sidebar"
 msgid "Show on right"
 msgstr "Afficher le journal"
 
+#: kmymoney/views/exchangeratetooltip.cpp:52
+#, kde-format
+msgctxt "@info:tooltip %1 rate, %2 currency to, %3 currency from"
+msgid ""
+"Exchange rate %1 %2 per %3. The price list has no price for this date, the "
+"rate was entered by hand."
+msgstr ""
+
+#: kmymoney/views/exchangeratetooltip.cpp:63
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 source, %5 date"
+msgid "Exchange rate %1 %2 per %3, taken from the price list: %4 of %5."
+msgstr ""
+
+#: kmymoney/views/exchangeratetooltip.cpp:72
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 rate of price "
+"list, %5 source, %6 date"
+msgid ""
+"Exchange rate %1 %2 per %3. It differs from the price list (%4 from %5 of "
+"%6), the rate was entered by hand."
+msgstr ""
+
 #: kmymoney/views/investactivities.cpp:288
 #, kde-format
 msgctxt "@label:textbox"
@@ -20069,7 +20094,7 @@ msgstr "Revenu d'intérêt"
 
 #: kmymoney/views/investtransactioneditor.cpp:311
 #: kmymoney/views/multitransactioneditor.cpp:232
-#: kmymoney/views/newtransactioneditor.cpp:341
+#: kmymoney/views/newtransactioneditor.cpp:352
 #, kde-format
 msgid "The posting date is prior to the opening date of account <b>%1</b>."
 msgstr ""
@@ -22195,13 +22220,13 @@ msgid "Balance: %1"
 msgstr "Solde : %1"
 
 #: kmymoney/views/multitransactioneditor.cpp:210
-#: kmymoney/views/newtransactioneditor.cpp:324
+#: kmymoney/views/newtransactioneditor.cpp:335
 #, kde-format
 msgid "The posting date is invalid."
 msgstr "La date d'envoi est non valable."
 
 #: kmymoney/views/multitransactioneditor.cpp:246
-#: kmymoney/views/newtransactioneditor.cpp:368
+#: kmymoney/views/newtransactioneditor.cpp:380
 #, kde-format
 msgid ""
 "A cost center assignment is required for a transaction in the selected "
@@ -22270,13 +22295,13 @@ msgstr ""
 msgid "Clear memo"
 msgstr "Effacer la note"
 
-#: kmymoney/views/newspliteditor.cpp:177
+#: kmymoney/views/newspliteditor.cpp:179
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid "The cost center this transaction should be assigned to."
 msgstr "Le centre de coûts auquel cette opération doit être assignée."
 
-#: kmymoney/views/newspliteditor.cpp:190
+#: kmymoney/views/newspliteditor.cpp:192
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid ""
@@ -22286,32 +22311,32 @@ msgstr ""
 "Vous devez saisir un centre de coûts associé à une transaction pour la "
 "catégorie sélectionnée."
 
-#: kmymoney/views/newspliteditor.cpp:201
+#: kmymoney/views/newspliteditor.cpp:203
 #, kde-format
 msgctxt "@info:tooltip category combo in split editor"
 msgid "The category this split should be assigned to."
 msgstr "La catégorie à laquelle cette répartition doit être affectée."
 
-#: kmymoney/views/newspliteditor.cpp:246
+#: kmymoney/views/newspliteditor.cpp:248
 #, kde-format
 msgctxt "@info:tooltip category combo in split editor"
 msgid "A category assignment is required for a split."
 msgstr "Vous devez saisir une catégorie pour cette répartition."
 
 # Ancien: "Saisir la transaction suivante"
-#: kmymoney/views/newspliteditor.cpp:255
+#: kmymoney/views/newspliteditor.cpp:258
 #, kde-format
 msgid "The check number used for this transaction."
 msgstr "Le numéro du chèque utilisé pour cette opération."
 
-#: kmymoney/views/newspliteditor.cpp:264
-#: kmymoney/views/newtransactioneditor.cpp:486
+#: kmymoney/views/newspliteditor.cpp:267
+#: kmymoney/views/newtransactioneditor.cpp:499
 #, kde-format
 msgid "The check number <b>%1</b> has already been used in this account."
 msgstr "Le numéro de chèque <b>%1</b> a déjà été utilisé sur ce compte."
 
-#: kmymoney/views/newspliteditor.cpp:910
-#: kmymoney/views/newtransactioneditor.cpp:212
+#: kmymoney/views/newspliteditor.cpp:926
+#: kmymoney/views/newtransactioneditor.cpp:214
 #, kde-format
 msgctxt "@info:tooltip Protected"
 msgid ""
@@ -22339,7 +22364,7 @@ msgstr "Payeur / Bénéficiaire"
 msgid "Costcenter"
 msgstr "Centre de coûts"
 
-#: kmymoney/views/newtransactioneditor.cpp:182
+#: kmymoney/views/newtransactioneditor.cpp:184
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "This widget is disabled because you need to select a category first."
@@ -22347,7 +22372,7 @@ msgstr ""
 "Ce composant graphique est désactivé car vous devez d'abord sélectionner une "
 "catégorie."
 
-#: kmymoney/views/newtransactioneditor.cpp:185
+#: kmymoney/views/newtransactioneditor.cpp:187
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Use this widget to add tags for this transaction."
@@ -22355,34 +22380,34 @@ msgstr ""
 "Utilisez ce composant graphique pour ajouter des étiquettes à cette "
 "transaction."
 
-#: kmymoney/views/newtransactioneditor.cpp:188
+#: kmymoney/views/newtransactioneditor.cpp:190
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Please use the split editor to assign tags."
 msgstr ""
 "Veuillez utiliser l'éditeur de répartition pour attribuer des étiquettes."
 
-#: kmymoney/views/newtransactioneditor.cpp:261
+#: kmymoney/views/newtransactioneditor.cpp:272
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The transaction is missing a category assignment."
 msgstr "Aucune catégorie n'est associée à cette opération."
 
-#: kmymoney/views/newtransactioneditor.cpp:265
+#: kmymoney/views/newtransactioneditor.cpp:276
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The amount entered is different from the sum of all splits by %1."
 msgstr ""
 "Le montant saisi est différent de la somme de toutes les parties de %1."
 
-#: kmymoney/views/newtransactioneditor.cpp:644
+#: kmymoney/views/newtransactioneditor.cpp:658
 #, kde-format
 msgctxt "@title:window Autofill selection dialog"
 msgid "Select autofill transaction"
 msgstr "Sélectionner une opération pour la saisie automatique"
 
 #. i18n: ectx: property (text), widget (QLabel, linkLabel)
-#: kmymoney/views/newtransactioneditor.cpp:1171
+#: kmymoney/views/newtransactioneditor.cpp:1185
 #: kmymoney/views/newtransactioneditor.ui:327
 #: kmymoney/views/newtransactionform.cpp:103
 #: kmymoney/views/newtransactionform.ui:179
@@ -22390,7 +22415,7 @@ msgstr "Sélectionner une opération pour la saisie automatique"
 msgid "Link"
 msgstr "Lier"
 
-#: kmymoney/views/newtransactioneditor.cpp:1367
+#: kmymoney/views/newtransactioneditor.cpp:1381
 #, kde-format
 msgctxt "@info Question for confirmation of operation"
 msgid ""
@@ -22402,7 +22427,7 @@ msgstr ""
 "<br/>Une fois enregistré dans le grand livre, cela ne pourra pas être annulé."
 "</p><p>Voulez-vous vraiment continuer ?</p>"
 
-#: kmymoney/views/newtransactioneditor.cpp:1716
+#: kmymoney/views/newtransactioneditor.cpp:1730
 #, kde-format
 msgid ""
 "Do you want to replace memo<p><i>%1</i></p>with memo<p><i>%2</i></p>in the "
@@ -22411,7 +22436,7 @@ msgstr ""
 "Voulez-vous remplacer le mémo<p><i>%1</i></p>par le mémo<p><i>%2</i></p>dans "
 "l'autre répartition ?"
 
-#: kmymoney/views/newtransactioneditor.cpp:1717
+#: kmymoney/views/newtransactioneditor.cpp:1731
 #, kde-format
 msgid "Copy memo"
 msgstr "Copier le mémo"
@@ -23070,8 +23095,8 @@ msgstr "Utilisez ce bouton pour sauter cette opération"
 msgid "&Close"
 msgstr "&Fermer"
 
-#: kmymoney/widgets/kmymoneydateedit.cpp:492
-#: kmymoney/widgets/kmymoneydateedit.cpp:612
+#: kmymoney/widgets/kmymoneydateedit.cpp:555
+#: kmymoney/widgets/kmymoneydateedit.cpp:674
 #, kde-format
 msgctxt "@info"
 msgid "The date you entered is invalid"

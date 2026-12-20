@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:00+0000\n"
+"POT-Creation-Date: 2026-12-20 01:01+0000\n"
 "PO-Revision-Date: 2023-07-24 21:59+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -19619,6 +19619,31 @@ msgctxt "@action:inmenu Account sidebar"
 msgid "Show on right"
 msgstr "로그 표시"
 
+#: kmymoney/views/exchangeratetooltip.cpp:52
+#, kde-format
+msgctxt "@info:tooltip %1 rate, %2 currency to, %3 currency from"
+msgid ""
+"Exchange rate %1 %2 per %3. The price list has no price for this date, the "
+"rate was entered by hand."
+msgstr ""
+
+#: kmymoney/views/exchangeratetooltip.cpp:63
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 source, %5 date"
+msgid "Exchange rate %1 %2 per %3, taken from the price list: %4 of %5."
+msgstr ""
+
+#: kmymoney/views/exchangeratetooltip.cpp:72
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 rate of price "
+"list, %5 source, %6 date"
+msgid ""
+"Exchange rate %1 %2 per %3. It differs from the price list (%4 from %5 of "
+"%6), the rate was entered by hand."
+msgstr ""
+
 #: kmymoney/views/investactivities.cpp:288
 #, kde-format
 msgctxt "@label:textbox"
@@ -19705,7 +19730,7 @@ msgstr "이자 수입"
 
 #: kmymoney/views/investtransactioneditor.cpp:311
 #: kmymoney/views/multitransactioneditor.cpp:232
-#: kmymoney/views/newtransactioneditor.cpp:341
+#: kmymoney/views/newtransactioneditor.cpp:352
 #, kde-format
 msgid "The posting date is prior to the opening date of account <b>%1</b>."
 msgstr "게시일은 계좌 <b>%1</b>의 개설일 이전입니다."
@@ -21797,14 +21822,14 @@ msgid "Balance: %1"
 msgstr "잔액: %1"
 
 #: kmymoney/views/multitransactioneditor.cpp:210
-#: kmymoney/views/newtransactioneditor.cpp:324
+#: kmymoney/views/newtransactioneditor.cpp:335
 #, fuzzy, kde-format
 #| msgid "The posting date of the transaction."
 msgid "The posting date is invalid."
 msgstr "거래 전기 일입니다."
 
 #: kmymoney/views/multitransactioneditor.cpp:246
-#: kmymoney/views/newtransactioneditor.cpp:368
+#: kmymoney/views/newtransactioneditor.cpp:380
 #, kde-format
 msgid ""
 "A cost center assignment is required for a transaction in the selected "
@@ -21868,13 +21893,13 @@ msgstr ""
 msgid "Clear memo"
 msgstr "영 지우기(&Z)"
 
-#: kmymoney/views/newspliteditor.cpp:177
+#: kmymoney/views/newspliteditor.cpp:179
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid "The cost center this transaction should be assigned to."
 msgstr "이 거래를 할당해야 하는 원가 중심점입니다."
 
-#: kmymoney/views/newspliteditor.cpp:190
+#: kmymoney/views/newspliteditor.cpp:192
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid ""
@@ -21882,31 +21907,31 @@ msgid ""
 "category."
 msgstr "선택한 분류의 거래에는 원가 중심점 할당이 필요합니다."
 
-#: kmymoney/views/newspliteditor.cpp:201
+#: kmymoney/views/newspliteditor.cpp:203
 #, kde-format
 msgctxt "@info:tooltip category combo in split editor"
 msgid "The category this split should be assigned to."
 msgstr "이 분할을 할당할 분류입니다."
 
-#: kmymoney/views/newspliteditor.cpp:246
+#: kmymoney/views/newspliteditor.cpp:248
 #, kde-format
 msgctxt "@info:tooltip category combo in split editor"
 msgid "A category assignment is required for a split."
 msgstr "분할에는 분류를 할당해야 합니다."
 
-#: kmymoney/views/newspliteditor.cpp:255
+#: kmymoney/views/newspliteditor.cpp:258
 #, kde-format
 msgid "The check number used for this transaction."
 msgstr "이 거래에 사용된 수표 번호입니다."
 
-#: kmymoney/views/newspliteditor.cpp:264
-#: kmymoney/views/newtransactioneditor.cpp:486
+#: kmymoney/views/newspliteditor.cpp:267
+#: kmymoney/views/newtransactioneditor.cpp:499
 #, kde-format
 msgid "The check number <b>%1</b> has already been used in this account."
 msgstr "이 계좌에서 수표 번호 <b>%1</b>이(가) 이미 사용되었습니다."
 
-#: kmymoney/views/newspliteditor.cpp:910
-#: kmymoney/views/newtransactioneditor.cpp:212
+#: kmymoney/views/newspliteditor.cpp:926
+#: kmymoney/views/newtransactioneditor.cpp:214
 #, kde-format
 msgctxt "@info:tooltip Protected"
 msgid ""
@@ -21932,39 +21957,39 @@ msgstr "지불인/수취인"
 msgid "Costcenter"
 msgstr "원가 중심점"
 
-#: kmymoney/views/newtransactioneditor.cpp:182
+#: kmymoney/views/newtransactioneditor.cpp:184
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "This widget is disabled because you need to select a category first."
 msgstr ""
 
-#: kmymoney/views/newtransactioneditor.cpp:185
+#: kmymoney/views/newtransactioneditor.cpp:187
 #, fuzzy, kde-format
 #| msgid "Use this to delete all splits of this transaction."
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Use this widget to add tags for this transaction."
 msgstr "이 거래의 모든 분할을 삭제합니다."
 
-#: kmymoney/views/newtransactioneditor.cpp:188
+#: kmymoney/views/newtransactioneditor.cpp:190
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Please use the split editor to assign tags."
 msgstr ""
 
-#: kmymoney/views/newtransactioneditor.cpp:261
+#: kmymoney/views/newtransactioneditor.cpp:272
 #, fuzzy, kde-format
 #| msgid "Transaction is missing a category assignment."
 msgctxt "@info:tooltip"
 msgid "The transaction is missing a category assignment."
 msgstr "거래에 할당된 분류가 없습니다."
 
-#: kmymoney/views/newtransactioneditor.cpp:265
+#: kmymoney/views/newtransactioneditor.cpp:276
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The amount entered is different from the sum of all splits by %1."
 msgstr ""
 
-#: kmymoney/views/newtransactioneditor.cpp:644
+#: kmymoney/views/newtransactioneditor.cpp:658
 #, fuzzy, kde-format
 #| msgid "Select autofill transaction"
 msgctxt "@title:window Autofill selection dialog"
@@ -21972,7 +21997,7 @@ msgid "Select autofill transaction"
 msgstr "거래 자동 완성 선택"
 
 #. i18n: ectx: property (text), widget (QLabel, linkLabel)
-#: kmymoney/views/newtransactioneditor.cpp:1171
+#: kmymoney/views/newtransactioneditor.cpp:1185
 #: kmymoney/views/newtransactioneditor.ui:327
 #: kmymoney/views/newtransactionform.cpp:103
 #: kmymoney/views/newtransactionform.ui:179
@@ -21980,7 +22005,7 @@ msgstr "거래 자동 완성 선택"
 msgid "Link"
 msgstr ""
 
-#: kmymoney/views/newtransactioneditor.cpp:1367
+#: kmymoney/views/newtransactioneditor.cpp:1381
 #, kde-format
 msgctxt "@info Question for confirmation of operation"
 msgid ""
@@ -21989,7 +22014,7 @@ msgid ""
 "continue?</p>"
 msgstr ""
 
-#: kmymoney/views/newtransactioneditor.cpp:1716
+#: kmymoney/views/newtransactioneditor.cpp:1730
 #, kde-format
 msgid ""
 "Do you want to replace memo<p><i>%1</i></p>with memo<p><i>%2</i></p>in the "
@@ -21997,7 +22022,7 @@ msgid ""
 msgstr ""
 "다른 분할의 메모<p><i>%1</i></p>을(를)<p><i>%2</i></p>(으)로 바꾸시겠습니까?"
 
-#: kmymoney/views/newtransactioneditor.cpp:1717
+#: kmymoney/views/newtransactioneditor.cpp:1731
 #, kde-format
 msgid "Copy memo"
 msgstr "메모 복사"
@@ -22642,8 +22667,8 @@ msgstr "이 거래를 건너뜁니다"
 msgid "&Close"
 msgstr "닫기(&C)"
 
-#: kmymoney/widgets/kmymoneydateedit.cpp:492
-#: kmymoney/widgets/kmymoneydateedit.cpp:612
+#: kmymoney/widgets/kmymoneydateedit.cpp:555
+#: kmymoney/widgets/kmymoneydateedit.cpp:674
 #, kde-format
 msgctxt "@info"
 msgid "The date you entered is invalid"

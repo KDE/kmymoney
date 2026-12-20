@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:00+0000\n"
+"POT-Creation-Date: 2026-12-20 01:01+0000\n"
 "PO-Revision-Date: 2026-09-14 20:10+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-i18n-doc@kde.org>\n"
@@ -19695,6 +19695,31 @@ msgctxt "@action:inmenu Account sidebar"
 msgid "Show on right"
 msgstr "Zobraziť vpravo"
 
+#: kmymoney/views/exchangeratetooltip.cpp:52
+#, kde-format
+msgctxt "@info:tooltip %1 rate, %2 currency to, %3 currency from"
+msgid ""
+"Exchange rate %1 %2 per %3. The price list has no price for this date, the "
+"rate was entered by hand."
+msgstr ""
+
+#: kmymoney/views/exchangeratetooltip.cpp:63
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 source, %5 date"
+msgid "Exchange rate %1 %2 per %3, taken from the price list: %4 of %5."
+msgstr ""
+
+#: kmymoney/views/exchangeratetooltip.cpp:72
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 rate of price "
+"list, %5 source, %6 date"
+msgid ""
+"Exchange rate %1 %2 per %3. It differs from the price list (%4 from %5 of "
+"%6), the rate was entered by hand."
+msgstr ""
+
 #: kmymoney/views/investactivities.cpp:288
 #, kde-format
 msgctxt "@label:textbox"
@@ -19781,7 +19806,7 @@ msgstr "Úrokový príjem"
 
 #: kmymoney/views/investtransactioneditor.cpp:311
 #: kmymoney/views/multitransactioneditor.cpp:232
-#: kmymoney/views/newtransactioneditor.cpp:341
+#: kmymoney/views/newtransactioneditor.cpp:352
 #, kde-format
 msgid "The posting date is prior to the opening date of account <b>%1</b>."
 msgstr "The posting date is prior to the opening date of account <b>%1</b>."
@@ -21868,13 +21893,13 @@ msgid "Balance: %1"
 msgstr "Bilancia: %1"
 
 #: kmymoney/views/multitransactioneditor.cpp:210
-#: kmymoney/views/newtransactioneditor.cpp:324
+#: kmymoney/views/newtransactioneditor.cpp:335
 #, kde-format
 msgid "The posting date is invalid."
 msgstr "Dátum zaúčtovania je neplatný."
 
 #: kmymoney/views/multitransactioneditor.cpp:246
-#: kmymoney/views/newtransactioneditor.cpp:368
+#: kmymoney/views/newtransactioneditor.cpp:380
 #, kde-format
 msgid ""
 "A cost center assignment is required for a transaction in the selected "
@@ -21942,13 +21967,13 @@ msgstr ""
 msgid "Clear memo"
 msgstr "Vyčistiť poznámku"
 
-#: kmymoney/views/newspliteditor.cpp:177
+#: kmymoney/views/newspliteditor.cpp:179
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid "The cost center this transaction should be assigned to."
 msgstr "Stredisko nákladov, ktorému má byť táto transakcia priradená."
 
-#: kmymoney/views/newspliteditor.cpp:190
+#: kmymoney/views/newspliteditor.cpp:192
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid ""
@@ -21956,31 +21981,31 @@ msgid ""
 "category."
 msgstr "Nie je možné vytvoriť transakcie v kontexte kategórie."
 
-#: kmymoney/views/newspliteditor.cpp:201
+#: kmymoney/views/newspliteditor.cpp:203
 #, kde-format
 msgctxt "@info:tooltip category combo in split editor"
 msgid "The category this split should be assigned to."
 msgstr "Kategória, ktorej má byť toto rozdelenie priradené."
 
-#: kmymoney/views/newspliteditor.cpp:246
+#: kmymoney/views/newspliteditor.cpp:248
 #, kde-format
 msgctxt "@info:tooltip category combo in split editor"
 msgid "A category assignment is required for a split."
 msgstr "Pre rozdelenie je vyžadované priradenie kategórie."
 
-#: kmymoney/views/newspliteditor.cpp:255
+#: kmymoney/views/newspliteditor.cpp:258
 #, kde-format
 msgid "The check number used for this transaction."
 msgstr "Použiť toto tlačidlo na záznam tejto transakcie."
 
-#: kmymoney/views/newspliteditor.cpp:264
-#: kmymoney/views/newtransactioneditor.cpp:486
+#: kmymoney/views/newspliteditor.cpp:267
+#: kmymoney/views/newtransactioneditor.cpp:499
 #, kde-format
 msgid "The check number <b>%1</b> has already been used in this account."
 msgstr "Číslo šeku <b>%1</b> už bolo použité v tomto účte."
 
-#: kmymoney/views/newspliteditor.cpp:910
-#: kmymoney/views/newtransactioneditor.cpp:212
+#: kmymoney/views/newspliteditor.cpp:926
+#: kmymoney/views/newtransactioneditor.cpp:214
 #, kde-format
 msgctxt "@info:tooltip Protected"
 msgid ""
@@ -22008,44 +22033,44 @@ msgstr "Doručiteľ/Príjemca"
 msgid "Costcenter"
 msgstr "Stredisko nákladov"
 
-#: kmymoney/views/newtransactioneditor.cpp:182
+#: kmymoney/views/newtransactioneditor.cpp:184
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "This widget is disabled because you need to select a category first."
 msgstr "This widget is disabled because you need to select a category first."
 
-#: kmymoney/views/newtransactioneditor.cpp:185
+#: kmymoney/views/newtransactioneditor.cpp:187
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Use this widget to add tags for this transaction."
 msgstr "Použiť tento widget na pridanie značiek pre túto transakciu."
 
-#: kmymoney/views/newtransactioneditor.cpp:188
+#: kmymoney/views/newtransactioneditor.cpp:190
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Please use the split editor to assign tags."
 msgstr "Na priradenie značiek použite editor rozdelenia."
 
-#: kmymoney/views/newtransactioneditor.cpp:261
+#: kmymoney/views/newtransactioneditor.cpp:272
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The transaction is missing a category assignment."
 msgstr "Transakcií chýba priradenie kategórie."
 
-#: kmymoney/views/newtransactioneditor.cpp:265
+#: kmymoney/views/newtransactioneditor.cpp:276
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The amount entered is different from the sum of all splits by %1."
 msgstr "Zadaná suma sa líši od súčtu všetkých rozdelení o %1."
 
-#: kmymoney/views/newtransactioneditor.cpp:644
+#: kmymoney/views/newtransactioneditor.cpp:658
 #, kde-format
 msgctxt "@title:window Autofill selection dialog"
 msgid "Select autofill transaction"
 msgstr "Vybrať automatické vypĺňanie transakcie"
 
 #. i18n: ectx: property (text), widget (QLabel, linkLabel)
-#: kmymoney/views/newtransactioneditor.cpp:1171
+#: kmymoney/views/newtransactioneditor.cpp:1185
 #: kmymoney/views/newtransactioneditor.ui:327
 #: kmymoney/views/newtransactionform.cpp:103
 #: kmymoney/views/newtransactionform.ui:179
@@ -22053,7 +22078,7 @@ msgstr "Vybrať automatické vypĺňanie transakcie"
 msgid "Link"
 msgstr "Odkaz"
 
-#: kmymoney/views/newtransactioneditor.cpp:1367
+#: kmymoney/views/newtransactioneditor.cpp:1381
 #, kde-format
 msgctxt "@info Question for confirmation of operation"
 msgid ""
@@ -22065,7 +22090,7 @@ msgstr ""
 "in the ledger, this cannot be reverted.</p><p>Are you sure you want to "
 "continue?</p>"
 
-#: kmymoney/views/newtransactioneditor.cpp:1716
+#: kmymoney/views/newtransactioneditor.cpp:1730
 #, kde-format
 msgid ""
 "Do you want to replace memo<p><i>%1</i></p>with memo<p><i>%2</i></p>in the "
@@ -22074,7 +22099,7 @@ msgstr ""
 "Chcete nahradiť poznámku<p><i>%1</i></p>poznámkou<p><i>%2</i></p>v inom "
 "rozdelení?"
 
-#: kmymoney/views/newtransactioneditor.cpp:1717
+#: kmymoney/views/newtransactioneditor.cpp:1731
 #, kde-format
 msgid "Copy memo"
 msgstr "Kopírovať poznámku"
@@ -22729,8 +22754,8 @@ msgstr "Použiť toto tlačidlo na preskočenie tejto transakcie."
 msgid "&Close"
 msgstr "&Zavrieť"
 
-#: kmymoney/widgets/kmymoneydateedit.cpp:492
-#: kmymoney/widgets/kmymoneydateedit.cpp:612
+#: kmymoney/widgets/kmymoneydateedit.cpp:555
+#: kmymoney/widgets/kmymoneydateedit.cpp:674
 #, kde-format
 msgctxt "@info"
 msgid "The date you entered is invalid"
