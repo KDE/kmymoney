@@ -64,7 +64,7 @@
         "Description[pl]": "Dostarcza możliwość drukowania czeków",
         "Description[pt]": "Oferece a possibilidade de imprimir cheques",
         "Description[pt_BR]": "Fornece a capacidade de imprimir cheques",
-        "Description[ru]": "Представляет возможность печати чеков",
+        "Description[ru]": "Предоставляет возможность печати чеков",
         "Description[sk]": "Poskytuje možnosť tlačiť účty",
         "Description[sl]": "Omogoča tiskanje čekov",
         "Description[sv]": "Tillhandahåller möjlighet att skriva ut checkar",
