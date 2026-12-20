@@ -24,7 +24,7 @@
 #include <alkimia/alkvalue.h>
 
 //***************** THE CURRENT VERSION OF THE DATABASE LAYOUT ****************
-unsigned int MyMoneyDbDef::m_currentVersion = MyMoneyFile::availableFixVersion() + 5; // currently we have 5 more fixes for
+unsigned int MyMoneyDbDef::m_currentVersion = 13;
 
 // ************************* Build table descriptions ****************************
 MyMoneyDbDef::MyMoneyDbDef()

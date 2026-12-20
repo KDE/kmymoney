@@ -78,6 +78,7 @@ public:
     ~MyMoneyStorageSql() override;
 
     uint currentVersion() const;
+    uint databaseVersion() const;
 
     /**
     * MyMoneyStorageSql - open database file

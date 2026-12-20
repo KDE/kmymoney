@@ -59,7 +59,13 @@ MyMoneyStorageSql::~MyMoneyStorageSql()
 uint MyMoneyStorageSql::currentVersion() const
 {
     Q_D(const MyMoneyStorageSql);
-    return (d->m_db.currentVersion());
+    return d->m_db.currentVersion();
+}
+
+uint MyMoneyStorageSql::databaseVersion() const
+{
+    Q_D(const MyMoneyStorageSql);
+    return d->m_dbVersion;
 }
 
 int MyMoneyStorageSql::open(const QUrl& url, int openMode, bool clear)
