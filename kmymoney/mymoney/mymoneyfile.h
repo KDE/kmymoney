@@ -194,6 +194,7 @@ public:
         LastModificationDate,
         FileFixVersion,
         UserID,
+        FileVersion,
     } FixedKey;
 
     typedef enum {
@@ -222,6 +223,11 @@ public:
     constexpr static int availableFixVersion() {
         return 11;
     }
+
+    /**
+     * returns the current file version of the loaded data
+     */
+    int fileVersion() const;
 
     /**
      * returns the current file fix version of the loaded data

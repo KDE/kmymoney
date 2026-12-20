@@ -526,7 +526,7 @@ void MyMoneyXmlReaderTest::testReadKeyValuePairs()
     QCOMPARE(r->read(createFile(data)), true);
 
     const auto model = MyMoneyFile::instance()->fileInfoModel();
-    QCOMPARE(model->rowCount(), 3);
+    QCOMPARE(model->rowCount(), 4);
     QCOMPARE(model->itemById(QLatin1String("CreationDate")).value(), QLatin1String("2003-09-29"));
     QCOMPARE(model->itemById(QLatin1String("FixVersion")).value().toUInt(), 5);
     QCOMPARE(model->itemById(QLatin1String("LastModificationDate")).value(), QLatin1String("2022-01-05"));
