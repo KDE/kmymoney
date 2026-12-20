@@ -4923,7 +4923,20 @@ bool KMyMoneyApp::slotFileOpenRecent(const QUrl& url)
     d->executeCustomAction(eView::Action::BlockViewDuringFileOpen);
     for (auto& plugin : pPlugins.storage) {
         try {
-            if (plugin->open(url)) {
+            bool proceed = plugin->open(url);
+            if (proceed && plugin->writtenWithNewerVersion()) {
+                QString msg = i18n(
+                    "<p>You have opened a data file written by a version with elements that will be lost when saving using this version of KMyMoney. Make sure "
+                    "you understand that you might lose data if "
+                    "you proceed and don't have a backup. Do you want to continue? If unsure, answer <b>No</b>.</p>");
+                if (KMessageBox::questionTwoActions(nullptr, msg, i18n("Open file written by newer version"), KMMYesNo::yes(), KMMYesNo::no())
+                    == KMessageBox::SecondaryAction) {
+                    d->executeCustomAction(eView::Action::UnblockViewAfterFileOpen);
+                    return false;
+                }
+            }
+
+            if (proceed) {
                 d->m_storageInfo.type = plugin->storageType();
                 if (plugin->storageType() != eKMyMoney::StorageType::GNC) {
                     d->m_storageInfo.url = plugin->openUrl();

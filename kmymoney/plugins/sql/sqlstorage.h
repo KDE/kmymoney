@@ -39,6 +39,7 @@ public:
     eKMyMoney::StorageType storageType() const override;
     QString fileExtension() const override;
     QUrl openUrl() const override;
+    bool writtenWithNewerVersion() const override;
 
 protected:
     void createActions();
@@ -60,6 +61,8 @@ private:
      * The full url (incl. password) used to open a database
      */
     QUrl dbUrl;
+
+    bool m_writtenWithNewerVersion;
 
 private Q_SLOTS:
     void slotOpenDatabase();

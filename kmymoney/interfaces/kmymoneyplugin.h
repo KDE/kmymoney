@@ -329,6 +329,12 @@ public:
     virtual QUrl openUrl() const = 0;
 
     /**
+     * @brief returns an indicator if the storage opened was written with a newer version
+     * @return true if user needs to be warned about potential data loss
+     */
+    virtual bool writtenWithNewerVersion() const = 0;
+
+    /**
      * @brief returns a descriptive message why opening failed
      *
      * Returns a descriptive error message when open() returned

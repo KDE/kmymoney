@@ -55,6 +55,8 @@
 
 using namespace Icons;
 
+constexpr int XML_FILE_VERSION = 1;
+
 static constexpr KCompressionDevice::CompressionType const& COMPRESSION_TYPE = KCompressionDevice::GZip;
 
 // define the default period to warn about an expiring recoverkey to 30 days
@@ -68,6 +70,7 @@ class XMLStoragePrivate
 public:
     XMLStoragePrivate(XMLStorage* qq)
         : q(qq)
+        , m_writtenWithNewerVersion(false)
     {
     }
 
@@ -326,6 +329,7 @@ public:
     QUrl m_fileUrl;
     QString m_curLockName;
     std::unique_ptr<QLockFile> m_lockFile;
+    bool m_writtenWithNewerVersion;
 };
 XMLStorage::XMLStorage(QObject* parent, const KPluginMetaData& metaData, const QVariantList& args)
     : KMyMoneyPlugin::Plugin(parent, metaData, args)
@@ -346,6 +350,7 @@ bool XMLStorage::open(const QUrl& url)
 {
     d->m_fileUrl.clear();
     d->m_openErrorMessage.clear();
+    d->m_writtenWithNewerVersion = false;
 
     if (url.scheme() == QLatin1String("sql"))
         return false;
@@ -369,16 +374,16 @@ bool XMLStorage::open(const QUrl& url)
                                                    "Downloaded file: '%2'")
                                    .arg(qPrintable(url.url()), fileName));
 
-    QFile file(fileName);
-    if (!file.open(QIODevice::ReadOnly))
+    QFile xmlFile(fileName);
+    if (!xmlFile.open(QIODevice::ReadOnly))
         throw MYMONEYEXCEPTION(QString::fromLatin1("Cannot read the file: %1").arg(fileName));
 
     QByteArray qbaFileHeader(2, '\0');
     const auto sFileToShort = QString::fromLatin1("File %1 is too short.").arg(fileName);
-    if (file.read(qbaFileHeader.data(), 2) != 2)
+    if (xmlFile.read(qbaFileHeader.data(), 2) != 2)
         throw MYMONEYEXCEPTION(sFileToShort);
 
-    file.close();
+    xmlFile.close();
 
     // There's a problem with the KFilterDev and KGPGFile classes:
     // One supports the at(n) member but not ungetch() together with
@@ -408,7 +413,7 @@ bool XMLStorage::open(const QUrl& url)
         }
     } else {
         // we can't use file directly, as we delete qfile later on
-        qfile = new QFile(file.fileName());
+        qfile = new QFile(xmlFile.fileName());
     }
 
     if (!qfile->open(QIODevice::ReadOnly)) {
@@ -498,6 +503,9 @@ bool XMLStorage::open(const QUrl& url)
     // write the directory used for this file as the default one for next time.
     appInterface()->writeLastUsedDir(url.toDisplayString(QUrl::RemoveFilename | QUrl::PreferLocalFile | QUrl::StripTrailingSlash));
 
+    // check if we read a file written with a newer version than we support
+    // with this version and update the flag d->m_writtenWithNewerVersion.
+    d->m_writtenWithNewerVersion = MyMoneyFile::instance()->fileVersion() > XML_FILE_VERSION;
     return true;
 }
 
@@ -715,6 +723,11 @@ QString XMLStorage::fileExtension() const
 QString XMLStorage::openErrorMessage() const
 {
     return d->m_openErrorMessage;
+}
+
+bool XMLStorage::writtenWithNewerVersion() const
+{
+    return d->m_writtenWithNewerVersion;
 }
 
 K_PLUGIN_CLASS_WITH_JSON(XMLStorage, "xmlstorage.json")
