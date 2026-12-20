@@ -4509,6 +4509,38 @@ void MyMoneyFile::removePrice(const MyMoneyPrice& price)
     d->priceModel.removePrice(price);
 }
 
+void MyMoneyFile::applyExchangeRates(MyMoneyTransaction& t) const
+{
+    const auto transactionCurrencyId = t.commodity();
+    const auto splits = t.splits();
+    for (auto split : splits) {
+        try {
+            const auto acc = account(split.accountId());
+            const auto accountCurrencyId = acc.currencyId();
+            if (acc.isInvest() || accountCurrencyId == transactionCurrencyId || !security(accountCurrencyId).isCurrency()) {
+                continue;
+            }
+            const auto storedPrice = price(transactionCurrencyId, accountCurrencyId, t.postDate());
+            if (!storedPrice.isValid()) {
+                continue;
+            }
+            const auto rate = storedPrice.rate(accountCurrencyId);
+            if (rate.isZero()) {
+                continue;
+            }
+            const auto accountCurrency = security(accountCurrencyId);
+            const auto fraction = accountCurrency.smallestAccountFraction();
+            const auto shares = (split.value() * rate).convert(fraction);
+            split.setShares(shares);
+            split.setPrice(shares.isZero() ? MyMoneyMoney()
+                                           : (split.value().abs() / shares.abs()).convert(MyMoneyMoney::precToDenom(accountCurrency.pricePrecision())));
+            t.modifySplit(split);
+        } catch (const MyMoneyException&) {
+            // a split referencing something unknown keeps its amount
+        }
+    }
+}
+
 MyMoneyPrice MyMoneyFile::price(const QString& fromId, const QString& toId, const QDate& date, const bool exactDate) const
 {
     QString to(toId);

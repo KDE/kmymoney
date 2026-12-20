@@ -73,6 +73,7 @@ private Q_SLOTS:
     void testAddPricePreferredDirection();
     void testRemovePrice();
     void testGetPrice();
+    void testApplyExchangeRates();
     void testAddAccountMissingCurrency();
     void testAddTransactionToClosedAccount();
     void testRemoveTransactionFromClosedAccount();

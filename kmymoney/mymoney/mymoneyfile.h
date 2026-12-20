@@ -1439,6 +1439,14 @@ public:
     void removePrice(const MyMoneyPrice& price);
 
     /**
+     * Recalculates the amount in the currency of the account of the splits of @a t
+     * that are in an account of another currency than the transaction, using the
+     * price stored for the date of the transaction. Splits in investment accounts
+     * and splits without a price for that date are not changed.
+     */
+    void applyExchangeRates(MyMoneyTransaction& t) const;
+
+    /**
       * This method is used to retrieve a price for a specific security
       * on a specific date. If there is no price for this date, the last
       * known price for this currency is used. If no price information

@@ -2358,9 +2358,12 @@ void KMyMoneyApp::slotDuplicateTransactions()
                     if (reverse)
                         // reverse transaction
                         t.reverse();
-                    else
+                    else {
                         // set the post date to today
                         t.setPostDate(QDate::currentDate());
+                        // the exchange rates of the original belong to its day
+                        file->applyExchangeRates(t);
+                    }
 
                     file->addTransaction(t);
                     lastAddedTransactionId = t.id();

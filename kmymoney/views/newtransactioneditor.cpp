@@ -44,6 +44,7 @@
 #include "mymoneyexception.h"
 #include "mymoneyfile.h"
 #include "mymoneypayee.h"
+#include "mymoneyprice.h"
 #include "mymoneyschedule.h"
 #include "mymoneysecurity.h"
 #include "mymoneysplit.h"
@@ -148,6 +149,7 @@ public:
     bool hasCalculatedSplit() const;
     void defaultCategoryAssignment();
     void loadTransaction(QModelIndex idx);
+    void updateExchangeRates(const QDate& date);
     MyMoneySplit prepareSplit(const MyMoneySplit& sp);
     bool needClearSplitAction(const QString& action) const;
     void updateMemoLink();
@@ -174,6 +176,7 @@ public:
     TabOrder m_tabOrder;
     QString m_initialCheckNumber;
     eMyMoney::Split::State m_previousReconciliationState;
+    QDate m_rateDate; // the date the exchange rates of the splits belong to
 };
 
 void NewTransactionEditor::Private::enableTagContainer(bool enable) const
@@ -320,6 +323,58 @@ bool NewTransactionEditor::Private::isDatePostOpeningDate(const QDate& date, con
         qDebug() << "Ooops: invalid account id" << accountId << "in" << Q_FUNC_INFO;
     }
     return rc;
+}
+
+// A split in another currency whose amount is the one the stored price of the previous date gives is
+// recalculated with the price of the new date. A rate that was entered by hand does not match the
+// stored price and is left alone.
+void NewTransactionEditor::Private::updateExchangeRates(const QDate& date)
+{
+    const auto previousRateDate = m_rateDate;
+    m_rateDate = date;
+    const auto transactionCurrencyId = m_transaction.commodity();
+    if (!previousRateDate.isValid() || !date.isValid() || previousRateDate == date || transactionCurrencyId.isEmpty()) {
+        return;
+    }
+
+    const auto file = MyMoneyFile::instance();
+    bool changed = false;
+    for (int row = 0; row < splitModel.rowCount(); ++row) {
+        const auto idx = splitModel.index(row, 0);
+        const auto accountId = idx.data(eMyMoney::Model::SplitAccountIdRole).toString();
+        const auto accountCurrencyId = file->accountsModel()->indexById(accountId).data(eMyMoney::Model::AccountCurrencyIdRole).toString();
+        const auto value = idx.data(eMyMoney::Model::SplitValueRole).value<MyMoneyMoney>();
+        if (accountCurrencyId.isEmpty() || accountCurrencyId == transactionCurrencyId || value.isZero()) {
+            continue;
+        }
+        try {
+            const auto oldPrice = file->price(transactionCurrencyId, accountCurrencyId, previousRateDate);
+            const auto newPrice = file->price(transactionCurrencyId, accountCurrencyId, date);
+            if (!oldPrice.isValid() || !newPrice.isValid()) {
+                continue;
+            }
+            const auto oldRate = oldPrice.rate(accountCurrencyId);
+            const auto newRate = newPrice.rate(accountCurrencyId);
+            const auto fraction = file->security(accountCurrencyId).smallestAccountFraction();
+            const auto shares = idx.data(eMyMoney::Model::SplitSharesRole).value<MyMoneyMoney>();
+            if (newRate.isZero() || oldRate == newRate || (value * oldRate).convert(fraction) != shares) {
+                continue;
+            }
+            const auto newShares = (value * newRate).convert(fraction);
+            splitModel.setData(idx, QVariant::fromValue<MyMoneyMoney>(newShares), eMyMoney::Model::SplitSharesRole);
+            if (splitModel.rowCount() == 1) {
+                // keep the amount widget in step without triggering another rate lookup
+                QSignalBlocker blocker(ui->creditDebitEdit);
+                ui->creditDebitEdit->setShares(-newShares);
+            }
+            changed = true;
+        } catch (const MyMoneyException&) {
+            // unknown currency, keep the amount
+        }
+    }
+    if (changed) {
+        checkForValidAmount();
+    }
 }
 
 /**
@@ -1359,6 +1414,7 @@ NewTransactionEditor::NewTransactionEditor(QWidget* parent, const QString& accou
 
     connect(d->ui->dateEdit, &KMyMoneyDateEdit::dateEntered, this, [&](const QDate& date) {
         d->postdateChanged(date);
+        d->updateExchangeRates(date);
         Q_EMIT postDateChanged(date);
     });
 
@@ -1548,6 +1604,7 @@ void NewTransactionEditor::loadSchedule(const MyMoneySchedule& schedule, Schedul
 
         d->m_splitHelper->updateWidget();
         d->m_initialCheckNumber.clear();
+        d->m_rateDate = d->ui->dateEdit->date();
     }
 }
 
@@ -1601,6 +1658,7 @@ void NewTransactionEditor::loadTransaction(const QModelIndex& index)
     } else {
         d->loadTransaction(idx);
     }
+    d->m_rateDate = d->ui->dateEdit->date();
 
     d->updateWidgetState();
     d->updateWidgetAccess();

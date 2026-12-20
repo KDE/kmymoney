@@ -2077,6 +2077,58 @@ void MyMoneyFileTest::testAddPricePreferredDirection()
     QCOMPARE(priceList.value(opposite).count(), 1);
 }
 
+void MyMoneyFileTest::testApplyExchangeRates()
+{
+    setupBaseCurrency();
+    const QDate first(2026, 3, 2);
+    const QDate second(2026, 4, 6);
+
+    MyMoneyAccount cash;
+    cash.setName(QStringLiteral("Cash"));
+    cash.setAccountType(eMyMoney::Account::Type::Asset);
+    cash.setCurrencyId(QStringLiteral("EUR"));
+    MyMoneyAccount travel;
+    travel.setName(QStringLiteral("Travel"));
+    travel.setAccountType(eMyMoney::Account::Type::Expense);
+    travel.setCurrencyId(QStringLiteral("RON"));
+
+    MyMoneyFileTransaction ft;
+    m->addCurrency(MyMoneySecurity("RON", "Romanian Leu (new)", "RON"));
+    MyMoneyAccount asset = m->asset();
+    m->addAccount(cash, asset);
+    MyMoneyAccount expense = m->expense();
+    m->addAccount(travel, expense);
+    m->addPrice(MyMoneyPrice("EUR", "RON", first, MyMoneyMoney(4, 1), "Test source"));
+    m->addPrice(MyMoneyPrice("EUR", "RON", second, MyMoneyMoney(5, 1), "Test source"));
+    ft.commit();
+
+    MyMoneySplit paid;
+    paid.setAccountId(cash.id());
+    paid.setValue(MyMoneyMoney(-100, 1));
+    paid.setShares(MyMoneyMoney(-100, 1));
+    MyMoneySplit spent;
+    spent.setAccountId(travel.id());
+    spent.setValue(MyMoneyMoney(100, 1));
+    spent.setShares(MyMoneyMoney(400, 1));
+
+    MyMoneyTransaction t;
+    t.setCommodity(QStringLiteral("EUR"));
+    t.addSplit(paid);
+    t.addSplit(spent);
+
+    // the amount in the other currency follows the price of the date
+    t.setPostDate(second);
+    m->applyExchangeRates(t);
+    QCOMPARE(t.splitByAccount(travel.id()).shares(), MyMoneyMoney(500, 1));
+    QCOMPARE(t.splitByAccount(travel.id()).value(), MyMoneyMoney(100, 1));
+    QCOMPARE(t.splitByAccount(cash.id()).shares(), MyMoneyMoney(-100, 1));
+
+    // without a price for the date the amount stays
+    t.setPostDate(first.addDays(-1));
+    m->applyExchangeRates(t);
+    QCOMPARE(t.splitByAccount(travel.id()).shares(), MyMoneyMoney(500, 1));
+}
+
 void MyMoneyFileTest::testRemovePrice()
 {
     testAddPrice();

@@ -8,6 +8,7 @@
 // ----------------------------------------------------------------------------
 // QT Includes
 
+#include <QDate>
 #include <QMap>
 #include <QPair>
 #include <QPointer>
@@ -26,7 +27,8 @@
 #include "mymoneyprice.h"
 #include "mymoneysecurity.h"
 
-typedef QPair<QString, QString> CacheKey;
+// the currencies of the shares and the value, and the date the rate belongs to
+typedef QPair<QPair<QString, QString>, QDate> CacheKey;
 
 class KCurrencyConverterPrivate
 {
@@ -71,7 +73,7 @@ MyMoneyMoney KCurrencyConverter::updateRate(MultiCurrencyEdit* amountEdit, const
 
     const auto state = amountEdit->displayState();
     const int fraction = MyMoneyMoney::precToDenom(amountEdit->precision(state));
-    const CacheKey cacheKey = qMakePair(amountEdit->sharesCommodity().id(), amountEdit->valueCommodity().id());
+    const CacheKey cacheKey = qMakePair(qMakePair(amountEdit->sharesCommodity().id(), amountEdit->valueCommodity().id()), date);
 
     switch (state) {
     case MultiCurrencyEdit::DisplayShares:

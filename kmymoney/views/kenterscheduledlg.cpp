@@ -36,6 +36,7 @@
 #include "mymoneyaccount.h"
 #include "mymoneyenums.h"
 #include "mymoneyexception.h"
+#include "mymoneyfile.h"
 #include "mymoneymoney.h"
 #include "mymoneyschedule.h"
 #include "taborder.h"
@@ -141,6 +142,14 @@ KEnterScheduleDlg::KEnterScheduleDlg(QWidget* parent, const MyMoneySchedule& sch
             loanSchedule.setTransaction(t);
             d->m_editor->loadSchedule(loanSchedule, NewTransactionEditor::EnterSchedule);
         } else {
+            // The schedule carries the exchange rate of the day it was entered. Use the rate of the day it
+            // is due, unless the schedule is meant to keep the amount of the category.
+            if (!d->m_schedule.keepMultiCurrencyAmount() && d->m_schedule.transaction().splitCount() > 1) {
+                auto t = d->m_schedule.transaction();
+                t.setPostDate(d->m_schedule.adjustedNextDueDate());
+                MyMoneyFile::instance()->applyExchangeRates(t);
+                d->m_schedule.setTransaction(t);
+            }
             d->m_editor->loadSchedule(d->m_schedule, NewTransactionEditor::EnterSchedule);
             d->m_editor->setKeepCategoryAmount(d->m_schedule.keepMultiCurrencyAmount());
         }
