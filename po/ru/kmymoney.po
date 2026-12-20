@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 04:24+0000\n"
-"PO-Revision-Date: 2026-12-17 07:47+0200\n"
+"POT-Creation-Date: 2026-12-20 04:20+0000\n"
+"PO-Revision-Date: 2026-12-19 09:15+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -200,40 +200,40 @@ msgstr "Прервать"
 msgid "Unable to add payee/receiver"
 msgstr "Невозможно добавить контрагента"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1479
+#: kmymoney/converter/mymoneystatementreader.cpp:1490
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr ""
 "Ошибка добавления или совмещения импортируемой операции с идентификатором "
 "«%1»: %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1534
+#: kmymoney/converter/mymoneystatementreader.cpp:1545
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Выполнена загрузка выписки по следующему счёту:</b><br /><br />"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1535
+#: kmymoney/converter/mymoneystatementreader.cpp:1546
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - Название счёта: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1536
+#: kmymoney/converter/mymoneystatementreader.cpp:1547
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - Тип счёта: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1537
+#: kmymoney/converter/mymoneystatementreader.cpp:1548
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - Номер счёта: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1542
+#: kmymoney/converter/mymoneystatementreader.cpp:1553
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Импортировать операции в этот счёт?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1546
+#: kmymoney/converter/mymoneystatementreader.cpp:1557
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -243,7 +243,7 @@ msgstr ""
 "Невозможно определить, какой счёт использовать. Можно создать новый счёт, "
 "нажав кнопку <b>«Создать»</b>, или выбрать счёт вручную из списка ниже."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1551
+#: kmymoney/converter/mymoneystatementreader.cpp:1562
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -253,12 +253,12 @@ msgstr ""
 "В выбранном файле выписки информации о счёте не найдено. Выберите счёт из "
 "списка или создайте его, нажав кнопку <b>«Создать»</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1580
+#: kmymoney/converter/mymoneystatementreader.cpp:1591
 #, kde-format
 msgid "Import transactions"
 msgstr "Импорт операций"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1623
+#: kmymoney/converter/mymoneystatementreader.cpp:1634
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -267,14 +267,14 @@ msgstr ""
 "Требуется выбрать счёт из списка, создать новый счёт или нажать кнопку "
 "<b>«Прервать»</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1732
+#: kmymoney/converter/mymoneystatementreader.cpp:1743
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Невозможно ввести запланированную операцию «%1»"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1755
+#: kmymoney/converter/mymoneystatementreader.cpp:1918
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -286,7 +286,7 @@ msgstr ""
 "<br/>График платежей: <b>%1</b><br/>Операция: <i>%2 %3</i><br/>Ввести этот "
 "график сейчас для совмещения операции?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1767
+#: kmymoney/converter/mymoneystatementreader.cpp:1930
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -315,7 +315,7 @@ msgstr[3] ""
 "<br/>График платежей: <b>%2</b><br/>Операция: <i>%3 %4</i><br/>Даты операций "
 "отличаются на %1 день.<br/>Ввести этот график сейчас для совмещения операции?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1784
+#: kmymoney/converter/mymoneystatementreader.cpp:1947
 #, kde-format
 msgid "Schedule found"
 msgstr "График платежей найден"
@@ -15728,7 +15728,7 @@ msgid "The balance of %2 will raise above %3 in %1 day."
 msgid_plural "The balance of %2 will raise above %3 in %1 days."
 msgstr[0] "Остаток на счету %2 будет больше %3 через %1 день."
 msgstr[1] "Остаток на счету %2 будет больше %3 через %1 дня."
-msgstr[2] "Остаток на счете %2 поднимется выше %3 через %1 дней."
+msgstr[2] "Остаток на счёте %2 поднимется выше %3 через %1 дней."
 msgstr[3] "Остаток на счёте %2 поднимется выше %3 через день."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:439

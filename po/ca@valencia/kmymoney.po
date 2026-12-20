@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 04:24+0000\n"
+"POT-Creation-Date: 2026-12-20 04:20+0000\n"
 "PO-Revision-Date: 2026-11-20 12:31+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -191,39 +191,39 @@ msgstr "Interromp"
 msgid "Unable to add payee/receiver"
 msgstr "No s'ha pogut afegir el beneficiari/receptor"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1479
+#: kmymoney/converter/mymoneystatementreader.cpp:1490
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr ""
 "Problema mentre s'afegia o coincidir una operació importada amb ID «%1»: %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1534
+#: kmymoney/converter/mymoneystatementreader.cpp:1545
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Heu baixat un extracte per al compte següent:</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1535
+#: kmymoney/converter/mymoneystatementreader.cpp:1546
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " – Nom del compte: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1536
+#: kmymoney/converter/mymoneystatementreader.cpp:1547
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " – Tipus de compte: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1537
+#: kmymoney/converter/mymoneystatementreader.cpp:1548
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " – Número del compte: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1542
+#: kmymoney/converter/mymoneystatementreader.cpp:1553
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Voleu importar operacions a este compte?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1546
+#: kmymoney/converter/mymoneystatementreader.cpp:1557
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -234,7 +234,7 @@ msgstr ""
 "prement el botó <b>Crea</b> o seleccionant manualment un altre des de la "
 "casella de selecció següent."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1551
+#: kmymoney/converter/mymoneystatementreader.cpp:1562
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -245,12 +245,12 @@ msgstr ""
 "Trieu un compte utilitzant la casella de selecció en el diàleg o creeu un "
 "compte nou prement el botó <b>Crea</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1580
+#: kmymoney/converter/mymoneystatementreader.cpp:1591
 #, kde-format
 msgid "Import transactions"
 msgstr "Importa operacions"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1623
+#: kmymoney/converter/mymoneystatementreader.cpp:1634
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -259,14 +259,14 @@ msgstr ""
 "Cal seleccionar un compte, crear-ne un de nou, o prémer el botó "
 "<b>Interromp</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1732
+#: kmymoney/converter/mymoneystatementreader.cpp:1743
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "No s'ha pogut introduir l'operació planificada «%1»"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1755
+#: kmymoney/converter/mymoneystatementreader.cpp:1918
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -279,7 +279,7 @@ msgstr ""
 "i><br/>Voleu que KMyMoney introduïsca ara esta planificació per tal que es "
 "puga coincidir l'operació?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1767
+#: kmymoney/converter/mymoneystatementreader.cpp:1930
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -304,7 +304,7 @@ msgstr[1] ""
 "KMyMoney introduïsca ara esta planificació per tal que es puga coincidir "
 "l'operació?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1784
+#: kmymoney/converter/mymoneystatementreader.cpp:1947
 #, kde-format
 msgid "Schedule found"
 msgstr "S'ha trobat una planificació"

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 04:24+0000\n"
+"POT-Creation-Date: 2026-12-20 04:20+0000\n"
 "PO-Revision-Date: 2025-09-23 19:01+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -197,40 +197,40 @@ msgstr "Abortatu"
 msgid "Unable to add payee/receiver"
 msgstr "Ezin da onuraduna/jasotzailea erantsi"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1479
+#: kmymoney/converter/mymoneystatementreader.cpp:1490
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr ""
 "Arazo bat izan da '%1' identifikatzailea duen transakzio inportatu bat "
 "eranstean edo parekatzean: %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1534
+#: kmymoney/converter/mymoneystatementreader.cpp:1545
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Kontu-laburpen bat jaitsi duzu kontu honetarako:</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1535
+#: kmymoney/converter/mymoneystatementreader.cpp:1546
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - Kontu-izena: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1536
+#: kmymoney/converter/mymoneystatementreader.cpp:1547
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - Kontu mota: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1537
+#: kmymoney/converter/mymoneystatementreader.cpp:1548
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - Kontu-zenbakia: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1542
+#: kmymoney/converter/mymoneystatementreader.cpp:1553
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Kontu honetara inportatu nahi dituzu transakzioak?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1546
+#: kmymoney/converter/mymoneystatementreader.cpp:1557
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -241,7 +241,7 @@ msgstr ""
 "kontu bat sor dezakezu <b>Sortu</b> botoia sakatuz, edo hautapen-laukitik "
 "beste bat aukeratu eskuz."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1551
+#: kmymoney/converter/mymoneystatementreader.cpp:1562
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -252,12 +252,12 @@ msgstr ""
 "fitxategian. Hautatu kontu bat elkarrizketa-koadroko hautapen-laukia "
 "erabiliz, edo sortu beste kontu bat <b>Sortu</b> botoia sakatuz."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1580
+#: kmymoney/converter/mymoneystatementreader.cpp:1591
 #, kde-format
 msgid "Import transactions"
 msgstr "Inportatu transakzioak"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1623
+#: kmymoney/converter/mymoneystatementreader.cpp:1634
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -265,14 +265,14 @@ msgid ""
 msgstr ""
 "Kontu bat hautatu behar duzu, berria sortu edo <b>Abortatu</b> botoia sakatu."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1732
+#: kmymoney/converter/mymoneystatementreader.cpp:1743
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Ezin da sartu '%1' transakzio antolatua"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1755
+#: kmymoney/converter/mymoneystatementreader.cpp:1918
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -285,7 +285,7 @@ msgstr ""
 "%3</i><br/>KMyMoney-k antolatu hori orain sartzea nahi duzu transakzioak bat "
 "etorri daitezen?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1767
+#: kmymoney/converter/mymoneystatementreader.cpp:1930
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -308,7 +308,7 @@ msgstr[1] ""
 "%4</i><br/>Transakzio datek %1 eguneko aldea dute.<br/>KMyMoney-k antolatu "
 "hori orain sartzea nahi duzu transakzioak bat etorri daitezen?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1784
+#: kmymoney/converter/mymoneystatementreader.cpp:1947
 #, kde-format
 msgid "Schedule found"
 msgstr "Antolaketa bat aurkitu da"
