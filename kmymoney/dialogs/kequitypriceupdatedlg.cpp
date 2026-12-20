@@ -847,8 +847,8 @@ void KEquityPriceUpdateDlg::storePrices()
     Q_D(KEquityPriceUpdateDlg);
     auto file = MyMoneyFile::instance();
 
-    MyMoneyFileTransaction ft;
     try {
+        MyMoneyFileTransaction ft;
         const auto rows = d->m_prices.count();
         int row = 0;
         for (const auto& price : std::as_const(d->m_prices)) {
@@ -859,8 +859,10 @@ void KEquityPriceUpdateDlg::storePrices()
         }
         ft.commit();
 
-    } catch (const MyMoneyException&) {
-        qDebug() << "Unable to add downloaded prices to storage";
+    } catch (const MyMoneyException& e) {
+        // the loop may have been left while the signals were still blocked
+        file->blockSignals(false);
+        KMessageBox::error(this, i18n("Unable to store the downloaded prices: %1", QString::fromUtf8(e.what())));
     }
 }
 
