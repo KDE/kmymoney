@@ -236,8 +236,8 @@ public:
     {
         return payeesModel.isDirty() || userModel.isDirty() || costCenterModel.isDirty() || schedulesModel.isDirty() || tagsModel.isDirty()
             || securitiesModel.isDirty() || currenciesModel.isDirty() || budgetsModel.isDirty() || accountsModel.isDirty() || institutionsModel.isDirty()
-            || journalModel.isDirty() || priceModel.isDirty() || parametersModel.isDirty() || onlineJobsModel.isDirty() || reportsModel.isDirty()
-            || specialDatesModel.isDirty();
+            || journalModel.isDirty() || priceModel.isDirty() || parametersModel.isDirty() || fileInfoModel.isDirty() || onlineJobsModel.isDirty()
+            || reportsModel.isDirty() || specialDatesModel.isDirty();
         /// @note add new models here
     }
 
@@ -256,6 +256,7 @@ public:
         journalModel.setDirty(false);
         priceModel.setDirty(false);
         parametersModel.setDirty(false);
+        fileInfoModel.setDirty(false);
         onlineJobsModel.setDirty(false);
         reportsModel.setDirty(false);
         specialDatesModel.setDirty(false);
@@ -1298,6 +1299,7 @@ void MyMoneyFile::unload()
     d->journalModel.unload();
     d->priceModel.unload();
     d->parametersModel.unload();
+    d->fileInfoModel.unload();
     d->onlineJobsModel.unload();
     d->reportsModel.unload();
     // specialdatesmodel not unloaded here on purpose

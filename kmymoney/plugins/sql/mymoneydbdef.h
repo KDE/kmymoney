@@ -436,7 +436,7 @@ public:
     }
 
     inline unsigned int currentVersion() const {
-        return (m_currentVersion);
+        return m_currentVersion;
     };
 
 private:

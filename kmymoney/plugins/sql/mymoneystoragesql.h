@@ -77,6 +77,7 @@ public:
     ~MyMoneyStorageSql();
 
     uint currentVersion() const;
+    uint databaseVersion() const;
 
     /**
     * MyMoneyStorageSql - open database file

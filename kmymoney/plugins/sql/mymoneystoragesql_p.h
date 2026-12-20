@@ -762,7 +762,7 @@ public:
                      );
 
         query.bindValue(":version", m_dbVersion);
-        query.bindValue(":fixLevel", m_file->parametersModel()->itemById(m_file->fixedKey(MyMoneyFile::FileFixVersion)).value());
+        query.bindValue(":fixLevel", m_file->fileInfoModel()->itemById(m_file->fixedKey(MyMoneyFile::FileFixVersion)).value().toUInt());
         query.bindValue(":created", m_file->parametersModel()->itemById(m_file->fixedKey(MyMoneyFile::CreationDate)).value());
         //q.bindValue(":lastModified", m_storage->lastModificationDate().toString(Qt::ISODate));
         query.bindValue(":lastModified", QDate::currentDate().toString(Qt::ISODate));
@@ -1614,7 +1614,7 @@ public:
 
         query.prepare(
             "SELECT "
-            "  created, lastModified, "
+            "  created, lastModified, fixLevel, "
             "  encryptData, logonUser, logonAt, "
             "  (SELECT count(*) FROM kmmInstitutions) AS institutions, "
             "  (SELECT count(*) from kmmAccounts) AS accounts, "
@@ -1632,8 +1632,7 @@ public:
             "  (SELECT count(*) FROM kmmBudgetConfig) AS budgets, "
             "  (SELECT count(*) FROM kmmOnlineJobs) AS onlineJobs, "
             "  (SELECT count(*) FROM kmmPayeeIdentifier) AS payeeIdentifier "
-            "FROM kmmFileInfo;"
-        );
+            "FROM kmmFileInfo;");
 
         if (!query.exec())
             throw MYMONEYEXCEPTIONSQL("reading FileInfo"); // krazy:exclude=crashy
@@ -1642,10 +1641,23 @@ public:
 
         QSqlRecord rec = query.record();
         QDate date;
+        unsigned int fixVersion;
+
         date = GETDATE(rec.indexOf("created"));
         m_file->parametersModel()->addItem(m_file->fixedKey(MyMoneyFile::CreationDate), date.toString(Qt::ISODate));
         date = GETDATE(rec.indexOf("lastModified"));
         m_file->parametersModel()->addItem(m_file->fixedKey(MyMoneyFile::LastModificationDate), date.toString(Qt::ISODate));
+
+        // in case the fixLevel is not known in the database, start with 4
+        fixVersion = GETINT(rec.indexOf("fixLevel"));
+        if (fixVersion == 0) {
+            fixVersion = 4;
+        }
+
+        // since we get here during reading and writing, we only update the fixVersion on reading
+        if (m_file->fileInfoModel()->itemById(m_file->fixedKey(MyMoneyFile::FileFixVersion)).value().isEmpty()) {
+            m_file->fileInfoModel()->addItem(m_file->fixedKey(MyMoneyFile::FileFixVersion), QString("%1").arg(fixVersion));
+        }
 
         m_institutions = (ulong) GETULL(rec.indexOf("institutions"));
         m_accounts = (ulong) GETULL(rec.indexOf("accounts"));
@@ -1668,7 +1680,7 @@ public:
         m_logonAt = GETDATETIME(rec.indexOf("logonAt"));
 
         signalProgress(1, 0);
-        const auto params = readKeyValuePairs("STORAGE", QLatin1String("")).pairs();
+        const auto params = readKeyValuePairs("STORAGE", QString()).pairs();
         for (auto it = params.cbegin(); it != params.cend(); ++it) {
             m_file->parametersModel()->addItem(it.key(), it.value());
         }
@@ -2128,16 +2140,18 @@ public:
             } else {
                 m_dbVersion = m_db.currentVersion();
                 const auto fixVersion = QString("%1").arg(m_file->availableFixVersion());
-                m_file->parametersModel()->addItem(m_file->fixedKey(MyMoneyFile::FileFixVersion), fixVersion);
+                m_file->fileInfoModel()->addItem(m_file->fixedKey(MyMoneyFile::FileFixVersion), fixVersion);
                 QSqlQuery query2(*q);
                 query2.prepare("UPDATE kmmFileInfo SET version = :version, \
                   fixLevel = :fixLevel;");
                 query2.bindValue(":version", m_dbVersion);
-                query2.bindValue(":fixLevel", fixVersion);
+                query2.bindValue(":fixLevel", fixVersion.toUInt());
                 if (!query2.exec()) { // krazy:exclude=crashy
                     buildError(query2, Q_FUNC_INFO, "Error updating file info(version)");
                     return 1;
                 }
+                query.finish();
+
                 return 0;
             }
         }
@@ -2156,8 +2170,20 @@ public:
                 return 1;
             }
             fixVersion = query.value(0).toString();
+            if (fixVersion.isEmpty() && m_file->fileInfoModel()->itemById(m_file->fixedKey(MyMoneyFile::FileFixVersion)).value().isEmpty()) {
+                // in case the fixVersion is unknown, we start at fixVersion
+                // four. All fixes after 4 can be re-run multiple times so
+                // if the actual fixVersion in the database is higher it
+                // does not affect the data.
+                fixVersion = QLatin1String("4");
+            }
+            query.finish();
         }
-        m_file->parametersModel()->addItem(m_file->fixedKey(MyMoneyFile::FileFixVersion), fixVersion);
+
+        // since we come here during reading and writing, we only store value during reading
+        if (m_file->fileInfoModel()->itemById(m_file->fixedKey(MyMoneyFile::FileFixVersion)).value().isEmpty()) {
+            m_file->fileInfoModel()->addItem(m_file->fixedKey(MyMoneyFile::FileFixVersion), fixVersion);
+        }
 
         if (m_dbVersion == m_db.currentVersion())
             return 0;
@@ -2246,20 +2272,17 @@ public:
                     return 1;
                 ++m_dbVersion;
                 break;
-            case 13:
-                if ((rc = upgradeToV14()) != 0)
-                    return 1;
-                ++m_dbVersion;
-                break;
-            case 14:
-                if ((rc = upgradeToV15()) != 0)
-                    return 1;
-                ++m_dbVersion;
-                break;
             default:
-                qWarning("Unknown version number in database - %d", m_dbVersion);
+                qWarning() << "Unknown version number" << m_dbVersion << " in database. Reset to" << m_db.currentVersion();
+                return 1;
             }
         }
+
+        // reset to max supported value
+        if (m_dbVersion > m_db.currentVersion()) {
+            m_dbVersion = m_db.currentVersion();
+        }
+
         query.finish();
 
         // restore VIEWs
@@ -2631,71 +2654,6 @@ public:
         return 0;
     }
 
-    int upgradeToV14()
-    {
-        Q_Q(MyMoneyStorageSql);
-        q->startCommitUnit(Q_FUNC_INFO);
-        QSqlQuery query(*q);
-
-        query.prepare("SELECT count(*) FROM kmmPrices;");
-        if (!query.exec() || !query.next()) {
-            throw MYMONEYEXCEPTIONSQL("checking fileinfo"); // krazy:exclude=crashy
-        }
-
-        // we only need to remove the price column if there are no prices
-        if (query.value(0).toInt() == 0) {
-            QMap<QString, MyMoneyReport> reportList = q->fetchReports();
-            QMap<QString, MyMoneyReport>::const_iterator it_r;
-
-            query.prepare(m_db.m_tables["kmmReportConfig"].updateString());
-            for (it_r = reportList.cbegin(); it_r != reportList.cend(); ++it_r) {
-                MyMoneyReport report = *it_r;
-                unsigned qc = report.queryColumns();
-                if (!report.isInvestmentsOnly() && !report.isLoansOnly() && report.isConvertCurrency()) {
-                    qc &= ~eMyMoney::Report::QueryColumn::Price;
-                    report.setQueryColumns((eMyMoney::Report::QueryColumn)qc);
-                    writeReport(report, query);
-                }
-            }
-        }
-        q->endCommitUnit(Q_FUNC_INFO);
-        return 0;
-    }
-
-    int upgradeToV15()
-    {
-        Q_Q(MyMoneyStorageSql);
-        q->startCommitUnit(Q_FUNC_INFO);
-        QSqlQuery query(*q);
-
-        query.prepare("SELECT count(*) FROM kmmSchedules;");
-        if (!query.exec() || !query.next()) {
-            throw MYMONEYEXCEPTIONSQL("checking fileinfo"); // krazy:exclude=crashy
-        }
-        // we only need to run the fix if there are schedules defined
-        if (query.value(0).toInt() > 0) {
-            QMap<QString, MyMoneySchedule> scheduleList = q->fetchSchedules();
-            QMap<QString, MyMoneySchedule>::const_iterator it_s;
-
-            query.prepare(m_db.m_tables["kmmSchedules"].updateString());
-            for (it_s = scheduleList.cbegin(); it_s != scheduleList.cend(); ++it_s) {
-                if ((*it_s).type() != Schedule::Type::LoanPayment) {
-                    MyMoneySchedule schedule = *it_s;
-                    const auto splits = schedule.transaction().splits();
-                    for (const auto& split : splits) {
-                        if ((split.value() == MyMoneyMoney::autoCalc)) {
-                            schedule.setType(Schedule::Type::LoanPayment);
-                            writeSchedule(schedule, query, false, SkipWritingTransactionData);
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        q->endCommitUnit(Q_FUNC_INFO);
-        return 0;
-    }
-
     int createTables()
     {
         Q_Q(MyMoneyStorageSql);
@@ -2732,7 +2690,7 @@ public:
             if (query.value(0).toInt() == 0) {
                 query.prepare(QLatin1String("INSERT INTO kmmFileInfo (version, fixLevel) VALUES(?,?);"));
                 query.bindValue(0, m_dbVersion);
-                query.bindValue(1, m_file->parametersModel()->itemById(m_file->fixedKey(MyMoneyFile::FileFixVersion)).value());
+                query.bindValue(1, m_file->fileInfoModel()->itemById(m_file->fixedKey(MyMoneyFile::FileFixVersion)).value().toUInt());
                 if (!query.exec())
                     throw MYMONEYEXCEPTIONSQL(QString::fromLatin1("Saving database version"));
             }
