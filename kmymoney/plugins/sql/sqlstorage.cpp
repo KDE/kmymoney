@@ -97,6 +97,7 @@ bool SQLStorage::open(const QUrl& url)
     if (url.scheme() != QLatin1String("sql"))
         return false;
 
+    m_writtenWithNewerVersion = false;
     auto reader = std::make_unique<MyMoneyStorageSql>(MyMoneyFile::instance(), url);
 
     dbUrl = url;
@@ -169,6 +170,11 @@ bool SQLStorage::open(const QUrl& url)
                                    i18n("Database malfunction"));
         return false;
     }
+
+    // check if we read a file written with a newer version than we support
+    // with this version and update the flag d->m_writtenWithNewerVersion.
+    m_writtenWithNewerVersion = reader->currentVersion() < reader->databaseVersion();
+
     //  reader->setProgressCallback(0);
     /// @todo port to new model code
     return true;
@@ -357,6 +363,11 @@ bool SQLStorage::saveAsDatabase(const QUrl& url)
         delete writer;
         return false;
     }
+}
+
+bool SQLStorage::writtenWithNewerVersion() const
+{
+    return m_writtenWithNewerVersion;
 }
 
 K_PLUGIN_CLASS_WITH_JSON(SQLStorage, "sqlstorage.json")

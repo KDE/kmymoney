@@ -45,6 +45,7 @@ public:
     QString fileExtension() const override;
     QUrl openUrl() const override;
     QString openErrorMessage() const override;
+    bool writtenWithNewerVersion() const override;
 
 private:
     XMLStoragePrivate* d;

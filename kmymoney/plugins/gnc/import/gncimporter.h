@@ -36,6 +36,10 @@ public:
     eKMyMoney::StorageType storageType() const override;
     QString fileExtension() const override;
     QUrl openUrl() const override;
+    bool writtenWithNewerVersion() const override
+    {
+        return false;
+    }
 };
 
 #endif
