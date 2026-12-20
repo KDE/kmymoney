@@ -1252,6 +1252,7 @@ const QString& MyMoneyFile::fixedKey(FixedKey key) const
         QStringLiteral("LastModificationDate"),
         QStringLiteral("FixVersion"),
         QStringLiteral("P000001"),
+        QStringLiteral("Version"),
     };
     static QString null;
 
@@ -1324,6 +1325,15 @@ void MyMoneyFile::setFileFixVersion(int version)
     if (version > availableFixVersion())
         version = availableFixVersion();
     d->fileInfoModel.addItem(fixedKey(FileFixVersion), QString("%1").arg(version));
+}
+
+int MyMoneyFile::fileVersion() const
+{
+    QString version = d->fileInfoModel.itemById(fixedKey(FileVersion)).value();
+    if (version.isEmpty()) {
+        return -1;
+    }
+    return version.toInt();
 }
 
 #if 0

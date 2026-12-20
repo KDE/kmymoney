@@ -155,6 +155,8 @@ void MyMoneyXmlWriterTest::testWriteSkrooge()
 {
     MyMoneyFileTransaction ft;
 
+    m_file->setFileFixVersion(1);
+
     // store the user info
     m_file->setUser(MyMoneyPayee());
 

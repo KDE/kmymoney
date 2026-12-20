@@ -190,8 +190,6 @@ public:
     onlineJob m_onlineJob;
     QSet<QString> m_validAccountIds;
 
-    uint m_fileVersionRead;
-
     MyMoneyXmlReaderPrivate()
         : m_reader(new QXmlStreamReader)
     {
@@ -325,7 +323,8 @@ public:
                 }
 
             } else if (tag == elementName(Element::General::Version)) {
-                m_fileVersionRead = readUintAttribute(attributeName(Attribute::General::ID), 0, 16);
+                const auto fileVersion = readUintAttribute(attributeName(Attribute::General::ID), 0, 16);
+                m_fileInformation.insert(m_file->fixedKey(MyMoneyFile::FileVersion), QString("%1").arg(fileVersion));
 
             } else if (tag == elementName(Element::General::FixVersion)) {
                 // older versions stored the fixversion in the date attribute and
