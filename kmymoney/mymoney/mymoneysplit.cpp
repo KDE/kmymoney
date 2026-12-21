@@ -172,6 +172,59 @@ void MyMoneySplit::setValue(const QString& key, const QString& value, const QStr
     MyMoneyKeyValueContainer::setValue(key, value, defaultValue);
 }
 
+namespace {
+QString exchangeRateMarkKey()
+{
+    return MyMoneySplit::exchangeRateKey() + QLatin1String("-set");
+}
+}
+
+QString MyMoneySplit::exchangeRateKey()
+{
+    return QStringLiteral("kmm-fx-price");
+}
+
+void MyMoneySplit::setExchangeRateOrigin(const QDate& priceDate, const QString& source)
+{
+    // the marker tells MyMoneyFile that the note was set by the caller, it removes it again
+    MyMoneyKeyValueContainer::setValue(exchangeRateKey(), priceDate.toString(Qt::ISODate) + QLatin1Char('|') + source, QString());
+    MyMoneyKeyValueContainer::setValue(exchangeRateMarkKey(), true, false);
+}
+
+void MyMoneySplit::clearExchangeRateOrigin()
+{
+    MyMoneyKeyValueContainer::setValue(exchangeRateKey(), QString(), QString());
+    MyMoneyKeyValueContainer::setValue(exchangeRateMarkKey(), false, false);
+}
+
+bool MyMoneySplit::exchangeRateOrigin(QDate& priceDate, QString& source) const
+{
+    const auto note = exchangeRateOriginText();
+    const auto pos = note.indexOf(QLatin1Char('|'));
+    if (pos < 0) {
+        return false;
+    }
+    priceDate = QDate::fromString(note.left(pos), Qt::ISODate);
+    source = note.mid(pos + 1);
+    return priceDate.isValid();
+}
+
+QString MyMoneySplit::exchangeRateOriginText() const
+{
+    return MyMoneyKeyValueContainer::value(exchangeRateKey());
+}
+
+bool MyMoneySplit::isExchangeRateOriginMarked() const
+{
+    return MyMoneyKeyValueContainer::value(exchangeRateMarkKey(), false);
+}
+
+void MyMoneySplit::storeExchangeRateOriginText(const QString& text)
+{
+    MyMoneyKeyValueContainer::setValue(exchangeRateKey(), text, QString());
+    MyMoneyKeyValueContainer::setValue(exchangeRateMarkKey(), false, false);
+}
+
 void MyMoneySplit::setValue(const MyMoneyMoney& value)
 {
     Q_D(MyMoneySplit);

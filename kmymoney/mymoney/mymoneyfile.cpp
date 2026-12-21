@@ -1660,6 +1660,8 @@ void MyMoneyFile::modifyTransaction(const MyMoneyTransaction& transaction)
     // make sure the value is rounded to the accounts precision
     fixSplitPrecision(tCopy);
 
+    updateExchangeRateNotes(tCopy);
+
     d->adjustSplitSign(tCopy);
 
     d->journalModel.modifyTransaction(tCopy);
@@ -2500,6 +2502,8 @@ void MyMoneyFile::addTransaction(MyMoneyTransaction& transaction)
 
     // make sure the value is rounded to the accounts precision
     fixSplitPrecision(transaction);
+
+    updateExchangeRateNotes(transaction);
 
     d->adjustSplitSign(transaction);
 
@@ -4478,6 +4482,33 @@ void MyMoneyFile::addPrice(const MyMoneyPrice& priceToAdd)
     d->priceChanged(price);
 
     d->priceModel.addPrice(price);
+}
+
+void MyMoneyFile::updateExchangeRateNotes(MyMoneyTransaction& t) const
+{
+    const auto transactionCurrencyId = t.commodity();
+    const auto splits = t.splits();
+    for (auto split : splits) {
+        const auto before = split.exchangeRateOriginText();
+        const bool marked = split.isExchangeRateOriginMarked();
+        // The note is only kept where it can apply: the split is in an account of another currency
+        // than the transaction. Whether it still tells the truth is up to the code that changes
+        // the amounts, it has to call MyMoneySplit::setExchangeRateOrigin() or clearExchangeRateOrigin().
+        QString note;
+        try {
+            const auto acc = account(split.accountId());
+            if (!acc.isInvest() && !transactionCurrencyId.isEmpty() && acc.currencyId() != transactionCurrencyId && !split.value().isZero()) {
+                note = before;
+            }
+        } catch (const MyMoneyException&) {
+            // an unknown account cannot have a note, note is still empty
+        }
+
+        if (note != before || marked) {
+            split.storeExchangeRateOriginText(note);
+            t.modifySplit(split);
+        }
+    }
 }
 
 QString MyMoneyFile::preferredPricePairsText() const

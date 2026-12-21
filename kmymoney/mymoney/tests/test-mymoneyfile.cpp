@@ -2129,6 +2129,93 @@ void MyMoneyFileTest::testApplyExchangeRates()
     QCOMPARE(t.splitByAccount(travel.id()).shares(), MyMoneyMoney(500, 1));
 }
 
+void MyMoneyFileTest::testExchangeRateOrigin()
+{
+    setupBaseCurrency();
+    MyMoneyFileTransaction ft;
+    m->addCurrency(MyMoneySecurity("USD", "US Dollar", "$"));
+
+    MyMoneyAccount euroAccount;
+    euroAccount.setAccountType(eMyMoney::Account::Type::Checkings);
+    euroAccount.setName("Euro");
+    euroAccount.setCurrencyId("EUR");
+    auto parent = m->asset();
+    m->addAccount(euroAccount, parent);
+    MyMoneyAccount dollarAccount;
+    dollarAccount.setAccountType(eMyMoney::Account::Type::Checkings);
+    dollarAccount.setName("Dollar");
+    dollarAccount.setCurrencyId("USD");
+    m->addAccount(dollarAccount, parent);
+    ft.commit();
+
+    // a transfer of 100 EUR into the dollar account at a rate of 1.25
+    const QDate date(2026, 3, 2);
+    MyMoneySplit euroSplit;
+    euroSplit.setAccountId(euroAccount.id());
+    euroSplit.setValue(MyMoneyMoney(-10000, 100));
+    euroSplit.setShares(MyMoneyMoney(-10000, 100));
+    MyMoneySplit dollarSplit;
+    dollarSplit.setAccountId(dollarAccount.id());
+    dollarSplit.setValue(MyMoneyMoney(10000, 100));
+    dollarSplit.setShares(MyMoneyMoney(12500, 100));
+    dollarSplit.setPrice(MyMoneyMoney(4, 5));
+    dollarSplit.setExchangeRateOrigin(date.addDays(-1), QStringLiteral("Test source"));
+    euroSplit.setExchangeRateOrigin(date.addDays(-1), QStringLiteral("Test source"));
+
+    MyMoneyTransaction t;
+    t.setPostDate(date);
+    t.setCommodity("EUR");
+    ft.restart();
+    t.addSplit(euroSplit);
+    t.addSplit(dollarSplit);
+    m->addTransaction(t);
+    ft.commit();
+
+    // the note stays where the account has another currency than the transaction, the mark that the
+    // caller set is gone, and a split in the currency of the transaction has no note
+    auto stored = m->transaction(t.id());
+    for (const auto& split : stored.splits()) {
+        QVERIFY(!split.isExchangeRateOriginMarked());
+        QDate priceDate;
+        QString source;
+        if (split.accountId() == dollarAccount.id()) {
+            QVERIFY(split.exchangeRateOrigin(priceDate, source));
+            QCOMPARE(priceDate, date.addDays(-1));
+            QCOMPARE(source, QLatin1String("Test source"));
+        } else {
+            QVERIFY(!split.exchangeRateOrigin(priceDate, source));
+        }
+    }
+
+    // a note that was not set again is kept when the transaction is modified, a cleared one is gone
+    auto dollar = stored.splitByAccount(dollarAccount.id());
+    dollar.setMemo("changed");
+    stored.modifySplit(dollar);
+    ft.restart();
+    m->modifyTransaction(stored);
+    ft.commit();
+    stored = m->transaction(t.id());
+    dollar = stored.splitByAccount(dollarAccount.id());
+    QDate priceDate;
+    QString source;
+    QVERIFY(dollar.exchangeRateOrigin(priceDate, source));
+
+    dollar.clearExchangeRateOrigin();
+    stored.modifySplit(dollar);
+    ft.restart();
+    m->modifyTransaction(stored);
+    ft.commit();
+    dollar = m->transaction(t.id()).splitByAccount(dollarAccount.id());
+    QVERIFY(!dollar.exchangeRateOrigin(priceDate, source));
+    QCOMPARE(dollar.value(MyMoneySplit::exchangeRateKey()), QString());
+
+    // a note without the separator or with a date that is no date is no note
+    dollar.setValue(MyMoneySplit::exchangeRateKey(), QStringLiteral("no separator"));
+    QVERIFY(!dollar.exchangeRateOrigin(priceDate, source));
+    dollar.setValue(MyMoneySplit::exchangeRateKey(), QStringLiteral("not a date|Test source"));
+    QVERIFY(!dollar.exchangeRateOrigin(priceDate, source));
+}
+
 void MyMoneyFileTest::testRemovePrice()
 {
     testAddPrice();

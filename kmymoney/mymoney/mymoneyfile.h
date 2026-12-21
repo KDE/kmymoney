@@ -1959,6 +1959,13 @@ private:
     void fixSplitPrecision(MyMoneyTransaction& t) const;
 
     /**
+     * Removes the note about the stored price the exchange rate of a split comes from where
+     * it cannot apply (accounts of the currency of the transaction, investment accounts) and
+     * the mark set by MyMoneySplit::setExchangeRateOrigin(). The note is not checked against the amounts.
+     */
+    void updateExchangeRateNotes(MyMoneyTransaction& t) const;
+
+    /**
      * Return the next check number based on the template @a numberUsed.
      * This replaces only the numeric part and lets all other parts
      * unaffected.

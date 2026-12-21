@@ -71,6 +71,7 @@ private Q_SLOTS:
     void testOpeningBalanceMultipleSplits();
     void testAddPrice();
     void testAddPricePreferredDirection();
+    void testExchangeRateOrigin();
     void testRemovePrice();
     void testGetPrice();
     void testApplyExchangeRates();

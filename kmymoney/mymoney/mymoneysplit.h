@@ -110,6 +110,52 @@ public:
      */
     void setValue(const QString& key, const QString& value, const QString& defaultValue = QString());
     void setValue(const MyMoneyMoney& value);
+
+    /**
+     * The key of the note on a split in an account of another currency that tells
+     * which stored price its exchange rate was taken from. The value is
+     * "<date of the price>|<source of the price>".
+     *
+     * The note is a statement of whoever applied the price, it is never derived
+     * from the amounts. Code that takes a rate from the price list sets it with
+     * setExchangeRateOrigin() before it adds or modifies the transaction. The
+     * note of a split in an account of the currency of the transaction, or in an
+     * investment account, is removed when the transaction is stored.
+     */
+    static QString exchangeRateKey();
+
+    /**
+     * Notes that the exchange rate of this split was taken from the stored price
+     * of @a priceDate and @a source. See exchangeRateKey().
+     */
+    void setExchangeRateOrigin(const QDate& priceDate, const QString& source);
+
+    /**
+     * Removes the note and the mark set by setExchangeRateOrigin().
+     */
+    void clearExchangeRateOrigin();
+
+    /**
+     * Reads the note. Returns false if the split has none.
+     */
+    bool exchangeRateOrigin(QDate& priceDate, QString& source) const;
+
+    /**
+     * Returns the note as it is stored, an empty string if there is none.
+     */
+    QString exchangeRateOriginText() const;
+
+    /**
+     * Returns true if the note was set by setExchangeRateOrigin() and not
+     * checked yet by MyMoneyFile when the transaction was stored.
+     */
+    bool isExchangeRateOriginMarked() const;
+
+    /**
+     * Replaces the note by @a text, which is removed if empty, and removes the mark.
+     * This is for MyMoneyFile, other code uses setExchangeRateOrigin().
+     */
+    void storeExchangeRateOriginText(const QString& text);
     /**
       * This method is used to set either the shares or the value depending on
       * the currencies assigned to the split/account and the transaction.
