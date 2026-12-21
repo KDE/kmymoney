@@ -25,7 +25,7 @@
 #include "mymoneysecurity.h"
 #include "mymoneyutils.h"
 
-QString exchangeRateToolTip(const MultiCurrencyEdit* amountEdit, const QDate& date)
+QString exchangeRateToolTip(const MultiCurrencyEdit* amountEdit, const QDate& date, const QDate& originDate, const QString& originSource)
 {
     if (!amountEdit->hasMultipleCurrencies() || !date.isValid()) {
         return QString();
@@ -40,6 +40,22 @@ QString exchangeRateToolTip(const MultiCurrencyEdit* amountEdit, const QDate& da
     const auto from = amountEdit->valueCommodity();
     const auto to = amountEdit->sharesCommodity();
     const auto rateText = (shares / value).formatMoney(QString(), 6);
+
+    // the code that applied the price knows where the rate comes from, the amounts are rounded and say less
+    if (originDate.isValid()) {
+        MyMoneyPrice originPrice;
+        try {
+            originPrice = MyMoneyFile::instance()->price(from.id(), to.id(), originDate);
+        } catch (const MyMoneyException&) {
+        }
+        return i18nc("@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 source, %5 date",
+                     "Exchange rate %1 %2 per %3, taken from the price list: %4 of %5.",
+                     originPrice.isValid() ? originPrice.rate(to.id()).formatMoney(QString(), 6) : rateText,
+                     to.id(),
+                     from.id(),
+                     originSource,
+                     MyMoneyUtils::formatDate(originDate));
+    }
 
     MyMoneyPrice price;
     try {

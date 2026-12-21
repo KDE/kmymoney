@@ -15,6 +15,7 @@
 // Project Includes
 
 #include "amountedit.h"
+#include "kcurrencyconverter.h"
 #include "mymoneyenums.h"
 #include "mymoneysplit.h"
 
@@ -155,7 +156,11 @@ protected:
 
     KCurrencyConverter* currencyConverter() const;
 
-    void updateConversionRate(MultiCurrencyEdit* amountEdit) const;
+    /**
+     * Updates the exchange rate of @a amountEdit, see KCurrencyConverter::updateRate(). If @a origin is
+     * given, it is the origin of the rate of the widget on entry and the origin of the new rate on return.
+     */
+    void updateConversionRate(MultiCurrencyEdit* amountEdit, PriceOrigin* origin = nullptr) const;
 
     void setInitialFocus();
 

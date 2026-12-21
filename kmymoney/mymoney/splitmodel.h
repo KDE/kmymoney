@@ -73,6 +73,20 @@ public:
     QList<MyMoneySplit> splitList() const;
 
     void setTransactionCommodity(const QString& commodity);
+
+    /**
+     * Tells that the exchange rate of the split in @a row was taken from the stored price of
+     * @a priceDate and @a source (see MyMoneySplit::setExchangeRateOrigin()). An invalid
+     * @a priceDate says that it was not, which removes the note of the split.
+     */
+    void setExchangeRateOrigin(int row, const QDate& priceDate, const QString& source);
+
+    /**
+     * Reads the note about the exchange rate of the split in @a row.
+     *
+     * @return @c false if the split has none
+     */
+    bool exchangeRateOrigin(int row, QDate& priceDate, QString& source) const;
     bool hasMultiCurrencySplits() const;
 
     /**

@@ -23,6 +23,7 @@ private Q_SLOTS:
     void testRateOfInversePrice();
     void testDifferentRate();
     void testPriceOfEarlierDate();
+    void testStoredOrigin();
 };
 
 #endif

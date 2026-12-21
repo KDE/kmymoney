@@ -8,7 +8,9 @@
 // ----------------------------------------------------------------------------
 // QT Includes
 
+#include <QDate>
 #include <QStandardItem>
+#include <QStringList>
 
 // ----------------------------------------------------------------------------
 // KDE Includes
@@ -661,6 +663,16 @@ void SplitModel::addSplitsToTransaction(MyMoneyTransaction& t) const
         } catch (const MyMoneyException&) {
         }
         d->setupSplitData(s, idx);
+        // the note about the origin of the exchange rate is the one of the item in the model
+        const auto item = itemByIndex(idx);
+        const QStringList noteKeys{MyMoneySplit::exchangeRateKey(), MyMoneySplit::exchangeRateKey() + QLatin1String("-set")};
+        for (const auto& key : noteKeys) {
+            if (item.value(key).isEmpty()) {
+                s.deletePair(key);
+            } else {
+                s.setValue(key, item.value(key));
+            }
+        }
         if (s.id().isEmpty()) {
             t.addSplit(s);
         } else {
@@ -680,6 +692,28 @@ QList<MyMoneySplit> SplitModel::splitList() const
         splits.append(s);
     }
     return splits;
+}
+
+void SplitModel::setExchangeRateOrigin(int row, const QDate& priceDate, const QString& source)
+{
+    if (row < 0 || row >= rowCount()) {
+        return;
+    }
+    const auto idx = index(row, 0);
+    MyMoneySplit& split = static_cast<TreeItem<MyMoneySplit>*>(idx.internalPointer())->dataRef();
+    if (priceDate.isValid()) {
+        split.setExchangeRateOrigin(priceDate, source);
+    } else {
+        split.clearExchangeRateOrigin();
+    }
+}
+
+bool SplitModel::exchangeRateOrigin(int row, QDate& priceDate, QString& source) const
+{
+    if (row < 0 || row >= rowCount()) {
+        return false;
+    }
+    return itemByIndex(index(row, 0)).exchangeRateOrigin(priceDate, source);
 }
 
 void SplitModel::setTransactionCommodity(const QString& commodity)

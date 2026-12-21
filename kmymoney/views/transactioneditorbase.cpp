@@ -327,9 +327,9 @@ KCurrencyConverter* TransactionEditorBase::currencyConverter() const
     return &d->currencyConverter;
 }
 
-void TransactionEditorBase::updateConversionRate(MultiCurrencyEdit* amountEdit) const
+void TransactionEditorBase::updateConversionRate(MultiCurrencyEdit* amountEdit, PriceOrigin* origin) const
 {
-    const auto rate = d->currencyConverter.updateRate(amountEdit, postDate());
+    const auto rate = d->currencyConverter.updateRate(amountEdit, postDate(), origin);
     const auto state = amountEdit->displayState();
     switch (state) {
     case MultiCurrencyEdit::DisplayShares:

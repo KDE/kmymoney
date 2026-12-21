@@ -43,6 +43,7 @@ public:
 
     KCurrencyConverter* q_ptr;
     QMap<CacheKey, MyMoneyMoney> m_prices;
+    QMap<CacheKey, PriceOrigin> m_origins;
 };
 
 KCurrencyConverter::KCurrencyConverter()
@@ -56,10 +57,13 @@ KCurrencyConverter::~KCurrencyConverter()
     delete d;
 }
 
-MyMoneyMoney KCurrencyConverter::updateRate(MultiCurrencyEdit* amountEdit, const QDate& date)
+MyMoneyMoney KCurrencyConverter::updateRate(MultiCurrencyEdit* amountEdit, const QDate& date, PriceOrigin* origin)
 {
     // no need to do anything when the same currency is used
     if (!amountEdit->hasMultipleCurrencies()) {
+        if (origin) {
+            *origin = PriceOrigin();
+        }
         return MyMoneyMoney::ONE;
     }
 
@@ -92,6 +96,8 @@ MyMoneyMoney KCurrencyConverter::updateRate(MultiCurrencyEdit* amountEdit, const
     }
 
     MyMoneyMoney rate = amountEdit->initialExchangeRate();
+    // the origin of the rate the widget has already is the one the caller knows
+    PriceOrigin rateOrigin = origin ? *origin : PriceOrigin();
     bool foundCachedValue = (amountEdit->lastChangedByUser() != AmountEdit::SharesChanged);
 
     // invert rate if needed
@@ -107,11 +113,14 @@ MyMoneyMoney KCurrencyConverter::updateRate(MultiCurrencyEdit* amountEdit, const
         foundCachedValue = false;
         if (d->m_prices.contains(cacheKey)) {
             rate = d->m_prices.value(cacheKey);
+            rateOrigin = d->m_origins.value(cacheKey);
             if (state == MultiCurrencyEdit::DisplayValue) {
                 rate = MyMoneyMoney::ONE / rate;
             }
         } else {
-            rate = MyMoneyFile::instance()->price(fromSecurity.id(), toSecurity.id(), date).rate(toSecurity.id());
+            const auto price = MyMoneyFile::instance()->price(fromSecurity.id(), toSecurity.id(), date);
+            rate = price.rate(toSecurity.id());
+            rateOrigin = price.isValid() ? PriceOrigin{price.date(), price.source()} : PriceOrigin();
         }
         if (rate != MyMoneyMoney::ONE) {
             foundCachedValue = true;
@@ -126,6 +135,8 @@ MyMoneyMoney KCurrencyConverter::updateRate(MultiCurrencyEdit* amountEdit, const
         if (calc->exec() == QDialog::Accepted) {
             if (calc) {
                 rate = calc->price();
+                // the user confirmed or entered the rate
+                rateOrigin = PriceOrigin();
             }
         }
     }
@@ -140,5 +151,9 @@ MyMoneyMoney KCurrencyConverter::updateRate(MultiCurrencyEdit* amountEdit, const
     }
 
     d->m_prices[cacheKey] = rate;
+    d->m_origins[cacheKey] = rateOrigin;
+    if (origin) {
+        *origin = rateOrigin;
+    }
     return rate;
 }

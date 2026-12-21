@@ -11,6 +11,9 @@
 // ----------------------------------------------------------------------------
 // QT Includes
 
+#include <QDate>
+#include <QString>
+
 #include <qglobal.h>
 
 // ----------------------------------------------------------------------------
@@ -19,7 +22,6 @@
 // ----------------------------------------------------------------------------
 // Project Includes
 
-class QDate;
 class MultiCurrencyEdit;
 class MyMoneyMoney;
 
@@ -28,6 +30,19 @@ class KCurrencyConverter;
 }
 
 typedef qint64 signed64;
+
+/**
+ * The date and the source of the stored price an exchange rate was taken from.
+ */
+struct PriceOrigin {
+    QDate date;
+    QString source;
+
+    bool isValid() const
+    {
+        return date.isValid();
+    }
+};
 
 /**
  * @author Thomas Baumgart
@@ -42,7 +57,16 @@ public:
     KCurrencyConverter();
     ~KCurrencyConverter();
 
-    MyMoneyMoney updateRate(MultiCurrencyEdit* amountEdit, const QDate& date);
+    /**
+     * Returns the exchange rate of @a amountEdit for @a date. It is taken from the rate the widget has
+     * already, from the rate used before for the same currencies, from the price list or, if there is
+     * none, from the user in the currency calculator dialog.
+     *
+     * If @a origin is given, it tells where the rate was taken from: on entry the origin of the rate the
+     * widget has already, on return the origin of the rate that is returned. The origin is valid if the rate
+     * is a stored price of the price list, and not valid for a rate the user entered.
+     */
+    MyMoneyMoney updateRate(MultiCurrencyEdit* amountEdit, const QDate& date, PriceOrigin* origin = nullptr);
 
 private:
     KCurrencyConverterPrivate* const d_ptr;

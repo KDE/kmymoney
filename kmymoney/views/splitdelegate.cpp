@@ -364,6 +364,16 @@ void SplitDelegate::setModelData(QWidget* editor, QAbstractItemModel* model, con
 {
     NewSplitEditor* splitEditor = qobject_cast<NewSplitEditor*>(editor);
     if (splitEditor) {
+        // The note about the price the exchange rate was taken from only holds as long as the amounts
+        // and the category are the ones it was set for. The split editor does not set the note yet.
+        SplitModel* noteModel = qobject_cast<SplitModel*>(model);
+        if (noteModel
+            && (index.data(eMyMoney::Model::SplitSharesRole).value<MyMoneyMoney>() != -splitEditor->shares()
+                || index.data(eMyMoney::Model::SplitValueRole).value<MyMoneyMoney>() != -splitEditor->value()
+                || index.data(eMyMoney::Model::SplitAccountIdRole).toString() != splitEditor->accountId())) {
+            noteModel->setExchangeRateOrigin(index.row(), QDate(), QString());
+        }
+
         // prevent update signals
         QSignalBlocker block(model);
         model->setData(index, splitEditor->number(), eMyMoney::Model::SplitNumberRole);

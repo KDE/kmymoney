@@ -125,4 +125,20 @@ void ExchangeRateToolTipTest::testPriceOfEarlierDate()
     QVERIFY(text.contains(QStringLiteral("taken from the price list")));
 }
 
+void ExchangeRateToolTipTest::testStoredOrigin()
+{
+    CreditDebitEdit edit(nullptr);
+    // the amounts say 4.8 and the price list 5, but the note of the split names the price of the day
+    setAmounts(edit, MyMoneyMoney(10, 1), MyMoneyMoney(48, 1));
+    const auto text = exchangeRateToolTip(&edit, day.addDays(3), day, QStringLiteral("Test source"));
+    QVERIFY(text.contains(QStringLiteral("taken from the price list")));
+    QVERIFY(text.contains(QStringLiteral("Test source")));
+    // the rate of the price is shown, not the one worked out from the rounded amounts
+    QVERIFY(text.contains(QStringLiteral("5.000000")) || text.contains(QStringLiteral("5,000000")));
+    QVERIFY(!text.contains(QStringLiteral("entered by hand")));
+
+    // without a note the rate is judged by the amounts
+    QVERIFY(exchangeRateToolTip(&edit, day).contains(QStringLiteral("entered by hand")));
+}
+
 QTEST_MAIN(ExchangeRateToolTipTest)

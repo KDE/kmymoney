@@ -130,6 +130,7 @@ public:
     bool isDatePostOpeningDate(const QDate& date, const QString& accountId);
     bool postdateChanged(const QDate& date);
     void updateRateToolTip();
+    void updateRateOfSingleSplit(bool keepOrigin);
     bool costCenterChanged(int costCenterIndex);
     void payeeChanged(int payeeIndex);
     Q_SLOT void autoFillTransaction(const QString& payeeId);
@@ -223,12 +224,32 @@ void NewTransactionEditor::Private::updateWidgetAccess()
     }
 }
 
+// Updates the exchange rate of the amount and notes in the single split of the model where it was taken from:
+// the stored price of the price list, or nothing if the user entered the rate.
+void NewTransactionEditor::Private::updateRateOfSingleSplit(bool keepOrigin)
+{
+    PriceOrigin origin;
+    QDate noteDate;
+    QString noteSource;
+    if (keepOrigin && splitModel.exchangeRateOrigin(0, noteDate, noteSource)) {
+        origin = PriceOrigin{noteDate, noteSource};
+    }
+    q->updateConversionRate(ui->creditDebitEdit, &origin);
+    splitModel.setExchangeRateOrigin(0, origin.date, origin.source);
+}
+
 // Tells in the tooltip of the amount how its exchange rate relates to the price list,
 // but keeps the one of a protected widget.
 void NewTransactionEditor::Private::updateRateToolTip()
 {
     if (!counterAccountIsClosed) {
-        ui->creditDebitEdit->setToolTip(exchangeRateToolTip(ui->creditDebitEdit, ui->dateEdit->date()));
+        QDate originDate;
+        QString originSource;
+        if (splitModel.rowCount() != 1 || !splitModel.exchangeRateOrigin(0, originDate, originSource)) {
+            originDate = QDate();
+            originSource.clear();
+        }
+        ui->creditDebitEdit->setToolTip(exchangeRateToolTip(ui->creditDebitEdit, ui->dateEdit->date(), originDate, originSource));
     }
 }
 
@@ -520,8 +541,10 @@ bool NewTransactionEditor::Private::categoryChanged(const QString& accountId)
                     auto sharesAmount = ui->creditDebitEdit->value();
                     ui->creditDebitEdit->setShares(sharesAmount);
 
+                    // the rate of another category does not tell anything about this one
+                    splitModel.setExchangeRateOrigin(0, QDate(), QString());
                     if (!sharesAmount.isZero()) {
-                        q->updateConversionRate(ui->creditDebitEdit);
+                        updateRateOfSingleSplit(false);
                     }
                 }
 
@@ -571,7 +594,7 @@ bool NewTransactionEditor::Private::amountChanged()
                     // and get an updated price in that case
                     if ((index.data(eMyMoney::Model::SplitSharesRole).value<MyMoneyMoney>() != ui->creditDebitEdit->shares())
                         || (index.data(eMyMoney::Model::SplitValueRole).value<MyMoneyMoney>() != ui->creditDebitEdit->value())) {
-                        q->updateConversionRate(ui->creditDebitEdit);
+                        updateRateOfSingleSplit(true);
                     }
 
                     splitModel.setData(index, QVariant::fromValue<MyMoneyMoney>(-ui->creditDebitEdit->shares()), eMyMoney::Model::SplitSharesRole);
