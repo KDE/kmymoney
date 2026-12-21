@@ -264,6 +264,10 @@ QString MyMoneySecurity::securityTypeToString(const eMyMoney::Security::Type sec
         return i18nc("Security type", "Currency");
     case eMyMoney::Security::Type::None:
         return i18nc("Security type", "None");
+    case eMyMoney::Security::Type::REIT:
+        return i18nc("Security type, real estate investment trust", "REIT");
+    case eMyMoney::Security::Type::UnitLinked:
+        return i18nc("Security type, unit-linked insurance policy", "Unit-Linked");
     default:
         return i18nc("Security type", "Unknown");
     }

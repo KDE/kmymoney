@@ -103,6 +103,8 @@ enum class Type {
     Bond,
     Currency,
     None,
+    REIT, ///< a real estate investment trust; added after None so that the numbers stored in files do not change
+    UnitLinked, ///< a unit-linked insurance policy
 };
 
 inline qHashSeedType qHash(const Type key, qHashSeedType seed)

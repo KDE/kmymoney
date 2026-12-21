@@ -27,6 +27,7 @@ private Q_SLOTS:
     void testNonemptyConstructor();
     void testCopyConstructor();
     void testSetFunctions();
+    void testReitAndUnitLinkedTypes();
     void testEquality();
     void testInequality();
     // void testMyMoneyFileConstructor();

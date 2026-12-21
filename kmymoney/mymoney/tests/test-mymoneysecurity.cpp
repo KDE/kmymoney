@@ -85,6 +85,28 @@ void MyMoneySecurityTest::testSetFunctions()
     QVERIFY(m->smallestCashFraction() == 2);
 }
 
+void MyMoneySecurityTest::testReitAndUnitLinkedTypes()
+{
+    m->setSecurityType(eMyMoney::Security::Type::REIT);
+    QVERIFY(m->securityType() == eMyMoney::Security::Type::REIT);
+    QVERIFY(!m->isCurrency());
+    QCOMPARE(MyMoneySecurity::securityTypeToString(eMyMoney::Security::Type::REIT), QStringLiteral("REIT"));
+
+    // the numbers of the earlier types are stored in files and must not change
+    QCOMPARE(static_cast<int>(eMyMoney::Security::Type::Stock), 0);
+    QCOMPARE(static_cast<int>(eMyMoney::Security::Type::MutualFund), 1);
+    QCOMPARE(static_cast<int>(eMyMoney::Security::Type::Bond), 2);
+    QCOMPARE(static_cast<int>(eMyMoney::Security::Type::Currency), 3);
+    QCOMPARE(static_cast<int>(eMyMoney::Security::Type::None), 4);
+    QCOMPARE(static_cast<int>(eMyMoney::Security::Type::REIT), 5);
+    QCOMPARE(static_cast<int>(eMyMoney::Security::Type::UnitLinked), 6);
+
+    m->setSecurityType(eMyMoney::Security::Type::UnitLinked);
+    QVERIFY(m->securityType() == eMyMoney::Security::Type::UnitLinked);
+    QVERIFY(!m->isCurrency());
+    QCOMPARE(MyMoneySecurity::securityTypeToString(eMyMoney::Security::Type::UnitLinked), QStringLiteral("Unit-Linked"));
+}
+
 /*
 void MyMoneySecurityTest::testMyMoneyFileConstructor() {
  MyMoneySecurity *t = new MyMoneySecurity("GUID", *n);
