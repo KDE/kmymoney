@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Eric Stevens <hilderic@stevensvanham.eu>
+    SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<ui version="4.0">
+ <class>KFixTransactionRatesDlg</class>
+ <widget class="QDialog" name="KFixTransactionRatesDlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1150</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string comment="@title:window">Fix transaction rates</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QLabel" name="m_intro">
+     <property name="text">
+      <string>The exchange rate of the splits below is recalculated from the stored prices. The amount in the currency of the account changes. Splits in an account that holds money (a bank account or a credit card) are not listed, because their amount is the amount of the bank. Splits of today whose rate comes from an online source are not listed, because that rate is not final before the day is over.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="filterLayout">
+     <item>
+      <widget class="QLabel" name="accountLabel">
+       <property name="text">
+        <string comment="@label:listbox">Account:</string>
+       </property>
+       <property name="buddy">
+        <cstring>m_account</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="m_account">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+         <horstretch>1</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="fromLabel">
+       <property name="text">
+        <string comment="@label:textbox first date">From:</string>
+       </property>
+       <property name="buddy">
+        <cstring>m_from</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="KMyMoneyDateEdit" name="m_from"/>
+     </item>
+     <item>
+      <widget class="QLabel" name="toLabel">
+       <property name="text">
+        <string comment="@label:textbox last date">To:</string>
+       </property>
+       <property name="buddy">
+        <cstring>m_to</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="KMyMoneyDateEdit" name="m_to"/>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="optionLayout">
+     <item>
+      <widget class="QCheckBox" name="m_includeManual">
+       <property name="toolTip">
+        <string comment="@info:tooltip">A split with a rate that was entered by hand is treated as a rate that was entered on purpose. It is left alone unless this is checked.</string>
+       </property>
+       <property name="text">
+        <string comment="@option:check">Include splits with a manual rate</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="m_includeReconciled">
+       <property name="toolTip">
+        <string comment="@info:tooltip">Changing the amount of a reconciled split no longer matches the statement of the account.</string>
+       </property>
+       <property name="text">
+        <string comment="@option:check">Include reconciled splits</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="optionSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="m_scanButton">
+       <property name="text">
+        <string comment="@action:button">Show splits to fix</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTreeWidget" name="m_list">
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+     <property name="rootIsDecorated">
+      <bool>false</bool>
+     </property>
+     <property name="sortingEnabled">
+      <bool>true</bool>
+     </property>
+     <column>
+      <property name="text">
+       <string notr="true">1</string>
+      </property>
+     </column>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item>
+      <widget class="QPushButton" name="m_selectAll">
+       <property name="text">
+        <string comment="@action:button">Select all</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="m_selectNone">
+       <property name="text">
+        <string comment="@action:button">Select none</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="m_summary">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+         <horstretch>1</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDialogButtonBox" name="m_buttonBox">
+       <property name="standardButtons">
+        <set>QDialogButtonBox::Apply|QDialogButtonBox::Close</set>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>KDateComboBox</class>
+   <extends>QComboBox</extends>
+   <header>kdatecombobox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>KMyMoneyDateEdit</class>
+   <extends>KDateComboBox</extends>
+   <header>kmymoneydateedit.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>m_account</tabstop>
+  <tabstop>m_from</tabstop>
+  <tabstop>m_to</tabstop>
+  <tabstop>m_includeManual</tabstop>
+  <tabstop>m_includeReconciled</tabstop>
+  <tabstop>m_scanButton</tabstop>
+  <tabstop>m_list</tabstop>
+  <tabstop>m_selectAll</tabstop>
+  <tabstop>m_selectNone</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>m_buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>KFixTransactionRatesDlg</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>

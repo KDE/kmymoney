@@ -38,6 +38,7 @@ protected Q_SLOTS:
     void slotEditPrice();
     void slotOnlinePriceUpdate();
     void slotMergeDirections();
+    void slotFixTransactionRates();
     void slotShowPriceMenu(const QPoint& p);
 
 private:

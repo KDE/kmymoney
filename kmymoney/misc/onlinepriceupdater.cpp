@@ -376,6 +376,50 @@ MyMoneyPrice OnlinePriceUpdater::priceFromQuote(const QString& kmmId, const QDat
     return MyMoneyPrice(fromCurrency.id(), toCurrency.id(), date, price, source);
 }
 
+bool OnlinePriceUpdater::isRealMoneyAccount(eMyMoney::Account::Type type)
+{
+    switch (type) {
+    case eMyMoney::Account::Type::Checkings:
+    case eMyMoney::Account::Type::Savings:
+    case eMyMoney::Account::Type::Cash:
+    case eMyMoney::Account::Type::CreditCard:
+    case eMyMoney::Account::Type::Loan:
+    case eMyMoney::Account::Type::Asset:
+    case eMyMoney::Account::Type::Liability:
+        return true;
+    default:
+        return false;
+    }
+}
+
+MyMoneyPrice
+OnlinePriceUpdater::officialPrice(const MyMoneyPriceList& priceList, const QString& from, const QString& to, const QDate& date, const QString& officialSource)
+{
+    MyMoneyPrice best;
+    if (officialSource.isEmpty()) {
+        return best;
+    }
+    for (const auto& pair : {MyMoneySecurityPair(from, to), MyMoneySecurityPair(to, from)}) {
+        const auto it = priceList.constFind(pair);
+        if (it == priceList.cend()) {
+            continue;
+        }
+        const auto& entries = it.value();
+        // the last entry of the day or before, then back to the first one of the official source
+        auto entry = entries.upperBound(date);
+        while (entry != entries.cbegin()) {
+            --entry;
+            if (entry.value().source() == officialSource) {
+                if (!best.isValid() || entry.value().date() > best.date()) {
+                    best = entry.value();
+                }
+                break;
+            }
+        }
+    }
+    return best;
+}
+
 void OnlinePriceUpdater::start(Run kind)
 {
     if (m_running || (kind == Run::Official && m_officialSource.isEmpty())) {

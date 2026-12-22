@@ -22,6 +22,7 @@
 
 #include <alkimia/alkonlinequote.h>
 
+#include "mymoneyenums.h"
 #include "mymoneyprice.h"
 
 /**
@@ -75,6 +76,21 @@ public:
 
     /** Describes the rates the last official run replaced, one entry for each. */
     QStringList replacements() const;
+
+    /**
+     * Returns true for the types of account that hold money, as opposed to categories and investments.
+     */
+    static bool isRealMoneyAccount(eMyMoney::Account::Type type);
+
+    /**
+     * Returns the price of the official source @a officialSource for the currencies @a from and @a to
+     * (in either direction) that is valid for @a date: the price of that day, or if there is none the
+     * last one of an earlier day. A price of another source for the day does not count. Returns an
+     * invalid price if there is none, also without an official source. @a priceList is the list of
+     * prices of the file, so that a caller that asks for many days gets it once.
+     */
+    static MyMoneyPrice
+    officialPrice(const MyMoneyPriceList& priceList, const QString& from, const QString& to, const QDate& date, const QString& officialSource);
 
     /** Returns true if @a source is the name of an online quote source. */
     static bool isOnlineSource(const QString& source);

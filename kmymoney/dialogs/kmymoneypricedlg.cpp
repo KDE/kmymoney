@@ -32,6 +32,7 @@
 #include "icons.h"
 #include "kcurrencycalculator.h"
 #include "kequitypriceupdatedlg.h"
+#include "kfixtransactionratesdlg.h"
 #include "kguiutils.h"
 #include "kmymoneycurrencyselector.h"
 #include "kmymoneyutils.h"
@@ -198,6 +199,7 @@ KMyMoneyPriceDlg::KMyMoneyPriceDlg(QWidget* parent)
     connect(d->ui->m_newButton, &QAbstractButton::clicked, this, &KMyMoneyPriceDlg::slotNewPrice);
     connect(d->ui->m_onlineQuoteButton, &QAbstractButton::clicked, this, &KMyMoneyPriceDlg::slotOnlinePriceUpdate);
     connect(d->ui->m_mergeButton, &QAbstractButton::clicked, this, &KMyMoneyPriceDlg::slotMergeDirections);
+    connect(d->ui->m_fixRatesButton, &QAbstractButton::clicked, this, &KMyMoneyPriceDlg::slotFixTransactionRates);
 
     // there is nothing to merge without preferred pairs
     d->ui->m_mergeButton->setDisabled(MyMoneyFile::instance()->preferredPricePairs().isEmpty());
@@ -322,6 +324,17 @@ void KMyMoneyPriceDlg::slotOnlinePriceUpdate()
         d->m_sortModel->invalidate();
     }
     delete dlg;
+}
+
+void KMyMoneyPriceDlg::slotFixTransactionRates()
+{
+    Q_D(KMyMoneyPriceDlg);
+    QPointer<KFixTransactionRatesDlg> dlg = new KFixTransactionRatesDlg(this);
+    dlg->exec();
+    delete dlg;
+
+    // make sure current prices are shown
+    d->m_sortModel->invalidate();
 }
 
 void KMyMoneyPriceDlg::slotMergeDirections()

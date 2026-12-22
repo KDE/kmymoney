@@ -44,6 +44,40 @@ void OnlinePriceUpdaterTest::testKeepsOfficial()
     QVERIFY(!OnlinePriceUpdater::keepsOfficial(official, online, QString()));
 }
 
+void OnlinePriceUpdaterTest::testOfficialPrice()
+{
+    const auto from = QStringLiteral("EUR");
+    const auto to = QStringLiteral("USD");
+    MyMoneyPriceEntries entries;
+    add(entries, 2, official);
+    add(entries, 4, online);
+    add(entries, 5, online);
+    add(entries, 9, official);
+    MyMoneyPriceList list;
+    list.insert(MyMoneySecurityPair(from, to), entries);
+
+    // the price of the day
+    QCOMPARE(OnlinePriceUpdater::officialPrice(list, from, to, QDate(2026, 3, 9), official).date(), QDate(2026, 3, 9));
+    // the last one before the day, although another source has a price on the day
+    QCOMPARE(OnlinePriceUpdater::officialPrice(list, from, to, QDate(2026, 3, 5), official).date(), QDate(2026, 3, 2));
+    QCOMPARE(OnlinePriceUpdater::officialPrice(list, from, to, QDate(2026, 3, 20), official).date(), QDate(2026, 3, 9));
+    // the other direction of the pair is found, too
+    QCOMPARE(OnlinePriceUpdater::officialPrice(list, to, from, QDate(2026, 3, 5), official).date(), QDate(2026, 3, 2));
+    // none before the first one, none of another source, none without an official source
+    QVERIFY(!OnlinePriceUpdater::officialPrice(list, from, to, QDate(2026, 3, 1), official).isValid());
+    QVERIFY(!OnlinePriceUpdater::officialPrice(list, from, to, QDate(2026, 3, 9), manual).isValid());
+    QVERIFY(!OnlinePriceUpdater::officialPrice(list, from, to, QDate(2026, 3, 9), QString()).isValid());
+}
+
+void OnlinePriceUpdaterTest::testRealMoneyAccount()
+{
+    QVERIFY(OnlinePriceUpdater::isRealMoneyAccount(eMyMoney::Account::Type::Checkings));
+    QVERIFY(OnlinePriceUpdater::isRealMoneyAccount(eMyMoney::Account::Type::CreditCard));
+    QVERIFY(!OnlinePriceUpdater::isRealMoneyAccount(eMyMoney::Account::Type::Income));
+    QVERIFY(!OnlinePriceUpdater::isRealMoneyAccount(eMyMoney::Account::Type::Expense));
+    QVERIFY(!OnlinePriceUpdater::isRealMoneyAccount(eMyMoney::Account::Type::Stock));
+}
+
 void OnlinePriceUpdaterTest::testOwnSource()
 {
     const QString fallback(QStringLiteral("KMyMoney Currency"));

@@ -15,6 +15,8 @@ private Q_SLOTS:
     void testOfficialReplaces();
     void testKeepsOfficial();
     void testOwnSource();
+    void testOfficialPrice();
+    void testRealMoneyAccount();
 };
 
 #endif
