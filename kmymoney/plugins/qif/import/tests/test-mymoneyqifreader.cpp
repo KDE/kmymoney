@@ -5,7 +5,9 @@
 
 #include <KLocalizedString>
 #include <QApplication>
+#include <QDialog>
 #include <QFile>
+#include <QPushButton>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
@@ -31,6 +33,8 @@ private Q_SLOTS:
     void booksSelfTransferAgainstCashAdjustments();
     void reimportDoesNotSeeSelfTransferAsOpeningBalance();
     void keepsUnmarkedOpeningBalancesAccount();
+    void cancelOnInvalidDateAbortsImport_data();
+    void cancelOnInvalidDateAbortsImport();
 
 private:
     void resetFile();
@@ -211,6 +215,51 @@ void MyMoneyQifReaderTest::keepsUnmarkedOpeningBalancesAccount()
     QVERIFY(statements.constFirst().m_listTransactions.constFirst().m_listSplits.constFirst().m_accountId != opening.id());
 
     QCOMPARE(file->openingBalanceAccount(file->baseCurrency()).id(), opening.id());
+}
+
+void MyMoneyQifReaderTest::cancelOnInvalidDateAbortsImport_data()
+{
+    QTest::addColumn<QString>("fileName");
+
+    // each file has a valid entry followed by two with an invalid date
+    QTest::newRow("bank") << QStringLiteral("data/bug-530559.qif");
+    QTest::newRow("investment") << QStringLiteral("data/bug-530559-investment.qif");
+}
+
+void MyMoneyQifReaderTest::cancelOnInvalidDateAbortsImport()
+{
+    QFETCH(QString, fileName);
+    resetFile();
+
+    // press "Cancel" in every dialog which shows up
+    int dialogs = 0;
+    QTimer timer;
+    connect(&timer, &QTimer::timeout, this, [&]() {
+        const auto dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        if (!dialog)
+            return;
+        const auto buttons = dialog->findChildren<QPushButton*>();
+        for (const auto& button : buttons) {
+            if (button->text().remove(QLatin1Char('&')) == QLatin1String("Cancel")) {
+                ++dialogs;
+                button->click();
+                return;
+            }
+        }
+        dialog->reject();
+    });
+    timer.start(50);
+
+    MyMoneyQifReader reader;
+    reader.setInputDateFormat("%d/%m/%yyyy");
+    reader.setURL(QUrl::fromLocalFile(QFINDTESTDATA(fileName)));
+
+    QSignalSpy statementsSpy(&reader, &MyMoneyQifReader::statementsReady);
+    QVERIFY(reader.startImport());
+    QTRY_COMPARE(statementsSpy.count(), 1);
+
+    QCOMPARE(dialogs, 1);
+    QVERIFY(statementsSpy.at(0).at(0).value<QList<MyMoneyStatement>>().isEmpty());
 }
 
 QTEST_MAIN(MyMoneyQifReaderTest)

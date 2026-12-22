@@ -703,10 +703,13 @@ void MyMoneyQifReader::processQifEntry()
         }
     } catch (const MyMoneyException& e) {
         if (QString::fromLatin1(e.what()).contains("USERABORT")) {
-            qDebug() << "Line " << m_linenumber << ": Unhandled error: " << e.what();
+            // the user cancelled, so nothing that has been read so far is imported
+            d->statements.clear();
+            d->st = MyMoneyStatement();
         } else {
-            m_userAbort = true;
+            qDebug() << "Line " << m_linenumber << ": Unhandled error: " << e.what();
         }
+        m_userAbort = true;
     }
 }
 

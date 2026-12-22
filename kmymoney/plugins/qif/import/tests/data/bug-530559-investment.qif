@@ -1,0 +1,20 @@
+!Account
+NBroker
+TInvst
+^
+!Type:Invst
+D1/2/2020
+NCash
+T10.00
+PValid date
+^
+D31/2/2020
+NCash
+T20.00
+PInvalid date
+^
+D31/4/2020
+NCash
+T30.00
+PAnother invalid date
+^
