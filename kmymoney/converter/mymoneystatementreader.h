@@ -156,6 +156,13 @@ private:
     bool matchTransferImportedLater(MyMoneyTransaction& transfer, const MyMoneySplit& transferSplit);
 
     /**
+     * Runs after all transactions of a statement have been processed and pairs the transfers which are still
+     * open on both sides, e.g. as their payees differ. Both must name the other account and have the same
+     * amount within the match interval. As many as possible are paired, the others are left alone.
+     */
+    void matchRemainingTransfers();
+
+    /**
      * Matches @a transfer with @a split of @a splitTransaction, which keeps its date. Number and state
      * of the transfer are only taken over where @a split has none. The split is marked as joined,
      * which remains when the match is accepted.

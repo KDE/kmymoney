@@ -16,6 +16,7 @@
 #include "mymoneyenums.h"
 #include "mymoneyfile.h"
 #include "mymoneymoney.h"
+#include "mymoneypayee.h"
 #include "mymoneyschedule.h"
 #include "mymoneysecurity.h"
 #include "mymoneysplit.h"
@@ -43,7 +44,7 @@ private Q_SLOTS:
     void reimportAddsNothing();
     void canBeUnmatched();
     void keepsTransferOutsideMatchWindow();
-    void keepsTransferWithOtherPayee();
+    void joinsTransferWithOtherPayee();
     void keepsTransferToOtherAccount();
     void keepsTransferSeenFromBothSides();
     void keepsManualTransfer();
@@ -58,7 +59,7 @@ private Q_SLOTS:
     void canUnmatchTransferImportedLater();
     void joinsOnlyOneTransferPerSplit();
     void keepsSplitOutsideMatchWindow();
-    void keepsSplitWithOtherPayee();
+    void joinsSplitWithOtherPayee();
     void keepsSplitOfOtherAccount();
     void keepsSplitJoinedWithOtherAccount();
     void givesSameResultInEitherOrder_data();
@@ -79,6 +80,20 @@ private Q_SLOTS:
     void joinsFurtherTransferAfterAccept();
     void reimportAfterAcceptAddsNothing_data();
     void reimportAfterAcceptAddsNothing();
+    void joinsTransfersWithOtherPayees_data();
+    void joinsTransfersWithOtherPayees();
+    void pairsAsManyAsPossible_data();
+    void pairsAsManyAsPossible();
+    void leavesTheOneFurthestAway();
+    void pairsRepeatedSplitLines();
+    void prefersSamePayee();
+    void keepsWhatIsNoPair_data();
+    void keepsWhatIsNoPair();
+    void keepsManualTransferWithOtherPayee();
+    void keepsDetailsOfTransferWithOtherPayee();
+    void reimportWithOtherPayeesAddsNothing_data();
+    void reimportWithOtherPayeesAddsNothing();
+    void unmatchRestoresPayee();
 
 private:
     MyMoneyStatement::Transaction
@@ -89,6 +104,7 @@ private:
     MyMoneyTransaction onlyTransaction() const;
     MyMoneyMoney balance(const QString& accountId) const;
     void acceptMatches() const;
+    QString payeeOf(const MyMoneySplit& split) const;
 
     QString m_a;
     QString m_b;
@@ -202,6 +218,11 @@ void StatementReaderTest::acceptMatches() const
         }
     }
     ft.commit();
+}
+
+QString StatementReaderTest::payeeOf(const MyMoneySplit& split) const
+{
+    return MyMoneyFile::instance()->payee(split.payeeId()).name();
 }
 
 void StatementReaderTest::joinsSplitWithEarlierTransfer()
@@ -347,12 +368,15 @@ void StatementReaderTest::keepsTransferOutsideMatchWindow()
     QCOMPARE(transactionCount(), 2);
 }
 
-void StatementReaderTest::keepsTransferWithOtherPayee()
+void StatementReaderTest::joinsTransferWithOtherPayee()
 {
     import(m_a, {entry("a1", 8, -1850, {{m_b, 1850}}, QStringLiteral("Somebody else"))});
     importSplit();
 
-    QCOMPARE(transactionCount(), 2);
+    QCOMPARE(transactionCount(), 1);
+    QCOMPARE(balance(m_a), MyMoneyMoney(-1850, 1));
+    QCOMPARE(payeeOf(onlyTransaction().splitByAccount(m_a)), QStringLiteral("Somebody else"));
+    QCOMPARE(payeeOf(onlyTransaction().splitByAccount(m_b)), QStringLiteral("Somebody"));
 }
 
 void StatementReaderTest::keepsTransferToOtherAccount()
@@ -550,12 +574,15 @@ void StatementReaderTest::keepsSplitOutsideMatchWindow()
     QCOMPARE(transactionCount(), 2);
 }
 
-void StatementReaderTest::keepsSplitWithOtherPayee()
+void StatementReaderTest::joinsSplitWithOtherPayee()
 {
     importSplit();
     import(m_a, {entry("a1", 6, -1850, {{m_b, 1850}}, QStringLiteral("Somebody else"))});
 
-    QCOMPARE(transactionCount(), 2);
+    QCOMPARE(transactionCount(), 1);
+    QCOMPARE(balance(m_a), MyMoneyMoney(-1850, 1));
+    QCOMPARE(onlyTransaction().postDate(), QDate(2025, 1, 8));
+    QCOMPARE(payeeOf(onlyTransaction().splitByAccount(m_a)), QStringLiteral("Somebody else"));
 }
 
 void StatementReaderTest::keepsSplitOfOtherAccount()
@@ -867,7 +894,7 @@ void StatementReaderTest::keepsTransferOfThirdAccount()
     } else if (route == QLatin1String("by hand")) {
         import(m_b, {split});
         const auto target = onlyTransaction();
-        import(m_c, {entry("c1", 8, -100, {{m_b, 100}}, QStringLiteral("Somebody else"))});
+        import(m_c, {entry("c1", 20, -100, {{m_b, 100}})});
         QCOMPARE(transactionCount(), 2);
 
         MyMoneyTransactionFilter filter;
@@ -890,7 +917,8 @@ void StatementReaderTest::keepsTransferOfThirdAccount()
         acceptMatches();
 
     // B's transaction has the same amount in A, but this transfer is to C
-    import(m_a, {entry("a1", 6, -100, {{m_c, 100}})});
+    // matching by hand has moved the split transaction to the date of the transfer
+    import(m_a, {entry("a1", route == QLatin1String("by hand") ? 18 : 6, -100, {{m_c, 100}})});
 
     QCOMPARE(transactionCount(), 2);
     QCOMPARE(balance(m_a), MyMoneyMoney(-200, 1));
@@ -953,6 +981,220 @@ void StatementReaderTest::reimportAfterAcceptAddsNothing()
     QCOMPARE(transactionCount(), 1);
     QCOMPARE(balance(m_a), MyMoneyMoney(-1850, 1));
     QCOMPARE(balance(m_b), MyMoneyMoney(1900, 1));
+}
+
+void StatementReaderTest::joinsTransfersWithOtherPayees_data()
+{
+    QTest::addColumn<int>("day");
+    QTest::addColumn<bool>("aFirst");
+    QTest::newRow("same date") << 8 << true;
+    QTest::newRow("same date, other order") << 8 << false;
+    QTest::newRow("window start") << 4 << true;
+    QTest::newRow("window start, other order") << 4 << false;
+    QTest::newRow("window end") << 12 << true;
+    QTest::newRow("window end, other order") << 12 << false;
+}
+
+void StatementReaderTest::joinsTransfersWithOtherPayees()
+{
+    QFETCH(int, day);
+    QFETCH(bool, aFirst);
+
+    const auto out = entry("a1", day, -25, {{m_b, 25}}, QStringLiteral("Shop"));
+    const auto in = entry("b1", 8, 25, {{m_a, -25}}, QStringLiteral("Person"));
+    if (aFirst)
+        import(m_a, {out});
+    import(m_b, {in});
+    if (!aFirst)
+        import(m_a, {out});
+
+    QCOMPARE(transactionCount(), 1);
+    QCOMPARE(balance(m_a), MyMoneyMoney(-25, 1));
+    QCOMPARE(balance(m_b), MyMoneyMoney(25, 1));
+    const auto transaction = onlyTransaction();
+    QCOMPARE(payeeOf(transaction.splitByAccount(m_a)), QStringLiteral("Shop"));
+    QCOMPARE(payeeOf(transaction.splitByAccount(m_b)), QStringLiteral("Person"));
+    // like other plain transfers, it has the date of the side imported later
+    QCOMPARE(transaction.postDate(), QDate(2025, 1, aFirst ? 8 : day));
+}
+
+void StatementReaderTest::pairsAsManyAsPossible_data()
+{
+    QTest::addColumn<QList<int>>("deposits");
+    QTest::addColumn<QList<int>>("charges");
+    QTest::addColumn<int>("transfers");
+    QTest::newRow("two and two") << QList<int>{9, 9} << QList<int>{6, 7} << 2;
+    QTest::newRow("two and one") << QList<int>{9, 9} << QList<int>{7} << 2;
+    QTest::newRow("one and two") << QList<int>{9} << QList<int>{6, 7} << 2;
+    QTest::newRow("three and two") << QList<int>{7, 8, 9} << QList<int>{7, 9} << 3;
+    // pairing the closest dates first would leave two of them alone
+    QTest::newRow("chain") << QList<int>{1, 5} << QList<int>{4, 8} << 2;
+    QTest::newRow("statement not sorted") << QList<int>{5, 1} << QList<int>{8, 4} << 2;
+    QTest::newRow("one out of reach") << QList<int>{2, 9} << QList<int>{9, 20} << 3;
+}
+
+void StatementReaderTest::pairsAsManyAsPossible()
+{
+    QFETCH(QList<int>, deposits);
+    QFETCH(QList<int>, charges);
+    QFETCH(int, transfers);
+
+    QList<MyMoneyStatement::Transaction> in;
+    QList<MyMoneyStatement::Transaction> out;
+    for (const auto day : std::as_const(deposits))
+        in << entry(QStringLiteral("a%1").arg(in.count()), day, 25, {{m_b, -25}}, QStringLiteral("Person %1").arg(in.count()));
+    for (const auto day : std::as_const(charges))
+        out << entry(QStringLiteral("b%1").arg(out.count()), day, -25, {{m_a, 25}}, QStringLiteral("Shop %1").arg(out.count()));
+    import(m_a, in);
+    import(m_b, out);
+
+    QCOMPARE(transactionCount(), transfers);
+    QCOMPARE(balance(m_a), MyMoneyMoney(25 * transfers, 1));
+    QCOMPARE(balance(m_b), MyMoneyMoney(-25 * transfers, 1));
+}
+
+void StatementReaderTest::leavesTheOneFurthestAway()
+{
+    import(m_a, {entry("a1", 5, 25, {{m_b, -25}}, QStringLiteral("Far")), entry("a2", 9, 25, {{m_b, -25}}, QStringLiteral("Near"))});
+    import(m_b, {entry("b1", 8, -25, {{m_a, 25}}, QStringLiteral("Shop"))});
+
+    MyMoneyTransactionFilter filter;
+    QList<MyMoneyTransaction> transactions;
+    MyMoneyFile::instance()->transactionList(transactions, filter);
+
+    QCOMPARE(transactionCount(), 2);
+    for (const auto& transaction : std::as_const(transactions)) {
+        const bool joined = !transaction.splitByAccount(m_b).bankID().isEmpty();
+        QCOMPARE(payeeOf(transaction.splitByAccount(m_a)), joined ? QStringLiteral("Near") : QStringLiteral("Far"));
+    }
+}
+
+void StatementReaderTest::pairsRepeatedSplitLines()
+{
+    import(m_a, {entry("a1", 8, -700, {{m_b, 700}}, QStringLiteral("One")), entry("a2", 8, -700, {{m_b, 700}}, QStringLiteral("Two"))});
+    import(m_b, {entry("b1", 8, 1450, {{m_a, -700}, {m_a, -700}, {m_refund, -50}})});
+
+    QCOMPARE(transactionCount(), 1);
+    QCOMPARE(balance(m_a), MyMoneyMoney(-1400, 1));
+    QCOMPARE(balance(m_b), MyMoneyMoney(1450, 1));
+}
+
+void StatementReaderTest::prefersSamePayee()
+{
+    import(m_a, {entry("a1", 8, -25, {{m_b, 25}})});
+    import(m_b, {entry("b1", 8, 25, {{m_a, -25}}, QStringLiteral("Other")), entry("b2", 9, 25, {{m_a, -25}})});
+
+    MyMoneyTransactionFilter filter;
+    QList<MyMoneyTransaction> transactions;
+    MyMoneyFile::instance()->transactionList(transactions, filter);
+
+    QCOMPARE(transactionCount(), 2);
+    for (const auto& transaction : std::as_const(transactions)) {
+        const bool joined = !transaction.splitByAccount(m_a).bankID().isEmpty();
+        QCOMPARE(payeeOf(transaction.splitByAccount(m_b)), joined ? QStringLiteral("Somebody") : QStringLiteral("Other"));
+    }
+}
+
+void StatementReaderTest::keepsWhatIsNoPair_data()
+{
+    QTest::addColumn<int>("day");
+    QTest::addColumn<int>("amount");
+    QTest::addColumn<QString>("other");
+    QTest::newRow("other amount") << 8 << 24 << QStringLiteral("A");
+    QTest::newRow("same direction") << 8 << -25 << QStringLiteral("A");
+    QTest::newRow("before window") << 3 << 25 << QStringLiteral("A");
+    QTest::newRow("after window") << 13 << 25 << QStringLiteral("A");
+    QTest::newRow("other account") << 8 << 25 << QStringLiteral("C");
+    QTest::newRow("category") << 8 << 25 << QStringLiteral("Refund");
+    QTest::newRow("account not stated") << 8 << 25 << QString();
+}
+
+void StatementReaderTest::keepsWhatIsNoPair()
+{
+    QFETCH(int, day);
+    QFETCH(int, amount);
+    QFETCH(QString, other);
+
+    import(m_a, {entry("a1", 8, -25, {{m_b, 25}}, QStringLiteral("Shop"))});
+    QList<QPair<QString, int>> splits;
+    if (other == QLatin1String("A"))
+        splits.append({m_a, -amount});
+    else if (other == QLatin1String("C"))
+        splits.append({m_c, -amount});
+    else if (!other.isEmpty())
+        splits.append({m_refund, -amount});
+    import(m_b, {entry("b1", day, amount, splits, QStringLiteral("Person"))});
+
+    QCOMPARE(transactionCount(), 2);
+}
+
+void StatementReaderTest::keepsManualTransferWithOtherPayee()
+{
+    import(m_a, {entry("a1", 8, -25, {{m_b, 25}}, QStringLiteral("Shop"))});
+    auto manual = onlyTransaction();
+    manual.setImported(false);
+    MyMoneyFileTransaction ft;
+    MyMoneyFile::instance()->modifyTransaction(manual);
+    ft.commit();
+    import(m_b, {entry("b1", 8, 25, {{m_a, -25}}, QStringLiteral("Person"))});
+
+    QCOMPARE(transactionCount(), 2);
+}
+
+void StatementReaderTest::keepsDetailsOfTransferWithOtherPayee()
+{
+    import(m_a, {entry("a1", 8, -25, {{m_b, 25}}, QStringLiteral("Shop"))});
+    auto in = entry("b1", 9, 25, {{m_a, -25}}, QStringLiteral("Person"));
+    in.m_strNumber = QStringLiteral("102");
+    in.m_strMemo = QStringLiteral("from A");
+    in.m_reconcile = eMyMoney::Split::State::Reconciled;
+    import(m_b, {in});
+
+    QCOMPARE(transactionCount(), 1);
+    const auto split = onlyTransaction().splitByAccount(m_b);
+    QCOMPARE(split.number(), QStringLiteral("102"));
+    QCOMPARE(split.reconcileFlag(), eMyMoney::Split::State::Reconciled);
+    QVERIFY(split.memo().contains(QStringLiteral("from A")));
+}
+
+void StatementReaderTest::reimportWithOtherPayeesAddsNothing_data()
+{
+    QTest::addColumn<bool>("accept");
+    QTest::newRow("matched") << false;
+    QTest::newRow("accepted") << true;
+}
+
+void StatementReaderTest::reimportWithOtherPayeesAddsNothing()
+{
+    QFETCH(bool, accept);
+
+    for (int pass = 0; pass < 2; ++pass) {
+        import(m_a, {entry("a1", 9, 25, {{m_b, -25}}, QStringLiteral("Person 1")), entry("a2", 9, 25, {{m_b, -25}}, QStringLiteral("Person 2"))});
+        import(m_b, {entry("b1", 6, -25, {{m_a, 25}}, QStringLiteral("Shop 1")), entry("b2", 7, -25, {{m_a, 25}}, QStringLiteral("Shop 2"))});
+        if (accept)
+            acceptMatches();
+    }
+
+    QCOMPARE(transactionCount(), 2);
+    QCOMPARE(balance(m_a), MyMoneyMoney(50, 1));
+    QCOMPARE(balance(m_b), MyMoneyMoney(-50, 1));
+}
+
+void StatementReaderTest::unmatchRestoresPayee()
+{
+    import(m_a, {entry("a1", 6, -25, {{m_b, 25}}, QStringLiteral("Shop"))});
+    import(m_b, {entry("b1", 8, 25, {{m_a, -25}}, QStringLiteral("Person"))});
+    QCOMPARE(transactionCount(), 1);
+
+    const auto matched = onlyTransaction();
+    MyMoneyFileTransaction ft;
+    TransactionMatcher().unmatch(matched, matched.splitByAccount(m_b));
+    ft.commit();
+
+    QCOMPARE(transactionCount(), 2);
+    const auto restored = MyMoneyFile::instance()->transaction(matched.id());
+    QCOMPARE(payeeOf(restored.splitByAccount(m_b)), QStringLiteral("Shop"));
+    QCOMPARE(restored.postDate(), QDate(2025, 1, 6));
 }
 
 QTEST_MAIN(StatementReaderTest)
