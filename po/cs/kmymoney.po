@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: cs\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 09:35+0000\n"
-"PO-Revision-Date: 2026-12-18 00:34+0100\n"
+"PO-Revision-Date: 2026-12-21 12:37+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -5873,26 +5873,22 @@ msgid "File not found"
 msgstr "Soubor nebyl nalezen"
 
 #: kmymoney/kmymoney.cpp:4506
-#, fuzzy, kde-format
-#| msgid ""
-#| "<p>You have configured to save your data in encrypted form using GPG. "
-#| "Make sure you understand that you might lose all your data if you encrypt "
-#| "it, but cannot decrypt it later on. If unsure, answer <b>No</b>.</p>"
+#, kde-format
 msgid ""
 "<p>You have opened a data file written by a version with elements that will "
 "be lost when saving using this version of KMyMoney. Make sure you understand "
 "that you might lose data if you proceed and don't have a backup. Do you want "
 "to continue? If unsure, answer <b>No</b>.</p>"
 msgstr ""
-"<p>Nastavili jste, že vaše data mají být ukládána zašifrovaná pomocí GPG. "
-"Prosím, uvědomte si, že můžete přijít o veškerá svá zašifrovaná data, pokud "
-"je později nedovedete rozšifrovat. Pokud si nejste jistí, odpovězte <b>Ne</"
-"b>.</p>"
+"<p>Otevřeli jste datový soubor vytvořený v jiné verzi, který obsahuje prvky, "
+"o něž při uložení v této verzi programu KMyMoney přijdete. Uvědomte si, že "
+"pokud budete pokračovat a nemáte zálohu, může dojít ke ztrátě dat. Chcete "
+"pokračovat? Pokud si nejste jisti, odpovězte <b>Ne</b>.</p>"
 
 #: kmymoney/kmymoney.cpp:4509
 #, kde-format
 msgid "Open file written by newer version"
-msgstr ""
+msgstr "Otevřít soubor vytvořený novější verzí"
 
 #: kmymoney/kmymoney.cpp:4532
 #, kde-format
