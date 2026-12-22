@@ -14,6 +14,8 @@
 // ----------------------------------------------------------------------------
 // QT Headers
 
+#include <algorithm>
+
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -129,6 +131,7 @@ public:
     int transactionsAdded;
     int transactionsMatched;
     int transactionsDuplicate;
+    QStringList transactionsWithSplits; ///< added by this import with the splits found in the statement
     QMap<QString, bool> uniqIds;
     QMap<QString, MyMoneySecurity> securitiesBySymbol;
     QMap<QString, MyMoneySecurity> securitiesByName;
@@ -431,6 +434,7 @@ bool MyMoneyStatementReader::import(const MyMoneyStatement& _statement)
     d->m_brokerageAccount = MyMoneyAccount();
 
     d->m_skipCategoryMatching = statement.m_skipCategoryMatching;
+    d->transactionsWithSplits.clear();
 
     // if the statement source left some information about
     // the account, we use it to get the current data of it
@@ -559,6 +563,9 @@ bool MyMoneyStatementReader::import(const MyMoneyStatement& _statement)
                 processTransactionEntry(*it_t);
                 ++it_t;
             }
+            // do this last, so that transfers with the same payee have been matched before
+            if (!m_userAbort)
+                matchRemainingTransfers();
             qDebug("Processing transactions done (%s)", qPrintable(d->m_account.name()));
 
         } catch (const MyMoneyException& e) {
@@ -1496,6 +1503,8 @@ void MyMoneyStatementReader::processTransactionEntry(const MyMoneyStatement::Tra
         // only use splits found in the statement, not those filled in from earlier transactions
         if (statementTransactionUnderImport.m_listSplits.count() > 1)
             matchTransfersInSplit(transactionUnderImport, s1);
+        if (!statementTransactionUnderImport.m_listSplits.isEmpty())
+            d->transactionsWithSplits << transactionUnderImport.id();
 
     } catch (const MyMoneyException& e) {
         QString message(i18n("Problem adding or matching imported transaction with id '%1': %2", statementTransactionUnderImport.m_strBankID, e.what()));
@@ -1768,6 +1777,126 @@ void MyMoneyStatementReader::addTransaction(MyMoneyTransaction& transaction)
     d->transactionsAdded++;
 }
 
+namespace {
+/// A split for another account, which hasn't been found in the import of that account
+struct OpenTransfer {
+    QString transactionId;
+    QString splitId;
+    QString accountId;
+    MyMoneyMoney shares;
+    QString originSplitId;
+    QString originAccountId;
+    MyMoneyMoney originShares;
+    QString commodity;
+    QDate date;
+    bool plain;
+};
+
+/**
+ * Returns the split of the account into which @a transaction was imported, or an empty one if that is unknown.
+ * A split joined with a transfer has got its bank id from there, so it is marked and doesn't tell where the
+ * transaction came from. isMatched() can't be used for this, as it is reset when the match is accepted. If more
+ * than one unmarked split has a bank id, e.g. after matching by hand, the origin is unknown.
+ */
+MyMoneySplit originSplit(const MyMoneyTransaction& transaction)
+{
+    MyMoneySplit origin;
+    int count = 0;
+    const auto splits = transaction.splits();
+    for (const auto& split : splits) {
+        if (!split.bankID().isEmpty() && split.value("kmm-joined-transfer").isEmpty()) {
+            origin = split;
+            ++count;
+        }
+    }
+    return count == 1 ? origin : MyMoneySplit();
+}
+
+QVector<OpenTransfer> openTransfers(const MyMoneyTransaction& transaction)
+{
+    QVector<OpenTransfer> result;
+    const auto file = MyMoneyFile::instance();
+    const auto origin = originSplit(transaction);
+    if (origin.accountId().isEmpty() || !transaction.isImported() || file->referencesClosedAccount(transaction))
+        return result;
+
+    const auto splits = transaction.splits();
+    for (const auto& split : splits) {
+        if (!split.bankID().isEmpty() || split.isMatched() || split.shares().isZero() || split.accountId() == origin.accountId())
+            continue;
+        if (!file->account(split.accountId()).isAssetLiability())
+            continue;
+        result.append({transaction.id(),
+                       split.id(),
+                       split.accountId(),
+                       split.shares(),
+                       origin.id(),
+                       origin.accountId(),
+                       origin.shares(),
+                       transaction.commodity(),
+                       transaction.postDate(),
+                       splits.count() == 2});
+    }
+    return result;
+}
+
+/// @return true if @a transfer can be matched with the open split of @a other, which must be a plain transfer to be removed
+bool canReplace(const OpenTransfer& transfer, const OpenTransfer& other)
+{
+    return transfer.plain && transfer.originShares == other.shares;
+}
+
+bool canBePair(const OpenTransfer& imported, const OpenTransfer& earlier, int matchWindow)
+{
+    return imported.originAccountId == earlier.accountId && imported.accountId == earlier.originAccountId && imported.shares == -earlier.shares
+        && imported.commodity == earlier.commodity && qAbs(imported.date.daysTo(earlier.date)) <= matchWindow
+        && (canReplace(imported, earlier) || canReplace(earlier, imported));
+}
+
+/**
+ * Finds as many pairs as possible in the two lists, which are sorted by date, and of those the ones with the
+ * closest dates. Taking the closest pair first could leave entries alone, which have a partner.
+ */
+QVector<QPair<int, int>> findPairs(const QVector<OpenTransfer>& imported, const QVector<OpenTransfer>& earlier, int matchWindow)
+{
+    using Score = QPair<int, qint64>; // number of pairs, negated days between them
+    const int rows = static_cast<int>(imported.count());
+    const int columns = static_cast<int>(earlier.count());
+
+    // best[row][column] is the best score for the entries from there on
+    QVector<QVector<Score>> best(rows + 1, QVector<Score>(columns + 1, Score(0, 0)));
+    const auto scoreAsPair = [&](int row, int column) {
+        const auto& next = best.at(row + 1).at(column + 1);
+        return Score(next.first + 1, next.second - qAbs(imported.at(row).date.daysTo(earlier.at(column).date)));
+    };
+    for (int row = rows - 1; row >= 0; --row) {
+        for (int column = columns - 1; column >= 0; --column) {
+            auto score = qMax(best.at(row + 1).at(column), best.at(row).at(column + 1));
+            if (canBePair(imported.at(row), earlier.at(column), matchWindow))
+                score = qMax(score, scoreAsPair(row, column));
+            best[row][column] = score;
+        }
+    }
+
+    QVector<QPair<int, int>> pairs;
+    int row = 0;
+    int column = 0;
+    while (row < rows && column < columns) {
+        const auto& score = best.at(row).at(column);
+        if (canBePair(imported.at(row), earlier.at(column), matchWindow) && score == scoreAsPair(row, column)) {
+            pairs.append(qMakePair(row, column));
+            ++row;
+            ++column;
+        } else if (score == best.at(row + 1).at(column)) {
+            ++row;
+        } else {
+            ++column;
+        }
+    }
+    return pairs;
+}
+}
+
 void MyMoneyStatementReader::matchTransfersInSplit(const MyMoneyTransaction& transaction, const MyMoneySplit& accountSplit)
 {
     const auto file = MyMoneyFile::instance();
@@ -1844,15 +1973,7 @@ bool MyMoneyStatementReader::matchTransferImportedLater(MyMoneyTransaction& tran
     qint64 closest = matchWindow + 1;
     for (const auto& candidate : std::as_const(candidates)) {
         const auto splits = candidate.splits();
-        // A split joined with a transfer has got its bank id from there, so it is marked and doesn't tell where the transaction
-        // came from. isMatched() can't be used for this, as it is reset when the match is accepted. If more than one unmarked
-        // split has a bank id, e.g. after matching by hand, the origin is unknown.
-        QStringList origins;
-        for (const auto& split : splits) {
-            if (!split.bankID().isEmpty() && split.value("kmm-joined-transfer").isEmpty())
-                origins << split.accountId();
-        }
-        const bool fromOtherAccount = candidate.isImported() && origins.count() == 1 && origins.constFirst() == otherSide.accountId();
+        const bool fromOtherAccount = candidate.isImported() && originSplit(candidate).accountId() == otherSide.accountId();
 
         for (const auto& split : splits) {
             if (split.accountId() != transferSplit.accountId() || split.shares() != transferSplit.shares())
@@ -1918,6 +2039,124 @@ void MyMoneyStatementReader::matchTransferToSplit(MyMoneyTransaction splitTransa
     // the matcher uses the date of the transfer, which must not move the other splits
     matched.setPostDate(postDate);
     file->modifyTransaction(matched);
+}
+
+void MyMoneyStatementReader::matchRemainingTransfers()
+{
+    const auto file = MyMoneyFile::instance();
+    const auto matchWindow = KMyMoneySettings::matchInterval();
+
+    // only transfers between the same accounts with the same amount can be pairs
+    QMap<QString, QVector<OpenTransfer>> groups;
+    for (const auto& id : std::as_const(d->transactionsWithSplits)) {
+        const auto transfers = openTransfers(file->transaction(id));
+        for (const auto& transfer : transfers)
+            groups[QStringList({transfer.originAccountId, transfer.accountId, transfer.shares.reduce().toString()}).join(QLatin1Char('|'))].append(transfer);
+    }
+
+    const auto byDate = [](const OpenTransfer& left, const OpenTransfer& right) {
+        return left.date < right.date;
+    };
+    // the days for which the transactions of an account are of interest
+    QMap<QString, QPair<QDate, QDate>> dateRanges;
+    for (const auto& group : std::as_const(groups)) {
+        for (const auto& transfer : group) {
+            auto& range = dateRanges[transfer.originAccountId];
+            if (!range.first.isValid() || transfer.date < range.first)
+                range.first = transfer.date;
+            if (!range.second.isValid() || transfer.date > range.second)
+                range.second = transfer.date;
+        }
+    }
+    // reading the transactions of an account is slow, so keep them until a match changes some
+    QMap<QString, QMap<QString, MyMoneyTransaction>> accountTransactions;
+
+    for (auto group : std::as_const(groups)) {
+        std::stable_sort(group.begin(), group.end(), byDate);
+
+        const auto accountId = group.constFirst().originAccountId;
+        if (!accountTransactions.contains(accountId)) {
+            const auto range = dateRanges.value(accountId);
+            MyMoneyTransactionFilter filter(accountId);
+            filter.setDateFilter(range.first.addDays(-matchWindow), range.second.addDays(matchWindow));
+            QList<MyMoneyTransaction> listed;
+            file->transactionList(listed, filter);
+
+            // a transaction is listed for each of its splits
+            auto& byId = accountTransactions[accountId];
+            for (const auto& transaction : std::as_const(listed))
+                byId.insert(transaction.id(), transaction);
+        }
+
+        const auto firstDate = group.constFirst().date.addDays(-matchWindow);
+        const auto lastDate = group.constLast().date.addDays(matchWindow);
+        QMap<QString, MyMoneyTransaction> transactions;
+        for (const auto& transaction : std::as_const(accountTransactions[accountId])) {
+            if (transaction.postDate() >= firstDate && transaction.postDate() <= lastDate)
+                transactions.insert(transaction.id(), transaction);
+        }
+
+        QMap<QPair<QString, QString>, int> timesImported;
+        for (const auto& transaction : std::as_const(transactions)) {
+            const auto splits = transaction.splits();
+            for (const auto& split : splits) {
+                if (!split.bankID().isEmpty())
+                    ++timesImported[qMakePair(split.accountId(), split.bankID())];
+            }
+        }
+        // a repeated import must not take the place of another transfer
+        const auto importedTwice = [&](const OpenTransfer& transfer) {
+            const auto bankId = transactions.value(transfer.transactionId).splitById(transfer.originSplitId).bankID();
+            return timesImported.value(qMakePair(transfer.originAccountId, bankId)) > 1;
+        };
+
+        QVector<OpenTransfer> imported;
+        for (const auto& transfer : std::as_const(group)) {
+            if (transactions.contains(transfer.transactionId) && !importedTwice(transfer))
+                imported.append(transfer);
+        }
+        QVector<OpenTransfer> earlier;
+        for (const auto& transaction : std::as_const(transactions)) {
+            const auto transfers = openTransfers(transaction);
+            for (const auto& transfer : transfers) {
+                if (transfer.accountId == accountId && transfer.originAccountId == group.constFirst().accountId && transfer.shares == -group.constFirst().shares
+                    && !importedTwice(transfer))
+                    earlier.append(transfer);
+            }
+        }
+        std::stable_sort(earlier.begin(), earlier.end(), byDate);
+
+        const auto pairs = findPairs(imported, earlier, matchWindow);
+        // matching changes transactions, so they need to be read again
+        if (!pairs.isEmpty())
+            accountTransactions.clear();
+        for (const auto& pair : pairs) {
+            const auto& newer = imported.at(pair.first);
+            const auto& older = earlier.at(pair.second);
+            // a split transaction has all the details and must remain, of two plain transfers the earlier one does
+            const bool keepOlder = canReplace(newer, older);
+            const auto& kept = keepOlder ? older : newer;
+            const auto& removed = keepOlder ? newer : older;
+
+            const auto transfer = file->transaction(removed.transactionId);
+            const auto transferSplit = transfer.splitById(removed.originSplitId);
+            const auto target = file->transaction(kept.transactionId);
+            matchTransferToSplit(target, target.splitById(kept.splitId), transfer, transferSplit);
+
+            // each account keeps its own payee
+            auto matched = file->transaction(kept.transactionId);
+            auto matchedSplit = matched.splitById(kept.splitId);
+            if (!transferSplit.payeeId().isEmpty() && matchedSplit.payeeId() != transferSplit.payeeId()) {
+                matchedSplit.setValue("kmm-orig-payee", matchedSplit.payeeId(), QStringLiteral("\xff\xff\xff\xff"));
+                matchedSplit.setPayeeId(transferSplit.payeeId());
+                matched.modifySplit(matchedSplit);
+            }
+            // like other plain transfers, use the date of the side imported later
+            if (newer.plain && older.plain)
+                matched.setPostDate(newer.date);
+            file->modifyTransaction(matched);
+        }
+    }
 }
 
 bool MyMoneyStatementReader::askUserToEnterScheduleForMatching(const MyMoneySchedule& matchedSchedule,
