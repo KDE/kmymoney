@@ -1,0 +1,17 @@
+!Account
+NChecking
+TBank
+^
+!Type:Bank
+D1/2/2020
+T-10.00
+PValid date
+^
+D31/2/2020
+T-20.00
+PInvalid date
+^
+D31/4/2020
+T-30.00
+PAnother invalid date
+^
