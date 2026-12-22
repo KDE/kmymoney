@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:02+0000\n"
-"PO-Revision-Date: 2026-12-20 10:38+0100\n"
+"POT-Creation-Date: 2026-12-22 01:02+0000\n"
+"PO-Revision-Date: 2026-12-21 11:05+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -981,7 +981,7 @@ msgstr "Nastavite vse nadaljnje pojave in v tem urniku na te vrednosti."
 
 #: kmymoney/dialogs/kcurrencycalculator.cpp:421
 #: kmymoney/misc/onlinepriceupdater.cpp:70
-#: kmymoney/mymoney/mymoneyfile.cpp:3903
+#: kmymoney/mymoney/mymoneyfile.cpp:3907
 #, kde-format
 msgctxt "@info price source"
 msgid "User"
@@ -1459,35 +1459,35 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:135
-#: kmymoney/mymoney/mymoneysecurity.cpp:276
+#: kmymoney/mymoney/mymoneysecurity.cpp:280
 #, kde-format
 msgid "Never"
 msgstr "Nikoli"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:140
-#: kmymoney/mymoney/mymoneysecurity.cpp:278
+#: kmymoney/mymoney/mymoneysecurity.cpp:282
 #, kde-format
 msgid "Floor"
 msgstr "Zaokroži na dol"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:145
-#: kmymoney/mymoney/mymoneysecurity.cpp:280
+#: kmymoney/mymoney/mymoneysecurity.cpp:284
 #, kde-format
 msgid "Ceil"
 msgstr "Zaokroži na gor"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:150
-#: kmymoney/mymoney/mymoneysecurity.cpp:282
+#: kmymoney/mymoney/mymoneysecurity.cpp:286
 #, kde-format
 msgid "Truncate"
 msgstr "Poreži"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:155
-#: kmymoney/mymoney/mymoneysecurity.cpp:284
+#: kmymoney/mymoney/mymoneysecurity.cpp:288
 #, kde-format
 msgid "Promote"
 msgstr "Zaokroži in dodaj"
@@ -1506,7 +1506,7 @@ msgstr "Zaokroži pol na gor"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboRoundingMethod)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:170
-#: kmymoney/mymoney/mymoneysecurity.cpp:290
+#: kmymoney/mymoney/mymoneysecurity.cpp:294
 #, kde-format
 msgid "Round"
 msgstr "Zaokroži"
@@ -1781,10 +1781,9 @@ msgstr ""
 "stara nastavitev."
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:865
-#, fuzzy, kde-format
-#| msgid "Unable to merge the prices: %1"
+#, kde-format
 msgid "Unable to store the downloaded prices: %1"
-msgstr "Ni mogoče združiti cen: %1"
+msgstr "Ni mogoče shraniti prenesenih cen: %1"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KEquityPriceUpdateDlg)
 #: kmymoney/dialogs/kequitypriceupdatedlg.ui:15
@@ -4810,7 +4809,7 @@ msgstr "Razvijalec, ponovna ureditev kode"
 #: kmymoney/kcreditswindow.cpp:106 kmymoney/kcreditswindow.cpp:113
 #: kmymoney/kcreditswindow.cpp:119 kmymoney/kcreditswindow.cpp:124
 #: kmymoney/kcreditswindow.cpp:131 kmymoney/kcreditswindow.cpp:138
-#: kmymoney/mymoney/mymoneysecurity.cpp:292
+#: kmymoney/mymoney/mymoneysecurity.cpp:296
 #, kde-format
 msgid "Unknown"
 msgstr "Neznano"
@@ -5608,8 +5607,8 @@ msgstr "Zbriši transakcijo"
 msgid "Unable to duplicate transaction(s)"
 msgstr "Transakcij ni mogoče podvojiti"
 
-#: kmymoney/kmymoney.cpp:2410 kmymoney/mymoney/splitmodel.cpp:198
-#: kmymoney/mymoney/splitmodel.cpp:203 kmymoney/widgets/amountedit.cpp:354
+#: kmymoney/kmymoney.cpp:2410 kmymoney/mymoney/splitmodel.cpp:200
+#: kmymoney/mymoney/splitmodel.cpp:205 kmymoney/widgets/amountedit.cpp:354
 #: kmymoney/widgets/amountedit.cpp:411 kmymoney/widgets/creditdebitedit.cpp:128
 #: kmymoney/widgets/creditdebitedit.cpp:129
 #: kmymoney/widgets/creditdebitedit.cpp:160
@@ -6120,26 +6119,23 @@ msgid "File not found"
 msgstr "Datoteke ni mogoče najti"
 
 #: kmymoney/kmymoney.cpp:4929
-#, fuzzy, kde-format
-#| msgid ""
-#| "<p>You have configured to save your data in encrypted form using GPG. "
-#| "Make sure you understand that you might lose all your data if you encrypt "
-#| "it, but cannot decrypt it later on. If unsure, answer <b>No</b>.</p>"
+#, kde-format
 msgid ""
 "<p>You have opened a data file written by a version with elements that will "
 "be lost when saving using this version of KMyMoney. Make sure you understand "
 "that you might lose data if you proceed and don't have a backup. Do you want "
 "to continue? If unsure, answer <b>No</b>.</p>"
 msgstr ""
-"<p>Nastavili ste shranjevanje podatkov v šifrirani obliki z GPG. Zagotovite "
-"si, da razumete, da lahko izgubite vse podatke, če jih šifrirate, če jih "
-"kasneje ne morete dešifrirati. Če niste prepričani, odgovorite z <b>Ne</b>.</"
-"p>"
+"<p>Odprli ste podatkovno datoteko, ustvarjeno z različico, ki vsebuje "
+"elemente; ti se bodo pri shranjevanju s to različico programa KMyMoney "
+"izgubili. Zavedajte se, da lahko v primeru nadaljevanja izgubite podatke, če "
+"nimate varnostne kopije. Ali želite nadaljevati? Če niste prepričani, "
+"izberite <b>Ne</b>.</p>"
 
 #: kmymoney/kmymoney.cpp:4932
 #, kde-format
 msgid "Open file written by newer version"
-msgstr ""
+msgstr "Odpri datoteko zapisano z novejšo različico"
 
 #: kmymoney/kmymoney.cpp:4955
 #, kde-format
@@ -7024,70 +7020,70 @@ msgstr "Neznano"
 msgid "Fix transactions"
 msgstr "Popravi transakcije"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:2093 kmymoney/mymoney/mymoneyfile.cpp:2094
+#: kmymoney/mymoney/mymoneyfile.cpp:2095 kmymoney/mymoney/mymoneyfile.cpp:2096
 #, kde-format
 msgid "Loan payout"
 msgstr "Odplačilo posojila"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3226 kmymoney/mymoney/mymoneyfile.cpp:3255
-#: kmymoney/mymoney/mymoneyfile.cpp:3274 kmymoney/mymoney/mymoneyfile.cpp:3288
-#: kmymoney/mymoney/mymoneyfile.cpp:3312 kmymoney/mymoney/mymoneyfile.cpp:3333
-#: kmymoney/mymoney/mymoneyfile.cpp:3353
+#: kmymoney/mymoney/mymoneyfile.cpp:3230 kmymoney/mymoney/mymoneyfile.cpp:3259
+#: kmymoney/mymoney/mymoneyfile.cpp:3278 kmymoney/mymoney/mymoneyfile.cpp:3292
+#: kmymoney/mymoney/mymoneyfile.cpp:3316 kmymoney/mymoney/mymoneyfile.cpp:3337
+#: kmymoney/mymoney/mymoneyfile.cpp:3357
 #, kde-format
 msgid "* Problem with account '%1'"
 msgstr "* Problem za računom '%1'"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3227
+#: kmymoney/mymoney/mymoneyfile.cpp:3231
 #, kde-format
 msgid "  * Loop detected between this account and account '%1'."
 msgstr "  * Najdena zanka med tem računom in računom '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3228
+#: kmymoney/mymoney/mymoneyfile.cpp:3232
 #, kde-format
 msgid "    Reparenting account '%2' to top level account '%1'."
 msgstr "    Premeščanje računa '%2' na račun najvišje ravni '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3260
+#: kmymoney/mymoney/mymoneyfile.cpp:3264
 #, kde-format
 msgid "  * Parent account '%1' belongs to a different group."
 msgstr "  * Nadrejeni račun '%1' pripada drugi skupini."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3261 kmymoney/mymoney/mymoneyfile.cpp:3291
+#: kmymoney/mymoney/mymoneyfile.cpp:3265 kmymoney/mymoney/mymoneyfile.cpp:3295
 #, kde-format
 msgid "    New parent account is the top level account '%1'."
 msgstr "  Novi nadrejeni račun je račun na najvišjem nivoju '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3277
+#: kmymoney/mymoney/mymoneyfile.cpp:3281
 #, kde-format
 msgid "  * Parent account '%1' does not contain '%2' as sub-account."
 msgstr "  * Nadrejeni račun '%1' ne vsebuje '%2' kot podračuna."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3290
+#: kmymoney/mymoney/mymoneyfile.cpp:3294
 #, kde-format
 msgid "  * The parent with id %1 does not exist anymore."
 msgstr "  * Nadrejeni račun z identifikacijo %1 ne obstaja več."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3314
+#: kmymoney/mymoney/mymoneyfile.cpp:3318
 #, kde-format
 msgid "  * Child account with id %1 does not exist anymore."
 msgstr "  * Podrejeni račun z identifikacijo %1 ne obstaja več."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3315
+#: kmymoney/mymoney/mymoneyfile.cpp:3319
 #, kde-format
 msgid "    The child account list will be reconstructed."
 msgstr "  Seznam podrejenih računov bo ponovno izdelan."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3335
+#: kmymoney/mymoney/mymoneyfile.cpp:3339
 #, kde-format
 msgid "  * The payee with id %1 referenced by the loan does not exist anymore."
 msgstr "  * Prejemnik plačila %1 omenjen v posojilu ne obstaja več."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3336
+#: kmymoney/mymoney/mymoneyfile.cpp:3340
 #, kde-format
 msgid "    The payee will be removed."
 msgstr "  Prejemnik plačila bo odstranjen."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3355
+#: kmymoney/mymoney/mymoneyfile.cpp:3359
 #, kde-format
 msgid ""
 "  * Older versions of KMyMoney stored an OFX password for this account in "
@@ -7096,7 +7092,7 @@ msgstr ""
 "  * Starejša verzija KMyMoney je hranila geslo za OFX za ta račun kot odprto "
 "besedilo."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3356
+#: kmymoney/mymoney/mymoneyfile.cpp:3360
 #, kde-format
 msgid ""
 "    Please open it in the account editor (Account/Edit account) once and "
@@ -7105,7 +7101,7 @@ msgstr ""
 "    Odprite v urejevalniku računa (Račun/Uredi račun) enkrat in pritisnite V "
 "redu."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3357
+#: kmymoney/mymoney/mymoneyfile.cpp:3361
 #, kde-format
 msgid ""
 "    This will store the password in the KDE wallet and remove the cleartext "
@@ -7114,22 +7110,22 @@ msgstr ""
 "  To bo shranilo geslo v listnici KDE in odstranilo verzijo v odprtem "
 "besedilu."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3367
+#: kmymoney/mymoney/mymoneyfile.cpp:3371
 #, kde-format
 msgid "  * Unable to update account data in engine."
 msgstr "  * Ni mogoče posodobiti podatke računa v programu."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3374
+#: kmymoney/mymoney/mymoneyfile.cpp:3378
 #, kde-format
 msgid "* Reconstructing the child lists for"
 msgstr "* Obnavljanje seznama odvisnih za"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3407
+#: kmymoney/mymoney/mymoneyfile.cpp:3411
 #, kde-format
 msgid "  * Unable to update account data for account %1 in engine"
 msgstr "  * Ni mogoče posodobiti podatkov računa za račun %1"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3426
+#: kmymoney/mymoney/mymoneyfile.cpp:3430
 #, kde-format
 msgid ""
 "  * Payee %1 has BIC with invalid length '%2'.\n"
@@ -7138,23 +7134,23 @@ msgstr ""
 "  * Plačnik %1 ima BIC z neveljavno dolžino '%2'.\n"
 "    Mora biti 11 znakov in je %3"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3443
+#: kmymoney/mymoney/mymoneyfile.cpp:3447
 #, kde-format
 msgid "  * Payee %1 recreated with fixed id"
 msgstr "  * Prejemnik plačila %1 obnovljen s fiksnim identifikatorjem"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3470
+#: kmymoney/mymoney/mymoneyfile.cpp:3474
 #, kde-format
 msgid "* Problems with transactions"
 msgstr "* Problemi s transakcijami"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3481
+#: kmymoney/mymoney/mymoneyfile.cpp:3485
 #, kde-format
 msgid "  * Removed unused match information from transaction '%1'."
 msgstr ""
 "  * Odstranjena neuporabljena informacija o ujemanju iz transakcije '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3491
+#: kmymoney/mymoney/mymoneyfile.cpp:3495
 #, kde-format
 msgid ""
 "  * Sum of splits in transaction <a href=\"%1\">'%1'</a> posted on %2 is not "
@@ -7163,12 +7159,12 @@ msgstr ""
 " * Vsota delitev v transakciji <a href=\"%1\">'%1'</a> objavljeni na %2 ni "
 "nič."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3501
+#: kmymoney/mymoney/mymoneyfile.cpp:3505
 #, kde-format
 msgid "    Account: %1, Amount: %2"
 msgstr "    Račun: %1, Znesek: %2"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3523
+#: kmymoney/mymoney/mymoneyfile.cpp:3527
 #, kde-format
 msgctxt "Consistency check, all params are internal ids"
 msgid ""
@@ -7178,13 +7174,13 @@ msgstr ""
 "  * Razdelitev %2 v transakciji '%1' se je sklicevala na standardni račun %3 "
 "in je bila odstranjena."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3536
+#: kmymoney/mymoney/mymoneyfile.cpp:3540
 #, kde-format
 msgid "  * Payee id updated in split of transaction '%1'."
 msgstr ""
 "  * Id prejemnika plačila posodobljenega v delitvi transakcije je '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3557
+#: kmymoney/mymoney/mymoneyfile.cpp:3561
 #, kde-format
 msgid ""
 "  * Opening date of Account '%1' cannot be changed to support transaction "
@@ -7193,7 +7189,7 @@ msgstr ""
 "  * Datum odprtja računa '%1' ni mogoče spremeniti v podporo datuma objave "
 "transakcije '%2'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3566
+#: kmymoney/mymoney/mymoneyfile.cpp:3570
 #, kde-format
 msgid ""
 "  * Transaction '%1' post date '%2' is older than opening date '%4' of "
@@ -7202,22 +7198,22 @@ msgstr ""
 "  * Od transakcije '%1' je datum objave '%2' starejši od datuma odprtja '%4' "
 "računa '%3'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3572
+#: kmymoney/mymoney/mymoneyfile.cpp:3576
 #, kde-format
 msgid "    Account opening date updated."
 msgstr "  Datum odprtja računa posodobljen."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3586
+#: kmymoney/mymoney/mymoneyfile.cpp:3590
 #, kde-format
 msgid "  * shares set to value in split of transaction '%1'."
 msgstr "  * delnice, postavljene na vrednost v razdelitvi transakcije '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3589
+#: kmymoney/mymoney/mymoneyfile.cpp:3593
 #, kde-format
 msgid "  * value set to shares in split of transaction '%1'."
 msgstr "  * vrednost postavljena za delnice v razdeljeni transakciji '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3598
+#: kmymoney/mymoney/mymoneyfile.cpp:3602
 #, kde-format
 msgid ""
 "  * Split %2 in transaction '%1' contains different signs for shares and "
@@ -7226,17 +7222,17 @@ msgstr ""
 "  * Delitev %2 v transakciji '%1' vsebuje različne predznake za deleže in "
 "vrednosti."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3615
+#: kmymoney/mymoney/mymoneyfile.cpp:3619
 #, kde-format
 msgid "    Reinvestment transaction '%1' fixed."
 msgstr "    Transakcija reinvestiranja '%1' popravljena."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3619
+#: kmymoney/mymoney/mymoneyfile.cpp:3623
 #, kde-format
 msgid "    Please fix manually."
 msgstr "    Prosimo, ročno popravite."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3632
+#: kmymoney/mymoney/mymoneyfile.cpp:3636
 #, kde-format
 msgid ""
 "  * Split %2 in transaction '%1' contains a reference to invalid account %3. "
@@ -7245,22 +7241,22 @@ msgstr ""
 "  * Delitev %2 v transakciji '%1' vsebuje sklic na neveljaven račun %3. "
 "Prosimo, ročno popravite."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3643
+#: kmymoney/mymoney/mymoneyfile.cpp:3647
 #, kde-format
 msgid "  * action marked as interest in split of transaction '%1'."
 msgstr "  * dejanje, označeno kot obresti v delitvi transakcije '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3657
+#: kmymoney/mymoney/mymoneyfile.cpp:3661
 #, kde-format
 msgid "  * Transaction '%1' has an invalid post date."
 msgstr "  * Transakcija '%1' ima neveljaven datum objave."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3658
+#: kmymoney/mymoney/mymoneyfile.cpp:3662
 #, kde-format
 msgid "    The post date was updated to '%1'."
 msgstr "    Datum objave je bil posodobljen na '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3692
+#: kmymoney/mymoney/mymoneyfile.cpp:3696
 #, kde-format
 msgid ""
 "  * Transaction '%1' has a post date '%2' before one of the referenced "
@@ -7269,22 +7265,22 @@ msgstr ""
 "  * Transakcija '%1' ima datum objave '%2' pred eno od referenčnih datumov "
 "odprtja računa."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3695
+#: kmymoney/mymoney/mymoneyfile.cpp:3699
 #, kde-format
 msgid "    Referenced accounts: %1"
 msgstr "    Referenčni računi: %1"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3696
+#: kmymoney/mymoney/mymoneyfile.cpp:3700
 #, kde-format
 msgid "    The post date was not updated to '%1'."
 msgstr "    Datum objave ni bil posodobljen na '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3722
+#: kmymoney/mymoney/mymoneyfile.cpp:3726
 #, kde-format
 msgid "  * Payee id updated in split of schedule '%1'."
 msgstr "  * Id prejemnika plačila posodobljen v deljenem časovnem načrtu '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3728
+#: kmymoney/mymoney/mymoneyfile.cpp:3732
 #, kde-format
 msgid ""
 "  * Split in scheduled transaction '%1' contained value != 0 and shares == 0."
@@ -7292,31 +7288,31 @@ msgstr ""
 "  * Delitev v časovno načrtovani transakciji '%1' je vseboval vrednost != 0 "
 "in delnice == 0."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3729
+#: kmymoney/mymoney/mymoneyfile.cpp:3733
 #, kde-format
 msgid "    Shares set to value."
 msgstr "    Delnice so nastavljene na vrednost."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3737
+#: kmymoney/mymoney/mymoneyfile.cpp:3741
 #, kde-format
 msgid "  * Removed bankid from split in scheduled transaction '%1'."
 msgstr ""
 "  * Bankid je bil odstranjen iz delitve v časovno načrtovani transakciji "
 "'%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3749
+#: kmymoney/mymoney/mymoneyfile.cpp:3753
 #, kde-format
 msgid "  * shares set to value in split in schedule '%1'."
 msgstr ""
 "  * delnice, nastavljene na vrednost v delitvi v časovnem razporedu '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3752
+#: kmymoney/mymoney/mymoneyfile.cpp:3756
 #, kde-format
 msgid "  * value set to shares in split in schedule '%1'."
 msgstr ""
 "  * vrednost nastavljena na delnice v delitvi v časovnem razporedu '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3758
+#: kmymoney/mymoney/mymoneyfile.cpp:3762
 #, kde-format
 msgid ""
 "  * Split %2 in schedule '%1' contains a reference to invalid account %3. "
@@ -7325,28 +7321,28 @@ msgstr ""
 "  * Delitev %2 v časovnem razporedu '%1' vsebuje sklic na neveljaven račun "
 "%3. Prosimo, da ga ročno popravite."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3770
+#: kmymoney/mymoney/mymoneyfile.cpp:3774
 #, kde-format
 msgid "  * Imported flag removed from schedule '%1'"
 msgstr "  * Uvožena zastavica odstranjena iz razporeda '%1'"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3790
+#: kmymoney/mymoney/mymoneyfile.cpp:3794
 #, kde-format
 msgid "  * Payee id updated in report '%1'."
 msgstr "  * Id prejemnika plačila je posodobljen v poročilu '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3807
+#: kmymoney/mymoney/mymoneyfile.cpp:3811
 #, kde-format
 msgid "  * Payee '%1' removed."
 msgstr "  * Prejemnik plačila '%1' odstranjen."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3879
+#: kmymoney/mymoney/mymoneyfile.cpp:3883
 #, kde-format
 msgctxt "@info consistency check"
 msgid "* Potential problem with securities/currencies"
 msgstr "* Potencialni problem z vrednostnimi papirji/valutami"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3884
+#: kmymoney/mymoney/mymoneyfile.cpp:3888
 #, kde-format
 msgctxt "@info consistency check"
 msgid ""
@@ -7356,19 +7352,19 @@ msgstr ""
 "  * Račun '%1' v valuti '%2' nima določene cene za datum prve uporabe na "
 "'%3'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3889
+#: kmymoney/mymoney/mymoneyfile.cpp:3893
 #, kde-format
 msgctxt "@info consistency check"
 msgid "    Please enter a price for the currency on or before '%1'."
 msgstr "    Vnesite ceno vrednostnega papirja na ali pred '%1'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3894
+#: kmymoney/mymoney/mymoneyfile.cpp:3898
 #, kde-format
 msgctxt "@info consistency check"
 msgid "  * The security '%1' has no price set for the first use on '%2'."
 msgstr "  * Vrednostni papir '%1' nima določene cene za prvo uporabo na '%2'."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3905
+#: kmymoney/mymoney/mymoneyfile.cpp:3909
 #, kde-format
 msgctxt "@info consistency check"
 msgid ""
@@ -7378,18 +7374,18 @@ msgstr ""
 "    Cena vrednostnega papirja je bila ugotovljena iz transakcije in dodana v "
 "zgodovino cen."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3908
+#: kmymoney/mymoney/mymoneyfile.cpp:3912
 #, kde-format
 msgctxt "@info consistency check"
 msgid "    Please enter a price for the security on or before this date."
 msgstr "    Vnesite ceno vrednostnega papirja na ali pred tem datumom."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3930
+#: kmymoney/mymoney/mymoneyfile.cpp:3934
 #, kde-format
 msgid "* Problem with budget '%1'"
 msgstr "* problem s proračunom '%1'"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3932
+#: kmymoney/mymoney/mymoneyfile.cpp:3936
 #, kde-format
 msgid ""
 "  * The account with id %1 referenced by the budget does not exist anymore."
@@ -7397,17 +7393,17 @@ msgstr ""
 "  * Račun z identifikatorjem %1 na katerega se sklicuje proračun ne obstaja "
 "več."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3933
+#: kmymoney/mymoney/mymoneyfile.cpp:3937
 #, kde-format
 msgid "    The account reference will be removed."
 msgstr "    Omemba računa bo odstranjena."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3947
+#: kmymoney/mymoney/mymoneyfile.cpp:3951
 #, kde-format
 msgid "Finished: data is consistent."
 msgstr "Končano: podatki so konsistentni."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3949
+#: kmymoney/mymoney/mymoneyfile.cpp:3953
 #, kde-format
 msgid "%1 problem corrected."
 msgid_plural "%1 problems corrected."
@@ -7416,7 +7412,7 @@ msgstr[1] "%1 problema popravljena."
 msgstr[2] "%1 problemi popravljeni."
 msgstr[3] "%1 problemov popravljeno."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3950
+#: kmymoney/mymoney/mymoneyfile.cpp:3954
 #, kde-format
 msgid "%1 problem still present."
 msgid_plural "%1 problems still present."
@@ -7425,7 +7421,7 @@ msgstr[1] "%1 problema še prisotna."
 msgstr[2] "%1 problemi še prisotni."
 msgstr[3] "%1 problemov še prisotnih."
 
-#: kmymoney/mymoney/mymoneyfile.cpp:3954
+#: kmymoney/mymoney/mymoneyfile.cpp:3958
 #, kde-format
 msgctxt ""
 "%1 is a string, e.g. 7 problems corrected; %2 is a string, e.g. 3 problems "
@@ -7433,942 +7429,942 @@ msgctxt ""
 msgid "Finished: %1 %2"
 msgstr "Končano: %1 %2"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4165
+#: kmymoney/mymoney/mymoneyfile.cpp:4169
 #, kde-format
 msgid "Austrian Schilling"
 msgstr "Avstrijski šiling"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4167
+#: kmymoney/mymoney/mymoneyfile.cpp:4171
 #, kde-format
 msgid "German Mark"
 msgstr "Nemška marka"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4169
+#: kmymoney/mymoney/mymoneyfile.cpp:4173
 #, kde-format
 msgid "French Franc"
 msgstr "Francoski frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4171
+#: kmymoney/mymoney/mymoneyfile.cpp:4175
 #, kde-format
 msgid "Italian Lira"
 msgstr "Italijanska lira"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4173
+#: kmymoney/mymoney/mymoneyfile.cpp:4177
 #, kde-format
 msgid "Spanish Peseta"
 msgstr "Španska pezeta"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4175
+#: kmymoney/mymoney/mymoneyfile.cpp:4179
 #, kde-format
 msgid "Dutch Guilder"
 msgstr "Nizozemski gulden"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4177
+#: kmymoney/mymoney/mymoneyfile.cpp:4181
 #, kde-format
 msgid "Belgian Franc"
 msgstr "Belgijski frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4179
+#: kmymoney/mymoney/mymoneyfile.cpp:4183
 #, kde-format
 msgid "Luxembourg Franc"
 msgstr "Luxemburški frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4181
+#: kmymoney/mymoney/mymoneyfile.cpp:4185
 #, kde-format
 msgid "Portuguese Escudo"
 msgstr "Portugalski eskudo"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4183
+#: kmymoney/mymoney/mymoneyfile.cpp:4187
 #, kde-format
 msgid "Irish Pound"
 msgstr "Irski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4185
+#: kmymoney/mymoney/mymoneyfile.cpp:4189
 #, kde-format
 msgid "Finnish Markka"
 msgstr "Finska marka"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4187
+#: kmymoney/mymoney/mymoneyfile.cpp:4191
 #, kde-format
 msgid "Greek Drachma"
 msgstr "Grška drahma"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4191
+#: kmymoney/mymoney/mymoneyfile.cpp:4195
 #, kde-format
 msgid "Bulgarian Lev"
 msgstr "Bolgarski lev"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4194
+#: kmymoney/mymoney/mymoneyfile.cpp:4198
 #, kde-format
 msgid "Romanian Leu"
 msgstr "Romunski lev"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4197
+#: kmymoney/mymoney/mymoneyfile.cpp:4201
 #, kde-format
 msgid "Russian Ruble (old)"
 msgstr "Ruski rubelj (stari)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4200
+#: kmymoney/mymoney/mymoneyfile.cpp:4204
 #, kde-format
 msgid "Slovenian Tolar"
 msgstr "Slovenski tolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4204
+#: kmymoney/mymoney/mymoneyfile.cpp:4208
 #, kde-format
 msgid "Turkish Lira (old)"
 msgstr "Turška lira (stara)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4208
+#: kmymoney/mymoney/mymoneyfile.cpp:4212
 #, kde-format
 msgid "Maltese Lira"
 msgstr "Malteška lira"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4210
+#: kmymoney/mymoney/mymoneyfile.cpp:4214
 #, kde-format
 msgid "Cyprus Pound"
 msgstr "Ciprski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4214
+#: kmymoney/mymoney/mymoneyfile.cpp:4218
 #, kde-format
 msgid "Slovak Koruna"
 msgstr "Slovaška krona"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4218 kmymoney/mymoney/mymoneyfile.cpp:4347
+#: kmymoney/mymoney/mymoneyfile.cpp:4222 kmymoney/mymoney/mymoneyfile.cpp:4351
 #, kde-format
 msgid "Mozambique Metical"
 msgstr "Mozambiški metikal"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4222 kmymoney/mymoney/mymoneyfile.cpp:4259
+#: kmymoney/mymoney/mymoneyfile.cpp:4226 kmymoney/mymoney/mymoneyfile.cpp:4263
 #, kde-format
 msgid "Azerbaijani Manat"
 msgstr "Azarbejdžanski manat"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4226
+#: kmymoney/mymoney/mymoneyfile.cpp:4230
 #, kde-format
 msgid "Lithuanian Litas"
 msgstr "Litovski litas"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4230
+#: kmymoney/mymoney/mymoneyfile.cpp:4234
 #, kde-format
 msgid "Belarusian Ruble (old)"
 msgstr "Beloruski rubelj (stari)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4234
+#: kmymoney/mymoney/mymoneyfile.cpp:4238
 #, kde-format
 msgid "Zambian Kwacha (old)"
 msgstr "Zambijska kvača"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4238
+#: kmymoney/mymoney/mymoneyfile.cpp:4242
 #, kde-format
 msgid "Croatian Kuna"
 msgstr "Hrvaška kuna"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4249
+#: kmymoney/mymoney/mymoneyfile.cpp:4253
 #, kde-format
 msgid "Afghanistan Afghani"
 msgstr "Afganistanski afgani"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4250
+#: kmymoney/mymoney/mymoneyfile.cpp:4254
 #, kde-format
 msgid "Albanian Lek"
 msgstr "Albanski lek"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4251
+#: kmymoney/mymoney/mymoneyfile.cpp:4255
 #, kde-format
 msgid "Netherland Antillian Guilder"
 msgstr "Nizozemsko-antiljski gulden"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4252
+#: kmymoney/mymoney/mymoneyfile.cpp:4256
 #, kde-format
 msgid "Algerian Dinar"
 msgstr "Alžirski dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4253
+#: kmymoney/mymoney/mymoneyfile.cpp:4257
 #, kde-format
 msgid "Andorran Franc"
 msgstr "Andorski frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4254
+#: kmymoney/mymoney/mymoneyfile.cpp:4258
 #, kde-format
 msgid "Andorran Peseta"
 msgstr "Andorska pezeta"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4255
+#: kmymoney/mymoney/mymoneyfile.cpp:4259
 #, kde-format
 msgid "Angolan Kwanza"
 msgstr "Angolska kvanza"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4256
+#: kmymoney/mymoney/mymoneyfile.cpp:4260
 #, kde-format
 msgid "Argentine Peso"
 msgstr "Argentinski peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4257
+#: kmymoney/mymoney/mymoneyfile.cpp:4261
 #, kde-format
 msgid "Aruban Florin"
 msgstr "Arubski florin"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4258
+#: kmymoney/mymoney/mymoneyfile.cpp:4262
 #, kde-format
 msgid "Australian Dollar"
 msgstr "Avstralski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4260
+#: kmymoney/mymoney/mymoneyfile.cpp:4264
 #, kde-format
 msgid "Bahamian Dollar"
 msgstr "Bahamski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4261
+#: kmymoney/mymoney/mymoneyfile.cpp:4265
 #, kde-format
 msgid "Bahraini Dinar"
 msgstr "Bahrainski dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4262
+#: kmymoney/mymoney/mymoneyfile.cpp:4266
 #, kde-format
 msgid "Bangladeshi Taka"
 msgstr "Bangladeška taka"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4263
+#: kmymoney/mymoney/mymoneyfile.cpp:4267
 #, kde-format
 msgid "Barbados Dollar"
 msgstr "Barbadoški dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4264
+#: kmymoney/mymoney/mymoneyfile.cpp:4268
 #, kde-format
 msgid "Bitcoin"
 msgstr "Bitcoin"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4265
+#: kmymoney/mymoney/mymoneyfile.cpp:4269
 #, kde-format
 msgid "Belarusian Ruble"
 msgstr "Beloruski rubelj"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4266
+#: kmymoney/mymoney/mymoneyfile.cpp:4270
 #, kde-format
 msgid "Belize Dollar"
 msgstr "Belizejski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4267
+#: kmymoney/mymoney/mymoneyfile.cpp:4271
 #, kde-format
 msgid "Bermudian Dollar"
 msgstr "Bermudski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4268
+#: kmymoney/mymoney/mymoneyfile.cpp:4272
 #, kde-format
 msgid "Bhutan Ngultrum"
 msgstr "Butanski ngultrum"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4269
+#: kmymoney/mymoney/mymoneyfile.cpp:4273
 #, kde-format
 msgid "Bolivian Boliviano"
 msgstr "Bolivijski boliviano"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4270
+#: kmymoney/mymoney/mymoneyfile.cpp:4274
 #, kde-format
 msgid "Bosnian Convertible Mark"
 msgstr "Bosanska konvertibilna marka"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4271
+#: kmymoney/mymoney/mymoneyfile.cpp:4275
 #, kde-format
 msgid "Botswana Pula"
 msgstr "Botsvanska pula"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4272
+#: kmymoney/mymoney/mymoneyfile.cpp:4276
 #, kde-format
 msgid "Brazilian Real"
 msgstr "Brazilski real"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4273
+#: kmymoney/mymoney/mymoneyfile.cpp:4277
 #, kde-format
 msgid "British Pound"
 msgstr "Britanski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4274
+#: kmymoney/mymoney/mymoneyfile.cpp:4278
 #, kde-format
 msgid "Brunei Dollar"
 msgstr "Brunejski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4275
+#: kmymoney/mymoney/mymoneyfile.cpp:4279
 #, kde-format
 msgid "Bulgarian Lev (new)"
 msgstr "Bolgarski lev (novi)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4276
+#: kmymoney/mymoney/mymoneyfile.cpp:4280
 #, kde-format
 msgid "Burundi Franc"
 msgstr "Burundski frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4277
+#: kmymoney/mymoney/mymoneyfile.cpp:4281
 #, kde-format
 msgid "CFA Franc BEAC"
 msgstr "CFA frank BEAC"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4278
+#: kmymoney/mymoney/mymoneyfile.cpp:4282
 #, kde-format
 msgid "CFA Franc BCEAO"
 msgstr "CFA frank BCEAO"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4279
+#: kmymoney/mymoney/mymoneyfile.cpp:4283
 #, kde-format
 msgid "CFP Franc Pacifique"
 msgstr "CFP frank pacifiški"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4280
+#: kmymoney/mymoney/mymoneyfile.cpp:4284
 #, kde-format
 msgid "Cambodia Riel"
 msgstr "Kambodžanski riel"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4281
+#: kmymoney/mymoney/mymoneyfile.cpp:4285
 #, kde-format
 msgid "Canadian Dollar"
 msgstr "Kanadski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4282
+#: kmymoney/mymoney/mymoneyfile.cpp:4286
 #, kde-format
 msgid "Cape Verde Escudo"
 msgstr "Capverdski eskudo"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4283
+#: kmymoney/mymoney/mymoneyfile.cpp:4287
 #, kde-format
 msgid "Cayman Islands Dollar"
 msgstr "Kajmansko otoški dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4284
+#: kmymoney/mymoney/mymoneyfile.cpp:4288
 #, kde-format
 msgid "Chilean Peso"
 msgstr "Čilski peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4285
+#: kmymoney/mymoney/mymoneyfile.cpp:4289
 #, kde-format
 msgid "Chinese Yuan Renminbi"
 msgstr "Kitajski juan renminbi"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4286
+#: kmymoney/mymoney/mymoneyfile.cpp:4290
 #, kde-format
 msgid "Colombian Peso"
 msgstr "Kolumbijski peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4287
+#: kmymoney/mymoney/mymoneyfile.cpp:4291
 #, kde-format
 msgid "Comoros Franc"
 msgstr "Komoroški frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4288
+#: kmymoney/mymoney/mymoneyfile.cpp:4292
 #, kde-format
 msgid "Costa Rican Colon"
 msgstr "Kostariški kolon"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4289
+#: kmymoney/mymoney/mymoneyfile.cpp:4293
 #, kde-format
 msgid "Cuban Peso"
 msgstr "Kubanski peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4290
+#: kmymoney/mymoney/mymoneyfile.cpp:4294
 #, kde-format
 msgid "Cuban Convertible Peso"
 msgstr "Kubanski konvertibilni peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4291
+#: kmymoney/mymoney/mymoneyfile.cpp:4295
 #, kde-format
 msgid "Czech Koruna"
 msgstr "Češka krona"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4292
+#: kmymoney/mymoney/mymoneyfile.cpp:4296
 #, kde-format
 msgid "Danish Krone"
 msgstr "Danska krona"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4293
+#: kmymoney/mymoney/mymoneyfile.cpp:4297
 #, kde-format
 msgid "Djibouti Franc"
 msgstr "Djibuti frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4294
+#: kmymoney/mymoney/mymoneyfile.cpp:4298
 #, kde-format
 msgid "Dominican Peso"
 msgstr "Dominikanski peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4295
+#: kmymoney/mymoney/mymoneyfile.cpp:4299
 #, kde-format
 msgid "East Caribbean Dollar"
 msgstr "Vzhodno-karibski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4296
+#: kmymoney/mymoney/mymoneyfile.cpp:4300
 #, kde-format
 msgid "Egyptian Pound"
 msgstr "Egiptovski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4297
+#: kmymoney/mymoney/mymoneyfile.cpp:4301
 #, kde-format
 msgid "El Salvador Colon"
 msgstr "El salvadorski kolon"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4298
+#: kmymoney/mymoney/mymoneyfile.cpp:4302
 #, kde-format
 msgid "Eritrean Nakfa"
 msgstr "Eritrejska nakfa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4299
+#: kmymoney/mymoney/mymoneyfile.cpp:4303
 #, kde-format
 msgid "Estonian Kroon"
 msgstr "Estonska krona"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4300
+#: kmymoney/mymoney/mymoneyfile.cpp:4304
 #, kde-format
 msgid "Ethiopian Birr"
 msgstr "Etiopski bir"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4301
+#: kmymoney/mymoney/mymoneyfile.cpp:4305
 #, kde-format
 msgid "Euro"
 msgstr "Evro"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4302
+#: kmymoney/mymoney/mymoneyfile.cpp:4306
 #, kde-format
 msgid "Falkland Islands Pound"
 msgstr "Falklandski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4303
+#: kmymoney/mymoney/mymoneyfile.cpp:4307
 #, kde-format
 msgid "Fiji Dollar"
 msgstr "Fiji dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4304
+#: kmymoney/mymoney/mymoneyfile.cpp:4308
 #, kde-format
 msgid "Gambian Dalasi"
 msgstr "Gambijski dalasi"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4305
+#: kmymoney/mymoney/mymoneyfile.cpp:4309
 #, kde-format
 msgid "Georgian Lari"
 msgstr "Gruzijski lari"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4306
+#: kmymoney/mymoney/mymoneyfile.cpp:4310
 #, kde-format
 msgid "Ghanaian Cedi"
 msgstr "Ganski cedi"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4307
+#: kmymoney/mymoney/mymoneyfile.cpp:4311
 #, kde-format
 msgid "Gibraltar Pound"
 msgstr "Gibraltarski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4308
+#: kmymoney/mymoney/mymoneyfile.cpp:4312
 #, kde-format
 msgid "Guatemalan Quetzal"
 msgstr "Gvatemalski kvecal"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4309
+#: kmymoney/mymoney/mymoneyfile.cpp:4313
 #, kde-format
 msgid "Guinea-Bissau Peso"
 msgstr "Gvineja-bissau peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4310
+#: kmymoney/mymoney/mymoneyfile.cpp:4314
 #, kde-format
 msgid "Guyanan Dollar"
 msgstr "Gvajanski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4311
+#: kmymoney/mymoney/mymoneyfile.cpp:4315
 #, kde-format
 msgid "Haitian Gourde"
 msgstr "Haitski gourde"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4312
+#: kmymoney/mymoney/mymoneyfile.cpp:4316
 #, kde-format
 msgid "Honduran Lempira"
 msgstr "Hoduraška lempira"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4313
+#: kmymoney/mymoney/mymoneyfile.cpp:4317
 #, kde-format
 msgid "Hong Kong Dollar"
 msgstr "Hongkoški dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4314
+#: kmymoney/mymoney/mymoneyfile.cpp:4318
 #, kde-format
 msgid "Hungarian Forint"
 msgstr "Madžarski forint"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4315
+#: kmymoney/mymoney/mymoneyfile.cpp:4319
 #, kde-format
 msgid "Iceland Krona"
 msgstr "Islandska krona"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4316
+#: kmymoney/mymoney/mymoneyfile.cpp:4320
 #, kde-format
 msgid "Indian Rupee"
 msgstr "Indijska rupija"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4317
+#: kmymoney/mymoney/mymoneyfile.cpp:4321
 #, kde-format
 msgid "Indonesian Rupiah"
 msgstr "Indonezijska rupija"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4318
+#: kmymoney/mymoney/mymoneyfile.cpp:4322
 #, kde-format
 msgid "Iranian Rial"
 msgstr "Iranski rial"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4319
+#: kmymoney/mymoney/mymoneyfile.cpp:4323
 #, kde-format
 msgid "Iraqi Dinar"
 msgstr "Iraški dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4320
+#: kmymoney/mymoney/mymoneyfile.cpp:4324
 #, kde-format
 msgid "Israeli New Shekel"
 msgstr "Izraelski novi šekel"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4321
+#: kmymoney/mymoney/mymoneyfile.cpp:4325
 #, kde-format
 msgid "Jamaican Dollar"
 msgstr "Jamajški dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4322
+#: kmymoney/mymoney/mymoneyfile.cpp:4326
 #, kde-format
 msgid "Japanese Yen"
 msgstr "Japonski jen"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4323
+#: kmymoney/mymoney/mymoneyfile.cpp:4327
 #, kde-format
 msgid "Jordanian Dinar"
 msgstr "Jordanski dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4324
+#: kmymoney/mymoney/mymoneyfile.cpp:4328
 #, kde-format
 msgid "Kazakhstan Tenge"
 msgstr "Kazakstanski tenge"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4325
+#: kmymoney/mymoney/mymoneyfile.cpp:4329
 #, kde-format
 msgid "Kenyan Shilling"
 msgstr "Kenijski šiling"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4326
+#: kmymoney/mymoney/mymoneyfile.cpp:4330
 #, kde-format
 msgid "Kuwaiti Dinar"
 msgstr "Kuvajtski dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4327
+#: kmymoney/mymoney/mymoneyfile.cpp:4331
 #, kde-format
 msgid "Kyrgyzstan Som"
 msgstr "Kirgiški som"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4328
+#: kmymoney/mymoney/mymoneyfile.cpp:4332
 #, kde-format
 msgid "Laos Kip"
 msgstr "Laoški kip"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4329
+#: kmymoney/mymoney/mymoneyfile.cpp:4333
 #, kde-format
 msgid "Latvian Lats"
 msgstr "Latvijski lat"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4330
+#: kmymoney/mymoney/mymoneyfile.cpp:4334
 #, kde-format
 msgid "Lebanese Pound"
 msgstr "Libanonski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4331
+#: kmymoney/mymoney/mymoneyfile.cpp:4335
 #, kde-format
 msgid "Lesotho Loti"
 msgstr "Lesotho loti"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4332
+#: kmymoney/mymoney/mymoneyfile.cpp:4336
 #, kde-format
 msgid "Liberian Dollar"
 msgstr "Liberijski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4333
+#: kmymoney/mymoney/mymoneyfile.cpp:4337
 #, kde-format
 msgid "Libyan Dinar"
 msgstr "Libijski dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4334
+#: kmymoney/mymoney/mymoneyfile.cpp:4338
 #, kde-format
 msgid "Macau Pataca"
 msgstr "Macau pataca"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4335
+#: kmymoney/mymoney/mymoneyfile.cpp:4339
 #, kde-format
 msgid "Macedonian Denar"
 msgstr "Makedonski denar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4336
+#: kmymoney/mymoney/mymoneyfile.cpp:4340
 #, kde-format
 msgid "Malagasy Franc"
 msgstr "Malgaški frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4337
+#: kmymoney/mymoney/mymoneyfile.cpp:4341
 #, kde-format
 msgid "Malawi Kwacha"
 msgstr "Malavijska kvača"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4338
+#: kmymoney/mymoney/mymoneyfile.cpp:4342
 #, kde-format
 msgid "Malaysian Ringgit"
 msgstr "Malezijski ringit"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4339
+#: kmymoney/mymoney/mymoneyfile.cpp:4343
 #, kde-format
 msgid "Maldive Rufiyaa"
 msgstr "Maldivska rufijaa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4340
+#: kmymoney/mymoney/mymoneyfile.cpp:4344
 #, kde-format
 msgid "Mali Republic Franc"
 msgstr "Malijski frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4341
+#: kmymoney/mymoney/mymoneyfile.cpp:4345
 #, kde-format
 msgid "Mauritanian Ouguiya"
 msgstr "Mavretaniski uguja"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4342
+#: kmymoney/mymoney/mymoneyfile.cpp:4346
 #, kde-format
 msgid "Mauritius Rupee"
 msgstr "Mavricijska rupija"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4343
+#: kmymoney/mymoney/mymoneyfile.cpp:4347
 #, kde-format
 msgid "Mexican Peso"
 msgstr "Mehiški peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4344
+#: kmymoney/mymoney/mymoneyfile.cpp:4348
 #, kde-format
 msgid "Moldavian Leu"
 msgstr "Moldavski leu"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4345
+#: kmymoney/mymoney/mymoneyfile.cpp:4349
 #, kde-format
 msgid "Mongolian Tugrik"
 msgstr "Mongolski tugrik"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4346
+#: kmymoney/mymoney/mymoneyfile.cpp:4350
 #, kde-format
 msgid "Moroccan Dirham"
 msgstr "Maroški dirham"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4348
+#: kmymoney/mymoney/mymoneyfile.cpp:4352
 #, kde-format
 msgid "Myanmar Kyat"
 msgstr "Mjanmarski kjat"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4349
+#: kmymoney/mymoney/mymoneyfile.cpp:4353
 #, kde-format
 msgid "Namibian Dollar"
 msgstr "Namibijski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4350
+#: kmymoney/mymoney/mymoneyfile.cpp:4354
 #, kde-format
 msgid "Nepalese Rupee"
 msgstr "Nepalska rupija"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4351
+#: kmymoney/mymoney/mymoneyfile.cpp:4355
 #, kde-format
 msgid "New Zealand Dollar"
 msgstr "Novozelandski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4352
+#: kmymoney/mymoney/mymoneyfile.cpp:4356
 #, kde-format
 msgid "Nicaraguan Cordoba Oro"
 msgstr "Nikaragvijski cordobski oro"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4353
+#: kmymoney/mymoney/mymoneyfile.cpp:4357
 #, kde-format
 msgid "Nigerian Naira"
 msgstr "Nigerijska naira"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4354
+#: kmymoney/mymoney/mymoneyfile.cpp:4358
 #, kde-format
 msgid "North Korean Won"
 msgstr "Severnokorejski von"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4355
+#: kmymoney/mymoney/mymoneyfile.cpp:4359
 #, kde-format
 msgid "Norwegian Kroner"
 msgstr "Norveška krona"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4356
+#: kmymoney/mymoney/mymoneyfile.cpp:4360
 #, kde-format
 msgid "Omani Rial"
 msgstr "Omanski rial"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4357
+#: kmymoney/mymoney/mymoneyfile.cpp:4361
 #, kde-format
 msgid "Pakistan Rupee"
 msgstr "Pakistanska rupija"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4358
+#: kmymoney/mymoney/mymoneyfile.cpp:4362
 #, kde-format
 msgid "Panamanian Balboa"
 msgstr "Panamska balboa"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4359
+#: kmymoney/mymoney/mymoneyfile.cpp:4363
 #, kde-format
 msgid "Papua New Guinea Kina"
 msgstr "Papua novo gvinejska kina"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4360
+#: kmymoney/mymoney/mymoneyfile.cpp:4364
 #, kde-format
 msgid "Paraguay Guarani"
 msgstr "Paragvajski gvarani"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4361
+#: kmymoney/mymoney/mymoneyfile.cpp:4365
 #, kde-format
 msgid "Peruvian Nuevo Sol"
 msgstr "Perujski novi sol"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4362
+#: kmymoney/mymoney/mymoneyfile.cpp:4366
 #, kde-format
 msgid "Philippine Peso"
 msgstr "Filipinski peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4363
+#: kmymoney/mymoney/mymoneyfile.cpp:4367
 #, kde-format
 msgid "Polish Zloty"
 msgstr "Poljski zlot"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4364
+#: kmymoney/mymoney/mymoneyfile.cpp:4368
 #, kde-format
 msgid "Qatari Rial"
 msgstr "Katarski rial"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4365
+#: kmymoney/mymoney/mymoneyfile.cpp:4369
 #, kde-format
 msgid "Romanian Leu (new)"
 msgstr "Romunski lev (novi)"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4366
+#: kmymoney/mymoney/mymoneyfile.cpp:4370
 #, kde-format
 msgid "Russian Ruble"
 msgstr "Ruski rubelj"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4367
+#: kmymoney/mymoney/mymoneyfile.cpp:4371
 #, kde-format
 msgid "Rwanda Franc"
 msgstr "Ruandski frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4368
+#: kmymoney/mymoney/mymoneyfile.cpp:4372
 #, kde-format
 msgid "Samoan Tala"
 msgstr "Samojska tala"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4369
+#: kmymoney/mymoney/mymoneyfile.cpp:4373
 #, kde-format
 msgid "Sao Tome and Principe Dobra"
 msgstr "Sao Tome in Pricipe dobra"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4370
+#: kmymoney/mymoney/mymoneyfile.cpp:4374
 #, kde-format
 msgid "Saudi Riyal"
 msgstr "Savdski rial"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4371
+#: kmymoney/mymoney/mymoneyfile.cpp:4375
 #, kde-format
 msgid "Serbian Dinar"
 msgstr "Srbski dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4372
+#: kmymoney/mymoney/mymoneyfile.cpp:4376
 #, kde-format
 msgid "Seychelles Rupee"
 msgstr "Sejšelska rupija"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4373
+#: kmymoney/mymoney/mymoneyfile.cpp:4377
 #, kde-format
 msgid "Sierra Leone Leone"
 msgstr "Siera leonski leone"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4374
+#: kmymoney/mymoney/mymoneyfile.cpp:4378
 #, kde-format
 msgid "Singapore Dollar"
 msgstr "Singapurski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4375
+#: kmymoney/mymoney/mymoneyfile.cpp:4379
 #, kde-format
 msgid "Solomon Islands Dollar"
 msgstr "Salomonski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4376
+#: kmymoney/mymoney/mymoneyfile.cpp:4380
 #, kde-format
 msgid "Somali Shilling"
 msgstr "Somalijski šiling"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4377
+#: kmymoney/mymoney/mymoneyfile.cpp:4381
 #, kde-format
 msgid "South African Rand"
 msgstr "Južnoafriški rand"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4378
+#: kmymoney/mymoney/mymoneyfile.cpp:4382
 #, kde-format
 msgid "South Korean Won"
 msgstr "Južnokoreski von"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4379
+#: kmymoney/mymoney/mymoneyfile.cpp:4383
 #, kde-format
 msgid "Sri Lanka Rupee"
 msgstr "Šrilankanška rupija"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4380
+#: kmymoney/mymoney/mymoneyfile.cpp:4384
 #, kde-format
 msgid "St. Helena Pound"
 msgstr "Svetohelenski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4381
+#: kmymoney/mymoney/mymoneyfile.cpp:4385
 #, kde-format
 msgid "Sudanese Dinar"
 msgstr "Sudanski dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4382
+#: kmymoney/mymoney/mymoneyfile.cpp:4386
 #, kde-format
 msgid "Suriname Guilder"
 msgstr "Surinamski gulden"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4383
+#: kmymoney/mymoney/mymoneyfile.cpp:4387
 #, kde-format
 msgid "Swaziland Lilangeni"
 msgstr "Swalilandski lilangeni"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4384
+#: kmymoney/mymoney/mymoneyfile.cpp:4388
 #, kde-format
 msgid "Swedish Krona"
 msgstr "Švedska krona"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4385
+#: kmymoney/mymoney/mymoneyfile.cpp:4389
 #, kde-format
 msgid "Swiss Franc"
 msgstr "Švicarski frank"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4386
+#: kmymoney/mymoney/mymoneyfile.cpp:4390
 #, kde-format
 msgid "Syrian Pound"
 msgstr "Sirijski funt"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4387
+#: kmymoney/mymoney/mymoneyfile.cpp:4391
 #, kde-format
 msgid "Taiwan Dollar"
 msgstr "Tajvanski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4388
+#: kmymoney/mymoney/mymoneyfile.cpp:4392
 #, kde-format
 msgid "Tajikistan Somoni"
 msgstr "Tadžikistanski somoni"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4389
+#: kmymoney/mymoney/mymoneyfile.cpp:4393
 #, kde-format
 msgid "Tanzanian Shilling"
 msgstr "Tanzanijski šiling"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4390
+#: kmymoney/mymoney/mymoneyfile.cpp:4394
 #, kde-format
 msgid "Thai Baht"
 msgstr "Tajski baht"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4391
+#: kmymoney/mymoney/mymoneyfile.cpp:4395
 #, kde-format
 msgid "Tongan Pa'anga"
 msgstr "Tonganska paanga"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4392
+#: kmymoney/mymoney/mymoneyfile.cpp:4396
 #, kde-format
 msgid "Trinidad and Tobago Dollar"
 msgstr "Trinidaskiintobaški dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4393
+#: kmymoney/mymoney/mymoneyfile.cpp:4397
 #, kde-format
 msgid "Tunisian Dinar"
 msgstr "Tuniški dinar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4394
+#: kmymoney/mymoney/mymoneyfile.cpp:4398
 #, kde-format
 msgid "Turkish Lira"
 msgstr "Turška lira"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4395
+#: kmymoney/mymoney/mymoneyfile.cpp:4399
 #, kde-format
 msgid "Turkmenistan Manat"
 msgstr "Turkmenistanski manat"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4396
+#: kmymoney/mymoney/mymoneyfile.cpp:4400
 #, kde-format
 msgid "US Dollar"
 msgstr "Ameriški dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4397
+#: kmymoney/mymoney/mymoneyfile.cpp:4401
 #, kde-format
 msgid "Uganda Shilling"
 msgstr "Uganski šiling"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4398
+#: kmymoney/mymoney/mymoneyfile.cpp:4402
 #, kde-format
 msgid "Ukraine Hryvnia"
 msgstr "Ukrajinska hirunja"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4399
+#: kmymoney/mymoney/mymoneyfile.cpp:4403
 #, kde-format
 msgid "Unidad de Fometo"
 msgstr "Unidad de Fometo"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4400
+#: kmymoney/mymoney/mymoneyfile.cpp:4404
 #, kde-format
 msgid "United Arab Emirates Dirham"
 msgstr "Združeno arabski emiratski dirham"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4401
+#: kmymoney/mymoney/mymoneyfile.cpp:4405
 #, kde-format
 msgid "Uruguayan Peso"
 msgstr "Urugvajski peso"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4402
+#: kmymoney/mymoney/mymoneyfile.cpp:4406
 #, kde-format
 msgid "Uzbekistani Sum"
 msgstr "Uzbekinstanski sum"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4403
+#: kmymoney/mymoney/mymoneyfile.cpp:4407
 #, kde-format
 msgid "Vanuatu Vatu"
 msgstr "Vaniatuski vatu"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4404
+#: kmymoney/mymoney/mymoneyfile.cpp:4408
 #, kde-format
 msgid "Venezuelan Bolivar"
 msgstr "Venezuelski bolivar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4405
+#: kmymoney/mymoney/mymoneyfile.cpp:4409
 #, kde-format
 msgid "Vietnamese Dong"
 msgstr "Vietnamski dong"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4406
+#: kmymoney/mymoney/mymoneyfile.cpp:4410
 #, kde-format
 msgid "Zambian Kwacha"
 msgstr "Zambijska kvača"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4407
+#: kmymoney/mymoney/mymoneyfile.cpp:4411
 #, kde-format
 msgid "Zimbabwe Dollar"
 msgstr "Zimbabvejski dolar"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4419
+#: kmymoney/mymoney/mymoneyfile.cpp:4423
 #, kde-format
 msgid "Gold"
 msgstr "Zlato"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4420
+#: kmymoney/mymoney/mymoneyfile.cpp:4424
 #, kde-format
 msgid "Palladium"
 msgstr "Paladij"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4421
+#: kmymoney/mymoney/mymoneyfile.cpp:4425
 #, kde-format
 msgid "Platinum"
 msgstr "Platina"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:4422
+#: kmymoney/mymoney/mymoneyfile.cpp:4426
 #, kde-format
 msgid "Silver"
 msgstr "Srebro"
 
-#: kmymoney/mymoney/mymoneyfile.cpp:5123
+#: kmymoney/mymoney/mymoneyfile.cpp:5154
 #, kde-format
 msgid "Opening Balances"
 msgstr "Otvoritveni saldo"
@@ -8688,98 +8684,112 @@ msgid "None"
 msgstr "Noben"
 
 #: kmymoney/mymoney/mymoneysecurity.cpp:268
+#: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.cpp:34
+#, kde-format
+msgctxt "Security type, real estate investment trust"
+msgid "REIT"
+msgstr ""
+
+#: kmymoney/mymoney/mymoneysecurity.cpp:270
+#: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.cpp:35
+#, kde-format
+msgctxt "Security type, unit-linked insurance policy"
+msgid "Unit-Linked"
+msgstr ""
+
+#: kmymoney/mymoney/mymoneysecurity.cpp:272
 #, kde-format
 msgctxt "Security type"
 msgid "Unknown"
 msgstr "Neznano"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:286
+#: kmymoney/mymoney/mymoneysecurity.cpp:290
 msgid "HalfDown"
 msgstr "Pri polovici navzdol"
 
-#: kmymoney/mymoney/mymoneysecurity.cpp:288
+#: kmymoney/mymoney/mymoneysecurity.cpp:292
 msgid "HalfUp"
 msgstr "Pri polovici navzgor"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:481
+#: kmymoney/mymoney/mymoneysplit.cpp:534
 #, kde-format
 msgctxt "Investment action"
 msgid "ATM"
 msgstr "ATM"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:485
+#: kmymoney/mymoney/mymoneysplit.cpp:538
 #, kde-format
 msgctxt "Investment action"
 msgid "Add shares"
 msgstr "Dodaj delnice"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:489
+#: kmymoney/mymoney/mymoneysplit.cpp:542
 #, kde-format
 msgctxt "Investment action"
 msgid "Amortization"
 msgstr "Amortizacija"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:493
+#: kmymoney/mymoney/mymoneysplit.cpp:546
 #, kde-format
 msgctxt "Investment action"
 msgid "Buy shares"
 msgstr "Kupi delnice"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:497
+#: kmymoney/mymoney/mymoneysplit.cpp:550
 #, kde-format
 msgctxt "Investment action"
 msgid "Check"
 msgstr "Ček"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:501
+#: kmymoney/mymoney/mymoneysplit.cpp:554
 #, kde-format
 msgctxt "Investment action"
 msgid "Deposit"
 msgstr "Depozit"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:505
+#: kmymoney/mymoney/mymoneysplit.cpp:558
 #, kde-format
 msgctxt "Investment action"
 msgid "Dividend"
 msgstr "Dividenda"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:509
+#: kmymoney/mymoney/mymoneysplit.cpp:562
 #, kde-format
 msgctxt "Investment action"
 msgid "Interest"
 msgstr "Obresti"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:513
+#: kmymoney/mymoney/mymoneysplit.cpp:566
 #, kde-format
 msgctxt "Investment action"
 msgid "Interest income"
 msgstr "Dohodek iz obresti"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:517
+#: kmymoney/mymoney/mymoneysplit.cpp:570
 #, kde-format
 msgctxt "Investment action"
 msgid "Reinvest dividends"
 msgstr "Reinvestiraj dividende"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:522
+#: kmymoney/mymoney/mymoneysplit.cpp:575
 #, kde-format
 msgctxt "Investment action"
 msgid "Split shares"
 msgstr "Razdeli delnice"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:526
+#: kmymoney/mymoney/mymoneysplit.cpp:579
 #, kde-format
 msgctxt "Investment action"
 msgid "Transfer"
 msgstr "Prenos"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:530
+#: kmymoney/mymoney/mymoneysplit.cpp:583
 #, kde-format
 msgctxt "Investment action"
 msgid "Withdrawal"
 msgstr "Dvig"
 
-#: kmymoney/mymoney/mymoneysplit.cpp:534
+#: kmymoney/mymoney/mymoneysplit.cpp:587
 #, kde-format
 msgctxt "Investment action"
 msgid "Yield"
@@ -8844,42 +8854,42 @@ msgstr "Vir"
 msgid "Could not load responsible plugin to view this task."
 msgstr "Za ogled te naloge ni bilo mogoče naložiti ustreznega vtičnika."
 
-#: kmymoney/mymoney/splitmodel.cpp:37
+#: kmymoney/mymoney/splitmodel.cpp:39
 #, kde-format
 msgctxt "Split header"
 msgid "Category"
 msgstr "Kategorija"
 
-#: kmymoney/mymoney/splitmodel.cpp:38
+#: kmymoney/mymoney/splitmodel.cpp:40
 #, kde-format
 msgctxt "Split header"
 msgid "Memo"
 msgstr "Zapisek"
 
-#: kmymoney/mymoney/splitmodel.cpp:39
+#: kmymoney/mymoney/splitmodel.cpp:41
 #, kde-format
 msgctxt "Split header"
 msgid "Tags"
 msgstr "Oznake"
 
-#: kmymoney/mymoney/splitmodel.cpp:40
+#: kmymoney/mymoney/splitmodel.cpp:42
 #, kde-format
 msgctxt "Split header"
 msgid "Payment"
 msgstr "Plačilo"
 
-#: kmymoney/mymoney/splitmodel.cpp:41
+#: kmymoney/mymoney/splitmodel.cpp:43
 #, kde-format
 msgctxt "Split header"
 msgid "Deposit"
 msgstr "Depozit"
 
-#: kmymoney/mymoney/splitmodel.cpp:99
+#: kmymoney/mymoney/splitmodel.cpp:101
 #, kde-format
 msgid "Split transaction"
 msgstr "Razdeli transakcijo"
 
-#: kmymoney/mymoney/splitmodel.cpp:117
+#: kmymoney/mymoney/splitmodel.cpp:119
 #: kmymoney/mymoney/storage/journalmodel.cpp:204
 #: kmymoney/plugins/views/reports/core/querytable.cpp:1110
 #, kde-format
@@ -19801,6 +19811,14 @@ msgid "Show on right"
 msgstr "Prikazuj na desni"
 
 #: kmymoney/views/exchangeratetooltip.cpp:52
+#: kmymoney/views/exchangeratetooltip.cpp:79
+#, kde-format
+msgctxt ""
+"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 source, %5 date"
+msgid "Exchange rate %1 %2 per %3, taken from the price list: %4 of %5."
+msgstr "Tečaj %1 %2 za %3, povzeto iz tečajnice: %4 od %5."
+
+#: kmymoney/views/exchangeratetooltip.cpp:68
 #, kde-format
 msgctxt "@info:tooltip %1 rate, %2 currency to, %3 currency from"
 msgid ""
@@ -19810,14 +19828,7 @@ msgstr ""
 "Menjalni tečaj %1 %2 za %3. V tečajnici za ta datum ni tečaja, tečaj je bil "
 "vnesen ročno."
 
-#: kmymoney/views/exchangeratetooltip.cpp:63
-#, kde-format
-msgctxt ""
-"@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 source, %5 date"
-msgid "Exchange rate %1 %2 per %3, taken from the price list: %4 of %5."
-msgstr "Tečaj %1 %2 za %3, povzeto iz tečajnice: %4 od %5."
-
-#: kmymoney/views/exchangeratetooltip.cpp:72
+#: kmymoney/views/exchangeratetooltip.cpp:88
 #, kde-format
 msgctxt ""
 "@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 rate of price "
@@ -19915,7 +19926,7 @@ msgstr "Dohodek od obresti"
 
 #: kmymoney/views/investtransactioneditor.cpp:311
 #: kmymoney/views/multitransactioneditor.cpp:232
-#: kmymoney/views/newtransactioneditor.cpp:407
+#: kmymoney/views/newtransactioneditor.cpp:428
 #, kde-format
 msgid "The posting date is prior to the opening date of account <b>%1</b>."
 msgstr "Datum objave je pred datumom odprtja računa <b>%1</b>."
@@ -22019,13 +22030,13 @@ msgid "Balance: %1"
 msgstr "Saldo: %1"
 
 #: kmymoney/views/multitransactioneditor.cpp:210
-#: kmymoney/views/newtransactioneditor.cpp:390
+#: kmymoney/views/newtransactioneditor.cpp:411
 #, kde-format
 msgid "The posting date is invalid."
 msgstr "Datum objave je neveljaven."
 
 #: kmymoney/views/multitransactioneditor.cpp:246
-#: kmymoney/views/newtransactioneditor.cpp:435
+#: kmymoney/views/newtransactioneditor.cpp:456
 #, kde-format
 msgid ""
 "A cost center assignment is required for a transaction in the selected "
@@ -22123,13 +22134,13 @@ msgid "The check number used for this transaction."
 msgstr "Številka čeka uporabljena za to transakcijo."
 
 #: kmymoney/views/newspliteditor.cpp:267
-#: kmymoney/views/newtransactioneditor.cpp:554
+#: kmymoney/views/newtransactioneditor.cpp:577
 #, kde-format
 msgid "The check number <b>%1</b> has already been used in this account."
 msgstr "Številka čeka <b>%1</b> je bila v tem računu že uporabljena."
 
 #: kmymoney/views/newspliteditor.cpp:926
-#: kmymoney/views/newtransactioneditor.cpp:217
+#: kmymoney/views/newtransactioneditor.cpp:218
 #, kde-format
 msgctxt "@info:tooltip Protected"
 msgid ""
@@ -22156,44 +22167,44 @@ msgstr "Plačnik/Prejemnik"
 msgid "Costcenter"
 msgstr "Stroškovno mesto"
 
-#: kmymoney/views/newtransactioneditor.cpp:187
+#: kmymoney/views/newtransactioneditor.cpp:188
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "This widget is disabled because you need to select a category first."
 msgstr "Ta pripomoček je onemogočen, ker morate najprej izbrati kategorijo."
 
-#: kmymoney/views/newtransactioneditor.cpp:190
+#: kmymoney/views/newtransactioneditor.cpp:191
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Use this widget to add tags for this transaction."
 msgstr "Uporabite ta gradnik za dodajanje oznak za to transakcijo."
 
-#: kmymoney/views/newtransactioneditor.cpp:193
+#: kmymoney/views/newtransactioneditor.cpp:194
 #, kde-format
 msgctxt "@info:tooltip Tag entry widget"
 msgid "Please use the split editor to assign tags."
 msgstr "Uporabite urejevalnik razcepitev za dodelitev oznak."
 
-#: kmymoney/views/newtransactioneditor.cpp:275
+#: kmymoney/views/newtransactioneditor.cpp:296
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The transaction is missing a category assignment."
 msgstr "Transakciji manjka dodeljena kategorija."
 
-#: kmymoney/views/newtransactioneditor.cpp:279
+#: kmymoney/views/newtransactioneditor.cpp:300
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The amount entered is different from the sum of all splits by %1."
 msgstr "Vneseni znesek se razlikuje od vsote vseh razdelitev za %1."
 
-#: kmymoney/views/newtransactioneditor.cpp:713
+#: kmymoney/views/newtransactioneditor.cpp:736
 #, kde-format
 msgctxt "@title:window Autofill selection dialog"
 msgid "Select autofill transaction"
 msgstr "Izberite samodejno izpolnjeno transakcijo"
 
 #. i18n: ectx: property (text), widget (QLabel, linkLabel)
-#: kmymoney/views/newtransactioneditor.cpp:1240
+#: kmymoney/views/newtransactioneditor.cpp:1263
 #: kmymoney/views/newtransactioneditor.ui:327
 #: kmymoney/views/newtransactionform.cpp:103
 #: kmymoney/views/newtransactionform.ui:179
@@ -22201,7 +22212,7 @@ msgstr "Izberite samodejno izpolnjeno transakcijo"
 msgid "Link"
 msgstr "Povezava"
 
-#: kmymoney/views/newtransactioneditor.cpp:1437
+#: kmymoney/views/newtransactioneditor.cpp:1460
 #, kde-format
 msgctxt "@info Question for confirmation of operation"
 msgid ""
@@ -22213,7 +22224,7 @@ msgstr ""
 "glavni knjigi, tega ni mogoče razveljaviti.</p><p>Ali ste prepričani, da "
 "želite nadaljevati?</p>"
 
-#: kmymoney/views/newtransactioneditor.cpp:1788
+#: kmymoney/views/newtransactioneditor.cpp:1811
 #, kde-format
 msgid ""
 "Do you want to replace memo<p><i>%1</i></p>with memo<p><i>%2</i></p>in the "
@@ -22222,7 +22233,7 @@ msgstr ""
 "Ali želite zamenjati zapisek<p><i>%1</i></p>z zapiskom<p><i>%2</i></p>v "
 "drugem razdelku?"
 
-#: kmymoney/views/newtransactioneditor.cpp:1789
+#: kmymoney/views/newtransactioneditor.cpp:1812
 #, kde-format
 msgid "Copy memo"
 msgstr "Kopiraj zapisek"
