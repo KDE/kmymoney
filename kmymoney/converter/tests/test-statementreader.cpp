@@ -17,6 +17,7 @@
 #include "mymoneyfile.h"
 #include "mymoneymoney.h"
 #include "mymoneypayee.h"
+#include "mymoneyprice.h"
 #include "mymoneyschedule.h"
 #include "mymoneysecurity.h"
 #include "mymoneysplit.h"
@@ -33,6 +34,7 @@ class StatementReaderTest : public QObject
 private Q_SLOTS:
     void initTestCase();
     void init();
+    void skipsOnlyPricesOfUnknownSecurities();
     void joinsSplitWithEarlierTransfer();
     void joinsSplitImportedFirst();
     void joinsSeveralTransfers();
@@ -142,6 +144,37 @@ void StatementReaderTest::init()
     m_c = addAccount(QStringLiteral("C"), eMyMoney::Account::Type::CreditCard, file->liability());
     m_refund = addAccount(QStringLiteral("Refund"), eMyMoney::Account::Type::Income, file->income());
     ft.commit();
+}
+
+void StatementReaderTest::skipsOnlyPricesOfUnknownSecurities()
+{
+    auto file = MyMoneyFile::instance();
+    MyMoneySecurity security;
+    security.setName(QStringLiteral("Known Fund"));
+    security.setTradingSymbol(QStringLiteral("KNW"));
+    security.setTradingCurrency(QStringLiteral("USD"));
+    security.setSecurityType(eMyMoney::Security::Type::Stock);
+    MyMoneyFileTransaction ft;
+    file->addSecurity(security);
+    ft.commit();
+
+    MyMoneyStatement statement;
+    statement.m_accountId = m_a;
+    const QList<QPair<QString, int>> prices{{QStringLiteral("Unknown Fund"), 5}, {QStringLiteral("KNW"), 7}};
+    for (const auto& entry : prices) {
+        MyMoneyStatement::Price price;
+        price.m_strSecurity = entry.first;
+        price.m_date = QDate(2025, 1, 10);
+        price.m_amount = MyMoneyMoney(entry.second, 1);
+        statement.m_listPrices += price;
+    }
+
+    MyMoneyStatementReader reader;
+    QVERIFY(reader.import(statement));
+
+    const auto price = file->price(security.id(), QStringLiteral("USD"), QDate(2025, 1, 10), true);
+    QVERIFY(price.isValid());
+    QCOMPARE(price.rate(QStringLiteral("USD")), MyMoneyMoney(7, 1));
 }
 
 MyMoneyStatement::Transaction

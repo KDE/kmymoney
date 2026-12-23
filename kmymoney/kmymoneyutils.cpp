@@ -406,7 +406,7 @@ void KMyMoneyUtils::processPriceList(const MyMoneyStatement& st)
             security = secByName[stPrice.m_strSecurity].id();
             currency = file->security(file->security(security).tradingCurrency()).id();
         } else
-            return;
+            continue; // skip the price of an unknown security, but keep the others
 
         MyMoneyPrice price(security,
                            currency,
