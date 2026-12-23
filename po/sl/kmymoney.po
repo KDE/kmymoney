@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 09:35+0000\n"
+"POT-Creation-Date: 2026-12-23 04:28+0000\n"
 "PO-Revision-Date: 2026-12-21 18:04+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -28,38 +28,38 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "matjaz.jeran@amis.net"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:159
+#: kmymoney/converter/mymoneystatementreader.cpp:162
 #, kde-format
 msgid "_Fees"
 msgstr "_Pristojbine"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:165
+#: kmymoney/converter/mymoneystatementreader.cpp:168
 #, kde-format
 msgid "_Dividend"
 msgstr "_Dividende"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:404
+#: kmymoney/converter/mymoneystatementreader.cpp:407
 #, kde-format
 msgid "Error importing %1: This file is not a valid KMM statement file."
 msgstr "Napaka pri uvozu %1: ta datoteka ni veljavna datoteka izjave KMM."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:404
+#: kmymoney/converter/mymoneystatementreader.cpp:407
 #, kde-format
 msgid "Invalid Statement"
 msgstr "Neveljaven izkaz"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:516
+#: kmymoney/converter/mymoneystatementreader.cpp:520
 #, kde-format
 msgctxt "@info Group name for accounts with no assigned institution"
 msgid "No institution"
 msgstr "Ni institucije"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:670
+#: kmymoney/converter/mymoneystatementreader.cpp:677
 #, kde-format
 msgid "Error creating security record: %1"
 msgstr "Napaka pri ustvarjanju zapisa o vrednostnem papirju: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:670
+#: kmymoney/converter/mymoneystatementreader.cpp:677
 #: kmymoney/plugins/kbanking/kbanking.cpp:599
 #: kmymoney/plugins/kbanking/kbanking.cpp:621
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:59
@@ -67,7 +67,7 @@ msgstr "Napaka pri ustvarjanju zapisa o vrednostnem papirju: %1"
 msgid "Error"
 msgstr "Napaka"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:778
+#: kmymoney/converter/mymoneystatementreader.cpp:785
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no security.  "
@@ -76,20 +76,20 @@ msgstr ""
 "Ta uvoženi izkaz vsebuje naložbene transakcije brez vrednostnega papirja. Te "
 "transakcije bodo prezrte."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:779
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1548
+#: kmymoney/converter/mymoneystatementreader.cpp:786
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1551
 #, kde-format
 msgid "Security not found"
 msgstr "Vrednostnega papirja ni bilo mogoče najti"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:832
-#: kmymoney/converter/mymoneystatementreader.cpp:838
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1532
+#: kmymoney/converter/mymoneystatementreader.cpp:839
+#: kmymoney/converter/mymoneystatementreader.cpp:845
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1535
 #, kde-format
 msgid "Statement Importer"
 msgstr "Uvoznik izkaza"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:872
+#: kmymoney/converter/mymoneystatementreader.cpp:879
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no share "
@@ -98,17 +98,17 @@ msgstr ""
 "Ta uvoženi izkaz vsebuje naložbene transakcije brez količine delnic. Te "
 "transakcije bodo prezrte."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:873
+#: kmymoney/converter/mymoneystatementreader.cpp:880
 #, kde-format
 msgid "No share amount provided"
 msgstr "Količina delnice ni navedena"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1009
+#: kmymoney/converter/mymoneystatementreader.cpp:1016
 #, kde-format
 msgid "(Fees) %1"
 msgstr "(Pristojbine) %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1102
+#: kmymoney/converter/mymoneystatementreader.cpp:1109
 #, kde-format
 msgctxt "Prepend name of payee (%1) to original memo (%2)"
 msgid ""
@@ -118,7 +118,7 @@ msgstr ""
 "Izvorni prejemnik: %1\n"
 "%2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1110
+#: kmymoney/converter/mymoneystatementreader.cpp:1117
 #, kde-format
 msgid ""
 "Do you want to add \"%1\" as payee/receiver?\n"
@@ -127,7 +127,7 @@ msgstr ""
 "Ali želite dodati \"%1\" kot plačnika/prejemnika plačil?\n"
 "\n"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1112
+#: kmymoney/converter/mymoneystatementreader.cpp:1119
 #, kde-format
 msgid ""
 "Selecting \"Yes\" will create the payee, \"No\" will skip creation of a "
@@ -152,78 +152,78 @@ msgstr ""
 "prejemniku plačila za vse naslednje transakcije, ki se sklicujejo na \"%1\", "
 "odstranjene."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1126
+#: kmymoney/converter/mymoneystatementreader.cpp:1133
 #: kmymoney/kmymoneyutils.cpp:531
 #, kde-format
 msgid "New payee/receiver"
 msgstr "Novi plačnik/prejemnik"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1157
+#: kmymoney/converter/mymoneystatementreader.cpp:1164
 #, kde-format
 msgid "Default Category for Payee"
 msgstr "Privzeta kategorija za prejemnika plačil"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1164
+#: kmymoney/converter/mymoneystatementreader.cpp:1171
 #, kde-format
 msgid "Please select a default category for payee '%1'"
 msgstr "Izberite privzeto kategorijo za prejemnika plačila '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1191
+#: kmymoney/converter/mymoneystatementreader.cpp:1198
 #, kde-format
 msgid "Save Category"
 msgstr "Shrani kategorijo"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1192
+#: kmymoney/converter/mymoneystatementreader.cpp:1199
 #, kde-format
 msgid "No Category"
 msgstr "Brez kategorije"
 
 #. i18n: ectx: property (text), widget (QPushButton, buttonAbort)
 #. i18n: ectx: property (text), widget (QPushButton, abortButton)
-#: kmymoney/converter/mymoneystatementreader.cpp:1193
+#: kmymoney/converter/mymoneystatementreader.cpp:1200
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:132
 #: kmymoney/plugins/views/onlinejoboutbox/konlinetransferform.ui:257
 #, kde-format
 msgid "Abort"
 msgstr "Prekinitev"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1219
+#: kmymoney/converter/mymoneystatementreader.cpp:1226
 #, kde-format
 msgid "Unable to add payee/receiver"
 msgstr "Ni mogoče dodati plačnika/prejemnika plačil"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1490
+#: kmymoney/converter/mymoneystatementreader.cpp:1499
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr "Težava pri dodajanju ali ujemanju uvožene transakcije z ID-jem '%1':%2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1545
+#: kmymoney/converter/mymoneystatementreader.cpp:1554
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Prenesli ste izkaz za naslednji račun: </b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1546
+#: kmymoney/converter/mymoneystatementreader.cpp:1555
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - Ime računa; %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1547
+#: kmymoney/converter/mymoneystatementreader.cpp:1556
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - Vrsta računa: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1548
+#: kmymoney/converter/mymoneystatementreader.cpp:1557
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - Številka računa: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1553
+#: kmymoney/converter/mymoneystatementreader.cpp:1562
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Ali želite uvoziti transakcije na ta račun?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1557
+#: kmymoney/converter/mymoneystatementreader.cpp:1566
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -234,7 +234,7 @@ msgstr ""
 "ustvarite nov račun s pritiskom na gumb <b>Ustvari</b> ali izberete drugega "
 "ročno iz spodnjega izbirnega polja."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1562
+#: kmymoney/converter/mymoneystatementreader.cpp:1571
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -245,12 +245,12 @@ msgstr ""
 "Prosim izberite račun z izbirnim poljem v pogovornem oknu ali ustvarite "
 "novega s pritiskom na gumb <b>Ustvari</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1591
+#: kmymoney/converter/mymoneystatementreader.cpp:1600
 #, kde-format
 msgid "Import transactions"
 msgstr "Uvozi transakcije"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1634
+#: kmymoney/converter/mymoneystatementreader.cpp:1643
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -258,14 +258,14 @@ msgid ""
 msgstr ""
 "Izbrati morate račun, ustvariti novega ali pritisniti gumb <b>Prekini</b>."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1743
+#: kmymoney/converter/mymoneystatementreader.cpp:1752
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Ni mogoče vnesti časovno načrtovane transakcije '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1918
+#: kmymoney/converter/mymoneystatementreader.cpp:2157
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -277,7 +277,7 @@ msgstr ""
 ">Ime razporeda:<b>%1</b><br/>Transakcija:<i>%2 %3</i><br />Ali želite, da "
 "KMyMoney zdaj vnese ta urnik, da se lahko transakciji ujemata?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1930
+#: kmymoney/converter/mymoneystatementreader.cpp:2169
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -310,7 +310,7 @@ msgstr[3] ""
 "se razlikujeta samo za %1 dni.<br />Ali želite, da KMyMoney zdaj vnese ta "
 "urnik, da se lahko transakciji ujemata?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1947
+#: kmymoney/converter/mymoneystatementreader.cpp:2186
 #, kde-format
 msgid "Schedule found"
 msgstr "Najden razpored"
@@ -6231,7 +6231,7 @@ msgstr "Napaka pri nalaganju datoteke '%1'."
 #: kmymoney/kmymoneyutils.cpp:506
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1071
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -14452,7 +14452,7 @@ msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Razred"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:801
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:804
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -14462,29 +14462,29 @@ msgstr ""
 "Račun %1 ima trenutno začetni saldo %2. Ta datoteka QIF poroča začetni saldo "
 "%3. Bi radi prepisali v trenutni saldo s tistega iz datoteke QIF?"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:802
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:805
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "Prepiši začetni saldo"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:969
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:972
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "Ni mogoče najti računa: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:983
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:993
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1018
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:986
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:996
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1021
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "Avtogenerirano od uvoznika QIF"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1010
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1013
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "Uvoženo iz QIF, ni imena računa"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1046
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -14495,18 +14495,18 @@ msgstr ""
 "se razlikuje od tistega, ki je že v datoteki. Prosimo, popravite to ročno, "
 "ko je uvoz končan."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1052
 #, kde-format
 msgid "Opening balance problem"
 msgstr "Problem otvoritvene bilance"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1071
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "Napaka pri ustvarjanju transakcije otvoritvenega stanja"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1175
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1414
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1178
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1417
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -14523,13 +14523,13 @@ msgstr ""
 "pritisnite \"Prekliči\" se bo operacija uvoza prekinila. Uvoz lahko znova "
 "zaženete in izberite drug profil QIF ali ustvarite novega."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1182
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1421
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1185
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1424
 #, kde-format
 msgid "Invalid date format"
 msgstr "Neveljaven format datuma"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1546
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1549
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
@@ -14538,12 +14538,12 @@ msgstr ""
 "Ta naložbeni račun ne vsebuje \"%1\" vrednostnega papirja. Transakcije, ki "
 "vključujejo ta vrednostni papir, bodo prezrte."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2119
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2122
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (Naložba)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2120
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2123
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr "Avtogenerirano od uvoznika QIF iz vnosa računa vzajemcev"
