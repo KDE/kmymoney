@@ -1650,14 +1650,25 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
         xAction = false;
     }
 
+#if 1
+    // Interest that is not associated with a security, i.e. interest on the
+    // cash in the account.
+    const bool cashInterest = (action == "intinc") && tr.m_strSecurity.isEmpty();
+#endif
+
     tmp = extractLine('L');
-    static const auto bracketRegex = QRegularExpression(QLatin1String("[\\[\\]]"));
-    tmp = tmp.remove(bracketRegex); //  xAction != true so ignore any'[ and ]'
     // if the action ends in an X, the L-Record contains the asset account
     // to which the dividend should be transferred. In the other cases, it
     // may contain a category that identifies the income category for the
-    // dividend payment
-    if ((xAction == true) || (d->isTransfer(tmp, m_qifProfile.accountDelimiter().at(0), m_qifProfile.accountDelimiter().mid(1, 1)) == true)) {
+    // dividend payment, or an account in brackets, which is a transfer too.
+    // Check for the brackets before they are removed.
+    // Actions which only move cash keep it in the brokerage account and add the
+    // other account as a split below.
+    const bool cashOnly = cashInterest || action == "xin" || action == "xout" || action == "cash" || action == "margint";
+    const bool bracketedAccount = !cashOnly && d->isTransfer(tmp, m_qifProfile.accountDelimiter().at(0), m_qifProfile.accountDelimiter().mid(1, 1));
+    static const auto bracketRegex = QRegularExpression(QLatin1String("[\\[\\]]"));
+    tmp = tmp.remove(bracketRegex);
+    if (xAction || bracketedAccount) {
         if (!tmp.isEmpty()) { // use 'L' record name
             tr.m_strBrokerageAccount = tmp;
             transferAccount(tmp); // make sure the account exists
@@ -1670,10 +1681,6 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
         tr.m_strBrokerageAccount = m_account.brokerageName();
         transferAccount(m_account.brokerageName()); // make sure the account exists
     }
-
-    // Interest that is not associated with a security, i.e. interest on the
-    // cash in the account.
-    const bool cashInterest = (action == "intinc") && tr.m_strSecurity.isEmpty();
 
     // Whether to create a cash split for the other side of the value
     QString accountname; //= extractLine('L');
