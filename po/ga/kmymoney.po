@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:02+0000\n"
+"POT-Creation-Date: 2026-12-23 01:09+0000\n"
 "PO-Revision-Date: 2026-04-22 16:00+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish <http://weblate.amgelocalnet.duckdns.org/projects/kde-"
@@ -30,38 +30,38 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "aindriu80@yahoo.com"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:159
+#: kmymoney/converter/mymoneystatementreader.cpp:162
 #, kde-format
 msgid "_Fees"
 msgstr "_Táillí"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:165
+#: kmymoney/converter/mymoneystatementreader.cpp:168
 #, kde-format
 msgid "_Dividend"
 msgstr "_Díbhinn"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:404
+#: kmymoney/converter/mymoneystatementreader.cpp:407
 #, kde-format
 msgid "Error importing %1: This file is not a valid KMM statement file."
 msgstr "Earráid ag iompórtáil %1: Ní comhad ráitis KMM bailí é an comhad seo."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:404
+#: kmymoney/converter/mymoneystatementreader.cpp:407
 #, kde-format
 msgid "Invalid Statement"
 msgstr "Ráiteas Neamhbhailí"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:516
+#: kmymoney/converter/mymoneystatementreader.cpp:520
 #, kde-format
 msgctxt "@info Group name for accounts with no assigned institution"
 msgid "No institution"
 msgstr "Gan aon institiúid"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:670
+#: kmymoney/converter/mymoneystatementreader.cpp:677
 #, kde-format
 msgid "Error creating security record: %1"
 msgstr "Earráid ag cruthú taifead slándála: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:670
+#: kmymoney/converter/mymoneystatementreader.cpp:677
 #: kmymoney/plugins/kbanking/kbanking.cpp:599
 #: kmymoney/plugins/kbanking/kbanking.cpp:621
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:59
@@ -69,7 +69,7 @@ msgstr "Earráid ag cruthú taifead slándála: %1"
 msgid "Error"
 msgstr "Earráid"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:778
+#: kmymoney/converter/mymoneystatementreader.cpp:785
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no security.  "
@@ -78,20 +78,20 @@ msgstr ""
 "Tá idirbhearta infheistíochta gan urrús sa ráiteas allmhairithe seo. Déanfar "
 "neamhaird de na hidirbhearta seo."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:779
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1548
+#: kmymoney/converter/mymoneystatementreader.cpp:786
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1551
 #, kde-format
 msgid "Security not found"
 msgstr "Níor aimsíodh slándáil"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:832
-#: kmymoney/converter/mymoneystatementreader.cpp:838
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1532
+#: kmymoney/converter/mymoneystatementreader.cpp:839
+#: kmymoney/converter/mymoneystatementreader.cpp:845
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1535
 #, kde-format
 msgid "Statement Importer"
 msgstr "Allmhaireoir Ráiteas"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:872
+#: kmymoney/converter/mymoneystatementreader.cpp:879
 #, kde-format
 msgid ""
 "This imported statement contains investment transactions with no share "
@@ -100,17 +100,17 @@ msgstr ""
 "Tá idirbhearta infheistíochta gan aon mhéid scaireanna sa ráiteas "
 "allmhairithe seo. Déanfar neamhaird de na hidirbhearta seo."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:873
+#: kmymoney/converter/mymoneystatementreader.cpp:880
 #, kde-format
 msgid "No share amount provided"
 msgstr "Níor soláthraíodh aon mhéid scaireanna"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1009
+#: kmymoney/converter/mymoneystatementreader.cpp:1016
 #, kde-format
 msgid "(Fees) %1"
 msgstr "(Táillí) %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1106
+#: kmymoney/converter/mymoneystatementreader.cpp:1113
 #, kde-format
 msgctxt "Append name of payee (%1) to original memo (%2)"
 msgid ""
@@ -120,7 +120,7 @@ msgstr ""
 "%2\n"
 "Íocaí bunaidh: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1109
+#: kmymoney/converter/mymoneystatementreader.cpp:1116
 #, kde-format
 msgctxt "Prepend name of payee (%1) to original memo (%2)"
 msgid ""
@@ -130,7 +130,7 @@ msgstr ""
 "Íocaí bunaidh: %1\n"
 "%2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1119
+#: kmymoney/converter/mymoneystatementreader.cpp:1126
 #, kde-format
 msgid ""
 "Do you want to add \"%1\" as payee/receiver?\n"
@@ -139,7 +139,7 @@ msgstr ""
 "Ar mhaith leat \"%1\" a chur leis mar íocaí/faighteoir?\n"
 "\n"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1121
+#: kmymoney/converter/mymoneystatementreader.cpp:1128
 #, kde-format
 msgid ""
 "Selecting \"Yes\" will create the payee, \"No\" will skip creation of a "
@@ -159,80 +159,80 @@ msgstr ""
 "fiafraigh arís\", bainfear faisnéis an íocaí do na hidirbhearta ina dhiaidh "
 "sin go léir a thagraíonn do \"%1\"."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1135
+#: kmymoney/converter/mymoneystatementreader.cpp:1142
 #: kmymoney/kmymoneyutils.cpp:532
 #, kde-format
 msgid "New payee/receiver"
 msgstr "Íocaí/faighteoir nua"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1166
+#: kmymoney/converter/mymoneystatementreader.cpp:1173
 #, kde-format
 msgid "Default Category for Payee"
 msgstr "Catagóir Réamhshocraithe don Íocaí"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1173
+#: kmymoney/converter/mymoneystatementreader.cpp:1180
 #, kde-format
 msgid "Please select a default category for payee '%1'"
 msgstr "Roghnaigh catagóir réamhshocraithe don íocaí '%1' le do thoil"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1200
+#: kmymoney/converter/mymoneystatementreader.cpp:1207
 #, kde-format
 msgid "Save Category"
 msgstr "Sábháil Catagóir"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1201
+#: kmymoney/converter/mymoneystatementreader.cpp:1208
 #, kde-format
 msgid "No Category"
 msgstr "Gan Catagóir"
 
 #. i18n: ectx: property (text), widget (QPushButton, buttonAbort)
 #. i18n: ectx: property (text), widget (QPushButton, abortButton)
-#: kmymoney/converter/mymoneystatementreader.cpp:1202
+#: kmymoney/converter/mymoneystatementreader.cpp:1209
 #: kmymoney/plugins/kbanking/dialogs/kbmapaccount.ui:132
 #: kmymoney/plugins/views/onlinejoboutbox/konlinetransferform.ui:257
 #, kde-format
 msgid "Abort"
 msgstr "Tobscoir"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1228
+#: kmymoney/converter/mymoneystatementreader.cpp:1235
 #, kde-format
 msgid "Unable to add payee/receiver"
 msgstr "Ní féidir íocaí/faighteoir a chur leis"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1501
+#: kmymoney/converter/mymoneystatementreader.cpp:1510
 #, kde-format
 msgid "Problem adding or matching imported transaction with id '%1': %2"
 msgstr ""
 "Fadhb ag cur nó ag meaitseáil idirbheart allmhairithe leis an aitheantas "
 "'%1': %2"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1556
+#: kmymoney/converter/mymoneystatementreader.cpp:1565
 #, kde-format
 msgid ""
 "<b>You have downloaded a statement for the following account:</b><br/><br/>"
 msgstr "<b>Tá ráiteas íoslódáilte agat don chuntas seo a leanas:</b><br/><br/>"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1557
+#: kmymoney/converter/mymoneystatementreader.cpp:1566
 #, kde-format
 msgid " - Account Name: %1"
 msgstr " - Ainm an Chuntais: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1558
+#: kmymoney/converter/mymoneystatementreader.cpp:1567
 #, kde-format
 msgid " - Account Type: %1"
 msgstr " - Cineál Cuntais: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1559
+#: kmymoney/converter/mymoneystatementreader.cpp:1568
 #, kde-format
 msgid " - Account Number: %1"
 msgstr " - Uimhir Chuntais: %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1564
+#: kmymoney/converter/mymoneystatementreader.cpp:1573
 #, kde-format
 msgid "Do you want to import transactions to this account?"
 msgstr "Ar mhaith leat idirbhearta a allmhairiú chuig an gcuntas seo?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1568
+#: kmymoney/converter/mymoneystatementreader.cpp:1577
 #, kde-format
 msgid ""
 "KMyMoney cannot determine which of your accounts to use.  You can create a "
@@ -243,7 +243,7 @@ msgstr ""
 "féidir leat cuntas nua a chruthú tríd an gcnaipe <b>Cruthaigh</b> a bhrú nó "
 "ceann eile a roghnú de láimh ón mbosca roghnúcháin thíos."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1573
+#: kmymoney/converter/mymoneystatementreader.cpp:1582
 #, kde-format
 msgid ""
 "No account information has been found in the selected statement file. Please "
@@ -254,12 +254,12 @@ msgstr ""
 "cuntas ag baint úsáide as an mbosca roghnúcháin sa dialóg nó cruthaigh "
 "cuntas nua tríd an gcnaipe <b>Cruthaigh</b> a bhrú."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1602
+#: kmymoney/converter/mymoneystatementreader.cpp:1611
 #, kde-format
 msgid "Import transactions"
 msgstr "Idirbhearta allmhairithe"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1645
+#: kmymoney/converter/mymoneystatementreader.cpp:1654
 #, kde-format
 msgid ""
 "You must select an account, create a new one, or press the <b>Abort</b> "
@@ -268,14 +268,14 @@ msgstr ""
 "Ní mór duit cuntas a roghnú, ceann nua a chruthú, nó an cnaipe <b>Cealaigh</"
 "b> a bhrú."
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1754
+#: kmymoney/converter/mymoneystatementreader.cpp:1763
 #: kmymoney/views/kscheduledview_p.h:199 kmymoney/views/kscheduledview_p.h:319
 #: kmymoney/views/kscheduledview_p.h:323
 #, kde-format
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Ní féidir dul isteach san idirbheart sceidealaithe '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1933
+#: kmymoney/converter/mymoneystatementreader.cpp:2172
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -288,7 +288,7 @@ msgstr ""
 ">Ar mhaith leat go n-iontrálfaidh KMyMoney an sceideal seo anois ionas gur "
 "féidir an t-idirbheart a mheaitseáil?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1945
+#: kmymoney/converter/mymoneystatementreader.cpp:2184
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -331,7 +331,7 @@ msgstr[4] ""
 "iontrálfaidh KMyMoney an sceideal seo anois ionas gur féidir an t-idirbheart "
 "a mheaitseáil?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:1962
+#: kmymoney/converter/mymoneystatementreader.cpp:2201
 #, kde-format
 msgid "Schedule found"
 msgstr "Fuarthas an sceideal"
@@ -1003,6 +1003,7 @@ msgid "Set all further occurrences &in this schedule to be these values."
 msgstr "Socraigh na luachanna seo do gach tarlú eile &sa sceideal seo."
 
 #: kmymoney/dialogs/kcurrencycalculator.cpp:421
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:222
 #: kmymoney/misc/onlinepriceupdater.cpp:70
 #: kmymoney/mymoney/mymoneyfile.cpp:3907
 #, kde-format
@@ -1903,6 +1904,318 @@ msgstr "Stádas:"
 msgid "..."
 msgstr "..."
 
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:90
+#: kmymoney/mymoney/storage/onlinejobsmodel.cpp:45
+#, kde-format
+msgctxt "@title:column"
+msgid "Date"
+msgstr "Dáta"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:91
+#: kmymoney/mymoney/storage/journalmodel.cpp:58
+#: kmymoney/mymoney/storage/onlinejobsmodel.cpp:46
+#, kde-format
+msgctxt "@title:column"
+msgid "Account"
+msgstr "Cuntas"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:92
+#, fuzzy, kde-format
+#| msgid "Transaction report"
+msgctxt "@title:column"
+msgid "Transaction currency"
+msgstr "Tuarascáil idirbhirt"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:93
+#, fuzzy, kde-format
+#| msgid "To currency"
+msgctxt "@title:column"
+msgid "Account currency"
+msgstr "Chun airgeadra"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:94
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid "Enter the amount of the transaction."
+msgctxt "@title:column"
+msgid "Amount of the transaction"
+msgstr "Cuir isteach méid an idirbhirt."
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:95
+#, fuzzy, kde-format
+#| msgid "To a&mount"
+msgctxt "@title:column"
+msgid "Old amount"
+msgstr "Go dtí an &méid"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:96
+#, fuzzy, kde-format
+#| msgid "Net a&mount"
+msgctxt "@title:column"
+msgid "New amount"
+msgstr "Glan&mhéid"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:97
+#, fuzzy, kde-format
+#| msgid "Fee rate"
+msgctxt "@title:column"
+msgid "Old rate"
+msgstr "Ráta táille"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:98
+#, fuzzy, kde-format
+#| msgid "Fee rate"
+msgctxt "@title:column"
+msgid "New rate"
+msgstr "Ráta táille"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:99
+#, fuzzy, kde-format
+#| msgid "Difference"
+msgctxt "@title:column"
+msgid "Difference"
+msgstr "Difríocht"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:100
+#, fuzzy, kde-format
+#| msgid "Current rate"
+msgctxt "@title:column"
+msgid "Current rate source"
+msgstr "Ráta reatha"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:101
+#, fuzzy, kde-format
+#| msgid "New report"
+msgctxt "@title:column"
+msgid "New rate source"
+msgstr "Tuarascáil nua"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:102
+#, fuzzy, kde-format
+#| msgid "Notes"
+msgctxt "@title:column"
+msgid "Notes"
+msgstr "Nótaí"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:104
+#, fuzzy, kde-format
+#| msgid "Accounts"
+msgid "All accounts"
+msgstr "Cuntais"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:124
+#, fuzzy, kde-format
+#| msgid "Apply Difference"
+msgctxt "@action:button"
+msgid "Apply selected"
+msgstr "Cuir an Difríocht i bhFeidhm"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:333
+#, fuzzy, kde-format
+#| msgctxt "Reconciliation status 'Not Reconciled'"
+#| msgid "not reconciled"
+msgctxt "@item the amounts are equal, the split was not converted"
+msgid "not converted"
+msgstr "gan réiteach"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:335
+#, kde-format
+msgctxt "@item the split has no note about the source of its rate"
+msgid "no note"
+msgstr ""
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:346
+#, kde-format
+msgctxt "@item the rate has no note, its origin is unknown"
+msgid "origin unknown, check before applying"
+msgstr ""
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:349
+#, fuzzy, kde-format
+#| msgid "Vanuatu Vatu"
+msgctxt "@item split with a manual rate"
+msgid "manual rate"
+msgstr "Vatu Vanuatú"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:352
+#, fuzzy, kde-format
+#| msgctxt "Reconciliation status 'Reconciled'"
+#| msgid "reconciled"
+msgctxt "@item reconciled split"
+msgid "reconciled"
+msgstr "réitithe"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:390
+#, fuzzy, kde-format
+#| msgctxt "@info online update price info"
+#| msgid "No security selected."
+msgid "%2 of %1 split selected"
+msgid_plural "%2 of %1 splits selected"
+msgstr[0] "Níl aon urrús roghnaithe."
+msgstr[1] "Níl aon urrús roghnaithe."
+msgstr[2] "Níl aon urrús roghnaithe."
+msgstr[3] "Níl aon urrús roghnaithe."
+msgstr[4] "Níl aon urrús roghnaithe."
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:411
+#, kde-format
+msgid ""
+"The rate of %1 split will be changed. You can undo this with Edit / Undo, "
+"and the file is only changed on disk when you save it. Do you want to "
+"continue?"
+msgid_plural ""
+"The rate of %1 splits will be changed. You can undo this with Edit / Undo, "
+"and the file is only changed on disk when you save it. Do you want to "
+"continue?"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:416
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:467
+#, fuzzy, kde-format
+#| msgid "Fix transactions"
+msgid "Fix transaction rates"
+msgstr "Deisigh idirbhearta"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:426
+#, fuzzy, kde-format
+#| msgid "Fix transactions"
+msgctxt "Undo action description"
+msgid "Fix transaction rates"
+msgstr "Deisigh idirbhearta"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
+#, fuzzy, kde-format
+#| msgid "Unable to add scheduled transaction: %1"
+msgid "Unable to change the transactions: %1"
+msgstr "Ní féidir idirbheart sceidealaithe a chur leis: %1"
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:462
+#, kde-format
+msgid "The rate of %1 split was changed."
+msgid_plural "The rate of %1 splits was changed."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+
+#: kmymoney/dialogs/kfixtransactionratesdlg.cpp:464
+#, kde-format
+msgid "%1 transaction could not be changed:"
+msgid_plural "%1 transactions could not be changed:"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+
+#. i18n: ectx: property (windowTitle), widget (QDialog, KFixTransactionRatesDlg)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:18
+#, fuzzy, kde-format
+#| msgid "Fix transactions"
+msgctxt "@title:window"
+msgid "Fix transaction rates"
+msgstr "Deisigh idirbhearta"
+
+#. i18n: ectx: property (text), widget (QLabel, m_intro)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:24
+#, kde-format
+msgid ""
+"The exchange rate of the splits below is recalculated from the stored "
+"prices. The amount in the currency of the account changes. Splits in an "
+"account that holds money (a bank account or a credit card) are not listed, "
+"because their amount is the amount of the bank. Splits of today whose rate "
+"comes from an online source are not listed, because that rate is not final "
+"before the day is over."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, accountLabel)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:36
+#, fuzzy, kde-format
+#| msgid "Account:"
+msgctxt "@label:listbox"
+msgid "Account:"
+msgstr "Cuntas:"
+
+#. i18n: ectx: property (text), widget (QLabel, fromLabel)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:56
+#, fuzzy, kde-format
+#| msgctxt "@label:chooser Date"
+#| msgid "From"
+msgctxt "@label:textbox first date"
+msgid "From:"
+msgstr "Ó"
+
+#. i18n: ectx: property (text), widget (QLabel, toLabel)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:69
+#, fuzzy, kde-format
+#| msgctxt "@label:chooser Date"
+#| msgid "To"
+msgctxt "@label:textbox last date"
+msgid "To:"
+msgstr "Chuig"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeManual)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:86
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"A split with a rate that was entered by hand is treated as a rate that was "
+"entered on purpose. It is left alone unless this is checked."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, m_includeManual)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:89
+#, kde-format
+msgctxt "@option:check"
+msgid "Include splits with a manual rate"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeReconciled)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:96
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Changing the amount of a reconciled split no longer matches the statement of "
+"the account."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, m_includeReconciled)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:99
+#, fuzzy, kde-format
+#| msgid "Hide reconciled transactions"
+msgctxt "@option:check"
+msgid "Include reconciled splits"
+msgstr "Folaigh idirbhearta réitithe"
+
+#. i18n: ectx: property (text), widget (QPushButton, m_scanButton)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:119
+#, kde-format
+msgctxt "@action:button"
+msgid "Show splits to fix"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QPushButton, m_selectAll)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:148
+#, fuzzy, kde-format
+#| msgid "Select all"
+msgctxt "@action:button"
+msgid "Select all"
+msgstr "Roghnaigh uile"
+
+#. i18n: ectx: property (text), widget (QPushButton, m_selectNone)
+#: kmymoney/dialogs/kfixtransactionratesdlg.ui:155
+#, fuzzy, kde-format
+#| msgid "Select none"
+msgctxt "@action:button"
+msgid "Select none"
+msgstr "Roghnaigh aon cheann"
+
 #: kmymoney/dialogs/kfixuncategorizedtransactionsdlg.cpp:74
 #, kde-format
 msgctxt ""
@@ -2113,7 +2426,7 @@ msgstr "Iomlán"
 msgid "Closed"
 msgstr "Dúnta"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:279
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:281
 #, kde-format
 msgid "Do you really want to delete the selected price entry?"
 msgid_plural "Do you really want to delete the selected price entries?"
@@ -2133,33 +2446,33 @@ msgstr[4] ""
 "An bhfuil tú cinnte gur mhaith leat na hiontrálacha praghais roghnaithe a "
 "scriosadh?"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:280
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:282
 #, kde-format
 msgid "Delete price information"
 msgstr "Scrios faisnéis praghais"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:335
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:348
 #, kde-format
 msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:336
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:371
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:389
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:417
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:349
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:402
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
 #, fuzzy, kde-format
 #| msgid "Merge Transactions"
 msgid "Merge directions"
 msgstr "Idirbhearta a Chumaisc"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:371
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:378
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:391
 #, kde-format
 msgctxt "@info %1 and %2 are currency ids, %3 and %4 are numbers"
 msgid ""
@@ -2167,7 +2480,7 @@ msgid ""
 "price for that day"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:386
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:399
 #, kde-format
 msgid ""
 "The prices of the opposite direction of these pairs will be merged into the "
@@ -2178,33 +2491,33 @@ msgid ""
 "This cannot be undone. Do you want to continue?"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:417
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
 #, fuzzy, kde-format
 #| msgid "Unable to delete investment: %1"
 msgid "Unable to merge the prices: %1"
 msgstr "Ní féidir infheistíocht a scriosadh: %1"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:446
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:459
 #, kde-format
 msgid "New price..."
 msgstr "Praghas nua..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:447
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:460
 #, kde-format
 msgid "Edit price..."
 msgstr "Cuir praghas in eagar..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:448
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:461
 #, kde-format
 msgid "Online Price Update..."
 msgstr "Nuashonrú Praghsanna Ar Líne..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:449
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:462
 #, kde-format
 msgid "Delete price..."
 msgstr "Scrios praghas..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:461
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
 #, kde-format
 msgctxt "@title:menu"
 msgid "Price options"
@@ -2295,8 +2608,21 @@ msgstr ""
 msgid "Merge directions..."
 msgstr "Idirbhearta a Chumaisc"
 
-#. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
+#. i18n: ectx: property (toolTip), widget (QPushButton, m_fixRatesButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
+#, kde-format
+msgid "Recalculate the exchange rate of transactions from the stored prices"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QPushButton, m_fixRatesButton)
+#: kmymoney/dialogs/kmymoneypricedlg.ui:112
+#, fuzzy, kde-format
+#| msgid "Fix transactions"
+msgid "Fix transaction rates..."
+msgstr "Deisigh idirbhearta"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
+#: kmymoney/dialogs/kmymoneypricedlg.ui:119
 #, kde-format
 msgid "Delete this entry"
 msgstr "Scrios an iontráil seo"
@@ -2304,7 +2630,7 @@ msgstr "Scrios an iontráil seo"
 #. i18n: ectx: property (text), widget (QPushButton, deleteButton)
 #. i18n: ectx: property (text), widget (QPushButton, m_deleteButton)
 #. i18n: ectx: property (text), widget (QToolButton, buttonDelete)
-#: kmymoney/dialogs/kmymoneypricedlg.ui:112
+#: kmymoney/dialogs/kmymoneypricedlg.ui:122
 #: kmymoney/plugins/qif/config/mymoneyqifprofileeditor.ui:617
 #: kmymoney/plugins/views/reports/reportcontrol.ui:140
 #: kmymoney/views/splitdialog.ui:694
@@ -6548,7 +6874,7 @@ msgstr "Earráid agus an comhad '%1' á luchtú."
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
 #: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1071
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -9202,13 +9528,6 @@ msgctxt "@title:column Valuta date"
 msgid "Date"
 msgstr "Dáta"
 
-#: kmymoney/mymoney/storage/journalmodel.cpp:58
-#: kmymoney/mymoney/storage/onlinejobsmodel.cpp:46
-#, kde-format
-msgctxt "@title:column"
-msgid "Account"
-msgstr "Cuntas"
-
 #: kmymoney/mymoney/storage/journalmodel.cpp:59
 #, kde-format
 msgctxt "@title:column"
@@ -9454,12 +9773,6 @@ msgstr "reoite"
 msgctxt "Reconciliation status unknown"
 msgid "unknown"
 msgstr "anaithnid"
-
-#: kmymoney/mymoney/storage/onlinejobsmodel.cpp:45
-#, kde-format
-msgctxt "@title:column"
-msgid "Date"
-msgstr "Dáta"
 
 #: kmymoney/mymoney/storage/onlinejobsmodel.cpp:47
 #, kde-format
@@ -15020,7 +15333,7 @@ msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Rang"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:801
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:804
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -15031,29 +15344,29 @@ msgstr ""
 "comhad QIF seo iarmhéid oscailte de %3. Ar mhaith leat an t-iarmhéid reatha "
 "a athscríobh leis an gceann ón gcomhad QIF?"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:802
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:805
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "Scrios an t-iarmhéid oscailte"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:969
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:972
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "Ní féidir cuntas a aimsiú: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:983
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:993
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1018
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:986
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:996
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1021
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "Uathghinte ag allmhaireoir QIF"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1010
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1013
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "QIF allmhairithe, níor soláthraíodh ainm cuntais"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1046
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -15064,18 +15377,18 @@ msgstr ""
 "isteach sa chuntas <b>%1</b> atá difriúil ón gceann atá ar chomhad cheana "
 "féin. Ceartaigh seo de láimh nuair a bheidh an t-allmhairiú críochnaithe."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1052
 #, kde-format
 msgid "Opening balance problem"
 msgstr "Fadhb iarmhéid oscailte"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1071
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "Earráid agus idirbheart iarmhéid oscailte á chruthú"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1175
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1414
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1178
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1417
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -15093,13 +15406,13 @@ msgstr ""
 "Ansin, is féidir leat an t-allmhairiú a atosú agus próifíl QIF dhifriúil a "
 "roghnú nó ceann nua a chruthú."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1182
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1421
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1185
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1424
 #, kde-format
 msgid "Invalid date format"
 msgstr "Formáid dáta neamhbhailí"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1546
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1549
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
@@ -15108,12 +15421,12 @@ msgstr ""
 "Níl an urrús \"%1\" sa chuntas infheistíochta seo. Déanfar neamhaird "
 "d'idirbhearta a bhaineann leis an urrús seo."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2119
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2122
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (Infheistíocht)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2120
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2123
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr ""
