@@ -37,6 +37,7 @@ private Q_SLOTS:
     void cancelOnInvalidDateAbortsImport();
     void datesNewAccountsFromTheirFirstTransaction();
     void readsContribXAndWithdrwXLikeXInAndXOut();
+    void investmentEntryTransfersToAccountInBrackets();
 
 private:
     void resetFile();
@@ -352,6 +353,45 @@ void MyMoneyQifReaderTest::readsContribXAndWithdrwXLikeXInAndXOut()
     QCOMPARE(
         contribWithdrw,
         QStringList({QStringLiteral("Broker 2020-03-05 300.00 none | Checking -300.00"), QStringLiteral("Broker 2020-03-09 -120.00 none | Checking 120.00")}));
+}
+
+void MyMoneyQifReaderTest::investmentEntryTransfersToAccountInBrackets()
+{
+    resetFile();
+
+    MyMoneyQifReader reader;
+    reader.setInputDateFormat("%d/%m/%yyyy");
+    reader.setURL(QUrl::fromLocalFile(QFINDTESTDATA("data/bug-530824.qif")));
+
+    QSignalSpy statementsSpy(&reader, &MyMoneyQifReader::statementsReady);
+    QVERIFY(reader.startImport());
+    QTRY_COMPARE(statementsSpy.count(), 1);
+
+    const auto statements = statementsSpy.at(0).at(0).value<QList<MyMoneyStatement>>();
+    QCOMPARE(statements.count(), 1);
+    const auto transactions = statements.constFirst().m_listTransactions;
+    QCOMPARE(transactions.count(), 6);
+
+    // an account in brackets is a transfer, with or without the X in the action
+    for (int i = 0; i < 2; ++i) {
+        QCOMPARE(transactions.at(i).m_strBrokerageAccount, QStringLiteral("Savings"));
+        QCOMPARE(transactions.at(i).m_strInterestCategory, QStringLiteral("Dividend"));
+    }
+    const auto savings = MyMoneyFile::instance()->accountByName(QStringLiteral("Savings"));
+    QVERIFY(!savings.id().isEmpty());
+    QVERIFY(savings.isAssetLiability());
+
+    // a category without brackets stays a category
+    QCOMPARE(transactions.at(2).m_strBrokerageAccount, QStringLiteral("Invest (Brokerage)"));
+    QCOMPARE(transactions.at(2).m_strInterestCategory, QStringLiteral("Fund Income"));
+
+    // entries which only move cash keep it in the brokerage account,
+    // the account in brackets is the other side
+    for (int i = 3; i < 6; ++i) {
+        QCOMPARE(transactions.at(i).m_strBrokerageAccount, QStringLiteral("Invest (Brokerage)"));
+        QCOMPARE(transactions.at(i).m_listSplits.count(), 1);
+        QCOMPARE(transactions.at(i).m_listSplits.constFirst().m_accountId, savings.id());
+    }
 }
 
 QTEST_MAIN(MyMoneyQifReaderTest)
