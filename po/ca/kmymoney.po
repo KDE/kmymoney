@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:09+0000\n"
-"PO-Revision-Date: 2026-12-22 09:10+0100\n"
+"PO-Revision-Date: 2026-12-23 09:48+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -1899,140 +1899,119 @@ msgid "Account"
 msgstr "Compte"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:92
-#, fuzzy, kde-format
-#| msgid "Transaction report"
+#, kde-format
 msgctxt "@title:column"
 msgid "Transaction currency"
-msgstr "Informe d'operacions"
+msgstr "Divisa de l'operació"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:93
-#, fuzzy, kde-format
-#| msgid "To currency"
+#, kde-format
 msgctxt "@title:column"
 msgid "Account currency"
-msgstr "A la divisa"
+msgstr "Divisa del compte"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:94
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Enter the amount of the transaction."
+#, kde-format
 msgctxt "@title:column"
 msgid "Amount of the transaction"
-msgstr "Introduïu l'import de l'operació."
+msgstr "Import de l'operació"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:95
-#, fuzzy, kde-format
-#| msgid "To a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old amount"
-msgstr "Per i&mport"
+msgstr "Import antic"
 
 # skip-rule: ff-net
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "New amount"
-msgstr "Import &net"
+msgstr "Import nou"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:97
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old rate"
-msgstr "Tipus de comissió"
+msgstr "Canvi antic"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:98
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate"
-msgstr "Tipus de comissió"
+msgstr "Canvi nou"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:99
-#, fuzzy, kde-format
-#| msgid "Difference"
+#, kde-format
 msgctxt "@title:column"
 msgid "Difference"
 msgstr "Diferència"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:100
-#, fuzzy, kde-format
-#| msgid "Current rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Current rate source"
-msgstr "Tipus actual"
+msgstr "Font del canvi actual"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:101
-#, fuzzy, kde-format
-#| msgid "New report"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate source"
-msgstr "Informe nou"
+msgstr "Font del canvi nou"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:102
-#, fuzzy, kde-format
-#| msgid "Notes"
+#, kde-format
 msgctxt "@title:column"
 msgid "Notes"
 msgstr "Notes"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:104
-#, fuzzy, kde-format
-#| msgid "Accounts"
+#, kde-format
 msgid "All accounts"
-msgstr "Comptes"
+msgstr "Tots els comptes"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:124
-#, fuzzy, kde-format
-#| msgid "Apply Difference"
+#, kde-format
 msgctxt "@action:button"
 msgid "Apply selected"
-msgstr "Aplica la diferència"
+msgstr "Aplica els seleccionats"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:333
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Not Reconciled'"
-#| msgid "not reconciled"
+#, kde-format
 msgctxt "@item the amounts are equal, the split was not converted"
 msgid "not converted"
-msgstr "no conciliat"
+msgstr "no convertit"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:335
 #, kde-format
 msgctxt "@item the split has no note about the source of its rate"
 msgid "no note"
-msgstr ""
+msgstr "sense nota"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:346
 #, kde-format
 msgctxt "@item the rate has no note, its origin is unknown"
 msgid "origin unknown, check before applying"
-msgstr ""
+msgstr "origen desconegut, verifiqueu abans d'aplicar"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:349
-#, fuzzy, kde-format
-#| msgid "Vanuatu Vatu"
+#, kde-format
 msgctxt "@item split with a manual rate"
 msgid "manual rate"
-msgstr "Vatu de Vanuatu"
+msgstr "canvi manual"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:352
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Reconciled'"
-#| msgid "reconciled"
+#, kde-format
 msgctxt "@item reconciled split"
 msgid "reconciled"
 msgstr "conciliat"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:390
-#, fuzzy, kde-format
-#| msgctxt "@info online update price info"
-#| msgid "No security selected."
+#, kde-format
 msgid "%2 of %1 split selected"
 msgid_plural "%2 of %1 splits selected"
-msgstr[0] "No s'ha seleccionat cap títol."
-msgstr[1] "No s'ha seleccionat cap títol."
+msgstr[0] "S'ha seleccionat %2 de %1 desglossament"
+msgstr[1] "S'han seleccionat %2 de %1 desglossaments"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:411
 #, kde-format
@@ -2045,50 +2024,50 @@ msgid_plural ""
 "and the file is only changed on disk when you save it. Do you want to "
 "continue?"
 msgstr[0] ""
+"Es canviarà el canvi de %1 desglossament. Això es pot desfer amb Edita / "
+"Desfés, i el fitxer només es canvia al disc quan el deseu. Voleu continuar?"
 msgstr[1] ""
+"Es canviarà el canvi de %1 desglossaments. Això es pot desfer amb Edita / "
+"Desfés, i el fitxer només es canvia al disc quan el deseu. Voleu continuar?"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:416
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:467
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates"
-msgstr "Esmena operacions"
+msgstr "Corregeix els canvis de les operacions"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:426
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "Undo action description"
 msgid "Fix transaction rates"
-msgstr "Esmena operacions"
+msgstr "Corregeix els canvis de les operacions"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
-#, fuzzy, kde-format
-#| msgid "Unable to add scheduled transaction: %1"
+#, kde-format
 msgid "Unable to change the transactions: %1"
-msgstr "No s'ha pogut afegir l'operació planificada: %1"
+msgstr "No s'ha pogut canviar les operacions: %1"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:462
 #, kde-format
 msgid "The rate of %1 split was changed."
 msgid_plural "The rate of %1 splits was changed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "S'ha canviat el canvi de %1 desglossament."
+msgstr[1] "S'han canviat el canvi de %1 desglossaments."
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:464
 #, kde-format
 msgid "%1 transaction could not be changed:"
 msgid_plural "%1 transactions could not be changed:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No s'ha pogut canviar %1 operació:"
+msgstr[1] "No s'han pogut canviar %1 operacions:"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KFixTransactionRatesDlg)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:18
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "@title:window"
 msgid "Fix transaction rates"
-msgstr "Esmena operacions"
+msgstr "Correcció de canvis d'operacions"
 
 #. i18n: ectx: property (text), widget (QLabel, m_intro)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:24
@@ -2101,32 +2080,33 @@ msgid ""
 "comes from an online source are not listed, because that rate is not final "
 "before the day is over."
 msgstr ""
+"El tipus de canvi dels desglossaments següents es recalcula a partir de les "
+"cotitzacions emmagatzemades. L'import en la divisa del compte canvia. Els "
+"desglossaments en un compte que té diners (un compte bancari o una targeta "
+"de crèdit) no es llisten, perquè la seva quantitat és la quantitat del banc. "
+"Els desglossaments d'avui, el canvi dels quals prové d'una font en línia, no "
+"es llisten, perquè aquest canvi no és el final abans que s'acabi el dia."
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:36
-#, fuzzy, kde-format
-#| msgid "Account:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account:"
 msgstr "Compte:"
 
 #. i18n: ectx: property (text), widget (QLabel, fromLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:56
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "From"
+#, kde-format
 msgctxt "@label:textbox first date"
 msgid "From:"
-msgstr "Des de"
+msgstr "Des de:"
 
 #. i18n: ectx: property (text), widget (QLabel, toLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:69
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "To"
+#, kde-format
 msgctxt "@label:textbox last date"
 msgid "To:"
-msgstr "A"
+msgstr "A:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:86
@@ -2136,13 +2116,15 @@ msgid ""
 "A split with a rate that was entered by hand is treated as a rate that was "
 "entered on purpose. It is left alone unless this is checked."
 msgstr ""
+"Un desglossament amb un canvi que s'introdueix a mà es tracta com un canvi "
+"que s'introdueix a propòsit. Es deixa tal qual, tret que es marqui això."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:89
 #, kde-format
 msgctxt "@option:check"
 msgid "Include splits with a manual rate"
-msgstr ""
+msgstr "Inclou els desglossaments amb un canvi manual"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:96
@@ -2152,34 +2134,33 @@ msgid ""
 "Changing the amount of a reconciled split no longer matches the statement of "
 "the account."
 msgstr ""
+"Canviar l'import d'un desglossament conciliat ja no coincideix amb "
+"l'extracte del compte."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:99
-#, fuzzy, kde-format
-#| msgid "Hide reconciled transactions"
+#, kde-format
 msgctxt "@option:check"
 msgid "Include reconciled splits"
-msgstr "Oculta les operacions conciliades"
+msgstr "Inclou els desglossaments conciliats"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_scanButton)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Show splits to fix"
-msgstr ""
+msgstr "Mostra els desglossaments a corregir"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectAll)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:148
-#, fuzzy, kde-format
-#| msgid "Select all"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select all"
 msgstr "Selecciona-ho tot"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectNone)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:155
-#, fuzzy, kde-format
-#| msgid "Select none"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select none"
 msgstr "No en seleccionis cap"
@@ -2579,13 +2560,14 @@ msgstr "Fusiona les direccions..."
 #, kde-format
 msgid "Recalculate the exchange rate of transactions from the stored prices"
 msgstr ""
+"Recalcula el tipus de canvi de les transaccions a partir de les cotitzacions "
+"emmagatzemades"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_fixRatesButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:112
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates..."
-msgstr "Esmena operacions"
+msgstr "Corregeix els canvis de les operacions..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:119

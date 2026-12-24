@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: cs\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:09+0000\n"
-"PO-Revision-Date: 2026-12-22 13:41+0100\n"
+"PO-Revision-Date: 2026-12-23 23:45+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -1887,140 +1887,119 @@ msgid "Account"
 msgstr "Účet"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:92
-#, fuzzy, kde-format
-#| msgid "Transaction report"
+#, kde-format
 msgctxt "@title:column"
 msgid "Transaction currency"
-msgstr "Výkaz transakcí"
+msgstr "Měna transakce"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:93
-#, fuzzy, kde-format
-#| msgid "To currency"
+#, kde-format
 msgctxt "@title:column"
 msgid "Account currency"
-msgstr "Na měnu"
+msgstr "Měna účtu"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:94
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Enter the amount of the transaction."
+#, kde-format
 msgctxt "@title:column"
 msgid "Amount of the transaction"
-msgstr "Zadejte částku transakce."
+msgstr "Částka transakce"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:95
-#, fuzzy, kde-format
-#| msgid "To a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old amount"
-msgstr "Na &množství"
+msgstr "Původní částka"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "New amount"
-msgstr "Čistá částka"
+msgstr "Nová částka"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:97
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old rate"
-msgstr "Sazba poplatku"
+msgstr "Původní kurz"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:98
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate"
-msgstr "Sazba poplatku"
+msgstr "Nový kurz"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:99
-#, fuzzy, kde-format
-#| msgid "Difference"
+#, kde-format
 msgctxt "@title:column"
 msgid "Difference"
 msgstr "Rozdíl"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:100
-#, fuzzy, kde-format
-#| msgid "Current rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Current rate source"
-msgstr "Současná úroková sazba"
+msgstr "Zdroj aktuálního kurzu"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:101
-#, fuzzy, kde-format
-#| msgid "New report"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate source"
-msgstr "Nový výkaz"
+msgstr "Zdroj nového kurzu"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:102
-#, fuzzy, kde-format
-#| msgid "Notes"
+#, kde-format
 msgctxt "@title:column"
 msgid "Notes"
 msgstr "Poznámky"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:104
-#, fuzzy, kde-format
-#| msgid "Accounts"
+#, kde-format
 msgid "All accounts"
-msgstr "Účty"
+msgstr "Všechny účty"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:124
-#, fuzzy, kde-format
-#| msgid "Apply Difference"
+#, kde-format
 msgctxt "@action:button"
 msgid "Apply selected"
-msgstr "Aplikovat rozdíl"
+msgstr "Použít vybrané"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:333
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Not Reconciled'"
-#| msgid "not reconciled"
+#, kde-format
 msgctxt "@item the amounts are equal, the split was not converted"
 msgid "not converted"
-msgstr "neschváleno"
+msgstr "nepřevedeno"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:335
 #, kde-format
 msgctxt "@item the split has no note about the source of its rate"
 msgid "no note"
-msgstr ""
+msgstr "žádná poznámka"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:346
 #, kde-format
 msgctxt "@item the rate has no note, its origin is unknown"
 msgid "origin unknown, check before applying"
-msgstr ""
+msgstr "původ neznámý, před použitím zkontrolujte"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:349
-#, fuzzy, kde-format
-#| msgid "Vanuatu Vatu"
+#, kde-format
 msgctxt "@item split with a manual rate"
 msgid "manual rate"
-msgstr "Vanuatu vatu"
+msgstr "ruční kurz"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:352
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Reconciled'"
-#| msgid "reconciled"
+#, kde-format
 msgctxt "@item reconciled split"
 msgid "reconciled"
 msgstr "schváleno"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:390
-#, fuzzy, kde-format
-#| msgctxt "@info online update price info"
-#| msgid "No security selected."
+#, kde-format
 msgid "%2 of %1 split selected"
 msgid_plural "%2 of %1 splits selected"
-msgstr[0] "Nebylo vybrán žádný cenný papír."
-msgstr[1] "Nebylo vybrán žádný cenný papír."
-msgstr[2] "Nebylo vybrán žádný cenný papír."
+msgstr[0] "Byla vybrána %2 z %1 částí"
+msgstr[1] "Byly vybrány %2 z %1 částí"
+msgstr[2] "Bylo vybráno %2 z %1 částí"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:411
 #, kde-format
@@ -2033,53 +2012,58 @@ msgid_plural ""
 "and the file is only changed on disk when you save it. Do you want to "
 "continue?"
 msgstr[0] ""
+"Kurz %1 části bude změněn. Tuto změnu můžete vrátit zpět pomocí příkazu "
+"Upravit / Zpět a soubor se na disku změní až po jeho uložení. Chcete "
+"pokračovat?"
 msgstr[1] ""
+"Kurz %1 částí bude změněn. Tuto změnu můžete vrátit zpět pomocí příkazu "
+"Upravit / Zpět a soubor se na disku změní až po jeho uložení. Chcete "
+"pokračovat?"
 msgstr[2] ""
+"Kurz %1 částí bude změněn. Tuto změnu můžete vrátit zpět pomocí příkazu "
+"Upravit / Zpět a soubor se na disku změní až po jeho uložení. Chcete "
+"pokračovat?"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:416
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:467
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates"
-msgstr "Opravit transakci"
+msgstr "Opravit kurz transakcí"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:426
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "Undo action description"
 msgid "Fix transaction rates"
-msgstr "Opravit transakci"
+msgstr "Opravit kurz transakcí"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
-#, fuzzy, kde-format
-#| msgid "Unable to add scheduled transaction: %1"
+#, kde-format
 msgid "Unable to change the transactions: %1"
-msgstr "Nelze přidat naplánovanou transakci: %1"
+msgstr "Transakce nelze změnit: %1"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:462
 #, kde-format
 msgid "The rate of %1 split was changed."
 msgid_plural "The rate of %1 splits was changed."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Kurz %1 části byl změněn."
+msgstr[1] "Kurz %1 částí byl změněn."
+msgstr[2] "Kurz %1 částí byl změněn."
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:464
 #, kde-format
 msgid "%1 transaction could not be changed:"
 msgid_plural "%1 transactions could not be changed:"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%1 transakci nelze změnit:"
+msgstr[1] "%1 transakce nelze změnit:"
+msgstr[2] "%1 transakcí nelze změnit:"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KFixTransactionRatesDlg)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:18
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "@title:window"
 msgid "Fix transaction rates"
-msgstr "Opravit transakci"
+msgstr "Opravit kurz transakcí"
 
 #. i18n: ectx: property (text), widget (QLabel, m_intro)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:24
@@ -2092,32 +2076,33 @@ msgid ""
 "comes from an online source are not listed, because that rate is not final "
 "before the day is over."
 msgstr ""
+"Kurz u níže uvedených jednotlivých částí je přepočítán na základě uložených "
+"cen. Částka v měně účtu se mění. Části na účtu, na kterém jsou uloženy "
+"peníze (bankovní účet nebo kreditní karta), nejsou uvedeny, protože jejich "
+"částka odpovídá částce uvedené bankou. Dnešní části, jejichž kurz pochází z "
+"online zdroje, nejsou uvedeny, protože tento kurz není před koncem dne "
+"konečný."
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:36
-#, fuzzy, kde-format
-#| msgid "Account:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account:"
 msgstr "Účet:"
 
 #. i18n: ectx: property (text), widget (QLabel, fromLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:56
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "From"
+#, kde-format
 msgctxt "@label:textbox first date"
 msgid "From:"
-msgstr "Od"
+msgstr "Od:"
 
 #. i18n: ectx: property (text), widget (QLabel, toLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:69
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "To"
+#, kde-format
 msgctxt "@label:textbox last date"
 msgid "To:"
-msgstr "Komu"
+msgstr "Komu:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:86
@@ -2127,13 +2112,15 @@ msgid ""
 "A split with a rate that was entered by hand is treated as a rate that was "
 "entered on purpose. It is left alone unless this is checked."
 msgstr ""
+"Části s ručně zadaným kurzem se považují za kurzy zadané záměrně. Pokud není "
+"tato možnost zaškrtnuta, zůstávají beze změny."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:89
 #, kde-format
 msgctxt "@option:check"
 msgid "Include splits with a manual rate"
-msgstr ""
+msgstr "Zahrnout části s ručně zadaným kurzem"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:96
@@ -2142,35 +2129,32 @@ msgctxt "@info:tooltip"
 msgid ""
 "Changing the amount of a reconciled split no longer matches the statement of "
 "the account."
-msgstr ""
+msgstr "Změna částky u vyúčtované části již neodpovídá výpisu z účtu."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:99
-#, fuzzy, kde-format
-#| msgid "Hide reconciled transactions"
+#, kde-format
 msgctxt "@option:check"
 msgid "Include reconciled splits"
-msgstr "Skryj schválené transakce"
+msgstr "Zahrnout vyúčtované části"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_scanButton)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Show splits to fix"
-msgstr ""
+msgstr "Zobrazit části k opravě"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectAll)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:148
-#, fuzzy, kde-format
-#| msgid "Select all"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select all"
 msgstr "Vybrat vše"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectNone)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:155
-#, fuzzy, kde-format
-#| msgid "Select none"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select none"
 msgstr "Zrušit výběr"
@@ -2566,14 +2550,13 @@ msgstr "Sloučit směry..."
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
 #, kde-format
 msgid "Recalculate the exchange rate of transactions from the stored prices"
-msgstr ""
+msgstr "Přepočítat směnný kurz transakcí na základě uložených cen"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_fixRatesButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:112
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates..."
-msgstr "Opravit transakci"
+msgstr "Opravit kurzy transakcí..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:119

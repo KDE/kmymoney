@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:09+0000\n"
-"PO-Revision-Date: 2026-12-22 14:10+0100\n"
+"PO-Revision-Date: 2026-12-23 18:17+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -1905,139 +1905,118 @@ msgid "Account"
 msgstr "Rekening"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:92
-#, fuzzy, kde-format
-#| msgid "Transaction report"
+#, kde-format
 msgctxt "@title:column"
 msgid "Transaction currency"
-msgstr "Transactie rapport"
+msgstr "Transactievaluta"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:93
-#, fuzzy, kde-format
-#| msgid "To currency"
+#, kde-format
 msgctxt "@title:column"
 msgid "Account currency"
-msgstr "Naar-valuta"
+msgstr "Accountvaluta"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:94
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Enter the amount of the transaction."
+#, kde-format
 msgctxt "@title:column"
 msgid "Amount of the transaction"
-msgstr "De hoeveelheid van deze transactie invoeren"
+msgstr "Hoeveelheid van de transactie"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:95
-#, fuzzy, kde-format
-#| msgid "Fee amount"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old amount"
-msgstr "Bedrag voor kosten"
+msgstr "Oude hoeveelheid"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "New amount"
-msgstr "Netto&bedrag"
+msgstr "Nieuwe hoeveelheid"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:97
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old rate"
-msgstr "Kostenpercentage"
+msgstr "Oude koers"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:98
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate"
-msgstr "Kostenpercentage"
+msgstr "Nieuwe koers"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:99
-#, fuzzy, kde-format
-#| msgid "Difference"
+#, kde-format
 msgctxt "@title:column"
 msgid "Difference"
 msgstr "Verschil"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:100
-#, fuzzy, kde-format
-#| msgid "Current rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Current rate source"
-msgstr "Huidig percentage"
+msgstr "Huidige koersenbron"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:101
-#, fuzzy, kde-format
-#| msgid "New Quote Source"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate source"
-msgstr "Nieuwe online koersenbron"
+msgstr "Nieuwe koersenbron"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:102
-#, fuzzy, kde-format
-#| msgid "Notes"
+#, kde-format
 msgctxt "@title:column"
 msgid "Notes"
-msgstr "Opmerkingen"
+msgstr "Notities"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:104
-#, fuzzy, kde-format
-#| msgid "Accounts"
+#, kde-format
 msgid "All accounts"
-msgstr "Rekeningen"
+msgstr "Alle rekeningen"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:124
-#, fuzzy, kde-format
-#| msgid "Apply Difference"
+#, kde-format
 msgctxt "@action:button"
 msgid "Apply selected"
-msgstr "Verschil toepassen"
+msgstr "Geselecteerde toepassen"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:333
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Not Reconciled'"
-#| msgid "not reconciled"
+#, kde-format
 msgctxt "@item the amounts are equal, the split was not converted"
 msgid "not converted"
-msgstr "Niet afgestemd"
+msgstr "niet geconverteerd"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:335
 #, kde-format
 msgctxt "@item the split has no note about the source of its rate"
 msgid "no note"
-msgstr ""
+msgstr "geen notitie"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:346
 #, kde-format
 msgctxt "@item the rate has no note, its origin is unknown"
 msgid "origin unknown, check before applying"
-msgstr ""
+msgstr "oorsprong onbekend, controleer alvorens toe te passen"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:349
-#, fuzzy, kde-format
-#| msgid "Vanuatu Vatu"
+#, kde-format
 msgctxt "@item split with a manual rate"
 msgid "manual rate"
-msgstr "Vanuatuaanse Vatu"
+msgstr "handmatige koers"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:352
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Reconciled'"
-#| msgid "reconciled"
+#, kde-format
 msgctxt "@item reconciled split"
 msgid "reconciled"
 msgstr "afgestemd"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:390
-#, fuzzy, kde-format
-#| msgctxt "@info online update price info"
-#| msgid "No security selected."
+#, kde-format
 msgid "%2 of %1 split selected"
 msgid_plural "%2 of %1 splits selected"
-msgstr[0] "Geen waardepapier geselecteerd."
-msgstr[1] "Geen waardepapier geselecteerd."
+msgstr[0] "%2 van %1 splitsing geselecteerd"
+msgstr[1] "%2 van %1 splitsingen geselecteerd"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:411
 #, kde-format
@@ -2055,23 +2034,20 @@ msgstr[1] ""
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:416
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:467
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates"
-msgstr "Transacties repareren"
+msgstr "Transactiekoersen repareren"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:426
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "Undo action description"
 msgid "Fix transaction rates"
-msgstr "Transacties repareren"
+msgstr "Transactiekoersen repareren"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
-#, fuzzy, kde-format
-#| msgid "Unable to add scheduled transaction: %1"
+#, kde-format
 msgid "Unable to change the transactions: %1"
-msgstr "Kan periodieke transactie niet toevoegen: %1"
+msgstr "Kan de transacties niet wijzigen: %1"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:462
 #, kde-format
@@ -2089,11 +2065,10 @@ msgstr[1] ""
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KFixTransactionRatesDlg)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:18
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "@title:window"
 msgid "Fix transaction rates"
-msgstr "Transacties repareren"
+msgstr "Transactiekoersen repareren"
 
 #. i18n: ectx: property (text), widget (QLabel, m_intro)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:24
@@ -2109,29 +2084,24 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:36
-#, fuzzy, kde-format
-#| msgid "Account:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account:"
 msgstr "Rekening:"
 
 #. i18n: ectx: property (text), widget (QLabel, fromLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:56
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "From"
+#, kde-format
 msgctxt "@label:textbox first date"
 msgid "From:"
-msgstr "Van"
+msgstr "Van:"
 
 #. i18n: ectx: property (text), widget (QLabel, toLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:69
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "To"
+#, kde-format
 msgctxt "@label:textbox last date"
 msgid "To:"
-msgstr "Naar"
+msgstr "Naar:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:86
@@ -2160,11 +2130,10 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:99
-#, fuzzy, kde-format
-#| msgid "Hide reconciled transactions"
+#, kde-format
 msgctxt "@option:check"
 msgid "Include reconciled splits"
-msgstr "Verberg gecontroleerde transacties"
+msgstr "Voeg gecontroleerde transacties in"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_scanButton)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:119
@@ -2175,16 +2144,14 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectAll)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:148
-#, fuzzy, kde-format
-#| msgid "Select all"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select all"
 msgstr "Alles selecteren"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectNone)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:155
-#, fuzzy, kde-format
-#| msgid "Select none"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select none"
 msgstr "Niets selecteren"
@@ -2583,10 +2550,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, m_fixRatesButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:112
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates..."
-msgstr "Transacties repareren"
+msgstr "Transactiekoersen repareren..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:119
