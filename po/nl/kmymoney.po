@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:09+0000\n"
-"PO-Revision-Date: 2026-12-23 18:17+0100\n"
+"PO-Revision-Date: 2026-12-24 15:15+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -2029,7 +2029,13 @@ msgid_plural ""
 "and the file is only changed on disk when you save it. Do you want to "
 "continue?"
 msgstr[0] ""
+"De koers voor de %1 splitsing wordt gewijzigd. U kunt dit ongedaan maken via "
+"Bewerken / Ongedaan maken; het bestand op de schijf wordt pas gewijzigd "
+"wanneer u het opslaat. Wilt u doorgaan?"
 msgstr[1] ""
+"De koers voor de %1 splitsingen wordt gewijzigd. U kunt dit ongedaan maken "
+"via Bewerken / Ongedaan maken; het bestand op de schijf wordt pas gewijzigd "
+"wanneer u het opslaat. Wilt u doorgaan?"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:416
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
@@ -2053,15 +2059,15 @@ msgstr "Kan de transacties niet wijzigen: %1"
 #, kde-format
 msgid "The rate of %1 split was changed."
 msgid_plural "The rate of %1 splits was changed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "De koers voor de %1 splitsing is gewijzigd."
+msgstr[1] "De koers voor de %1 splitsingen is gewijzigd."
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:464
 #, kde-format
 msgid "%1 transaction could not be changed:"
 msgid_plural "%1 transactions could not be changed:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 transactie kon niet gewijzigd worden:"
+msgstr[1] "%1 transacties konden niet gewijzigd worden:"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KFixTransactionRatesDlg)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:18
@@ -2081,6 +2087,14 @@ msgid ""
 "comes from an online source are not listed, because that rate is not final "
 "before the day is over."
 msgstr ""
+"De wisselkoers van de onderstaande transactieonderdelen wordt opnieuw "
+"berekend op basis van de opgeslagen koersen. Het bedrag in de valuta van de "
+"rekening verandert hierdoor. Transactieonderdelen op een rekening die geld "
+"bevat (zoals een bankrekening of creditcard) worden niet weergegeven, omdat "
+"het bedrag daarvan gelijk is aan het saldo bij de bank. Transactieonderdelen "
+"van vandaag waarvan de koers afkomstig is uit een online bron worden "
+"eveneens niet getoond, aangezien die koers pas definitief is nadat de dag is "
+"verstreken."
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:36
@@ -2111,13 +2125,16 @@ msgid ""
 "A split with a rate that was entered by hand is treated as a rate that was "
 "entered on purpose. It is left alone unless this is checked."
 msgstr ""
+"Een splitsing met een handmatig ingevoerde koers wordt beschouwd als een "
+"koers die bewust is ingevoerd. Deze blijft ongewijzigd, tenzij dit is "
+"gecontroleerd."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:89
 #, kde-format
 msgctxt "@option:check"
 msgid "Include splits with a manual rate"
-msgstr ""
+msgstr "Voeg splitsingen toe met een handmatig tarief"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:96
@@ -2127,6 +2144,8 @@ msgid ""
 "Changing the amount of a reconciled split no longer matches the statement of "
 "the account."
 msgstr ""
+"Het wijzigen van het bedrag van een gecontroleerde splitsing zorgt ervoor "
+"dat dit niet langer overeenkomt met het rekeningoverzicht."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:99
@@ -2140,7 +2159,7 @@ msgstr "Voeg gecontroleerde transacties in"
 #, kde-format
 msgctxt "@action:button"
 msgid "Show splits to fix"
-msgstr ""
+msgstr "Toon te repareren splitsingen"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectAll)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:148
@@ -2547,6 +2566,7 @@ msgstr "Richtingen samenvoegen..."
 #, kde-format
 msgid "Recalculate the exchange rate of transactions from the stored prices"
 msgstr ""
+"Herbereken de wisselkoers van transacties op basis van de opgeslagen prijzen"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_fixRatesButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:112

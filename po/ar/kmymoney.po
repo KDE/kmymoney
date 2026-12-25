@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 01:09+0000\n"
-"PO-Revision-Date: 2026-12-19 07:22+0400\n"
+"PO-Revision-Date: 2026-12-24 10:24+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -1762,10 +1762,9 @@ msgstr ""
 "إذا استخدمته لتحديث سعر ناجح. وإلا، سيعرض الإعداد القديم."
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:865
-#, fuzzy, kde-format
-#| msgid "Unable to merge the prices: %1"
+#, kde-format
 msgid "Unable to store the downloaded prices: %1"
-msgstr "تعذّر دمج الأسعار: %1"
+msgstr "تعذّر تخزين الأسعار التي نُزّلت: %1"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KEquityPriceUpdateDlg)
 #: kmymoney/dialogs/kequitypriceupdatedlg.ui:15
@@ -1872,142 +1871,122 @@ msgid "Account"
 msgstr "الحساب"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:92
-#, fuzzy, kde-format
-#| msgid "Transaction report"
+#, kde-format
 msgctxt "@title:column"
 msgid "Transaction currency"
-msgstr "تقرير المعاملة"
+msgstr "عملة العملية"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:93
-#, fuzzy, kde-format
-#| msgid "To currency"
+#, kde-format
 msgctxt "@title:column"
 msgid "Account currency"
-msgstr "عملة ”إلى“"
+msgstr "عملة الحساب"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:94
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Enter the amount of the transaction."
+#, kde-format
 msgctxt "@title:column"
 msgid "Amount of the transaction"
-msgstr "أدخِل مبلغ المعاملة."
+msgstr "مبلغ العملية"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:95
-#, fuzzy, kde-format
-#| msgid "To a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old amount"
-msgstr "إلى الم&بلغ"
+msgstr "المبلغ القديم"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "New amount"
-msgstr "صافي الم&بلغ"
+msgstr "المبلغ الجديد"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:97
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old rate"
-msgstr "معدّل الرّسوم"
+msgstr "السعر القديم"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:98
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate"
-msgstr "معدّل الرّسوم"
+msgstr "السعر الجديد"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:99
-#, fuzzy, kde-format
-#| msgid "Difference"
+#, kde-format
 msgctxt "@title:column"
 msgid "Difference"
 msgstr "الفرق"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:100
-#, fuzzy, kde-format
-#| msgid "Current rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Current rate source"
-msgstr "النسبة الحاليّة"
+msgstr "مصدر السعر الحالي"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:101
-#, fuzzy, kde-format
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate source"
-msgstr "مصدر تسعيرة جديد"
+msgstr "مصدر السعر الجديد"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:102
-#, fuzzy, kde-format
-#| msgid "Notes"
+#, kde-format
 msgctxt "@title:column"
 msgid "Notes"
 msgstr "ملاحظات"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:104
-#, fuzzy, kde-format
-#| msgid "Accounts"
+#, kde-format
 msgid "All accounts"
-msgstr "الحسابات"
+msgstr "كل الحسابات"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:124
-#, fuzzy, kde-format
-#| msgid "Apply Difference"
+#, kde-format
 msgctxt "@action:button"
 msgid "Apply selected"
-msgstr "طبّق الفرق"
+msgstr "طبّق المحدد"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:333
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Not Reconciled'"
-#| msgid "not reconciled"
+#, kde-format
 msgctxt "@item the amounts are equal, the split was not converted"
 msgid "not converted"
-msgstr "لم يُسوّى"
+msgstr "لم يُحوّل"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:335
 #, kde-format
 msgctxt "@item the split has no note about the source of its rate"
 msgid "no note"
-msgstr ""
+msgstr "لا ملاحظة"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:346
 #, kde-format
 msgctxt "@item the rate has no note, its origin is unknown"
 msgid "origin unknown, check before applying"
-msgstr ""
+msgstr "المصدر مجهول، تحقق قبل التطبيق"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:349
-#, fuzzy, kde-format
-#| msgid "Vanuatu Vatu"
+#, kde-format
 msgctxt "@item split with a manual rate"
 msgid "manual rate"
-msgstr "الفاتو الفانواتوي"
+msgstr "سعر يدوي"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:352
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Reconciled'"
-#| msgid "reconciled"
+#, kde-format
 msgctxt "@item reconciled split"
 msgid "reconciled"
-msgstr "مُسوًّى"
+msgstr "مُسوّى"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:390
-#, fuzzy, kde-format
-#| msgctxt "@info online update price info"
-#| msgid "No security selected."
+#, kde-format
 msgid "%2 of %1 split selected"
 msgid_plural "%2 of %1 splits selected"
-msgstr[0] "لم يحدد أي ورقة مالية."
-msgstr[1] "لم يحدد أي ورقة مالية."
-msgstr[2] "لم يحدد أي ورقة مالية."
-msgstr[3] "لم يحدد أي ورقة مالية."
-msgstr[4] "لم يحدد أي ورقة مالية."
-msgstr[5] "لم يحدد أي ورقة مالية."
+msgstr[0] "لم يُحدد أي جزء من %1"
+msgstr[1] "حُدد جزء واحد من %1"
+msgstr[2] "حُدد جزءان من %1"
+msgstr[3] "حُدد %2 أجزاء من %1"
+msgstr[4] "حُدد %2 جزءًا من %1"
+msgstr[5] "حُدد %2 جزء من %1"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:411
 #, kde-format
@@ -2020,62 +1999,70 @@ msgid_plural ""
 "and the file is only changed on disk when you save it. Do you want to "
 "continue?"
 msgstr[0] ""
+"لن يتغير سعر أي جزء. يمكنك التراجع عبر تحرير / تراجع، ولا يتغير الملف على "
+"القرص إلا عند الحفظ. هل تريد المتابعة؟"
 msgstr[1] ""
+"سيتغير سعر جزء واحد. يمكنك التراجع عبر تحرير / تراجع، ولا يتغير الملف على "
+"القرص إلا عند الحفظ. هل تريد المتابعة؟"
 msgstr[2] ""
+"سيتغير سعر جزأين. يمكنك التراجع عبر تحرير / تراجع، ولا يتغير الملف على القرص "
+"إلا عند الحفظ. هل تريد المتابعة؟"
 msgstr[3] ""
+"ستتغير أسعار %1 أجزاء. يمكنك التراجع عبر تحرير / تراجع، ولا يتغير الملف على "
+"القرص إلا عند الحفظ. هل تريد المتابعة؟"
 msgstr[4] ""
+"ستتغير أسعار %1 جزءًا. يمكنك التراجع عبر تحرير / تراجع، ولا يتغير الملف على "
+"القرص إلا عند الحفظ. هل تريد المتابعة؟"
 msgstr[5] ""
+"ستتغير أسعار %1 جزء. يمكنك التراجع عبر تحرير / تراجع، ولا يتغير الملف على "
+"القرص إلا عند الحفظ. هل تريد المتابعة؟"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:416
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:467
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates"
-msgstr "أصلح المعاملات"
+msgstr "أصلح أسعار العمليات"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:426
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "Undo action description"
 msgid "Fix transaction rates"
-msgstr "أصلح المعاملات"
+msgstr "أصلح أسعار العمليات"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
-#, fuzzy, kde-format
-#| msgid "Unable to add scheduled transaction: %1"
+#, kde-format
 msgid "Unable to change the transactions: %1"
-msgstr "تعذّر إضافة المعاملة المجدولة: %1"
+msgstr "تعذّر تغيير العمليات: %1"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:462
 #, kde-format
 msgid "The rate of %1 split was changed."
 msgid_plural "The rate of %1 splits was changed."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لم يتغير سعر أي جزء."
+msgstr[1] "تغير سعر جزء واحد."
+msgstr[2] "تغير سعر جزأين."
+msgstr[3] "تغيرت أسعار %1 أجزاء."
+msgstr[4] "تغيرت أسعار %1 جزءًا."
+msgstr[5] "تغيرت أسعار %1 جزء."
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:464
 #, kde-format
 msgid "%1 transaction could not be changed:"
 msgid_plural "%1 transactions could not be changed:"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لم تتعذر أي عملية:"
+msgstr[1] "تعذر تغيير عملية واحدة:"
+msgstr[2] "تعذر تغيير عمليتين:"
+msgstr[3] "تعذر تغيير %1 عمليات:"
+msgstr[4] "تعذر تغيير %1 عملية:"
+msgstr[5] "تعذر تغيير %1 عملية:"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KFixTransactionRatesDlg)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:18
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "@title:window"
 msgid "Fix transaction rates"
-msgstr "أصلح المعاملات"
+msgstr "أصلح أسعار العمليات"
 
 #. i18n: ectx: property (text), widget (QLabel, m_intro)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:24
@@ -2088,32 +2075,31 @@ msgid ""
 "comes from an online source are not listed, because that rate is not final "
 "before the day is over."
 msgstr ""
+"يُعاد حساب سعر الصرف للأجزاء أدناه من الأسعار المخزنة. يتغير المبلغ بعملة "
+"الحساب. لا تُدرج الأجزاء في حساب يحتفظ بالمال (حساب مصرفي أو بطاقة ائتمان)، "
+"لأن مبلغها هو مبلغ المصرف. لا تُدرج أجزاء اليوم التي يأتي سعرها من مصدر عبر "
+"الإنترنت، لأن ذلك السعر ليس نهائيًا قبل انتهاء اليوم."
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:36
-#, fuzzy, kde-format
-#| msgid "Account:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account:"
 msgstr "الحساب:"
 
 #. i18n: ectx: property (text), widget (QLabel, fromLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:56
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "From"
+#, kde-format
 msgctxt "@label:textbox first date"
 msgid "From:"
-msgstr "من"
+msgstr "من:"
 
 #. i18n: ectx: property (text), widget (QLabel, toLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:69
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "To"
+#, kde-format
 msgctxt "@label:textbox last date"
 msgid "To:"
-msgstr "إلى"
+msgstr "إلى:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:86
@@ -2123,13 +2109,15 @@ msgid ""
 "A split with a rate that was entered by hand is treated as a rate that was "
 "entered on purpose. It is left alone unless this is checked."
 msgstr ""
+"يُعامل التقسيم الذي أُدخل سعره يدويًا كسعر أُدخل عن قصد. يُترك دون تغيير ما لم "
+"يُحدد هذا الخيار."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:89
 #, kde-format
 msgctxt "@option:check"
 msgid "Include splits with a manual rate"
-msgstr ""
+msgstr "تضمين التقسيمات ذات السعر اليدوي"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:96
@@ -2138,38 +2126,35 @@ msgctxt "@info:tooltip"
 msgid ""
 "Changing the amount of a reconciled split no longer matches the statement of "
 "the account."
-msgstr ""
+msgstr "تغيير مبلغ تقسيم مُسوّى لم يعد يطابق كشف الحساب."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:99
-#, fuzzy, kde-format
-#| msgid "Hide reconciled transactions"
+#, kde-format
 msgctxt "@option:check"
 msgid "Include reconciled splits"
-msgstr "أخفِ المعاملات المتسوية"
+msgstr "تضمين التقسيمات المُسوّاة"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_scanButton)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Show splits to fix"
-msgstr ""
+msgstr "إظهار التقسيمات للإصلاح"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectAll)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:148
-#, fuzzy, kde-format
-#| msgid "Select all"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select all"
-msgstr "حدّد الكلّ"
+msgstr "تحديد الكل"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectNone)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:155
-#, fuzzy, kde-format
-#| msgid "Select none"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select none"
-msgstr "لا تحدّد شيء"
+msgstr "إلغاء تحديد الكل"
 
 #: kmymoney/dialogs/kfixuncategorizedtransactionsdlg.cpp:74
 #, kde-format
@@ -2568,14 +2553,13 @@ msgstr "دمج الاتجاهات..."
 #: kmymoney/dialogs/kmymoneypricedlg.ui:109
 #, kde-format
 msgid "Recalculate the exchange rate of transactions from the stored prices"
-msgstr ""
+msgstr "إعادة حساب سعر صرف المعاملات من الأسعار المخزنة"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_fixRatesButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:112
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates..."
-msgstr "أصلح المعاملات"
+msgstr "إصلاح أسعار المعاملات..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:119
@@ -6390,25 +6374,21 @@ msgid "File not found"
 msgstr "الملف غير موجود"
 
 #: kmymoney/kmymoney.cpp:4929
-#, fuzzy, kde-format
-#| msgid ""
-#| "<p>You have configured to save your data in encrypted form using GPG. "
-#| "Make sure you understand that you might lose all your data if you encrypt "
-#| "it, but cannot decrypt it later on. If unsure, answer <b>No</b>.</p>"
+#, kde-format
 msgid ""
 "<p>You have opened a data file written by a version with elements that will "
 "be lost when saving using this version of KMyMoney. Make sure you understand "
 "that you might lose data if you proceed and don't have a backup. Do you want "
 "to continue? If unsure, answer <b>No</b>.</p>"
 msgstr ""
-"<p>لقد ضبطت تخزين بياناتك بصيغة معمّاة باستخدام GPG. تأكّد من فهمك أنّه يمكنك "
-"أن تفقد كلّ بياناتك إذا عَمّيتها، لكن لا يمكنك فكّ تعميتها لاحقًا. إذا كنت غير "
-"متأكد، أجب بـ <b>لا</b>.</p>"
+"<p>لقد فتحت ملف بيانات كتبته نسخة تحتوي على عناصر ستُفقد عند الحفظ باستخدام "
+"هذه النسخة من KMyMoney. تأكد من فهمك أنك قد تفقد البيانات إذا تابعت ولم يكن "
+"لديك نسخة احتياطية. هل تريد المتابعة؟ إذا لم تكن متأكدًا، أجب <b>لا</b>.</p>"
 
 #: kmymoney/kmymoney.cpp:4932
 #, kde-format
 msgid "Open file written by newer version"
-msgstr ""
+msgstr "فتح ملف كتبته نسخة أحدث"
 
 #: kmymoney/kmymoney.cpp:4955
 #, kde-format
@@ -8942,14 +8922,14 @@ msgstr "لا شيء"
 #, kde-format
 msgctxt "Security type, real estate investment trust"
 msgid "REIT"
-msgstr ""
+msgstr "صندوق استثمار عقاري"
 
 #: kmymoney/mymoney/mymoneysecurity.cpp:270
 #: kmymoney/wizards/newinvestmentwizard/kinvestmenttypewizardpage.cpp:35
 #, kde-format
 msgctxt "Security type, unit-linked insurance policy"
 msgid "Unit-Linked"
-msgstr ""
+msgstr "مرتبط بالوحدات"
 
 #: kmymoney/mymoney/mymoneysecurity.cpp:272
 #, kde-format
@@ -20028,7 +20008,7 @@ msgstr "أظهر على اليمين"
 msgctxt ""
 "@info:tooltip %1 rate, %2 currency to, %3 currency from, %4 source, %5 date"
 msgid "Exchange rate %1 %2 per %3, taken from the price list: %4 of %5."
-msgstr ""
+msgstr "سعر الصرف %1 %2 لكل %3، مأخوذ من قائمة الأسعار: %4 بتاريخ %5."
 
 #: kmymoney/views/exchangeratetooltip.cpp:68
 #, kde-format
@@ -20037,6 +20017,8 @@ msgid ""
 "Exchange rate %1 %2 per %3. The price list has no price for this date, the "
 "rate was entered by hand."
 msgstr ""
+"سعر الصرف %1 %2 لكل %3. لا تحتوي قائمة الأسعار على سعر لهذا التاريخ، أُدخل "
+"السعر يدويًا."
 
 #: kmymoney/views/exchangeratetooltip.cpp:88
 #, kde-format
@@ -20047,6 +20029,8 @@ msgid ""
 "Exchange rate %1 %2 per %3. It differs from the price list (%4 from %5 of "
 "%6), the rate was entered by hand."
 msgstr ""
+"سعر الصرف %1 %2 لكل %3. يختلف عن قائمة الأسعار (%4 من %5 بتاريخ %6)، أُدخل "
+"السعر يدويًا."
 
 #: kmymoney/views/investactivities.cpp:288
 #, kde-format
