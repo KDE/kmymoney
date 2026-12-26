@@ -73,8 +73,22 @@ protected:
             return source_left.data(eMyMoney::Model::PriceRateRole).value<MyMoneyMoney>()
                 < source_right.data(eMyMoney::Model::PriceRateRole).value<MyMoneyMoney>();
 
-        default:
-            return QSortFilterProxyModel::lessThan(source_left, source_right);
+        default: {
+            if (QSortFilterProxyModel::lessThan(source_left, source_right)) {
+                return true;
+            }
+            if (QSortFilterProxyModel::lessThan(source_right, source_left)) {
+                return false;
+            }
+            // Equal in the sorted column, for example the same commodity: by the pair of securities and then by date.
+            // Without it a price that is added later is not placed by its date.
+            const auto leftPair = source_left.data(eMyMoney::Model::PricePairRole).toString();
+            const auto rightPair = source_right.data(eMyMoney::Model::PricePairRole).toString();
+            if (leftPair != rightPair) {
+                return leftPair < rightPair;
+            }
+            return source_left.data(eMyMoney::Model::PriceDateRole).toDate() < source_right.data(eMyMoney::Model::PriceDateRole).toDate();
+        }
         }
     }
 
