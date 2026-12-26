@@ -1640,6 +1640,16 @@ void MyMoneyQifReader::processInvestmentTransactionEntry()
         xAction = true;
     }
 
+    // ContribX and WithdrwX (written by some Quicken versions, e.g. for TFSA accounts)
+    // are transfers into and out of the account, just like XIn and XOut
+    if (action == QLatin1String("contrib")) {
+        action = QStringLiteral("xin");
+        xAction = false;
+    } else if (action == QLatin1String("withdrw")) {
+        action = QStringLiteral("xout");
+        xAction = false;
+    }
+
     tmp = extractLine('L');
     static const auto bracketRegex = QRegularExpression(QLatin1String("[\\[\\]]"));
     tmp = tmp.remove(bracketRegex); //  xAction != true so ignore any'[ and ]'

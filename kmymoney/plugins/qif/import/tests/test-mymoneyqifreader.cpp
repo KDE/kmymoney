@@ -36,6 +36,7 @@ private Q_SLOTS:
     void cancelOnInvalidDateAbortsImport_data();
     void cancelOnInvalidDateAbortsImport();
     void datesNewAccountsFromTheirFirstTransaction();
+    void readsContribXAndWithdrwXLikeXInAndXOut();
 
 private:
     void resetFile();
@@ -304,6 +305,53 @@ void MyMoneyQifReaderTest::datesNewAccountsFromTheirFirstTransaction()
     QCOMPARE(openingDate("Funding"), QDate(2017, 3, 7));
     // an account which was there before the import is left alone
     QCOMPARE(openingDate("Existing"), QDate(2024, 1, 1));
+}
+
+void MyMoneyQifReaderTest::readsContribXAndWithdrwXLikeXInAndXOut()
+{
+    // reads a file into a new engine and describes each imported entry
+    // by account names and amounts, so that two files can be compared
+    const auto read = [this](const QString& fileName) {
+        resetFile();
+        MyMoneyQifReader reader;
+        reader.setInputDateFormat("%d/%m/%yyyy");
+        reader.setURL(QUrl::fromLocalFile(QFINDTESTDATA(fileName)));
+
+        QSignalSpy statementsSpy(&reader, &MyMoneyQifReader::statementsReady);
+        QStringList entries;
+        if (!reader.startImport() || (statementsSpy.isEmpty() && !statementsSpy.wait()))
+            return entries;
+
+        const auto file = MyMoneyFile::instance();
+        const auto amount = [](const MyMoneyMoney& value) {
+            return QString::number(value.toDouble(), 'f', 2);
+        };
+        const auto statements = statementsSpy.at(0).at(0).value<QList<MyMoneyStatement>>();
+        for (const auto& statement : statements) {
+            for (const auto& transaction : statement.m_listTransactions) {
+                auto entry = QStringLiteral("%1 %2 %3 %4")
+                                 .arg(file->account(statement.m_accountId).name(),
+                                      transaction.m_datePosted.toString(Qt::ISODate),
+                                      amount(transaction.m_amount),
+                                      transaction.m_eAction == eMyMoney::Transaction::Action::None ? QStringLiteral("none") : QStringLiteral("other"));
+                for (const auto& split : transaction.m_listSplits)
+                    entry += QStringLiteral(" | %1 %2").arg(file->account(split.m_accountId).name(), amount(split.m_amount));
+                entries.append(entry);
+            }
+        }
+        return entries;
+    };
+
+    const auto contribWithdrw = read(QStringLiteral("data/bug-377818.qif"));
+    const auto xinXout = read(QStringLiteral("data/bug-377818-xin-xout.qif"));
+
+    QCOMPARE(contribWithdrw, xinXout);
+
+    // each is booked once, from the investment side. The bank side of the
+    // contribution names the investment account and is not imported.
+    QCOMPARE(
+        contribWithdrw,
+        QStringList({QStringLiteral("Broker 2020-03-05 300.00 none | Checking -300.00"), QStringLiteral("Broker 2020-03-09 -120.00 none | Checking 120.00")}));
 }
 
 QTEST_MAIN(MyMoneyQifReaderTest)
