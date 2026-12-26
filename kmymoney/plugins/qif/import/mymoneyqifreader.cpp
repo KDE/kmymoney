@@ -20,6 +20,7 @@
 #include <QFile>
 #include <QInputDialog>
 #include <QRegularExpression>
+#include <QSet>
 #include <QStringList>
 #include <QTimer>
 
@@ -112,6 +113,17 @@ public:
     QList<MyMoneyStatement> statements;
 
     /**
+     * the ids of the accounts which were there before the import started
+     */
+    QSet<QString> existingAccountIds;
+
+    /**
+     * Moves the opening date of the accounts created by this import back to
+     * the date of their first transaction in the collected statements
+     */
+    void backdateNewAccounts() const;
+
+    /**
      * a list of already used hashes in this file
      */
     QMap<QString, bool> m_hashMap;
@@ -127,6 +139,57 @@ public:
 void MyMoneyQifReader::Private::fixMultiLineMemo(QString& memo) const
 {
     memo.replace("\\n", "\n");
+}
+
+void MyMoneyQifReader::Private::backdateNewAccounts() const
+{
+    const auto file = MyMoneyFile::instance();
+
+    QMap<QString, QDate> firstDates;
+    const auto note = [&](const QString& accountId, const QDate& date) {
+        if (accountId.isEmpty() || !date.isValid())
+            return;
+        const auto it = firstDates.constFind(accountId);
+        if (it == firstDates.constEnd() || date < it.value())
+            firstDates.insert(accountId, date);
+    };
+
+    try {
+        for (const auto& statement : std::as_const(statements)) {
+            // the cash side of investment transactions ends up in the brokerage account
+            QString brokerageId;
+            if (!statement.m_accountId.isEmpty()) {
+                const auto account = file->account(statement.m_accountId);
+                if (account.accountType() == eMyMoney::Account::Type::Investment)
+                    brokerageId = file->accountByName(account.brokerageName()).id();
+            }
+
+            for (const auto& transaction : statement.m_listTransactions) {
+                note(statement.m_accountId, transaction.m_datePosted);
+                note(brokerageId, transaction.m_datePosted);
+                if (!transaction.m_strBrokerageAccount.isEmpty())
+                    note(file->accountByName(transaction.m_strBrokerageAccount).id(), transaction.m_datePosted);
+                for (const auto& split : transaction.m_listSplits)
+                    note(split.m_accountId, transaction.m_datePosted);
+            }
+        }
+
+        MyMoneyFileTransaction ft;
+        for (auto it = firstDates.constBegin(); it != firstDates.constEnd(); ++it) {
+            if (existingAccountIds.contains(it.key()))
+                continue;
+            auto account = file->account(it.key());
+            // categories have a fixed date, and an opening balance decides it on its own
+            if (!account.isAssetLiability() || account.openingDate() <= it.value() || !file->openingBalanceTransaction(account).isEmpty())
+                continue;
+            account.setOpeningDate(it.value());
+            file->modifyAccount(account);
+        }
+        ft.commit();
+    } catch (const MyMoneyException& e) {
+        // the import itself is not affected, only the opening dates stay as they are
+        qDebug() << "Unable to adjust the opening date of new accounts:" << e.what();
+    }
 }
 
 void MyMoneyQifReader::Private::finishStatement()
@@ -463,6 +526,8 @@ void MyMoneyQifReader::slotProcessData()
         }
     }
     d->finishStatement();
+    if (!m_userAbort)
+        d->backdateNewAccounts();
 
     qDebug("%d lines processed", m_linenumber);
     signalProgress(-1, -1);
@@ -475,6 +540,11 @@ bool MyMoneyQifReader::startImport()
     bool rc = false;
     d->st = MyMoneyStatement();
     d->st.m_skipCategoryMatching = !d->mapCategories;
+    d->existingAccountIds.clear();
+    QList<MyMoneyAccount> accounts;
+    MyMoneyFile::instance()->accountList(accounts);
+    for (const auto& account : std::as_const(accounts))
+        d->existingAccountIds.insert(account.id());
     m_dontAskAgain.clear();
     m_accountTranslation.clear();
     m_userAbort = false;

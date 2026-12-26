@@ -35,6 +35,7 @@ private Q_SLOTS:
     void keepsUnmarkedOpeningBalancesAccount();
     void cancelOnInvalidDateAbortsImport_data();
     void cancelOnInvalidDateAbortsImport();
+    void datesNewAccountsFromTheirFirstTransaction();
 
 private:
     void resetFile();
@@ -260,6 +261,49 @@ void MyMoneyQifReaderTest::cancelOnInvalidDateAbortsImport()
 
     QCOMPARE(dialogs, 1);
     QVERIFY(statementsSpy.at(0).at(0).value<QList<MyMoneyStatement>>().isEmpty());
+}
+
+void MyMoneyQifReaderTest::datesNewAccountsFromTheirFirstTransaction()
+{
+    resetFile();
+
+    const auto file = MyMoneyFile::instance();
+    MyMoneyAccount existing;
+    existing.setName(QStringLiteral("Existing"));
+    existing.setAccountType(eMyMoney::Account::Type::Checkings);
+    existing.setCurrencyId(file->baseCurrency().id());
+    existing.setOpeningDate(QDate(2024, 1, 1));
+
+    MyMoneyFileTransaction ft;
+    auto asset = file->asset();
+    file->addAccount(existing, asset);
+    ft.commit();
+
+    MyMoneyQifReader reader;
+    reader.setInputDateFormat("%d/%m/%yyyy");
+    reader.setURL(QUrl::fromLocalFile(QFINDTESTDATA("data/bug-280127.qif")));
+
+    QSignalSpy statementsSpy(&reader, &MyMoneyQifReader::statementsReady);
+
+    QVERIFY(reader.startImport());
+    QTRY_COMPARE(statementsSpy.count(), 1);
+
+    const auto openingDate = [file](const char* name) {
+        return file->accountByName(QString::fromLatin1(name)).openingDate();
+    };
+
+    // its own entries, the earliest one coming last in the file
+    QCOMPARE(openingDate("Checking"), QDate(2018, 2, 1));
+    // an account which is only the target of a transfer
+    QCOMPARE(openingDate("Savings"), QDate(2019, 1, 2));
+    // an opening balance in the file decides the date
+    QCOMPARE(openingDate("WithBalance"), QDate(2021, 1, 1));
+    // the cash of an investment account is kept in its brokerage account
+    QCOMPARE(openingDate("Invest"), QDate(2017, 3, 7));
+    QCOMPARE(openingDate("Invest (Brokerage)"), QDate(2017, 3, 7));
+    QCOMPARE(openingDate("Funding"), QDate(2017, 3, 7));
+    // an account which was there before the import is left alone
+    QCOMPARE(openingDate("Existing"), QDate(2024, 1, 1));
 }
 
 QTEST_MAIN(MyMoneyQifReaderTest)
