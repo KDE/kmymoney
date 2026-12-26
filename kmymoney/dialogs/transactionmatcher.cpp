@@ -46,6 +46,7 @@ public:
         s.deletePair("kmm-orig-memo");
         s.deletePair("kmm-orig-onesplit");
         s.deletePair("kmm-orig-not-reconciled");
+        s.deletePair("kmm-orig-no-number");
         s.deletePair("kmm-match-split");
         s.deletePair("kmm-matched-tx");
     }
@@ -136,6 +137,13 @@ void TransactionMatcher::match(MyMoneyTransaction tm, MyMoneySplit sm, MyMoneyTr
         sm.setPayeeId(si.payeeId());
     }
 
+    // if the manually entered transaction has no number (e.g. the check
+    // number), we use the one found in the imported transaction
+    if (sm.number().isEmpty() && !si.number().isEmpty()) {
+        sm.MyMoneyKeyValueContainer::setValue("kmm-orig-no-number", true, false);
+        sm.setNumber(si.number());
+    }
+
     // We use the imported postdate and keep the previous one for unmatch
     if ((tm.postDate() != ti.postDate()) && ti.isImported()) {
         sm.setValue("kmm-orig-postdate", tm.postDate().toString(Qt::ISODate));
@@ -223,6 +231,11 @@ void TransactionMatcher::unmatch(const MyMoneyTransaction& _t, const MyMoneySpli
         // restore memo if modified
         if (sm.pairs().contains("kmm-orig-memo")) {
             sm.setMemo(sm.value("kmm-orig-memo"));
+        }
+
+        // remove the number if it was taken over
+        if (sm.MyMoneyKeyValueContainer::value("kmm-orig-no-number", false)) {
+            sm.setNumber(QString());
         }
 
         // restore reconcileFlag if modified
