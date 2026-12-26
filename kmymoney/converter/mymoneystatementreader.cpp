@@ -2023,13 +2023,11 @@ void MyMoneyStatementReader::matchTransferToSplit(MyMoneyTransaction splitTransa
     matcher.match(splitTransaction, split, transfer, transferSplit, true);
     d->transactionsMatched++;
 
-    // keep the split transaction as it has all the details, but take over what is only known to the transfer.
-    // This is done after matching, so that unmatching restores the state.
+    // keep the split transaction as it has all the details, but take over what is only known to the transfer
+    // (the matcher has already taken over the number). This is done after matching, so that unmatching restores the state.
     auto matched = file->transaction(splitTransaction.id());
     auto matchedSplit = matched.splitById(split.id());
     matchedSplit.setValue("kmm-joined-transfer", QStringLiteral("yes"));
-    if (split.number().isEmpty())
-        matchedSplit.setNumber(transferSplit.number());
     if (split.reconcileFlag() == eMyMoney::Split::State::NotReconciled && transferSplit.reconcileFlag() != eMyMoney::Split::State::NotReconciled) {
         matchedSplit.setReconcileFlag(transferSplit.reconcileFlag());
         matchedSplit.setReconcileDate(transferSplit.reconcileDate());

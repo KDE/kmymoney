@@ -96,6 +96,11 @@ private Q_SLOTS:
     void reimportWithOtherPayeesAddsNothing_data();
     void reimportWithOtherPayeesAddsNothing();
     void unmatchRestoresPayee();
+    void keepsNumberOfTransferInEitherOrder_data();
+    void keepsNumberOfTransferInEitherOrder();
+    void unmatchRemovesNumberTakenOver();
+    void acceptKeepsNumberTakenOver();
+    void unmatchRemovesNumberOfJoinedTransfer();
 
 private:
     MyMoneyStatement::Transaction
@@ -1228,6 +1233,94 @@ void StatementReaderTest::unmatchRestoresPayee()
     const auto restored = MyMoneyFile::instance()->transaction(matched.id());
     QCOMPARE(payeeOf(restored.splitByAccount(m_b)), QStringLiteral("Shop"));
     QCOMPARE(restored.postDate(), QDate(2025, 1, 6));
+}
+
+void StatementReaderTest::keepsNumberOfTransferInEitherOrder_data()
+{
+    QTest::addColumn<bool>("numberedFirst");
+    QTest::newRow("numbered side first") << true;
+    QTest::newRow("numbered side second") << false;
+}
+
+// a plain transfer of which only the side in A has a check number
+void StatementReaderTest::keepsNumberOfTransferInEitherOrder()
+{
+    QFETCH(bool, numberedFirst);
+
+    auto numbered = entry("a1", 8, -50, {{m_b, 50}});
+    numbered.m_strNumber = QStringLiteral("102");
+    const auto other = entry("b1", 8, 50, {{m_a, -50}});
+
+    if (numberedFirst) {
+        import(m_a, {numbered});
+        import(m_b, {other});
+    } else {
+        import(m_b, {other});
+        import(m_a, {numbered});
+    }
+
+    QCOMPARE(transactionCount(), 1);
+    QCOMPARE(onlyTransaction().splitByAccount(m_a).number(), QStringLiteral("102"));
+}
+
+void StatementReaderTest::unmatchRemovesNumberTakenOver()
+{
+    auto numbered = entry("a1", 8, -50, {{m_b, 50}});
+    numbered.m_strNumber = QStringLiteral("102");
+    import(m_b, {entry("b1", 8, 50, {{m_a, -50}})});
+    import(m_a, {numbered});
+
+    QCOMPARE(transactionCount(), 1);
+    const auto matched = onlyTransaction();
+    MyMoneyFileTransaction ft;
+    TransactionMatcher().unmatch(matched, matched.splitByAccount(m_a));
+    ft.commit();
+
+    // the transaction of B is as before, the one of A has its number again
+    QCOMPARE(transactionCount(), 2);
+    MyMoneyTransactionFilter filter;
+    QList<MyMoneyTransaction> transactions;
+    MyMoneyFile::instance()->transactionList(transactions, filter);
+    for (const auto& listed : std::as_const(transactions)) {
+        const auto transaction = MyMoneyFile::instance()->transaction(listed.id());
+        const auto split = transaction.splitByAccount(m_a);
+        QCOMPARE(split.number(), (transaction.id() == matched.id()) ? QString() : QStringLiteral("102"));
+        QVERIFY(!split.pairs().contains(QStringLiteral("kmm-orig-no-number")));
+    }
+}
+
+void StatementReaderTest::acceptKeepsNumberTakenOver()
+{
+    auto numbered = entry("a1", 8, -50, {{m_b, 50}});
+    numbered.m_strNumber = QStringLiteral("102");
+    import(m_b, {entry("b1", 8, 50, {{m_a, -50}})});
+    import(m_a, {numbered});
+    acceptMatches();
+
+    QCOMPARE(transactionCount(), 1);
+    const auto split = onlyTransaction().splitByAccount(m_a);
+    QCOMPARE(split.number(), QStringLiteral("102"));
+    QVERIFY(!split.isMatched());
+    QVERIFY(!split.pairs().contains(QStringLiteral("kmm-orig-no-number")));
+}
+
+void StatementReaderTest::unmatchRemovesNumberOfJoinedTransfer()
+{
+    importSplit();
+    auto transfer = entry("a1", 8, -1850, {{m_b, 1850}});
+    transfer.m_strNumber = QStringLiteral("102");
+    import(m_a, {transfer});
+
+    QCOMPARE(transactionCount(), 1);
+    const auto matched = onlyTransaction();
+    QCOMPARE(matched.splitByAccount(m_a).number(), QStringLiteral("102"));
+
+    MyMoneyFileTransaction ft;
+    TransactionMatcher().unmatch(matched, matched.splitByAccount(m_a));
+    ft.commit();
+
+    QCOMPARE(transactionCount(), 2);
+    QVERIFY(MyMoneyFile::instance()->transaction(matched.id()).splitByAccount(m_a).number().isEmpty());
 }
 
 QTEST_MAIN(StatementReaderTest)
