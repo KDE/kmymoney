@@ -1,0 +1,20 @@
+<!--
+SPDX-FileCopyrightText: 2026 Roger Collin
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<style type="text/css">
+a, a:link, a:visited { color: {{moneyColor}}; text-decoration: none; font-weight: normal; }
+td.right, td.nowrap { color: {{moneyColor}}; }
+</style>
+<table width="100%" cellspacing="0" cellpadding="2" class="summarytable">
+<tr style="font-weight:bold; color:{{moneyColor}};">
+  <td width="55%"><b style="color:{{moneyColor}};">{{assetsLabel}}</b></td>
+  <td class="right nowrap" width="45%"><b style="color:{{moneyColor}};">{{balanceLabel}}</b></td>
+</tr>
+{{assetsRows}}
+<!-- liabilities-begin -->
+<tr><td colspan="2"><hr size="1" color="{{moneyColor}}" style="background-color:{{moneyColor}}; color:{{moneyColor}};"></td></tr>
+<tr><td colspan="2"><b style="color:{{moneyColor}};">{{liabilitiesLabel}}</b></td></tr>
+{{liabilitiesRows}}
+<!-- liabilities-end -->
+</table>

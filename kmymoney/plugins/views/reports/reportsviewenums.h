@@ -11,6 +11,8 @@ enum WidgetType {
     NetWorthForecast,
     NetWorthForecastWithArgs, // for forecast view
     Budget,
+    NetWorthHistory, // actual monthly net worth and current-day valuation
+    IncomeExpenseHistory, // actual year-to-date category totals
 };
 }
 

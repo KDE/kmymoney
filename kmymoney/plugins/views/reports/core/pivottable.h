@@ -111,6 +111,12 @@ public:
         return m_grid;
     }
 
+    // Number of logical report columns, including the opening balance if present.
+    int columnCount() const
+    {
+        return m_numColumns;
+    }
+
 protected:
     void init();    // used for debugging the constructor
 

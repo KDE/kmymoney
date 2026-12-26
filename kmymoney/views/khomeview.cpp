@@ -7,6 +7,7 @@
     SPDX-FileCopyrightText: 2017 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
     SPDX-FileCopyrightText: 2002-2019 Thomas Baumgart <tbaumgart@kde.org>
     SPDX-FileCopyrightText: 2021 Dawid Wróbel <me@dawidwrobel.com>
+    SPDX-FileCopyrightText: 2026 Roger Collin
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -24,6 +25,8 @@
 // Project Includes
 
 #include "kmm_printer.h"
+#include "journalmodel.h"
+#include "selectedobjects.h"
 
 KHomeView::KHomeView(QWidget* parent)
     : KMyMoneyViewBase(*new KHomeViewPrivate(this), parent)
@@ -173,6 +176,7 @@ void KHomeView::slotOpenUrl(const QUrl& url)
     QUrlQuery query(url);
     QString id = query.queryItemValue("id");
     QString mode = query.queryItemValue("mode");
+    QString transactionId = query.queryItemValue("transaction");
 
     if (protocol == QLatin1String("https")) {
         QDesktopServices::openUrl(url);
@@ -186,8 +190,27 @@ void KHomeView::slotOpenUrl(const QUrl& url)
         KXmlGuiWindow* mw = KMyMoneyUtils::mainWindow();
         Q_ASSERT(mw);
         if (view == VIEW_LEDGER) {
-            pActions[eMenu::Action::GoToAccount]->setData(id);
-            Q_EMIT requestActionTrigger(eMenu::Action::GoToAccount);
+            QString journalEntryId;
+            if (!transactionId.isEmpty()) {
+                const auto indexes = MyMoneyFile::instance()->journalModel()->indexesByTransactionId(transactionId);
+                for (const auto& index : indexes) {
+                    if (index.data(eMyMoney::Model::JournalSplitAccountIdRole).toString() == id) {
+                        journalEntryId = index.data(eMyMoney::Model::IdRole).toString();
+                        break;
+                    }
+                }
+            }
+
+            if (!journalEntryId.isEmpty()) {
+                SelectedObjects selections;
+                selections.setSelection(SelectedObjects::Account, id);
+                selections.setSelection(SelectedObjects::JournalEntry, journalEntryId);
+                Q_EMIT requestSelectionChange(selections);
+                Q_EMIT requestActionTrigger(eMenu::Action::OpenAccount);
+            } else {
+                pActions[eMenu::Action::GoToAccount]->setData(id);
+                Q_EMIT requestActionTrigger(eMenu::Action::GoToAccount);
+            }
 
         } else if (view == VIEW_SCHEDULE) {
             if (mode == QLatin1String("enter")) {
@@ -233,6 +256,24 @@ void KHomeView::slotOpenUrl(const QUrl& url)
             }
             d->loadView();
 
+        } else if (view == VIEW_HOME_PLUGIN) {
+            const QString pluginId = query.queryItemValue(QStringLiteral("plugin"));
+            const QString itemId = query.queryItemValue(QStringLiteral("item"));
+            if (!pluginId.isEmpty() && !itemId.isEmpty()
+                && pPlugins.homePage.contains(pluginId)) {
+                QVariantMap arguments;
+                const auto queryItems = query.queryItems();
+                for (const auto& item : queryItems) {
+                    if (item.first != QLatin1String("plugin")
+                        && item.first != QLatin1String("item")) {
+                        arguments.insert(item.first, item.second);
+                    }
+                }
+                d->m_homePagePluginArguments.insert(
+                    pluginId + QLatin1Char(':') + itemId, arguments);
+                d->loadView();
+            }
+
         } else {
             qDebug("Unknown view '%s' in slotOpenURL()", qPrintable(view));
         }
@@ -268,4 +309,5 @@ void KHomeView::slotEnableRefresh()
 #undef VIEW_SCHEDULE
 #undef VIEW_WELCOME
 #undef VIEW_HOME
+#undef VIEW_HOME_PLUGIN
 #undef VIEW_REPORTS

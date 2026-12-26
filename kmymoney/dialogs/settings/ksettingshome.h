@@ -1,6 +1,7 @@
 /*
     SPDX-FileCopyrightText: 2005-2018 Thomas Baumgart <tbaumgart@kde.org>
     SPDX-FileCopyrightText: 2017 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
+    SPDX-FileCopyrightText: 2026 Roger Collin
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -30,9 +31,9 @@ public:
 
 public Q_SLOTS:
     void setHideZeroBalanceAccountsHome(bool state);
+    void slotLoadItems();
 
 protected Q_SLOTS:
-    void slotLoadItems();
     void slotUpdateItemList();
     void slotSelectHomePageItem();
     void slotMoveUp();
@@ -46,4 +47,3 @@ private:
     Q_DECLARE_PRIVATE(KSettingsHome)
 };
 #endif
-

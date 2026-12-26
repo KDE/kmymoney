@@ -1,0 +1,63 @@
+<!--
+SPDX-FileCopyrightText: 2026 Roger Collin
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr>
+
+<td width="50%" height="300" align="center" valign="bottom">
+  <table width="50%" cellspacing="0" cellpadding="0">
+    <tr>
+      <td width="50%" align="center">
+        <a href="{{monthIncomeHref}}" style="text-decoration:none;">{{monthIncome}}</a>
+      </td>
+      <td width="50%" align="center">
+        <a href="{{monthExpensesHref}}" style="text-decoration:none;">{{monthExpenses}}</a>
+      </td>
+    </tr>
+    <tr>
+      <td height="235" align="center" valign="bottom">
+        <a href="{{monthIncomeHref}}" style="text-decoration:none;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGOYfXnFfwAHOQMWb6m3nwAAAABJRU5ErkJggg==" width="96" height="{{scale:monthIncomePercent:220}}"></a>
+      </td>
+      <td height="235" align="center" valign="bottom">
+        <a href="{{monthExpensesHref}}" style="text-decoration:none;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGN4tnjxfwAHywMsghPYqAAAAABJRU5ErkJggg==" width="96" height="{{scale:monthExpensesPercent:220}}"></a>
+      </td>
+    </tr>
+    <tr><td colspan="2"><hr></td></tr>
+    <tr>
+      <td align="center"><a href="{{monthIncomeHref}}"><b>{{incomeLabel}}</b></a></td>
+      <td align="center"><a href="{{monthExpensesHref}}"><b>{{expensesLabel}}</b></a></td>
+    </tr>
+    <tr><td colspan="2" align="center" style="padding-top:6px;"><b style="color:{{moneyColor}};">{{currentMonthLabel}}</b></td></tr>
+  </table>
+</td>
+
+<td width="50%" height="300" align="center" valign="bottom">
+  <table width="50%" cellspacing="0" cellpadding="0">
+    <tr>
+      <td width="50%" align="center">
+        <a href="{{yearIncomeHref}}" style="text-decoration:none;">{{yearIncome}}</a>
+      </td>
+      <td width="50%" align="center">
+        <a href="{{yearExpensesHref}}" style="text-decoration:none;">{{yearExpenses}}</a>
+      </td>
+    </tr>
+    <tr>
+      <td height="235" align="center" valign="bottom">
+        <a href="{{yearIncomeHref}}" style="text-decoration:none;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGPwn5v5HwAE6QJVdmkDowAAAABJRU5ErkJggg==" width="96" height="{{scale:yearIncomePercent:220}}"></a>
+      </td>
+      <td height="235" align="center" valign="bottom">
+        <a href="{{yearExpensesHref}}" style="text-decoration:none;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGM4ER39HwAF6wJ+xQl0LgAAAABJRU5ErkJggg==" width="96" height="{{scale:yearExpensesPercent:220}}"></a>
+      </td>
+    </tr>
+    <tr><td colspan="2"><hr></td></tr>
+    <tr>
+      <td align="center"><a href="{{yearIncomeHref}}"><b>{{incomeLabel}}</b></a></td>
+      <td align="center"><a href="{{yearExpensesHref}}"><b>{{expensesLabel}}</b></a></td>
+    </tr>
+    <tr><td colspan="2" align="center" style="padding-top:6px;"><b style="color:{{moneyColor}};">{{currentYearLabel}}</b></td></tr>
+  </table>
+</td>
+
+</tr>
+</table>

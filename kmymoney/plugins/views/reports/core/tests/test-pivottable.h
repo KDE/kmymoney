@@ -62,6 +62,8 @@ private Q_SLOTS:
     void testOpeningBalanceWithStockSplitBeforeStart();
     void testOpeningBalanceWithStockSplitAfterStart();
     void testOpeningBalanceAroundStartDate();
+    void testDashboardNetWorthColumns();
+    void testDashboardIncomeExpenseReversals();
 };
 
 }

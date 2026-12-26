@@ -2,6 +2,7 @@
     SPDX-FileCopyrightText: 2005-2021 Thomas Baumgart <ipwizard@users.sourceforge.net>
     SPDX-FileCopyrightText: 2015 Christian Dávid <christian-david@web.de>
     SPDX-FileCopyrightText: 2021 Dawid Wróbel <me@dawidwrobel.com>
+    SPDX-FileCopyrightText: 2026 Roger Collin
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -15,6 +16,9 @@
 
 #include <QMap>
 #include <QObject>
+#include <QList>
+#include <QString>
+#include <QVariantMap>
 
 // ----------------------------------------------------------------------------
 // KDE Includes
@@ -370,6 +374,30 @@ public:
     virtual QVariant requestData(const QString& arg, uint type) = 0;
 };
 
+/**
+ * Describes one optional section supplied by a plugin for the Home page.
+ * The id must be stable and unique within the plugin.
+ */
+struct KMM_PLUGIN_EXPORT HomePageItem {
+    QString id;
+    QString name;
+};
+
+/**
+ * Minimal interface for plugins which contribute sections to the Home page.
+ * KMyMoney owns ordering and visibility; the plugin owns the section content.
+ */
+class KMM_PLUGIN_EXPORT HomePagePlugin
+{
+public:
+    HomePagePlugin() = default;
+    virtual ~HomePagePlugin() = default;
+
+    virtual QList<HomePageItem> homePageItems() const = 0;
+    virtual QString renderHomePageItem(const QString& itemId,
+                                       const QVariantMap& arguments) = 0;
+};
+
 class OnlinePluginExtended;
 
 /**
@@ -382,6 +410,7 @@ struct Container {
     QMap<QString, ImporterPlugin*> importer; // casted standard plugin, if such interface is available
     QMap<QString, StoragePlugin*> storage; // casted standard plugin, if such interface is available
     QMap<QString, DataPlugin*> data; // casted standard plugin, if such interface is available
+    QMap<QString, HomePagePlugin*> homePage; // plugins contributing optional Home sections
 };
 
 } // end of namespace
@@ -395,6 +424,7 @@ Q_DECLARE_INTERFACE(KMyMoneyPlugin::OnlinePlugin, "org.kmymoney.plugin.onlineplu
 Q_DECLARE_INTERFACE(KMyMoneyPlugin::ImporterPlugin, "org.kmymoney.plugin.importerplugin")
 Q_DECLARE_INTERFACE(KMyMoneyPlugin::StoragePlugin, "org.kmymoney.plugin.storageplugin")
 Q_DECLARE_INTERFACE(KMyMoneyPlugin::DataPlugin, "org.kmymoney.plugin.dataplugin")
+Q_DECLARE_INTERFACE(KMyMoneyPlugin::HomePagePlugin, "org.kmymoney.plugin.homepageplugin")
 
 /** @} */
 

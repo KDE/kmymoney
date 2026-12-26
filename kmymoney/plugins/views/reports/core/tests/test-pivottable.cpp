@@ -1832,3 +1832,100 @@ void PivotTableTest::testOpeningBalanceAroundStartDate()
         QFAIL(e.what());
     }
 }
+
+// Exercise the report configurations consumed by the dashboard data requests.
+// These tests cover the native grid contract, not the dashboard UI or its cache.
+void PivotTableTest::testDashboardNetWorthColumns()
+{
+    const QDate today(2005, 1, 15);
+    const QDate firstMonth(today.year(), today.month(), 1);
+    const auto withdrawal = moCheckingOpen.abs() + moCreditOpen.abs() + MyMoneyMoney(100);
+    TransactionHelper transaction(QDate(2005, 1, 10),
+                                  MyMoneySplit::actionName(eMyMoney::Split::Action::Withdrawal),
+                                  withdrawal, acChecking, acSolo);
+
+    auto config = [](const QDate& from, const QDate& to, bool daily) {
+        MyMoneyReport report(eMyMoney::Report::RowType::AssetLiability,
+                             static_cast<unsigned>(eMyMoney::Report::ColumnType::Months),
+                             eMyMoney::TransactionFilter::Date::UserDefined,
+                             eMyMoney::Report::DetailLevel::Total,
+                             eMyMoney::Report::Origin::Generated,
+                             QStringLiteral("Dashboard net worth"), QStringLiteral("Test"));
+        report.setDateFilter(from, to);
+        report.setColumnsAreDays(daily);
+        report.setConvertCurrency(true);
+        report.setIncludingSchedules(false);
+        report.setIncludingForecast(false);
+        return report;
+    };
+    PivotTable history(config(firstMonth.addYears(-10), firstMonth.addDays(-1), false));
+    QCOMPARE(history.columnCount(), 121);
+    const auto historicalTotals = history.grid().m_total.value(eActual);
+    QVERIFY(historicalTotals.size() >= history.columnCount());
+    QVERIFY(MyMoneyMoney(historicalTotals.at(120)) == moCheckingOpen + moCreditOpen);
+
+    PivotTable current(config(today, today, true));
+    QCOMPARE(current.columnCount(), 2);
+    const auto grid = current.grid();
+    const auto totals = grid.m_total.value(eActual);
+    QVERIFY(totals.size() >= current.columnCount());
+    const MyMoneyMoney expected = moCheckingOpen + moCreditOpen - withdrawal;
+    QVERIFY(expected.isNegative());
+    QVERIFY(MyMoneyMoney(totals.at(1)) == expected);
+
+    MyMoneyMoney sum;
+    for (auto group = grid.cbegin(); group != grid.cend(); ++group) {
+        for (auto inner = group.value().cbegin(); inner != group.value().cend(); ++inner) {
+            for (auto account = inner.value().cbegin(); account != inner.value().cend(); ++account) {
+                const auto cells = account.value().value(eActual);
+                QVERIFY(cells.size() >= current.columnCount());
+                MyMoneyMoney value(cells.at(1));
+                if (group.value().m_inverted)
+                    value = -value;
+                sum += value;
+            }
+        }
+    }
+    QVERIFY(sum == expected);
+}
+
+void PivotTableTest::testDashboardIncomeExpenseReversals()
+{
+    const auto income = makeAccount(QStringLiteral("Dashboard income"), eMyMoney::Account::Type::Income,
+                                    MyMoneyMoney(), QDate(2004, 1, 1), acIncome);
+    const auto expenseAction = MyMoneySplit::actionName(eMyMoney::Split::Action::Withdrawal);
+    const auto incomeAction = MyMoneySplit::actionName(eMyMoney::Split::Action::Deposit);
+    TransactionHelper expense(QDate(2004, 10, 1), expenseAction, MyMoneyMoney(100), acChecking, acSolo);
+    TransactionHelper refund(QDate(2004, 11, 1), expenseAction, MyMoneyMoney(-150), acChecking, acSolo);
+    TransactionHelper payment(QDate(2004, 10, 2), incomeAction, MyMoneyMoney(-200), acChecking, income);
+    TransactionHelper reversal(QDate(2004, 11, 2), incomeAction, MyMoneyMoney(250), acChecking, income);
+
+    MyMoneyReport report(eMyMoney::Report::RowType::ExpenseIncome,
+                         static_cast<unsigned>(eMyMoney::Report::ColumnType::Months),
+                         eMyMoney::TransactionFilter::Date::UserDefined,
+                         eMyMoney::Report::DetailLevel::All,
+                         eMyMoney::Report::Origin::Generated,
+                         QStringLiteral("Dashboard income and expenses"), QStringLiteral("Test"));
+    report.setDateFilter(QDate(2004, 1, 1), QDate(2004, 11, 15));
+    report.setColumnsAreDays(false);
+    report.setConvertCurrency(true);
+    report.setIncludingSchedules(false);
+    report.setIncludingForecast(false);
+    report.setIncludingTransfers(false);
+    PivotTable table(report);
+    QCOMPARE(table.columnCount(), 11);
+    const auto grid = table.grid();
+    for (const auto type : {eMyMoney::Account::Type::Income, eMyMoney::Account::Type::Expense}) {
+        const auto key = MyMoneyAccount::accountTypeToString(type);
+        QVERIFY(grid.contains(key));
+        const auto group = grid.value(key);
+        const auto totals = group.m_total.value(eActual);
+        QVERIFY(totals.size() >= table.columnCount());
+        const auto expectedMonth = type == eMyMoney::Account::Type::Income ? MyMoneyMoney(-250) : MyMoneyMoney(-150);
+        QVERIFY(MyMoneyMoney(totals.at(10)) == expectedMonth);
+        MyMoneyMoney year;
+        for (int column = 0; column < table.columnCount(); ++column)
+            year += totals.at(column);
+        QVERIFY(year == MyMoneyMoney(-50));
+    }
+}

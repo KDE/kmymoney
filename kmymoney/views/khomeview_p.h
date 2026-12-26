@@ -7,6 +7,7 @@
     SPDX-FileCopyrightText: 2000-2002 Kevin Tambascio <ktambascio@users.sourceforge.net>
     SPDX-FileCopyrightText: 2017 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
     SPDX-FileCopyrightText: 2021 Dawid Wróbel <me@dawidwrobel.com>
+    SPDX-FileCopyrightText: 2026 Roger Collin
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -74,6 +75,7 @@
 #define VIEW_SCHEDULE       "schedule"
 #define VIEW_WELCOME        "welcome"
 #define VIEW_HOME           "home"
+#define VIEW_HOME_PLUGIN    "homeplugin"
 #define VIEW_REPORTS        "reports"
 
 using namespace Icons;
@@ -490,6 +492,22 @@ public:
             QElapsedTimer t;
             t.start();
             for (it = settings.cbegin(); it != settings.cend(); ++it) {
+                if (it->startsWith(QLatin1String("plugin:"))) {
+                    const auto parts = it->split(QLatin1Char(':'));
+                    if (parts.size() == 3) {
+                        const auto plugin = pPlugins.homePage.value(parts.at(1), nullptr);
+                        if (plugin) {
+                            const QString stateKey = parts.at(1) + QLatin1Char(':') + parts.at(2);
+                            m_html += plugin->renderHomePageItem(
+                                parts.at(2), m_homePagePluginArguments.value(stateKey));
+                            m_html += "<div class=\"gap\">&nbsp;</div>\n";
+                        }
+                    }
+                    qDebug() << "Processed home view section" << *it << "in" << t.restart()
+                             << "ms";
+                    continue;
+                }
+
                 int option = (*it).toInt();
                 if (option > 0) {
                     switch (option) {
@@ -2008,6 +2026,7 @@ public:
     QTimer m_refreshDelayTimer;
     QSize m_startSize;
     bool m_endSkipWithTimerRunning;
+    QHash<QString, QVariantMap> m_homePagePluginArguments;
 };
 
 #endif

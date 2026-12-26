@@ -1,16 +1,21 @@
 /*
     SPDX-FileCopyrightText: 2005-2018 Thomas Baumgart <tbaumgart@kde.org>
     SPDX-FileCopyrightText: 2017 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
+    SPDX-FileCopyrightText: 2026 Roger Collin
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
 #include "ksettingshome.h"
+
+#include <algorithm>
+#include <utility>
 
 // ----------------------------------------------------------------------------
 // QT Includes
 
 #include <QIcon>
 #include <QPushButton>
+#include <QSet>
 #include <QStringList>
 
 // ----------------------------------------------------------------------------
@@ -25,6 +30,7 @@
 
 #include "icons/icons.h"
 #include "kmymoney/kmymoneyutils.h"
+#include "kmymoneyplugin.h"
 #include "kmymoneysettings.h"
 
 using namespace Icons;
@@ -101,12 +107,45 @@ void KSettingsHome::slotLoadItems()
         return;
 
     QStringList list = KMyMoneySettings::listOfItems();
-    QStringList::const_iterator it;
     d->ui->m_homePageList->clear();
     QListWidgetItem* sel = nullptr;
+    QSet<QString> listedPluginItems;
 
-    for (it = list.cbegin(); it != list.cend(); ++it) {
-        int idx = (*it).toInt();
+    auto addItem = [&](const QString& key, const QString& name, bool enabled) {
+        auto item = new QListWidgetItem(name, d->ui->m_homePageList);
+        item->setData(Qt::UserRole, key);
+        item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+        item->setCheckState(enabled ? Qt::Checked : Qt::Unchecked);
+        if (sel == nullptr)
+            sel = item;
+    };
+
+    for (const auto& entry : std::as_const(list)) {
+        const bool enabled = !entry.startsWith(QLatin1Char('-'));
+        const QString key = enabled ? entry : entry.mid(1);
+
+        if (key.startsWith(QLatin1String("plugin:"))) {
+            const auto parts = key.split(QLatin1Char(':'));
+            if (parts.size() != 3)
+                continue;
+
+            const auto plugin = pPlugins.homePage.value(parts.at(1), nullptr);
+            if (!plugin)
+                continue;
+
+            const auto pluginItems = plugin->homePageItems();
+            const auto found = std::find_if(pluginItems.cbegin(), pluginItems.cend(), [&](const auto& item) {
+                return item.id == parts.at(2);
+            });
+            if (found == pluginItems.cend())
+                continue;
+
+            addItem(key, found->name, enabled);
+            listedPluginItems.insert(key);
+            continue;
+        }
+
+        int idx = key.toInt();
         // skip over unknown item entries
         if (idx == 0)
             continue;
@@ -117,17 +156,18 @@ void KSettingsHome::slotLoadItems()
         if (idx == 7)
             continue;
 
-        bool enabled = idx > 0;
-        if (!enabled)
-            idx = -idx;
-        QListWidgetItem* item = new QListWidgetItem(d->ui->m_homePageList);
-        item->setText(KMyMoneyUtils::homePageItemToString(idx));
-        item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+        addItem(QString::number(idx), KMyMoneyUtils::homePageItemToString(idx), enabled);
+    }
 
-        item->setCheckState(enabled ? Qt::Checked : Qt::Unchecked);
-
-        if (sel == nullptr)
-            sel = item;
+    // Newly enabled plugins append their Home items without changing the
+    // user's existing section order. The user explicitly chooses whether a
+    // newly available section is displayed.
+    for (auto pluginIt = pPlugins.homePage.cbegin(); pluginIt != pPlugins.homePage.cend(); ++pluginIt) {
+        for (const auto& pluginItem : pluginIt.value()->homePageItems()) {
+            const QString key = QStringLiteral("plugin:%1:%2").arg(pluginIt.key(), pluginItem.id);
+            if (!listedPluginItems.contains(key))
+                addItem(key, pluginItem.name, false);
+        }
     }
 
     if (sel) {
@@ -139,27 +179,19 @@ void KSettingsHome::slotLoadItems()
 void KSettingsHome::slotUpdateItemList()
 {
     Q_D(KSettingsHome);
-    QString list;
-    QListWidgetItem* it;
+    QStringList entries;
 
-    for (it = d->ui->m_homePageList->item(0); it;) {
-        int item = KMyMoneyUtils::stringToHomePageItem(it->text());
-        if (it->checkState() == Qt::Unchecked)
-            item = -item;
-        list += QString::number(item);
-        if (d->ui->m_homePageList->count() > (d->ui->m_homePageList->row(it) + 1)) {
-            it = d->ui->m_homePageList->item(d->ui->m_homePageList->row(it) + 1);
-            if (it) {
-                list += ',';
-            }
-        } else {
-            break;
-        }
+    for (int row = 0; row < d->ui->m_homePageList->count(); ++row) {
+        const auto item = d->ui->m_homePageList->item(row);
+        QString key = item->data(Qt::UserRole).toString();
+        if (item->checkState() == Qt::Unchecked)
+            key.prepend(QLatin1Char('-'));
+        entries.append(key);
     }
 
     // don't update the list
     d->m_noNeedToUpdateList = true;
-    d->ui->kcfg_ItemList->setText(list);
+    d->ui->kcfg_ItemList->setText(entries.join(QLatin1Char(',')));
     d->m_noNeedToUpdateList = false;
 }
 

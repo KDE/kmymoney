@@ -1,0 +1,66 @@
+<!--
+SPDX-FileCopyrightText: 2026 Roger Collin
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<style type="text/css">
+table.kmm-dashboard-root,
+table.kmm-dashboard-root td,
+table.kmm-dashboard-root a,
+table.kmm-dashboard-root span,
+table.kmm-dashboard-root small {
+  color: {{textColor}};
+  font-size: 100%;
+}
+
+table.kmm-dashboard-root a,
+table.kmm-dashboard-root a:link,
+table.kmm-dashboard-root a:visited {
+  color: {{moneyColor}};
+  font-weight: normal;
+  text-decoration: none;
+}
+
+table.kmm-dashboard-root td.right,
+table.kmm-dashboard-root td.nowrap {
+  color: {{moneyColor}};
+}
+
+table.kmm-dashboard-root td.summaryheader {
+  color: {{headerTextColor}};
+  font-size: 115%;
+  font-weight: bold;
+}
+
+table.kmm-dashboard-root td.dashboard-panel {
+  background-color: {{panelBackgroundColor}};
+  border: 1px solid {{panelBorderColor}};
+  border-top: 0;
+  padding: 6px;
+}
+
+table.kmm-dashboard-root tr.item td {
+  background: transparent;
+  border-bottom: 1px solid {{panelBorderColor}};
+  padding-bottom: 2px;
+  padding-top: 2px;
+}
+</style>
+
+<table class="kmm-dashboard-root" width="97%" cellspacing="8" cellpadding="0" align="center">
+<tr>
+  <td width="50%" class="summaryheader">{{assetsPanelTitle}}</td>
+  <td width="50%" class="summaryheader">{{incomeExpensesPanelTitle}}</td>
+</tr>
+<tr>
+  <td width="50%" class="dashboard-panel" valign="top">{{topLeftPanel}}<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=" width="500" height="1" alt=""></td>
+  <td width="50%" class="dashboard-panel" valign="top">{{topRightPanel}}</td>
+</tr>
+<tr>
+  <td width="50%" class="summaryheader">{{withdrawalsPanelTitle}}</td>
+  <td width="50%" class="summaryheader">{{netWorthPanelTitle}}</td>
+</tr>
+<tr>
+  <td width="50%" class="dashboard-panel" valign="top">{{bottomLeftPanel}}</td>
+  <td width="50%" class="dashboard-panel" valign="top">{{bottomRightPanel}}</td>
+</tr>
+</table>

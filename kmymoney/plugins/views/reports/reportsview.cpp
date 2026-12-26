@@ -10,6 +10,12 @@
 // ----------------------------------------------------------------------------
 // QT Includes
 
+#include <QDebug>
+#include <QElapsedTimer>
+#include <QLoggingCategory>
+#include <QVariantList>
+#include <QVariantMap>
+
 // ----------------------------------------------------------------------------
 // KDE Includes
 
@@ -24,6 +30,7 @@
 #include "kreportchartview.h"
 #include "kreportsview.h"
 #include "mymoneyenums.h"
+#include "mymoneyexception.h"
 #include "mymoneyfile.h"
 #include "mymoneysecurity.h"
 #include "pivotgrid.h"
@@ -32,6 +39,10 @@
 #include "viewinterface.h"
 
 #define VIEW_LEDGER "ledger"
+
+namespace {
+Q_LOGGING_CATEGORY(lcDashboardReports, "kmymoney.reports.dashboard", QtWarningMsg)
+}
 
 ReportsView::ReportsView(QObject* parent, const KPluginMetaData& metaData, const QVariantList& args)
     : KMyMoneyPlugin::Plugin(parent, metaData, args)
@@ -67,6 +78,167 @@ QVariant ReportsView::requestData(const QString& arg, uint type)
         return QVariant::fromValue(netWorthForecast(arg));
     case eWidgetPlugin::WidgetType::Budget:
         return QVariant(budget());
+    case eWidgetPlugin::WidgetType::NetWorthHistory: {
+        // Data-only request: 120 completed months plus today.
+        const auto today = QDate::fromString(arg, Qt::ISODate);
+        if (!today.isValid())
+            return {};
+        QElapsedTimer timer;
+        timer.start();
+        const QDate firstMonth(today.year(), today.month(), 1);
+        const auto begin = firstMonth.addYears(-10);
+        auto report = [](const QDate& from, const QDate& to, bool daily, QVariantMap* accountValues = nullptr) {
+            MyMoneyReport cfg(eMyMoney::Report::RowType::AssetLiability,
+                              static_cast<unsigned>(eMyMoney::Report::ColumnType::Months),
+                              eMyMoney::TransactionFilter::Date::UserDefined,
+                              eMyMoney::Report::DetailLevel::Total,
+                              eMyMoney::Report::Origin::Generated,
+                              i18n("Net Worth History"), i18n("Generated Report"));
+            cfg.setDateFilter(from, to);
+            cfg.setColumnsAreDays(daily);
+            cfg.setConvertCurrency(true);
+            cfg.setIncludingSchedules(false);
+            cfg.setIncludingForecast(false);
+            reports::PivotTable table(cfg);
+            const auto grid = table.grid();
+            const auto row = grid.m_total.value(reports::eActual);
+            const int columns = table.columnCount();
+            // The totals row can contain additional allocated cells. Only the
+            // logical columns used by the native report renderer are populated.
+            if (columns <= 0 || row.size() < columns) {
+                qCWarning(lcDashboardReports) << "Native net worth invalid grid size:" << row.size() << columns;
+                return reports::PivotGridRow();
+            }
+            // Return individual account valuations in base currency, using
+            // the same final logical column and sign convention as the grand total.
+            if (accountValues) {
+                MyMoneyMoney sum;
+                QVariantMap extracted;
+                for (auto group = grid.cbegin(); group != grid.cend(); ++group) {
+                    for (auto inner = group.value().cbegin(); inner != group.value().cend(); ++inner) {
+                        for (auto account = inner.value().cbegin(); account != inner.value().cend(); ++account) {
+                            const auto cells = account.value().value(reports::eActual);
+                            const auto id = account.key().id();
+                            if (cells.size() < columns || extracted.contains(id))
+                                return reports::PivotGridRow();
+                            MyMoneyMoney value(cells.at(columns - 1));
+                            if (group.value().m_inverted)
+                                value = -value;
+                            extracted.insert(id, QVariant::fromValue(value));
+                            sum += value;
+                        }
+                    }
+                }
+                if (sum != MyMoneyMoney(row.at(columns - 1))) {
+                    qCWarning(lcDashboardReports) << "Native account valuations do not reconcile to report total";
+                    return reports::PivotGridRow();
+                }
+                *accountValues = extracted;
+            }
+            reports::PivotGridRow result;
+            result.reserve(columns);
+            for (int column = 0; column < columns; ++column)
+                result.append(row.at(column));
+            return result;
+        };
+        try {
+            const auto history = report(begin, firstMonth.addDays(-1), false);
+            QVariantMap accountValues;
+            const auto current = report(today, today, true, &accountValues);
+            // Running-sum reports have an opening-balance column at index 0.
+            if (history.size() != 121 || current.size() != 2) {
+                qCWarning(lcDashboardReports) << "Native net worth unexpected column counts:" << history.size() << current.size();
+                return {};
+            }
+            QVariantList values;
+            for (int i = 1; i < history.size(); ++i)
+                values.append(QVariant::fromValue(MyMoneyMoney(history.at(i))));
+            values.append(QVariant::fromValue(MyMoneyMoney(current.at(1))));
+            qCDebug(lcDashboardReports) << "Native net worth report:" << timer.elapsed() << "ms, points:" << values.size();
+            QVariantMap result;
+            result.insert(QStringLiteral("history"), values);
+            result.insert(QStringLiteral("accountValues"), accountValues);
+            return result;
+        } catch (const MyMoneyException&) {
+            qCWarning(lcDashboardReports) << "Native net worth report failed";
+            return {};
+        }
+    }
+    case eWidgetPlugin::WidgetType::IncomeExpenseHistory: {
+        const auto today = QDate::fromString(arg, Qt::ISODate);
+        if (!today.isValid())
+            return {};
+        QElapsedTimer timer;
+        timer.start();
+        try {
+            MyMoneyReport cfg(eMyMoney::Report::RowType::ExpenseIncome,
+                              static_cast<unsigned>(eMyMoney::Report::ColumnType::Months),
+                              eMyMoney::TransactionFilter::Date::UserDefined,
+                              eMyMoney::Report::DetailLevel::All,
+                              eMyMoney::Report::Origin::Generated,
+                              i18n("Income and Expenses"), i18n("Generated Report"));
+            cfg.setDateFilter(QDate(today.year(), 1, 1), today);
+            cfg.setColumnsAreDays(false);
+            cfg.setConvertCurrency(true);
+            cfg.setIncludingSchedules(false);
+            cfg.setIncludingForecast(false);
+            cfg.setIncludingTransfers(false);
+            reports::PivotTable table(cfg);
+            const auto grid = table.grid();
+            const int columns = table.columnCount();
+            if (columns != today.month()) {
+                qCWarning(lcDashboardReports) << "Native income/expense unexpected columns:" << columns;
+                return {};
+            }
+            QVariantMap month, year, result;
+            for (const auto accountType : {eMyMoney::Account::Type::Income, eMyMoney::Account::Type::Expense}) {
+                const auto key = MyMoneyAccount::accountTypeToString(accountType);
+                if (!grid.contains(key))
+                    return {};
+                const auto group = grid.value(key);
+                const auto totals = group.m_total.value(reports::eActual);
+                if (totals.size() < columns)
+                    return {};
+                MyMoneyMoney monthSum, yearSum, nativeYear;
+                for (int col = 0; col < columns; ++col)
+                    nativeYear += totals.at(col);
+                for (auto inner = group.cbegin(); inner != group.cend(); ++inner) {
+                    for (auto row = inner.value().cbegin(); row != inner.value().cend(); ++row) {
+                        const auto cells = row.value().value(reports::eActual);
+                        const auto id = row.key().id();
+                        if (cells.size() < columns || year.contains(id))
+                            return {};
+                        MyMoneyMoney annual;
+                        for (int col = 0; col < columns; ++col)
+                            annual += cells.at(col);
+                        const MyMoneyMoney monthly(cells.at(columns - 1));
+                        monthSum += monthly;
+                        yearSum += annual;
+                        // PivotTable displays expense rows positive; the dashboard
+                        // uses cash-flow signs for its existing category rendering.
+                        const auto sign = accountType == eMyMoney::Account::Type::Expense ? MyMoneyMoney::MINUS_ONE : MyMoneyMoney(1, 1);
+                        month.insert(id, QVariant::fromValue(monthly * sign));
+                        year.insert(id, QVariant::fromValue(annual * sign));
+                    }
+                }
+                if (monthSum != MyMoneyMoney(totals.at(columns - 1)) || yearSum != nativeYear) {
+                    qCWarning(lcDashboardReports) << "Native income/expense category totals mismatch:" << key;
+                    return {};
+                }
+                const auto prefix = accountType == eMyMoney::Account::Type::Income ? QStringLiteral("Income") : QStringLiteral("Expenses");
+                const auto sign = accountType == eMyMoney::Account::Type::Expense ? MyMoneyMoney::MINUS_ONE : MyMoneyMoney(1, 1);
+                result.insert(QStringLiteral("month") + prefix, QVariant::fromValue(monthSum * sign));
+                result.insert(QStringLiteral("year") + prefix, QVariant::fromValue(yearSum * sign));
+            }
+            result.insert(QStringLiteral("monthCategories"), month);
+            result.insert(QStringLiteral("yearCategories"), year);
+            qCDebug(lcDashboardReports) << "Native income/expense report:" << timer.elapsed() << "ms, columns:" << columns;
+            return result;
+        } catch (const MyMoneyException&) {
+            qCWarning(lcDashboardReports) << "Native income/expense report failed";
+            return {};
+        }
+    }
     default:
         return QVariant();
     }

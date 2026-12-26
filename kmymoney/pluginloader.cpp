@@ -2,6 +2,7 @@
     SPDX-FileCopyrightText: 2017 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
     SPDX-FileCopyrightText: 2021 Thomas Baumgart <tbaumgart@kde.org>
     SPDX-FileCopyrightText: 2021 Dawid Wróbel <me@dawidwrobel.com>
+    SPDX-FileCopyrightText: 2026 Roger Collin
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -77,6 +78,7 @@ void pluginHandling(Action action, Container& ctnPlugins, QWidget* parent, KXMLG
                 ctnPlugins.importer.remove(it.key());
                 ctnPlugins.storage.remove(it.key());
                 ctnPlugins.data.remove(it.key());
+                ctnPlugins.homePage.remove(it.key());
 
                 guiFactory->removeClient(it.value());
                 it.value()->unplug();
@@ -133,6 +135,10 @@ void pluginHandling(Action action, Container& ctnPlugins, QWidget* parent, KXMLG
                 auto IData = qobject_cast<DataPlugin*>(plugin);
                 if (IData)
                     ctnPlugins.data.insert((*it).pluginId(), IData);
+
+                auto IHomePage = qobject_cast<HomePagePlugin*>(plugin);
+                if (IHomePage)
+                    ctnPlugins.homePage.insert((*it).pluginId(), IHomePage);
             }
         }
     }

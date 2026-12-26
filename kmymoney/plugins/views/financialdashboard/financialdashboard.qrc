@@ -1,0 +1,16 @@
+<RCC>
+  <qresource prefix="/financialdashboard">
+    <file>html/assets-liabilities.html</file>
+    <file>html/assets.html</file>
+    <file>html/assets-scroll-list.html</file>
+    <file>html/assets-scroll-totals.html</file>
+    <file>html/dashboard-layout.html</file>
+    <file>html/income-expenses-detail-row.html</file>
+    <file>html/income-expenses-detail.html</file>
+    <file>html/income-expenses.html</file>
+    <file>html/networth-chart.conf</file>
+    <file>html/networth.html</file>
+    <file>html/withdrawal-row.html</file>
+    <file>html/withdrawals.html</file>
+  </qresource>
+</RCC>

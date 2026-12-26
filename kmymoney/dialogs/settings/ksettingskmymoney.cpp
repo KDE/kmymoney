@@ -2,6 +2,7 @@
     SPDX-FileCopyrightText: 2014-2016 Christian Dávid <christian-david@web.de>
     SPDX-FileCopyrightText: 2017-2018 Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
     SPDX-FileCopyrightText: 2026      Thomas Baumgart <tbaumgart@kde.org>
+    SPDX-FileCopyrightText: 2026 Roger Collin
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
@@ -91,6 +92,7 @@ KSettingsKMyMoney::KSettingsKMyMoney(QWidget* parent, const QString& name, KCore
 
     connect(pluginsPage, &KSettingsPlugins::changed, this, &KSettingsKMyMoney::slotPluginsChanged);
     connect(pluginsPage, &KSettingsPlugins::settingsChanged, this, &KConfigDialog::settingsChanged);
+    connect(pluginsPage, &KSettingsPlugins::settingsChanged, homePage, &KSettingsHome::slotLoadItems);
     connect(generalPage, &KSettingsGeneral::haveValidInput, this, &KSettingsKMyMoney::slotEnableFinishButton);
     connect(onlineQuotesPage, &KSettingsOnlineQuotes::haveValidInput, this, &KSettingsKMyMoney::slotEnableFinishButtonQuotes);
 

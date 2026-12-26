@@ -379,6 +379,8 @@ cmake_dependent_option(ENABLE_REPORTSVIEW "Enable reports view." ON
 add_feature_info("Reports view" ENABLE_REPORTSVIEW "Adds possibility to display chart and table reports.")
 option(ENABLE_BUDGETVIEW "Enable budget view" ON)
 add_feature_info("Budget view" ENABLE_BUDGETVIEW "Adds possibility to plan a budget.")
+option(ENABLE_FINANCIALDASHBOARD "Enable Financial Dashboard plugin" ON)
+add_feature_info("Financial Dashboard" ENABLE_FINANCIALDASHBOARD "Adds an optional interactive Home page dashboard.")
 option(ENABLE_ONLINEJOBOUTBOXVIEW "Enable online job outbox view" ON)
 add_feature_info("Online job outbox view" ENABLE_ONLINEJOBOUTBOXVIEW "Adds outbox for sending online jobs.")
 

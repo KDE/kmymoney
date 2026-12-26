@@ -39,6 +39,10 @@ target_link_libraries(settings PUBLIC
   Alkimia::alkimia
 )
 
+target_link_libraries(settings PRIVATE
+  KF${QT_MAJOR_VERSION}::XmlGui
+)
+
 if (ENABLE_HOLIDAYS)
   target_link_libraries(settings PUBLIC KF${QT_MAJOR_VERSION}::Holidays)
 endif()
