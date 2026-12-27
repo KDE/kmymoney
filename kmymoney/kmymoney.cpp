@@ -2260,7 +2260,7 @@ bool KMyMoneyApp::isImportableFile(const QUrl& url)
     // which is really just for testing.  the statement file is not exposed
     // to users.
     if (it_plugin == pPlugins.importer.cend())
-        if (MyMoneyStatement::isStatementFile(url.path()))
+        if (MyMoneyStatement::isStatementFile(url.toLocalFile()))
             result = true;
 
     // Place code here to test for QIF and other locally-supported formats
