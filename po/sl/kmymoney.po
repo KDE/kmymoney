@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:09+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2026-12-23 16:59+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -77,14 +77,14 @@ msgstr ""
 "transakcije bodo prezrte."
 
 #: kmymoney/converter/mymoneystatementreader.cpp:786
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1621
 #, kde-format
 msgid "Security not found"
 msgstr "Vrednostnega papirja ni bilo mogoče najti"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:839
 #: kmymoney/converter/mymoneystatementreader.cpp:845
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1605
 #, kde-format
 msgid "Statement Importer"
 msgstr "Uvoznik izkaza"
@@ -275,7 +275,7 @@ msgstr ""
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Ni mogoče vnesti časovno načrtovane transakcije '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2172
+#: kmymoney/converter/mymoneystatementreader.cpp:2170
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -287,7 +287,7 @@ msgstr ""
 ">Ime razporeda:<b>%1</b><br/>Transakcija:<i>%2 %3</i><br />Ali želite, da "
 "KMyMoney zdaj vnese ta urnik, da se lahko transakciji ujemata?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2184
+#: kmymoney/converter/mymoneystatementreader.cpp:2182
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -320,7 +320,7 @@ msgstr[3] ""
 "se razlikujeta samo za %1 dni.<br />Ali želite, da KMyMoney zdaj vnese ta "
 "urnik, da se lahko transakciji ujemata?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2201
+#: kmymoney/converter/mymoneystatementreader.cpp:2199
 #, kde-format
 msgid "Schedule found"
 msgstr "Najden razpored"
@@ -1005,7 +1005,7 @@ msgstr "Urejevalnik menjalnih tečajev/cenika"
 #: kmymoney/plugins/onlinetasks/sepa/ui/sepacredittransferedit.ui:61
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:246
 #: kmymoney/plugins/views/reports/core/listtable.cpp:687
-#: kmymoney/views/khomeview_p.h:627 kmymoney/views/newspliteditor.ui:32
+#: kmymoney/views/khomeview_p.h:645 kmymoney/views/newspliteditor.ui:32
 #: kmymoney/views/newtransactioneditor.ui:59
 #: kmymoney/views/newtransactionform.ui:145
 #: kmymoney/widgets/ktransactionfilter.cpp:124
@@ -1081,7 +1081,7 @@ msgstr "xxx"
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:119
 #: kmymoney/plugins/views/reports/core/listtable.cpp:685
 #: kmymoney/views/investtransactioneditor.ui:260
-#: kmymoney/views/khomeview_p.h:612 kmymoney/views/newtransactioneditor.ui:84
+#: kmymoney/views/khomeview_p.h:630 kmymoney/views/newtransactioneditor.ui:84
 #: kmymoney/views/newtransactionform.ui:110
 #: kmymoney/widgets/ktransactionfilter.cpp:116
 #: kmymoney/widgets/ktransactionfilter.ui:138
@@ -2369,7 +2369,7 @@ msgstr "Vrste"
 #: kmymoney/dialogs/kmymoneyfileinfodlg.ui:285
 #: kmymoney/views/investtransactioneditor.ui:54
 #: kmymoney/views/investtransactioneditor.ui:236
-#: kmymoney/views/khomeview_p.h:1088
+#: kmymoney/views/khomeview_p.h:1106
 #, kde-format
 msgid "Total"
 msgstr "Skupno"
@@ -2384,7 +2384,7 @@ msgstr "Skupno"
 msgid "Closed"
 msgstr "Zaprto"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:281
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:295
 #, kde-format
 msgid "Do you really want to delete the selected price entry?"
 msgid_plural "Do you really want to delete the selected price entries?"
@@ -2393,12 +2393,12 @@ msgstr[1] "Ali res želite izbrisati izbrana vnosa cen?"
 msgstr[2] "Ali res želite izbrisati izbrane vnose cen?"
 msgstr[3] "Ali res želite izbrisati izbrane vnose cen?"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:282
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:296
 #, kde-format
 msgid "Delete price information"
 msgstr "Zbriši podatke o ceni"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:348
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:362
 #, kde-format
 msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
@@ -2407,20 +2407,20 @@ msgstr ""
 "Ni prednostnih valutnih parov. Najprej jih vnesite na strani »Spletni "
 "tečaji« (Online Quotes) v nastavitvah, na primer USD>EUR."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:349
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:402
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:363
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:416
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, kde-format
 msgid "Merge directions"
 msgstr "Zlij smeri"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
 msgstr "Ni shranjenih cen v nasprotni smeri priljubljenega para cen."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:391
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:405
 #, kde-format
 msgctxt "@info %1 and %2 are currency ids, %3 and %4 are numbers"
 msgid ""
@@ -2430,7 +2430,7 @@ msgstr ""
 "%1>%2: %3 cen pretvorjenih, %4 izpuščenih, ker ima prednostna smer za ta dan "
 "že določeno ceno"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:399
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:413
 #, kde-format
 msgid ""
 "The prices of the opposite direction of these pairs will be merged into the "
@@ -2446,32 +2446,32 @@ msgstr ""
 "\n"
 "Tega dejanja ni mogoče razveljaviti. Ali želite nadaljevati?"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, kde-format
 msgid "Unable to merge the prices: %1"
 msgstr "Ni mogoče združiti cen: %1"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:459
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:473
 #, kde-format
 msgid "New price..."
 msgstr "Nova cena..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:460
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
 #, kde-format
 msgid "Edit price..."
 msgstr "Uredi ceno..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:461
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:475
 #, kde-format
 msgid "Online Price Update..."
 msgstr "Spletno osveževanje cen..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:462
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:476
 #, kde-format
 msgid "Delete price..."
 msgstr "Zbriši ceno..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:488
 #, kde-format
 msgctxt "@title:menu"
 msgid "Price options"
@@ -2535,7 +2535,7 @@ msgstr "Spremeni"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_onlineQuoteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:89
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:65
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
 #, kde-format
 msgid "Online Quotes"
 msgstr "Spletne navedbe"
@@ -2634,7 +2634,10 @@ msgid "Liability"
 msgstr "Obveznost"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:553 kmymoney/kmymoney.cpp:474
-#: kmymoney/models/ledgerfilterbase.cpp:75 kmymoney/views/khomeview_p.h:1846
+#: kmymoney/models/ledgerfilterbase.cpp:75
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1345
+#: kmymoney/views/khomeview_p.h:1864
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:78
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:394
@@ -4202,25 +4205,25 @@ msgstr ""
 "<html><head/><body><p align=\"center\">Namig: Namestite teme ikon Kisik, "
 "Tango ali Sapica za večjo izbiro.</p></body></html>"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:55
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
 #, kde-format
 msgctxt "General settings"
 msgid "General"
 msgstr "Splošno"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
 #: kmymoney/views/kmymoneyview.cpp:186
 #, kde-format
 msgid "Home"
 msgstr "Domov"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:58
 #, kde-format
 msgctxt "Ledger view settings"
 msgid "Ledger"
 msgstr "Glavna knjiga"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:60
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:61
 #, kde-format
 msgctxt "@title Page name for schedules view"
 msgid ""
@@ -4230,22 +4233,22 @@ msgstr ""
 "Načrtovane\n"
 "transakcije"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
 #, kde-format
 msgid "Colors"
 msgstr "Barve"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:68
 #, kde-format
 msgid "Fonts"
 msgstr "Pisave"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:69
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:70
 #, kde-format
 msgid "Icons"
 msgstr "Ikone"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:71
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:72
 #, kde-format
 msgid "Plugins"
 msgstr "Vtičniki"
@@ -4709,7 +4712,7 @@ msgstr "Očiščeno"
 #: kmymoney/dialogs/settings/ksettingsregister.ui:365
 #: kmymoney/plugins/views/reports/core/listtable.cpp:709
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:190
-#: kmymoney/views/khomeview_p.h:1063
+#: kmymoney/views/khomeview_p.h:1081
 #: kmymoney/widgets/kmymoneyreconcilecombo.cpp:32
 #, kde-format
 msgid "Reconciled"
@@ -6768,7 +6771,7 @@ msgstr "Zbriši cene"
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -6776,8 +6779,8 @@ msgstr "Napaka pri nalaganju datoteke '%1'."
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -10910,7 +10913,7 @@ msgstr "Očisti izbiro polja zapiska."
 #: kmymoney/plugins/views/reports/core/listtable.cpp:759
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:216
 #: kmymoney/plugins/woob/dialogs/mapaccountwizard.ui:86
-#: kmymoney/views/khomeview_p.h:1067
+#: kmymoney/views/khomeview_p.h:1085
 #, kde-format
 msgid "Balance"
 msgstr "Saldo"
@@ -13503,11 +13506,11 @@ msgstr "(neznano)"
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:484
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:616
 #: kmymoney/plugins/views/reports/core/listtable.cpp:697
-#: kmymoney/plugins/views/reports/reportsview.cpp:232
+#: kmymoney/plugins/views/reports/reportsview.cpp:404
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:203
 #: kmymoney/views/investtransactioneditor.ui:98
-#: kmymoney/views/khomeview_p.h:624 kmymoney/views/khomeview_p.h:1050
-#: kmymoney/views/khomeview_p.h:1179 kmymoney/views/newtransactioneditor.ui:17
+#: kmymoney/views/khomeview_p.h:642 kmymoney/views/khomeview_p.h:1068
+#: kmymoney/views/khomeview_p.h:1197 kmymoney/views/newtransactioneditor.ui:17
 #: kmymoney/widgets/ktransactionfilter.cpp:110
 #: kmymoney/widgets/ktransactionfilter.ui:113
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:73
@@ -14969,168 +14972,168 @@ msgstr "Bančni izpisek"
 msgid "Other application"
 msgstr "Druga aplikacija"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:179
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:242
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested interest"
 msgstr "Ponovno investirane obresti"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:182
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:245
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend"
 msgstr "Reinvestirana dividenda"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:185
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:248
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (long term)"
 msgstr "Reinvestirana dividenda (dolgoročno)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:188
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:251
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (short term)"
 msgstr "Reinvestirana dividenda (kratkoročno)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:191
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:254
 #, kde-format
 msgctxt "Category name"
 msgid "Dividend"
 msgstr "Dividenda"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:194
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:257
 #, kde-format
 msgctxt "Category name"
 msgid "Interest"
 msgstr "Obresti"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:197
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:260
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (short term)"
 msgstr "Kapitalski dobički (kratkoročni)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:200
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:263
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (mid term)"
 msgstr "Kapitalski dobički (srednjeročni)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:203
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:266
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (long term)"
 msgstr "Kapitalski dobički (dolgoročni)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:206
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:269
 #, kde-format
 msgctxt "Category name"
 msgid "Returned capital"
 msgstr "Povrnjen kapital"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:272
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous income"
 msgstr "Drugi dohodki"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:275
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous expense"
 msgstr "Drugi izdatki"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:215
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:278
 #, kde-format
 msgctxt "Category name"
 msgid "Margin interest"
 msgstr "Obrestna mera marže"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:218
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:281
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "Naložbene pristojbine"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:220
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:283
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "Neznana vrsta QIF %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:261
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:324
 #, kde-format
 msgctxt "Name of equity account for imported cash adjustments"
 msgid "Cash Adjustments"
 msgstr "Prilagoditve gotovine"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Date format selection"
 msgstr "Izbira datumskega formata"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr "Izberite format datuma, ki ustreza vaši vhodni datoteki"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:447
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:510
 #, kde-format
 msgid "Importing QIF..."
 msgstr "Uvažanje QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:546
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:616
 #, kde-format
 msgid "Reading QIF..."
 msgstr "Branje QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr "Napaka pri zagonu filtra '%1'."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Filter error"
 msgstr "Napaka filtra"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:585
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:655
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "Ost obv"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:590
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:660
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "Invst"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:605
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:675
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "Kat"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:608
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:678
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "Vrednostni papir"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:611
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:681
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "Cene"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:620
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:690
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Razred"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:804
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:874
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -15140,29 +15143,29 @@ msgstr ""
 "Račun %1 ima trenutno začetni saldo %2. Ta datoteka QIF poroča začetni saldo "
 "%3. Bi radi prepisali v trenutni saldo s tistega iz datoteke QIF?"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:805
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:875
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "Prepiši začetni saldo"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:972
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1042
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "Ni mogoče najti računa: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:986
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:996
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1021
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1056
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1066
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1091
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "Avtogenerirano od uvoznika QIF"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1013
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1083
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "Uvoženo iz QIF, ni imena računa"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1119
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -15173,18 +15176,18 @@ msgstr ""
 "se razlikuje od tistega, ki je že v datoteki. Prosimo, popravite to ročno, "
 "ko je uvoz končan."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1052
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1122
 #, kde-format
 msgid "Opening balance problem"
 msgstr "Problem otvoritvene bilance"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "Napaka pri ustvarjanju transakcije otvoritvenega stanja"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1178
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1417
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1248
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1487
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -15201,13 +15204,13 @@ msgstr ""
 "pritisnite \"Prekliči\" se bo operacija uvoza prekinila. Uvoz lahko znova "
 "zaženete in izberite drug profil QIF ali ustvarite novega."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1185
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1424
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1255
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1494
 #, kde-format
 msgid "Invalid date format"
 msgstr "Neveljaven format datuma"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1549
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1619
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
@@ -15216,12 +15219,12 @@ msgstr ""
 "Ta naložbeni račun ne vsebuje \"%1\" vrednostnega papirja. Transakcije, ki "
 "vključujejo ta vrednostni papir, bodo prezrte."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2122
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2209
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (Naložba)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2123
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2210
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr "Avtogenerirano od uvoznika QIF iz vnosa računa vzajemcev"
@@ -16062,6 +16065,185 @@ msgctxt "header of the budget name column"
 msgid "Name"
 msgstr "Ime"
 
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
+#, fuzzy, kde-format
+#| msgctxt "Investment action"
+#| msgid "Withdrawal"
+msgid "Withdrawal"
+msgstr "Dvig"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Liability accounts"
+msgid "Asset and liability accounts"
+msgstr "Računi obveznosti"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Income and Expenses"
+msgid "Income and expense categories"
+msgstr "Dohodki in izdatki"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
+#, fuzzy, kde-format
+#| msgid "Financial framework"
+msgctxt "@title Home page section"
+msgid "Financial Dashboard"
+msgstr "Finančno omrežje"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
+#, fuzzy, kde-format
+#| msgid "Asset"
+msgid "Assets"
+msgstr "Imetje"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1098
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1358
+#: kmymoney/views/khomeview_p.h:1558
+#, kde-format
+msgid "Total Assets"
+msgstr "Skupaj imetja"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
+#, fuzzy, kde-format
+#| msgid "Liability"
+msgid "Liabilities"
+msgstr "Obveznost"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
+#: kmymoney/views/khomeview_p.h:1566
+#, kde-format
+msgid "Total Liabilities"
+msgstr "Skupaj obveznosti"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1112
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1366
+#: kmymoney/plugins/views/reports/kreportsview_p.h:372
+#: kmymoney/views/khomeview_p.h:1577
+#, kde-format
+msgid "Net Worth"
+msgstr "Neto vrednost"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1346
+#: kmymoney/views/khomeview_p.h:1870
+#, kde-format
+msgid "Expenses"
+msgstr "Izdatki"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
+#, fuzzy, kde-format
+#| msgid "Loading transactions..."
+msgid "No matching transactions."
+msgstr "Nalaganje transakcij..."
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
+#, fuzzy, kde-format
+#| msgctxt "Go to previous page of the wizard"
+#| msgid "&Back"
+msgid "Back"
+msgstr "Nazaj"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
+#, fuzzy, kde-format
+#| msgid "Assets & Liabilities"
+msgid "Assets, Liabilities & Net Worth"
+msgstr "Imetja in obveznosti"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
+#, fuzzy, kde-format
+#| msgid "Income & Expenses"
+msgid "Income vs Expenses"
+msgstr "Dohodki in izdatki"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
+#, kde-format
+msgid "Top 10 Withdrawals — Last 30 Days"
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
+#, fuzzy, kde-format
+#| msgid "Net Worth By Year"
+msgid "Net Worth — 10 Years"
+msgstr "Neto vrednost po letih"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
+#, fuzzy, kde-format
+#| msgid "Balance: %1"
+msgid "Balance (%1)"
+msgstr "Stanje: %1"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Month"
+msgstr "Trenutni mesec"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
+#, fuzzy, kde-format
+#| msgid "Current year"
+msgid "Current Year"
+msgstr "Trenutno leto"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Net Worth"
+msgstr "Trenutni mesec"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth history"
+msgstr "Neto vrednost zdaj"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
+#, kde-format
+msgid "Current month and current year chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
+#, kde-format
+msgid "Largest-withdrawal bars will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
+#, kde-format
+msgid "Historical net-worth chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
+#, kde-format
+msgid "Native report data is unavailable or could not be reconciled."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
+#, fuzzy, kde-format
+#| msgid "Enable reports plugin to see this chart."
+msgid "Enable the Reports plugin to display this panel."
+msgstr "Omogočite vtičnik za poročila za ogled tega grafikona."
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
+#, kde-format
+msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
+#, kde-format
+msgid ""
+"Withdrawal ranking may be incomplete: %1 expense transaction omitted because "
+"an exchange rate is unavailable."
+msgid_plural ""
+"Withdrawal ranking may be incomplete: %1 expense transactions omitted "
+"because an exchange rate is unavailable."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
 #: kmymoney/plugins/views/forecast/kforecastview.ui:272
@@ -16348,13 +16530,13 @@ msgstr[2] "%1 dnevi"
 msgstr[3] "%1 dni"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:382
-#: kmymoney/views/khomeview_p.h:1248
+#: kmymoney/views/khomeview_p.h:1266
 #, kde-format
 msgid "The balance of %1 is below the minimum balance %2 today."
 msgstr "Saldo %1 je danes pod najnižjim saldom %2."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:387
-#: kmymoney/views/khomeview_p.h:1252
+#: kmymoney/views/khomeview_p.h:1270
 #, kde-format
 msgid "The balance of %2 will drop below the minimum balance %3 in %1 day."
 msgid_plural ""
@@ -16365,19 +16547,19 @@ msgstr[2] "Stanje %2 bo padlo pod najnižje stanje %3 v %1 dnevih."
 msgstr[3] "Stanje %2 bo padlo pod najnižje stanje %3 v %1 dnevih."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:406
-#: kmymoney/views/khomeview_p.h:1270
+#: kmymoney/views/khomeview_p.h:1288
 #, kde-format
 msgid "The balance of %1 is below %2 today."
 msgstr "Saldo %1 je danes pod %2."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:411
-#: kmymoney/views/khomeview_p.h:1275
+#: kmymoney/views/khomeview_p.h:1293
 #, kde-format
 msgid "The balance of %1 is above %2 today."
 msgstr "Saldo %1 je danes nad %2."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:418
-#: kmymoney/views/khomeview_p.h:1281
+#: kmymoney/views/khomeview_p.h:1299
 #, kde-format
 msgid "The balance of %2 will drop below %3 in %1 day."
 msgid_plural "The balance of %2 will drop below %3 in %1 days."
@@ -16387,7 +16569,7 @@ msgstr[2] "Stanje %2 bo padlo pod %3 v %1 dneh."
 msgstr[3] "Stanje %2 bo padlo pod %3 v %1 dneh."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:425
-#: kmymoney/views/khomeview_p.h:1288
+#: kmymoney/views/khomeview_p.h:1306
 #, kde-format
 msgid "The balance of %2 will raise above %3 in %1 day."
 msgid_plural "The balance of %2 will raise above %3 in %1 days."
@@ -16456,7 +16638,7 @@ msgid "No data provided by reports plugin for this chart."
 msgstr "Ni podatkov v vtičniku za poročila za ta grafikon."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:670
-#: kmymoney/views/khomeview_p.h:578 kmymoney/views/khomeview_p.h:1585
+#: kmymoney/views/khomeview_p.h:596 kmymoney/views/khomeview_p.h:1603
 #, kde-format
 msgid "Enable reports plugin to see this chart."
 msgstr "Omogočite vtičnik za poročila za ogled tega grafikona."
@@ -17327,7 +17509,7 @@ msgstr "Obseg"
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.cpp:205
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.ui:49
 #: kmymoney/plugins/views/reports/kreporttab.cpp:403
-#: kmymoney/views/khomeview_p.h:1122
+#: kmymoney/views/khomeview_p.h:1140
 #, kde-format
 msgid "Report"
 msgstr "Poročilo"
@@ -17485,6 +17667,7 @@ msgstr ""
 "obnovitve.</qt>"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:311
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
 #, kde-format
 msgid "Income and Expenses"
 msgstr "Dohodki in izdatki"
@@ -17576,12 +17759,6 @@ msgstr "Dohodki in izdatki stolpični graf"
 #, kde-format
 msgid "Income and Expenses Pie Chart"
 msgstr "Dohodki in izdatki krožni grafikon"
-
-#: kmymoney/plugins/views/reports/kreportsview_p.h:372
-#: kmymoney/views/khomeview_p.h:1559
-#, kde-format
-msgid "Net Worth"
-msgstr "Neto vrednost"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:379
 #, kde-format
@@ -17775,7 +17952,7 @@ msgid "Budgeted vs. Actual This Year (YTM)"
 msgstr "Letno načrtovano v primerjavi z dejanskim"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:755
-#: kmymoney/plugins/views/reports/reportsview.cpp:181
+#: kmymoney/plugins/views/reports/reportsview.cpp:353
 #, kde-format
 msgid "Monthly Budgeted vs. Actual"
 msgstr "Mesečni proračun v primerjavi z dejanskim"
@@ -17860,9 +18037,11 @@ msgid "%1 YTD Account Transactions"
 msgstr "%1 račun transakcije od pred enim letom"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:953
-#: kmymoney/plugins/views/reports/reportsview.cpp:83
-#: kmymoney/plugins/views/reports/reportsview.cpp:124
-#: kmymoney/plugins/views/reports/reportsview.cpp:182
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
+#: kmymoney/plugins/views/reports/reportsview.cpp:255
+#: kmymoney/plugins/views/reports/reportsview.cpp:296
+#: kmymoney/plugins/views/reports/reportsview.cpp:354
 #, kde-format
 msgid "Generated Report"
 msgstr "Zgenerirano poročilo"
@@ -17952,58 +18131,64 @@ msgstr "Nastavi to poročilo"
 msgid "Configure"
 msgstr "Nastavi"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:53
+#: kmymoney/plugins/views/reports/reportsview.cpp:64
 #, kde-format
 msgid "Reports"
 msgstr "Poročila"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:82
-#: kmymoney/plugins/views/reports/reportsview.cpp:123
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth History"
+msgstr "Neto vrednost zdaj"
+
+#: kmymoney/plugins/views/reports/reportsview.cpp:254
+#: kmymoney/plugins/views/reports/reportsview.cpp:295
 #, kde-format
 msgid "Net Worth Forecast"
 msgstr "Napoved neto vrednosti"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:159
-#: kmymoney/views/khomeview_p.h:1581
+#: kmymoney/plugins/views/reports/reportsview.cpp:331
+#: kmymoney/views/khomeview_p.h:1599
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Budget"
 msgstr "Proračun"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:164
+#: kmymoney/plugins/views/reports/reportsview.cpp:336
 #, kde-format
 msgid "You have no budgets to display."
 msgstr "Nimate nobenega proračuna za prikaz."
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:194
+#: kmymoney/plugins/views/reports/reportsview.cpp:366
 #, kde-format
 msgid "Current Month Summary"
 msgstr "Povzetek trenutnega meseca"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:198
-#: kmymoney/plugins/views/reports/reportsview.cpp:235
+#: kmymoney/plugins/views/reports/reportsview.cpp:370
+#: kmymoney/plugins/views/reports/reportsview.cpp:407
 #, kde-format
 msgid "Budgeted"
 msgstr "V proračunu"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:201
-#: kmymoney/plugins/views/reports/reportsview.cpp:238
+#: kmymoney/plugins/views/reports/reportsview.cpp:373
+#: kmymoney/plugins/views/reports/reportsview.cpp:410
 #, kde-format
 msgid "Actual"
 msgstr "Dejansko"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:204
-#: kmymoney/plugins/views/reports/reportsview.cpp:241
+#: kmymoney/plugins/views/reports/reportsview.cpp:376
+#: kmymoney/plugins/views/reports/reportsview.cpp:413
 #, kde-format
 msgid "Difference"
 msgstr "Razlika"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:228
+#: kmymoney/plugins/views/reports/reportsview.cpp:400
 #, kde-format
 msgid "Budget Overruns"
 msgstr "Prekoračitev proračuna"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:297
+#: kmymoney/plugins/views/reports/reportsview.cpp:469
 #, kde-format
 msgid "No Budget Categories have been overrun"
 msgstr "Nobena proračunska kategorija ni bila presežena"
@@ -18402,7 +18587,7 @@ msgstr "<p>Izberite ime za to poročilo.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel7)
 #: kmymoney/plugins/views/reports/reporttabgeneral.ui:123
-#: kmymoney/views/khomeview_p.h:1124
+#: kmymoney/views/khomeview_p.h:1142
 #, kde-format
 msgid "Comment"
 msgstr "Komentar"
@@ -20970,7 +21155,7 @@ msgstr "Prezri"
 msgid "Cancel processing of schedule entry."
 msgstr "Prekliči obdelavo vnosa v načrt."
 
-#: kmymoney/views/khomeview.cpp:231
+#: kmymoney/views/khomeview.cpp:254
 #, kde-format
 msgid ""
 "Before KMyMoney can give you detailed information about your financial "
@@ -20981,105 +21166,105 @@ msgstr ""
 "morate ustvariti vsaj en račun. Do takrat kaže KMyMoney namesto tega stran "
 "dobrodošlice."
 
-#: kmymoney/views/khomeview_p.h:159
+#: kmymoney/views/khomeview_p.h:161
 #, kde-format
 msgctxt "@info:placeholder Shown when the application starts up"
 msgid "Loading..."
 msgstr "Nalaganje..."
 
-#: kmymoney/views/khomeview_p.h:501
+#: kmymoney/views/khomeview_p.h:519
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Preferred Accounts"
 msgstr "Prednostni računi"
 
-#: kmymoney/views/khomeview_p.h:506
+#: kmymoney/views/khomeview_p.h:524
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Payment Accounts"
 msgstr "Plačilni računi"
 
-#: kmymoney/views/khomeview_p.h:564
+#: kmymoney/views/khomeview_p.h:582
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Net Worth Forecast"
 msgstr "Napoved neto vrednosti"
 
-#: kmymoney/views/khomeview_p.h:615
+#: kmymoney/views/khomeview_p.h:633
 #, kde-format
 msgid "Next"
 msgstr "Naslednji"
 
-#: kmymoney/views/khomeview_p.h:618
+#: kmymoney/views/khomeview_p.h:636
 #, kde-format
 msgid "Skip"
 msgstr "Preskoči"
 
 #. i18n: ectx: attribute (title), widget (QWizardPage, ScheduleWizardPage)
-#: kmymoney/views/khomeview_p.h:621
+#: kmymoney/views/khomeview_p.h:639
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:78
 #: kmymoney/wizards/newloanwizard/schedulewizardpage.ui:6
 #, kde-format
 msgid "Schedule"
 msgstr "Časovni načrt"
 
-#: kmymoney/views/khomeview_p.h:630
+#: kmymoney/views/khomeview_p.h:648
 #, kde-format
 msgid "Balance after"
 msgstr "Stanje po"
 
-#: kmymoney/views/khomeview_p.h:684
+#: kmymoney/views/khomeview_p.h:702
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Scheduled Payments"
 msgstr "Planirana plačila"
 
-#: kmymoney/views/khomeview_p.h:692
+#: kmymoney/views/khomeview_p.h:710
 #, kde-format
 msgctxt "@title Home page sub-section"
 msgid "Overdue payments"
 msgstr "Zamujena plačila"
 
-#: kmymoney/views/khomeview_p.h:728
+#: kmymoney/views/khomeview_p.h:746
 #, kde-format
 msgctxt "@title Home page sub-section"
 msgid "Payments due today"
 msgstr "Danes zapadla plačila"
 
-#: kmymoney/views/khomeview_p.h:743
+#: kmymoney/views/khomeview_p.h:761
 #, kde-format
 msgctxt "@title Home page sub-section"
 msgid "Future payments"
 msgstr "Bodoča plačila"
 
-#: kmymoney/views/khomeview_p.h:806
+#: kmymoney/views/khomeview_p.h:824
 #, kde-format
 msgctxt "Less..."
 msgid "Show fewer schedules on the list"
 msgstr "Na seznamu pokaži manj časovnih načrtov"
 
-#: kmymoney/views/khomeview_p.h:808
+#: kmymoney/views/khomeview_p.h:826
 #, kde-format
 msgctxt "More..."
 msgid "Show more schedules on the list"
 msgstr "Na seznamu pokaži več časovnih načrtov"
 
-#: kmymoney/views/khomeview_p.h:861
+#: kmymoney/views/khomeview_p.h:879
 #, kde-format
 msgid "Enter schedule"
 msgstr "Vnesi časovni načrt"
 
-#: kmymoney/views/khomeview_p.h:866
+#: kmymoney/views/khomeview_p.h:884
 #, kde-format
 msgid "Skip schedule"
 msgstr "Preskoči časovni načrt"
 
-#: kmymoney/views/khomeview_p.h:872
+#: kmymoney/views/khomeview_p.h:890
 #, kde-format
 msgid "Edit schedule"
 msgstr "Uredi časovni načrt"
 
-#: kmymoney/views/khomeview_p.h:876
+#: kmymoney/views/khomeview_p.h:894
 #, kde-format
 msgid " (%1 payment)"
 msgid_plural " (%1 payments)"
@@ -21088,36 +21273,36 @@ msgstr[1] " (%1 plačili)"
 msgstr[2] " (%1 plačila)"
 msgstr[3] " (%1 plačil)"
 
-#: kmymoney/views/khomeview_p.h:1054
+#: kmymoney/views/khomeview_p.h:1072
 #, kde-format
 msgctxt "Header not marked"
 msgid "!M"
 msgstr "!M"
 
-#: kmymoney/views/khomeview_p.h:1057
+#: kmymoney/views/khomeview_p.h:1075
 #, kde-format
 msgctxt "Header cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1060
+#: kmymoney/views/khomeview_p.h:1078
 #, kde-format
 msgctxt "Header not reconciled"
 msgid "!R"
 msgstr "!R"
 
-#: kmymoney/views/khomeview_p.h:1073
+#: kmymoney/views/khomeview_p.h:1091
 #, kde-format
 msgid "To Minimum Balance<br>/ Maximum Credit"
 msgstr "Do minimalnega stanja<br>/ Največji dobropis"
 
-#: kmymoney/views/khomeview_p.h:1117
+#: kmymoney/views/khomeview_p.h:1135
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Favorite Reports"
 msgstr "Priljubljena poročila"
 
-#: kmymoney/views/khomeview_p.h:1173
+#: kmymoney/views/khomeview_p.h:1191
 #, kde-format
 msgctxt "@title Home page section Forecast days"
 msgid "%1 Day Forecast"
@@ -21127,7 +21312,7 @@ msgstr[1] "%1 dnevna napoved"
 msgstr[2] "%1 dnevna napoved"
 msgstr[3] "%1 dnevna napoved"
 
-#: kmymoney/views/khomeview_p.h:1184
+#: kmymoney/views/khomeview_p.h:1202
 #, kde-format
 msgctxt "Forecast days"
 msgid "%1 day"
@@ -21137,131 +21322,116 @@ msgstr[1] "%1 dni"
 msgstr[2] "%1 dni"
 msgstr[3] "%1 dni"
 
-#: kmymoney/views/khomeview_p.h:1407
+#: kmymoney/views/khomeview_p.h:1425
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Assets and Liabilities Summary"
 msgstr "Povzetek imetij in obveznosti"
 
-#: kmymoney/views/khomeview_p.h:1431
+#: kmymoney/views/khomeview_p.h:1449
 #, kde-format
 msgctxt "@title:column table on home page: not marked"
 msgid "!M"
 msgstr "!M"
 
-#: kmymoney/views/khomeview_p.h:1435
+#: kmymoney/views/khomeview_p.h:1453
 #, kde-format
 msgctxt "@title:column table on home page: cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1439
+#: kmymoney/views/khomeview_p.h:1457
 #, kde-format
 msgctxt "@title:column table on home page: not reconciled"
 msgid "!R"
 msgstr "!R"
 
-#: kmymoney/views/khomeview_p.h:1443
+#: kmymoney/views/khomeview_p.h:1461
 #, kde-format
 msgctxt "@title:column table on home page: last reconciliation date"
 msgid "Reconciled"
 msgstr "Usklajeno"
 
-#: kmymoney/views/khomeview_p.h:1446
+#: kmymoney/views/khomeview_p.h:1464
 #, kde-format
 msgctxt "@title:column table on home page"
 msgid "Balance"
 msgstr "Saldo"
 
-#: kmymoney/views/khomeview_p.h:1450
+#: kmymoney/views/khomeview_p.h:1468
 #, kde-format
 msgctxt "@title:column table on home page"
 msgid "Asset Accounts"
 msgstr "Računi imetij"
 
-#: kmymoney/views/khomeview_p.h:1455
+#: kmymoney/views/khomeview_p.h:1473
 #, kde-format
 msgctxt "@title:column table on home page"
 msgid "Liability Accounts"
 msgstr "Računi obveznosti"
 
-#: kmymoney/views/khomeview_p.h:1540
-#, kde-format
-msgid "Total Assets"
-msgstr "Skupaj imetja"
-
-#: kmymoney/views/khomeview_p.h:1548
-#, kde-format
-msgid "Total Liabilities"
-msgstr "Skupaj obveznosti"
-
-#: kmymoney/views/khomeview_p.h:1836
+#: kmymoney/views/khomeview_p.h:1854
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Cash Flow Summary"
 msgstr "Povzetek denarnega toka"
 
-#: kmymoney/views/khomeview_p.h:1841
+#: kmymoney/views/khomeview_p.h:1859
 #, kde-format
 msgid "Income and Expenses of Current Month"
 msgstr "Prihodki in izdatki tekočega meseca"
 
-#: kmymoney/views/khomeview_p.h:1849
+#: kmymoney/views/khomeview_p.h:1867
 #, kde-format
 msgid "Scheduled Income"
 msgstr "Časovni plan prihodkov"
 
-#: kmymoney/views/khomeview_p.h:1852
-#, kde-format
-msgid "Expenses"
-msgstr "Izdatki"
-
-#: kmymoney/views/khomeview_p.h:1855
+#: kmymoney/views/khomeview_p.h:1873
 #, kde-format
 msgid "Scheduled Expenses"
 msgstr "Časovni plan izdatkov"
 
-#: kmymoney/views/khomeview_p.h:1883
+#: kmymoney/views/khomeview_p.h:1901
 #, kde-format
 msgid "Liquid Assets and Liabilities"
 msgstr "Likvidna imetja in obveznosti"
 
-#: kmymoney/views/khomeview_p.h:1888
+#: kmymoney/views/khomeview_p.h:1906
 #, kde-format
 msgid "Liquid Assets"
 msgstr "Likvidna imetja"
 
-#: kmymoney/views/khomeview_p.h:1891
+#: kmymoney/views/khomeview_p.h:1909
 #, kde-format
 msgid "Transfers to Liquid Liabilities"
 msgstr "Prenosi na likvidne obveznosti"
 
-#: kmymoney/views/khomeview_p.h:1894
+#: kmymoney/views/khomeview_p.h:1912
 #, kde-format
 msgid "Liquid Liabilities"
 msgstr "Likvidne obveznosti"
 
-#: kmymoney/views/khomeview_p.h:1897
+#: kmymoney/views/khomeview_p.h:1915
 #, kde-format
 msgid "Other Transfers"
 msgstr "Drugi prenosi"
 
-#: kmymoney/views/khomeview_p.h:1940
+#: kmymoney/views/khomeview_p.h:1958
 #, kde-format
 msgid "Cash Flow Status"
 msgstr "Stanje denarnega toka"
 
-#: kmymoney/views/khomeview_p.h:1945
+#: kmymoney/views/khomeview_p.h:1963
 #, kde-format
 msgid "Expected Liquid Assets"
 msgstr "Pričakovana likvidna imetja"
 
-#: kmymoney/views/khomeview_p.h:1948
+#: kmymoney/views/khomeview_p.h:1966
 #, kde-format
 msgid "Expected Liquid Liabilities"
 msgstr "Pričakovane likvidne obveznosti"
 
-#: kmymoney/views/khomeview_p.h:1951
+#: kmymoney/views/khomeview_p.h:1969
 #, kde-format
 msgid "Expected Profit/Loss"
 msgstr "Pričakovan dobiček/izguba"

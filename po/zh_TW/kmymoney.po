@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:09+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2025-10-01 23:25+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -78,14 +78,14 @@ msgid ""
 msgstr "匯入的報表包含了沒有抵押品的投資交易。這些交易將被忽略。"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:786
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1621
 #, kde-format
 msgid "Security not found"
 msgstr "找不到抵押品"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:839
 #: kmymoney/converter/mymoneystatementreader.cpp:845
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1605
 #, kde-format
 msgid "Statement Importer"
 msgstr "報表匯入器"
@@ -271,7 +271,7 @@ msgstr "您必須選擇帳戶，或是建立帳戶，或是按下「中止」鍵
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "無法輸入排程交易 %1"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2172
+#: kmymoney/converter/mymoneystatementreader.cpp:2170
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMyMoney has found a scheduled transaction named <b>%1</b> which matches "
@@ -286,7 +286,7 @@ msgstr ""
 "KMyMoney 找到了名為 <b>%1</b> 的排程交易，與匯入交易比對相符。您要 KMyMoney "
 "現在輸入此排程，以便符合該筆交易嗎？"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2184
+#: kmymoney/converter/mymoneystatementreader.cpp:2182
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMyMoney has found a scheduled transaction named <b>%1</b> which matches "
@@ -306,7 +306,7 @@ msgstr[0] ""
 "KMyMoney 找到了名為 <b>%1</b> 的排程交易，與匯入交易比對相符。您要 KMyMoney "
 "現在輸入此排程，以便符合該筆交易嗎？"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2201
+#: kmymoney/converter/mymoneystatementreader.cpp:2199
 #, kde-format
 msgid "Schedule found"
 msgstr "找到排程"
@@ -978,7 +978,7 @@ msgstr "換匯率 / 價格編輯器"
 #: kmymoney/plugins/onlinetasks/sepa/ui/sepacredittransferedit.ui:61
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:246
 #: kmymoney/plugins/views/reports/core/listtable.cpp:687
-#: kmymoney/views/khomeview_p.h:627 kmymoney/views/newspliteditor.ui:32
+#: kmymoney/views/khomeview_p.h:645 kmymoney/views/newspliteditor.ui:32
 #: kmymoney/views/newtransactioneditor.ui:59
 #: kmymoney/views/newtransactionform.ui:145
 #: kmymoney/widgets/ktransactionfilter.cpp:124
@@ -1054,7 +1054,7 @@ msgstr "xxx"
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:119
 #: kmymoney/plugins/views/reports/core/listtable.cpp:685
 #: kmymoney/views/investtransactioneditor.ui:260
-#: kmymoney/views/khomeview_p.h:612 kmymoney/views/newtransactioneditor.ui:84
+#: kmymoney/views/khomeview_p.h:630 kmymoney/views/newtransactioneditor.ui:84
 #: kmymoney/views/newtransactionform.ui:110
 #: kmymoney/widgets/ktransactionfilter.cpp:116
 #: kmymoney/widgets/ktransactionfilter.ui:138
@@ -2316,7 +2316,7 @@ msgstr "類型"
 #: kmymoney/dialogs/kmymoneyfileinfodlg.ui:285
 #: kmymoney/views/investtransactioneditor.ui:54
 #: kmymoney/views/investtransactioneditor.ui:236
-#: kmymoney/views/khomeview_p.h:1088
+#: kmymoney/views/khomeview_p.h:1106
 #, kde-format
 msgid "Total"
 msgstr "總計"
@@ -2331,39 +2331,39 @@ msgstr "總計"
 msgid "Closed"
 msgstr "已關閉"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:281
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:295
 #, kde-format
 msgid "Do you really want to delete the selected price entry?"
 msgid_plural "Do you really want to delete the selected price entries?"
 msgstr[0] "您確定要刪除選取的價格項目嗎？"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:282
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:296
 #, kde-format
 msgid "Delete price information"
 msgstr "刪除價格資訊"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:348
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:362
 #, kde-format
 msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:349
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:402
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:363
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:416
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, fuzzy, kde-format
 #| msgid "Merge Transactions"
 msgid "Merge directions"
 msgstr "合併交易"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:391
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:405
 #, kde-format
 msgctxt "@info %1 and %2 are currency ids, %3 and %4 are numbers"
 msgid ""
@@ -2371,7 +2371,7 @@ msgid ""
 "price for that day"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:399
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:413
 #, kde-format
 msgid ""
 "The prices of the opposite direction of these pairs will be merged into the "
@@ -2382,33 +2382,33 @@ msgid ""
 "This cannot be undone. Do you want to continue?"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, fuzzy, kde-format
 #| msgid "Unable to delete investment: %1"
 msgid "Unable to merge the prices: %1"
 msgstr "無法刪除投資：%1"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:459
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:473
 #, kde-format
 msgid "New price..."
 msgstr "新增價格..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:460
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
 #, kde-format
 msgid "Edit price..."
 msgstr "編輯價格..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:461
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:475
 #, kde-format
 msgid "Online Price Update..."
 msgstr "線上價格更新..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:462
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:476
 #, kde-format
 msgid "Delete price..."
 msgstr "刪除價格..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:488
 #, fuzzy, kde-format
 #| msgctxt "Menu header"
 #| msgid "Price options"
@@ -2474,7 +2474,7 @@ msgstr "變更"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_onlineQuoteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:89
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:65
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
 #, kde-format
 msgid "Online Quotes"
 msgstr "線上報價"
@@ -2572,7 +2572,10 @@ msgid "Liability"
 msgstr "負債"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:553 kmymoney/kmymoney.cpp:474
-#: kmymoney/models/ledgerfilterbase.cpp:75 kmymoney/views/khomeview_p.h:1846
+#: kmymoney/models/ledgerfilterbase.cpp:75
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1345
+#: kmymoney/views/khomeview_p.h:1864
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:78
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:394
@@ -4143,25 +4146,25 @@ msgid ""
 "icon theme to get wider selection.</p></body></html>"
 msgstr "用這個來清除此交易的所有分割"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:55
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
 #, kde-format
 msgctxt "General settings"
 msgid "General"
 msgstr "一般"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
 #: kmymoney/views/kmymoneyview.cpp:186
 #, kde-format
 msgid "Home"
 msgstr "首頁"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:58
 #, kde-format
 msgctxt "Ledger view settings"
 msgid "Ledger"
 msgstr "分類簿"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:60
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:61
 #, fuzzy, kde-format
 #| msgid ""
 #| "Scheduled\n"
@@ -4172,22 +4175,22 @@ msgid ""
 "transactions"
 msgstr "排程交易"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
 #, kde-format
 msgid "Colors"
 msgstr "顏色"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:68
 #, kde-format
 msgid "Fonts"
 msgstr "字型"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:69
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:70
 #, kde-format
 msgid "Icons"
 msgstr "圖示"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:71
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:72
 #, kde-format
 msgid "Plugins"
 msgstr "外掛程式"
@@ -4642,7 +4645,7 @@ msgstr "已清算"
 #: kmymoney/dialogs/settings/ksettingsregister.ui:365
 #: kmymoney/plugins/views/reports/core/listtable.cpp:709
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:190
-#: kmymoney/views/khomeview_p.h:1063
+#: kmymoney/views/khomeview_p.h:1081
 #: kmymoney/widgets/kmymoneyreconcilecombo.cpp:32
 #, kde-format
 msgid "Reconciled"
@@ -6763,7 +6766,7 @@ msgstr "刪除價格..."
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -6771,8 +6774,8 @@ msgstr "載入檔案 %1 時發生錯誤。"
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -11066,7 +11069,7 @@ msgstr "OFX 匯入檔選擇"
 #: kmymoney/plugins/views/reports/core/listtable.cpp:759
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:216
 #: kmymoney/plugins/woob/dialogs/mapaccountwizard.ui:86
-#: kmymoney/views/khomeview_p.h:1067
+#: kmymoney/views/khomeview_p.h:1085
 #, kde-format
 msgid "Balance"
 msgstr "餘額"
@@ -13674,11 +13677,11 @@ msgstr "（未知）"
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:484
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:616
 #: kmymoney/plugins/views/reports/core/listtable.cpp:697
-#: kmymoney/plugins/views/reports/reportsview.cpp:232
+#: kmymoney/plugins/views/reports/reportsview.cpp:404
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:203
 #: kmymoney/views/investtransactioneditor.ui:98
-#: kmymoney/views/khomeview_p.h:624 kmymoney/views/khomeview_p.h:1050
-#: kmymoney/views/khomeview_p.h:1179 kmymoney/views/newtransactioneditor.ui:17
+#: kmymoney/views/khomeview_p.h:642 kmymoney/views/khomeview_p.h:1068
+#: kmymoney/views/khomeview_p.h:1197 kmymoney/views/newtransactioneditor.ui:17
 #: kmymoney/widgets/ktransactionfilter.cpp:110
 #: kmymoney/widgets/ktransactionfilter.ui:113
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:73
@@ -15112,7 +15115,7 @@ msgstr "銀行報表"
 msgid "Other application"
 msgstr "其他應用程式"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:179
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:242
 #, fuzzy, kde-format
 #| msgctxt "Category name"
 #| msgid "Reinvested dividend"
@@ -15120,165 +15123,165 @@ msgctxt "Category name"
 msgid "Reinvested interest"
 msgstr "紅利再投資"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:182
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:245
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend"
 msgstr "紅利再投資"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:185
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:248
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (long term)"
 msgstr "紅利再投資（長期）"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:188
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:251
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (short term)"
 msgstr "紅利再投資（短期）"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:191
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:254
 #, kde-format
 msgctxt "Category name"
 msgid "Dividend"
 msgstr "紅利"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:194
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:257
 #, kde-format
 msgctxt "Category name"
 msgid "Interest"
 msgstr "利息"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:197
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:260
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (short term)"
 msgstr "資本收益（短期）"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:200
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:263
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (mid term)"
 msgstr "資本收益（中期）"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:203
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:266
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (long term)"
 msgstr "資本收益（長期）"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:206
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:269
 #, kde-format
 msgctxt "Category name"
 msgid "Returned capital"
 msgstr "回收本金"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:272
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous income"
 msgstr "其他收入"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:275
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous expense"
 msgstr "其他支出"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:215
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:278
 #, fuzzy, kde-format
 #| msgid "Variable interest rate"
 msgctxt "Category name"
 msgid "Margin interest"
 msgstr "浮動利率"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:218
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:281
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "投資費用"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:220
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:283
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "未知的 QIF 型態 %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:261
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:324
 #, kde-format
 msgctxt "Name of equity account for imported cash adjustments"
 msgid "Cash Adjustments"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Date format selection"
 msgstr "日期格式選取"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr "選擇您的輸入檔內使用的日期格式"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:447
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:510
 #, fuzzy, kde-format
 #| msgid "Importing QIF ..."
 msgid "Importing QIF..."
 msgstr "匯入 QIF 中..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:546
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:616
 #, fuzzy, kde-format
 #| msgid "Reading QIF ..."
 msgid "Reading QIF..."
 msgstr "讀取 QIF 中..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr "執行過濾器「%1」時發生錯誤。"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Filter error"
 msgstr "過濾器錯誤"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:585
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:655
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "其他債務"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:590
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:660
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "投資"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:605
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:675
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "類別"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:608
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:678
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "抵押品"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:611
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:681
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "價格"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:620
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:690
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "分類"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:804
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:874
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -15288,29 +15291,29 @@ msgstr ""
 "%1 帳戶目前的開戶金額為 %2。QIF 檔案報告的開戶金額為 %3。您要用 QIF 檔內的資"
 "料覆寫目前帳戶的資料嗎？"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:805
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:875
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "覆寫開戶金額"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:972
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1042
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "找不到帳戶：%1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:986
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:996
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1021
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1056
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1066
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1091
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "由 QIF 匯入器自動產生"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1013
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1083
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "QIF 已匯入，未提供帳戶名稱"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1119
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -15320,18 +15323,18 @@ msgstr ""
 "KMyMoney 已匯入第二個開戶金額交易到帳戶 <b>%1</b> 內。請在匯入完成後手動修正"
 "此問題。"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1052
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1122
 #, kde-format
 msgid "Opening balance problem"
 msgstr "開戶金額發生問題"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "建立開戶金額交易時發生錯誤"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1178
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1417
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1248
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1487
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -15346,25 +15349,25 @@ msgstr ""
 "按下「繼續」可以將此筆交易的日期設為今天。按下「取消」則會中止匯入。中止後您"
 "可以重新開始匯入並選擇不同的 QIF 設定檔，或是建立新的設定檔。"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1185
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1424
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1255
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1494
 #, kde-format
 msgid "Invalid date format"
 msgstr "無效的日期格式"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1549
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1619
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
 "involving this security will be ignored."
 msgstr "此投資帳戶並未包含抵押品 %1。包含此抵押品的交易將被忽略。"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2122
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2209
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1（投資）"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2123
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2210
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr "由 QIF 匯入器從型態為「共同基金」的帳戶中自動產生"
@@ -16202,6 +16205,180 @@ msgctxt "header of the budget name column"
 msgid "Name"
 msgstr "名稱"
 
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
+#, fuzzy, kde-format
+#| msgid "&Withdrawal"
+msgid "Withdrawal"
+msgstr "提款(&W)"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Liability accounts"
+msgid "Asset and liability accounts"
+msgstr "負債帳戶"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Income and Expenses"
+msgid "Income and expense categories"
+msgstr "收入與支出"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
+#, kde-format
+msgctxt "@title Home page section"
+msgid "Financial Dashboard"
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
+#, fuzzy, kde-format
+#| msgid "Asset"
+msgid "Assets"
+msgstr "資產"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1098
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1358
+#: kmymoney/views/khomeview_p.h:1558
+#, kde-format
+msgid "Total Assets"
+msgstr "總共資產"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
+#, fuzzy, kde-format
+#| msgid "Liability"
+msgid "Liabilities"
+msgstr "負債"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
+#: kmymoney/views/khomeview_p.h:1566
+#, kde-format
+msgid "Total Liabilities"
+msgstr "總共負債"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1112
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1366
+#: kmymoney/plugins/views/reports/kreportsview_p.h:372
+#: kmymoney/views/khomeview_p.h:1577
+#, kde-format
+msgid "Net Worth"
+msgstr "淨值"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1346
+#: kmymoney/views/khomeview_p.h:1870
+#, kde-format
+msgid "Expenses"
+msgstr "支出"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
+#, fuzzy, kde-format
+#| msgid "Loading transactions..."
+msgid "No matching transactions."
+msgstr "載入交易中..."
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
+#, fuzzy, kde-format
+#| msgctxt "Go to previous page of the wizard"
+#| msgid "&Back"
+msgid "Back"
+msgstr "返回(&B)"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
+#, fuzzy, kde-format
+#| msgid "Assets & Liabilities"
+msgid "Assets, Liabilities & Net Worth"
+msgstr "資產與負債"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
+#, fuzzy, kde-format
+#| msgid "Income & Expenses"
+msgid "Income vs Expenses"
+msgstr "收入與支出"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
+#, kde-format
+msgid "Top 10 Withdrawals — Last 30 Days"
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
+#, fuzzy, kde-format
+#| msgid "Net Worth By Year"
+msgid "Net Worth — 10 Years"
+msgstr "各年份淨值"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
+#, fuzzy, kde-format
+#| msgid "Balance: %1"
+msgid "Balance (%1)"
+msgstr "餘額：%1"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Month"
+msgstr "目前的月份"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
+#, fuzzy, kde-format
+#| msgid "Current year"
+msgid "Current Year"
+msgstr "目前年份"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Net Worth"
+msgstr "目前的月份"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth history"
+msgstr "今天的淨值"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
+#, kde-format
+msgid "Current month and current year chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
+#, kde-format
+msgid "Largest-withdrawal bars will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
+#, kde-format
+msgid "Historical net-worth chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
+#, kde-format
+msgid "Native report data is unavailable or could not be reconciled."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
+#, fuzzy, kde-format
+#| msgid "Show the report version of this chart"
+msgid "Enable the Reports plugin to display this panel."
+msgstr "顯示此圖表的報告版本"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
+#, kde-format
+msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
+#, kde-format
+msgid ""
+"Withdrawal ranking may be incomplete: %1 expense transaction omitted because "
+"an exchange rate is unavailable."
+msgid_plural ""
+"Withdrawal ranking may be incomplete: %1 expense transactions omitted "
+"because an exchange rate is unavailable."
+msgstr[0] ""
+
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
 #: kmymoney/plugins/views/forecast/kforecastview.ui:272
@@ -16485,13 +16662,13 @@ msgid_plural "%1 days"
 msgstr[0] "%1 天"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:382
-#: kmymoney/views/khomeview_p.h:1248
+#: kmymoney/views/khomeview_p.h:1266
 #, kde-format
 msgid "The balance of %1 is below the minimum balance %2 today."
 msgstr "%1 的餘額今天會低於最小餘額 %2。"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:387
-#: kmymoney/views/khomeview_p.h:1252
+#: kmymoney/views/khomeview_p.h:1270
 #, kde-format
 msgid "The balance of %2 will drop below the minimum balance %3 in %1 day."
 msgid_plural ""
@@ -16499,26 +16676,26 @@ msgid_plural ""
 msgstr[0] "%2 的餘額會在 %1 天內低於最小餘額 %3。"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:406
-#: kmymoney/views/khomeview_p.h:1270
+#: kmymoney/views/khomeview_p.h:1288
 #, kde-format
 msgid "The balance of %1 is below %2 today."
 msgstr "%1 的餘額今日會低於 %2。"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:411
-#: kmymoney/views/khomeview_p.h:1275
+#: kmymoney/views/khomeview_p.h:1293
 #, kde-format
 msgid "The balance of %1 is above %2 today."
 msgstr "%1 的餘額今日會高於 %2。"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:418
-#: kmymoney/views/khomeview_p.h:1281
+#: kmymoney/views/khomeview_p.h:1299
 #, kde-format
 msgid "The balance of %2 will drop below %3 in %1 day."
 msgid_plural "The balance of %2 will drop below %3 in %1 days."
 msgstr[0] "%2 的餘額會在 %1 天內低於 %3。"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:425
-#: kmymoney/views/khomeview_p.h:1288
+#: kmymoney/views/khomeview_p.h:1306
 #, kde-format
 msgid "The balance of %2 will raise above %3 in %1 day."
 msgid_plural "The balance of %2 will raise above %3 in %1 days."
@@ -16585,7 +16762,7 @@ msgid "No data provided by reports plugin for this chart."
 msgstr "顯示此圖表的報告版本"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:670
-#: kmymoney/views/khomeview_p.h:578 kmymoney/views/khomeview_p.h:1585
+#: kmymoney/views/khomeview_p.h:596 kmymoney/views/khomeview_p.h:1603
 #, fuzzy, kde-format
 #| msgid "Show the report version of this chart"
 msgid "Enable reports plugin to see this chart."
@@ -17479,7 +17656,7 @@ msgstr "範圍"
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.cpp:205
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.ui:49
 #: kmymoney/plugins/views/reports/kreporttab.cpp:403
-#: kmymoney/views/khomeview_p.h:1122
+#: kmymoney/views/khomeview_p.h:1140
 #, kde-format
 msgid "Report"
 msgstr "報告"
@@ -17645,6 +17822,7 @@ msgid ""
 msgstr "您確定要刪除報告 <b>%1</b> 嗎？這個動作無法回復。"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:311
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
 #, kde-format
 msgid "Income and Expenses"
 msgstr "收入與支出"
@@ -17737,12 +17915,6 @@ msgstr "收入與支出圖形"
 #, kde-format
 msgid "Income and Expenses Pie Chart"
 msgstr "收入與支出圓餅圖"
-
-#: kmymoney/plugins/views/reports/kreportsview_p.h:372
-#: kmymoney/views/khomeview_p.h:1559
-#, kde-format
-msgid "Net Worth"
-msgstr "淨值"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:379
 #, kde-format
@@ -17939,7 +18111,7 @@ msgid "Budgeted vs. Actual This Year (YTM)"
 msgstr "本年度的預算 vs 實際（YTM）"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:755
-#: kmymoney/plugins/views/reports/reportsview.cpp:181
+#: kmymoney/plugins/views/reports/reportsview.cpp:353
 #, kde-format
 msgid "Monthly Budgeted vs. Actual"
 msgstr "每月預算與實際支出"
@@ -18024,9 +18196,11 @@ msgid "%1 YTD Account Transactions"
 msgstr "%1 YTD 帳戶交易"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:953
-#: kmymoney/plugins/views/reports/reportsview.cpp:83
-#: kmymoney/plugins/views/reports/reportsview.cpp:124
-#: kmymoney/plugins/views/reports/reportsview.cpp:182
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
+#: kmymoney/plugins/views/reports/reportsview.cpp:255
+#: kmymoney/plugins/views/reports/reportsview.cpp:296
+#: kmymoney/plugins/views/reports/reportsview.cpp:354
 #, kde-format
 msgid "Generated Report"
 msgstr "產生的報告"
@@ -18118,59 +18292,65 @@ msgstr "設定此報告"
 msgid "Configure"
 msgstr "設定"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:53
+#: kmymoney/plugins/views/reports/reportsview.cpp:64
 #, kde-format
 msgid "Reports"
 msgstr "報告"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:82
-#: kmymoney/plugins/views/reports/reportsview.cpp:123
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth History"
+msgstr "今天的淨值"
+
+#: kmymoney/plugins/views/reports/reportsview.cpp:254
+#: kmymoney/plugins/views/reports/reportsview.cpp:295
 #, kde-format
 msgid "Net Worth Forecast"
 msgstr "淨值預測"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:159
-#: kmymoney/views/khomeview_p.h:1581
+#: kmymoney/plugins/views/reports/reportsview.cpp:331
+#: kmymoney/views/khomeview_p.h:1599
 #, fuzzy, kde-format
 #| msgid "Budget"
 msgctxt "@title Home page section"
 msgid "Budget"
 msgstr "預算"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:164
+#: kmymoney/plugins/views/reports/reportsview.cpp:336
 #, kde-format
 msgid "You have no budgets to display."
 msgstr ""
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:194
+#: kmymoney/plugins/views/reports/reportsview.cpp:366
 #, kde-format
 msgid "Current Month Summary"
 msgstr "目前的每月摘要"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:198
-#: kmymoney/plugins/views/reports/reportsview.cpp:235
+#: kmymoney/plugins/views/reports/reportsview.cpp:370
+#: kmymoney/plugins/views/reports/reportsview.cpp:407
 #, kde-format
 msgid "Budgeted"
 msgstr "已列入預算"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:201
-#: kmymoney/plugins/views/reports/reportsview.cpp:238
+#: kmymoney/plugins/views/reports/reportsview.cpp:373
+#: kmymoney/plugins/views/reports/reportsview.cpp:410
 #, kde-format
 msgid "Actual"
 msgstr "實際"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:204
-#: kmymoney/plugins/views/reports/reportsview.cpp:241
+#: kmymoney/plugins/views/reports/reportsview.cpp:376
+#: kmymoney/plugins/views/reports/reportsview.cpp:413
 #, kde-format
 msgid "Difference"
 msgstr "差異"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:228
+#: kmymoney/plugins/views/reports/reportsview.cpp:400
 #, kde-format
 msgid "Budget Overruns"
 msgstr "預算超編"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:297
+#: kmymoney/plugins/views/reports/reportsview.cpp:469
 #, kde-format
 msgid "No Budget Categories have been overrun"
 msgstr "沒有任何一個預算類別被超編"
@@ -18528,7 +18708,7 @@ msgstr "<p>輸入報告的名稱。</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel7)
 #: kmymoney/plugins/views/reports/reporttabgeneral.ui:123
-#: kmymoney/views/khomeview_p.h:1124
+#: kmymoney/views/khomeview_p.h:1142
 #, kde-format
 msgid "Comment"
 msgstr "備註"
@@ -21121,7 +21301,7 @@ msgstr "忽略"
 msgid "Cancel processing of schedule entry."
 msgstr ""
 
-#: kmymoney/views/khomeview.cpp:231
+#: kmymoney/views/khomeview.cpp:254
 #, kde-format
 msgid ""
 "Before KMyMoney can give you detailed information about your financial "
@@ -21131,153 +21311,153 @@ msgstr ""
 "在 KMyMoney 可以給您關於您的財務狀況的詳細資訊之前，您需要至少建立一個帳戶。"
 "在此之前，KMyMoney 只會顯示歡迎畫面o"
 
-#: kmymoney/views/khomeview_p.h:159
+#: kmymoney/views/khomeview_p.h:161
 #, fuzzy, kde-format
 #| msgid "Loading %1 ..."
 msgctxt "@info:placeholder Shown when the application starts up"
 msgid "Loading..."
 msgstr "載入 %1 中..."
 
-#: kmymoney/views/khomeview_p.h:501
+#: kmymoney/views/khomeview_p.h:519
 #, fuzzy, kde-format
 #| msgid "Preferred Accounts"
 msgctxt "@title Home page section"
 msgid "Preferred Accounts"
 msgstr "預設的帳戶"
 
-#: kmymoney/views/khomeview_p.h:506
+#: kmymoney/views/khomeview_p.h:524
 #, fuzzy, kde-format
 #| msgid "Payment Accounts"
 msgctxt "@title Home page section"
 msgid "Payment Accounts"
 msgstr "付款帳戶"
 
-#: kmymoney/views/khomeview_p.h:564
+#: kmymoney/views/khomeview_p.h:582
 #, fuzzy, kde-format
 #| msgid "Net Worth Forecast"
 msgctxt "@title Home page section"
 msgid "Net Worth Forecast"
 msgstr "淨值預測"
 
-#: kmymoney/views/khomeview_p.h:615
+#: kmymoney/views/khomeview_p.h:633
 #, fuzzy, kde-format
 #| msgctxt "Go to next page of the wizard"
 #| msgid "&Next"
 msgid "Next"
 msgstr "下一個(&N)"
 
-#: kmymoney/views/khomeview_p.h:618
+#: kmymoney/views/khomeview_p.h:636
 #, fuzzy, kde-format
 #| msgid "&Skip"
 msgid "Skip"
 msgstr "略過(&S)"
 
 #. i18n: ectx: attribute (title), widget (QWizardPage, ScheduleWizardPage)
-#: kmymoney/views/khomeview_p.h:621
+#: kmymoney/views/khomeview_p.h:639
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:78
 #: kmymoney/wizards/newloanwizard/schedulewizardpage.ui:6
 #, kde-format
 msgid "Schedule"
 msgstr "時間表"
 
-#: kmymoney/views/khomeview_p.h:630
+#: kmymoney/views/khomeview_p.h:648
 #, kde-format
 msgid "Balance after"
 msgstr "多久以後的餘額："
 
-#: kmymoney/views/khomeview_p.h:684
+#: kmymoney/views/khomeview_p.h:702
 #, fuzzy, kde-format
 #| msgid "Schedule name:"
 msgctxt "@title Home page section"
 msgid "Scheduled Payments"
 msgstr "排程名稱："
 
-#: kmymoney/views/khomeview_p.h:692
+#: kmymoney/views/khomeview_p.h:710
 #, fuzzy, kde-format
 #| msgid "Overdue payments"
 msgctxt "@title Home page sub-section"
 msgid "Overdue payments"
 msgstr "過期付款"
 
-#: kmymoney/views/khomeview_p.h:728
+#: kmymoney/views/khomeview_p.h:746
 #, fuzzy, kde-format
 #| msgid "Payments to"
 msgctxt "@title Home page sub-section"
 msgid "Payments due today"
 msgstr "付款給"
 
-#: kmymoney/views/khomeview_p.h:743
+#: kmymoney/views/khomeview_p.h:761
 #, fuzzy, kde-format
 #| msgid "Future payments"
 msgctxt "@title Home page sub-section"
 msgid "Future payments"
 msgstr "未來的付款"
 
-#: kmymoney/views/khomeview_p.h:806
+#: kmymoney/views/khomeview_p.h:824
 #, kde-format
 msgctxt "Less..."
 msgid "Show fewer schedules on the list"
 msgstr "清單中顯示較少排程"
 
-#: kmymoney/views/khomeview_p.h:808
+#: kmymoney/views/khomeview_p.h:826
 #, kde-format
 msgctxt "More..."
 msgid "Show more schedules on the list"
 msgstr "清單中顯示較多排程"
 
-#: kmymoney/views/khomeview_p.h:861
+#: kmymoney/views/khomeview_p.h:879
 #, kde-format
 msgid "Enter schedule"
 msgstr "輸入排程"
 
-#: kmymoney/views/khomeview_p.h:866
+#: kmymoney/views/khomeview_p.h:884
 #, kde-format
 msgid "Skip schedule"
 msgstr "跳過排程"
 
-#: kmymoney/views/khomeview_p.h:872
+#: kmymoney/views/khomeview_p.h:890
 #, kde-format
 msgid "Edit schedule"
 msgstr "編輯排程"
 
-#: kmymoney/views/khomeview_p.h:876
+#: kmymoney/views/khomeview_p.h:894
 #, kde-format
 msgid " (%1 payment)"
 msgid_plural " (%1 payments)"
 msgstr[0] "（%1 筆付款）"
 
-#: kmymoney/views/khomeview_p.h:1054
+#: kmymoney/views/khomeview_p.h:1072
 #, kde-format
 msgctxt "Header not marked"
 msgid "!M"
 msgstr ""
 
-#: kmymoney/views/khomeview_p.h:1057
+#: kmymoney/views/khomeview_p.h:1075
 #, kde-format
 msgctxt "Header cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1060
+#: kmymoney/views/khomeview_p.h:1078
 #, kde-format
 msgctxt "Header not reconciled"
 msgid "!R"
 msgstr "!R"
 
-#: kmymoney/views/khomeview_p.h:1073
+#: kmymoney/views/khomeview_p.h:1091
 #, fuzzy, kde-format
 #| msgid "To Minimum Balance / Maximum Credit"
 msgid "To Minimum Balance<br>/ Maximum Credit"
 msgstr "到最小餘額 / 最大信用額度"
 
-#: kmymoney/views/khomeview_p.h:1117
+#: kmymoney/views/khomeview_p.h:1135
 #, fuzzy, kde-format
 #| msgid "Favorite Reports"
 msgctxt "@title Home page section"
 msgid "Favorite Reports"
 msgstr "最常看的報告"
 
-#: kmymoney/views/khomeview_p.h:1173
+#: kmymoney/views/khomeview_p.h:1191
 #, fuzzy, kde-format
 #| msgid "%1 Day Forecast"
 msgctxt "@title Home page section Forecast days"
@@ -21285,27 +21465,27 @@ msgid "%1 Day Forecast"
 msgid_plural "%1 Day Forecast"
 msgstr[0] "%1 天預測"
 
-#: kmymoney/views/khomeview_p.h:1184
+#: kmymoney/views/khomeview_p.h:1202
 #, kde-format
 msgctxt "Forecast days"
 msgid "%1 day"
 msgid_plural "%1 days"
 msgstr[0] "%1 天"
 
-#: kmymoney/views/khomeview_p.h:1407
+#: kmymoney/views/khomeview_p.h:1425
 #, fuzzy, kde-format
 #| msgid "Assets and Liabilities Summary"
 msgctxt "@title Home page section"
 msgid "Assets and Liabilities Summary"
 msgstr "資產與負債摘要"
 
-#: kmymoney/views/khomeview_p.h:1431
+#: kmymoney/views/khomeview_p.h:1449
 #, kde-format
 msgctxt "@title:column table on home page: not marked"
 msgid "!M"
 msgstr ""
 
-#: kmymoney/views/khomeview_p.h:1435
+#: kmymoney/views/khomeview_p.h:1453
 #, fuzzy, kde-format
 #| msgctxt "Reconciliation flag C"
 #| msgid "C"
@@ -21313,7 +21493,7 @@ msgctxt "@title:column table on home page: cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1439
+#: kmymoney/views/khomeview_p.h:1457
 #, fuzzy, kde-format
 #| msgctxt "Header not reconciled"
 #| msgid "!R"
@@ -21321,112 +21501,97 @@ msgctxt "@title:column table on home page: not reconciled"
 msgid "!R"
 msgstr "!R"
 
-#: kmymoney/views/khomeview_p.h:1443
+#: kmymoney/views/khomeview_p.h:1461
 #, fuzzy, kde-format
 #| msgid "Reconciled"
 msgctxt "@title:column table on home page: last reconciliation date"
 msgid "Reconciled"
 msgstr "已對帳"
 
-#: kmymoney/views/khomeview_p.h:1446
+#: kmymoney/views/khomeview_p.h:1464
 #, fuzzy, kde-format
 #| msgid "Balance"
 msgctxt "@title:column table on home page"
 msgid "Balance"
 msgstr "餘額"
 
-#: kmymoney/views/khomeview_p.h:1450
+#: kmymoney/views/khomeview_p.h:1468
 #, fuzzy, kde-format
 #| msgid "Asset Accounts"
 msgctxt "@title:column table on home page"
 msgid "Asset Accounts"
 msgstr "資產帳戶"
 
-#: kmymoney/views/khomeview_p.h:1455
+#: kmymoney/views/khomeview_p.h:1473
 #, fuzzy, kde-format
 #| msgid "Liability Accounts"
 msgctxt "@title:column table on home page"
 msgid "Liability Accounts"
 msgstr "負債帳戶"
 
-#: kmymoney/views/khomeview_p.h:1540
-#, kde-format
-msgid "Total Assets"
-msgstr "總共資產"
-
-#: kmymoney/views/khomeview_p.h:1548
-#, kde-format
-msgid "Total Liabilities"
-msgstr "總共負債"
-
-#: kmymoney/views/khomeview_p.h:1836
+#: kmymoney/views/khomeview_p.h:1854
 #, fuzzy, kde-format
 #| msgid "Cash Flow Summary"
 msgctxt "@title Home page section"
 msgid "Cash Flow Summary"
 msgstr "現金流摘要"
 
-#: kmymoney/views/khomeview_p.h:1841
+#: kmymoney/views/khomeview_p.h:1859
 #, kde-format
 msgid "Income and Expenses of Current Month"
 msgstr "本月份收入與支出"
 
-#: kmymoney/views/khomeview_p.h:1849
+#: kmymoney/views/khomeview_p.h:1867
 #, kde-format
 msgid "Scheduled Income"
 msgstr "排程收入"
 
-#: kmymoney/views/khomeview_p.h:1852
-#, kde-format
-msgid "Expenses"
-msgstr "支出"
-
-#: kmymoney/views/khomeview_p.h:1855
+#: kmymoney/views/khomeview_p.h:1873
 #, kde-format
 msgid "Scheduled Expenses"
 msgstr "排程支出"
 
-#: kmymoney/views/khomeview_p.h:1883
+#: kmymoney/views/khomeview_p.h:1901
 #, kde-format
 msgid "Liquid Assets and Liabilities"
 msgstr "流動資產與負債"
 
-#: kmymoney/views/khomeview_p.h:1888
+#: kmymoney/views/khomeview_p.h:1906
 #, kde-format
 msgid "Liquid Assets"
 msgstr "流動資產"
 
-#: kmymoney/views/khomeview_p.h:1891
+#: kmymoney/views/khomeview_p.h:1909
 #, kde-format
 msgid "Transfers to Liquid Liabilities"
 msgstr "轉移到流動資產"
 
-#: kmymoney/views/khomeview_p.h:1894
+#: kmymoney/views/khomeview_p.h:1912
 #, kde-format
 msgid "Liquid Liabilities"
 msgstr "流動負債"
 
-#: kmymoney/views/khomeview_p.h:1897
+#: kmymoney/views/khomeview_p.h:1915
 #, kde-format
 msgid "Other Transfers"
 msgstr "其他轉帳"
 
-#: kmymoney/views/khomeview_p.h:1940
+#: kmymoney/views/khomeview_p.h:1958
 #, kde-format
 msgid "Cash Flow Status"
 msgstr "現金流狀態"
 
-#: kmymoney/views/khomeview_p.h:1945
+#: kmymoney/views/khomeview_p.h:1963
 #, kde-format
 msgid "Expected Liquid Assets"
 msgstr "預期的流動資產"
 
-#: kmymoney/views/khomeview_p.h:1948
+#: kmymoney/views/khomeview_p.h:1966
 #, kde-format
 msgid "Expected Liquid Liabilities"
 msgstr "預期的流動負債"
 
-#: kmymoney/views/khomeview_p.h:1951
+#: kmymoney/views/khomeview_p.h:1969
 #, kde-format
 msgid "Expected Profit/Loss"
 msgstr "預期的損益"

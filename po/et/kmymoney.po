@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:09+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2020-05-02 10:27+0300\n"
 "Last-Translator: Marek Laane <qiilaq69@gmail.com>\n"
 "Language-Team: Estonian <kde-et@lists.linux.ee>\n"
@@ -78,14 +78,14 @@ msgstr ""
 "väärtpaberita. Selliseid tehinguid eiratakse."
 
 #: kmymoney/converter/mymoneystatementreader.cpp:786
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1621
 #, kde-format
 msgid "Security not found"
 msgstr "Väärtpaberit ei leitud"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:839
 #: kmymoney/converter/mymoneystatementreader.cpp:845
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1605
 #, kde-format
 msgid "Statement Importer"
 msgstr "Pangaväljavõtte importija"
@@ -265,7 +265,7 @@ msgstr "Sul tuleb valida konto, luua uus või klõpsata nupule <b>Katkesta</b>."
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Planeeritud tehingu \"%1\" sisestamine nurjus"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2172
+#: kmymoney/converter/mymoneystatementreader.cpp:2170
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -277,7 +277,7 @@ msgstr ""
 ">Ajaplaani nimi: <b>%1</b><br/>Tehing: <i>%2 %3</i><br/>Kas KMyMoney peaks "
 "sisestama nüüd selle ajaplaani, et tehing oleks võimalik sobitada?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2184
+#: kmymoney/converter/mymoneystatementreader.cpp:2182
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -300,7 +300,7 @@ msgstr[1] ""
 "erinevad %1 päeva võrra.<br/>Kas KMyMoney peaks sisestama nüüd selle "
 "ajaplaani, et tehing oleks võimalik sobitada? "
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2201
+#: kmymoney/converter/mymoneystatementreader.cpp:2199
 #, kde-format
 msgid "Schedule found"
 msgstr "Leiti ajaplaan"
@@ -988,7 +988,7 @@ msgstr "Vahetuskursi/hinna redaktor"
 #: kmymoney/plugins/onlinetasks/sepa/ui/sepacredittransferedit.ui:61
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:246
 #: kmymoney/plugins/views/reports/core/listtable.cpp:687
-#: kmymoney/views/khomeview_p.h:627 kmymoney/views/newspliteditor.ui:32
+#: kmymoney/views/khomeview_p.h:645 kmymoney/views/newspliteditor.ui:32
 #: kmymoney/views/newtransactioneditor.ui:59
 #: kmymoney/views/newtransactionform.ui:145
 #: kmymoney/widgets/ktransactionfilter.cpp:124
@@ -1064,7 +1064,7 @@ msgstr "xxx"
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:119
 #: kmymoney/plugins/views/reports/core/listtable.cpp:685
 #: kmymoney/views/investtransactioneditor.ui:260
-#: kmymoney/views/khomeview_p.h:612 kmymoney/views/newtransactioneditor.ui:84
+#: kmymoney/views/khomeview_p.h:630 kmymoney/views/newtransactioneditor.ui:84
 #: kmymoney/views/newtransactionform.ui:110
 #: kmymoney/widgets/ktransactionfilter.cpp:116
 #: kmymoney/widgets/ktransactionfilter.ui:138
@@ -2345,7 +2345,7 @@ msgstr "Tüüp"
 #: kmymoney/dialogs/kmymoneyfileinfodlg.ui:285
 #: kmymoney/views/investtransactioneditor.ui:54
 #: kmymoney/views/investtransactioneditor.ui:236
-#: kmymoney/views/khomeview_p.h:1088
+#: kmymoney/views/khomeview_p.h:1106
 #, kde-format
 msgid "Total"
 msgstr "Kokku"
@@ -2360,40 +2360,40 @@ msgstr "Kokku"
 msgid "Closed"
 msgstr "Suletud"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:281
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:295
 #, kde-format
 msgid "Do you really want to delete the selected price entry?"
 msgid_plural "Do you really want to delete the selected price entries?"
 msgstr[0] "Kas tõesti kustutada valitud hinnakirje?"
 msgstr[1] "Kas tõesti kustutada valitud hinnakirjed?"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:282
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:296
 #, kde-format
 msgid "Delete price information"
 msgstr "Kustuta hinnateave"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:348
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:362
 #, kde-format
 msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:349
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:402
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:363
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:416
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, fuzzy, kde-format
 #| msgid "Merge Transactions"
 msgid "Merge directions"
 msgstr "Tehingute ühendamine"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:391
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:405
 #, kde-format
 msgctxt "@info %1 and %2 are currency ids, %3 and %4 are numbers"
 msgid ""
@@ -2401,7 +2401,7 @@ msgid ""
 "price for that day"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:399
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:413
 #, kde-format
 msgid ""
 "The prices of the opposite direction of these pairs will be merged into the "
@@ -2412,33 +2412,33 @@ msgid ""
 "This cannot be undone. Do you want to continue?"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, fuzzy, kde-format
 #| msgid "Unable to delete investment: %1"
 msgid "Unable to merge the prices: %1"
 msgstr "Investeeringu kustutamine nurjus: %1"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:459
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:473
 #, kde-format
 msgid "New price..."
 msgstr "Uus hind..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:460
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
 #, kde-format
 msgid "Edit price..."
 msgstr "Muuda hinda..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:461
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:475
 #, kde-format
 msgid "Online Price Update..."
 msgstr "Hinna uuendamine internetist..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:462
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:476
 #, kde-format
 msgid "Delete price..."
 msgstr "Kustuta hind..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:488
 #, fuzzy, kde-format
 #| msgctxt "Menu header"
 #| msgid "Price options"
@@ -2506,7 +2506,7 @@ msgstr "Muuda"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_onlineQuoteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:89
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:65
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
 #, kde-format
 msgid "Online Quotes"
 msgstr "Võrgukursid"
@@ -2604,7 +2604,10 @@ msgid "Liability"
 msgstr "Kohustis"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:553 kmymoney/kmymoney.cpp:474
-#: kmymoney/models/ledgerfilterbase.cpp:75 kmymoney/views/khomeview_p.h:1846
+#: kmymoney/models/ledgerfilterbase.cpp:75
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1345
+#: kmymoney/views/khomeview_p.h:1864
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:78
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:394
@@ -4215,25 +4218,25 @@ msgstr ""
 "<html><head/><body><p align=\"center\">Vihje: valiku laiendamiseks paigalda "
 "Oxygeni, Tango või Breeze'i ikooniteema.</p></body></html>"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:55
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
 #, kde-format
 msgctxt "General settings"
 msgid "General"
 msgstr "Üldine"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
 #: kmymoney/views/kmymoneyview.cpp:186
 #, kde-format
 msgid "Home"
 msgstr "Koduleht"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:58
 #, kde-format
 msgctxt "Ledger view settings"
 msgid "Ledger"
 msgstr "Pearaamat"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:60
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:61
 #, fuzzy, kde-format
 #| msgid ""
 #| "Scheduled\n"
@@ -4246,22 +4249,22 @@ msgstr ""
 "Planeeritud\n"
 "tehingud"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
 #, kde-format
 msgid "Colors"
 msgstr "Värvid"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:68
 #, kde-format
 msgid "Fonts"
 msgstr "Fondid"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:69
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:70
 #, kde-format
 msgid "Icons"
 msgstr "Ikoonid"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:71
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:72
 #, kde-format
 msgid "Plugins"
 msgstr "Pluginad"
@@ -4723,7 +4726,7 @@ msgstr "Kontrollitud"
 #: kmymoney/dialogs/settings/ksettingsregister.ui:365
 #: kmymoney/plugins/views/reports/core/listtable.cpp:709
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:190
-#: kmymoney/views/khomeview_p.h:1063
+#: kmymoney/views/khomeview_p.h:1081
 #: kmymoney/widgets/kmymoneyreconcilecombo.cpp:32
 #, kde-format
 msgid "Reconciled"
@@ -6857,7 +6860,7 @@ msgstr "Hindade kustutamine"
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -6865,8 +6868,8 @@ msgstr "Tõrge faili \"%1\" laadimisel."
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -11213,7 +11216,7 @@ msgstr "Puhasta valikud"
 #: kmymoney/plugins/views/reports/core/listtable.cpp:759
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:216
 #: kmymoney/plugins/woob/dialogs/mapaccountwizard.ui:86
-#: kmymoney/views/khomeview_p.h:1067
+#: kmymoney/views/khomeview_p.h:1085
 #, kde-format
 msgid "Balance"
 msgstr "Bilanss"
@@ -13781,11 +13784,11 @@ msgstr "(tundmatu)"
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:484
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:616
 #: kmymoney/plugins/views/reports/core/listtable.cpp:697
-#: kmymoney/plugins/views/reports/reportsview.cpp:232
+#: kmymoney/plugins/views/reports/reportsview.cpp:404
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:203
 #: kmymoney/views/investtransactioneditor.ui:98
-#: kmymoney/views/khomeview_p.h:624 kmymoney/views/khomeview_p.h:1050
-#: kmymoney/views/khomeview_p.h:1179 kmymoney/views/newtransactioneditor.ui:17
+#: kmymoney/views/khomeview_p.h:642 kmymoney/views/khomeview_p.h:1068
+#: kmymoney/views/khomeview_p.h:1197 kmymoney/views/newtransactioneditor.ui:17
 #: kmymoney/widgets/ktransactionfilter.cpp:110
 #: kmymoney/widgets/ktransactionfilter.ui:113
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:73
@@ -15241,79 +15244,79 @@ msgstr "Pangaväljavõte"
 msgid "Other application"
 msgstr "Muu rakendus"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:179
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:242
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested interest"
 msgstr "Reinvesteeritud intress"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:182
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:245
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend"
 msgstr "Reinvesteeritud dividend"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:185
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:248
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (long term)"
 msgstr "Reinvesteeritud dividend (pikaajaline)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:188
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:251
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (short term)"
 msgstr "Reinvesteeritud dividend (lühiajaline)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:191
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:254
 #, kde-format
 msgctxt "Category name"
 msgid "Dividend"
 msgstr "Dividend"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:194
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:257
 #, kde-format
 msgctxt "Category name"
 msgid "Interest"
 msgstr "Intress"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:197
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:260
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (short term)"
 msgstr "Kapitalitulum (lühiajaline)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:200
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:263
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (mid term)"
 msgstr "Kapitalitulum (keskpikk)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:203
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:266
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (long term)"
 msgstr "Kapitalitulum (pikaajaline)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:206
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:269
 #, kde-format
 msgctxt "Category name"
 msgid "Returned capital"
 msgstr "Tagasi saadud kapital"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:272
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous income"
 msgstr "Muu tulu"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:275
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous expense"
 msgstr "Muu kulu"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:215
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:278
 #, fuzzy, kde-format
 #| msgctxt "noun, interest income"
 #| msgid "interest"
@@ -15321,90 +15324,90 @@ msgctxt "Category name"
 msgid "Margin interest"
 msgstr "intress"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:218
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:281
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "Investeeringu teenustasud"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:220
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:283
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "Tundmatu QIF tüüp %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:261
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:324
 #, kde-format
 msgctxt "Name of equity account for imported cash adjustments"
 msgid "Cash Adjustments"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Date format selection"
 msgstr "Kuupäevavormingu valimine"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr "Vali sisendfailile sobiv kuupäevavorming"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:447
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:510
 #, kde-format
 msgid "Importing QIF..."
 msgstr "QIF import..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:546
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:616
 #, kde-format
 msgid "Reading QIF..."
 msgstr "QIF lugemine..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr "Tõrge filtri \"%1\" töös."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Filter error"
 msgstr "Filtri tõrge"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:585
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:655
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "Muu P"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:590
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:660
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "Invest"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:605
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:675
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "Kat"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:608
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:678
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "Väärtpaber"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:611
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:681
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "Hinnad"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:620
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:690
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Klass"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:804
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:874
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -15414,29 +15417,29 @@ msgstr ""
 "%1 konto algsaldo on praegu %2. See QIF-fail annab teada algsaldost %3. Kas "
 "kirjutada praegune algsaldo üle QIF-faili algsaldoga?"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:805
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:875
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "Algsaldo ülekirjutamine"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:972
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1042
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "Kontot ei leitud: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:986
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:996
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1021
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1056
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1066
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1091
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "Automaatselt genereeritud QIF importija poolt"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1013
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1083
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "QIF on imporditud, konto nime ei antud"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1119
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -15446,18 +15449,18 @@ msgstr ""
 "KMyMoney importis teise algsaldo tehingu kontosse <b>%1</b>, mis erineb "
 "failis juba leiduvast. Palun paranda see pärast importimist käsitsi."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1052
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1122
 #, kde-format
 msgid "Opening balance problem"
 msgstr "Algsaldo probleem"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "Tõrge algsaldo tehingu loomisel"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1178
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1417
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1248
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1487
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -15474,13 +15477,13 @@ msgstr ""
 "\", importimine katkestatakse. Seejärel saab importimist uuesti alustada ja "
 "valida mõne muu QIF profiili või luua uue."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1185
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1424
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1255
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1494
 #, kde-format
 msgid "Invalid date format"
 msgstr "Vigane kuupäevavorming"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1549
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1619
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
@@ -15489,12 +15492,12 @@ msgstr ""
 "Investeerimiskonto ei sisalda \"%1\" väärtpaberit. Selle väärtpaberiga "
 "seotud tehinguid eiratakse."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2122
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2209
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (investeering)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2123
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2210
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr ""
@@ -16333,6 +16336,179 @@ msgctxt "header of the budget name column"
 msgid "Name"
 msgstr "Nimi"
 
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
+#, fuzzy, kde-format
+#| msgid "&Withdrawal"
+msgid "Withdrawal"
+msgstr "Raha &välja"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Liability accounts"
+msgid "Asset and liability accounts"
+msgstr "Kohustiskontod"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Income and Expenses"
+msgid "Income and expense categories"
+msgstr "Tulud ja kulud"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
+#, fuzzy, kde-format
+msgctxt "@title Home page section"
+msgid "Financial Dashboard"
+msgstr "Finantsiline"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
+#, kde-format
+msgid "Assets"
+msgstr "Vara"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1098
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1358
+#: kmymoney/views/khomeview_p.h:1558
+#, kde-format
+msgid "Total Assets"
+msgstr "Vara kokku"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
+#, kde-format
+msgid "Liabilities"
+msgstr "Kohustised"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
+#: kmymoney/views/khomeview_p.h:1566
+#, kde-format
+msgid "Total Liabilities"
+msgstr "Kohustisi kokku"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1112
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1366
+#: kmymoney/plugins/views/reports/kreportsview_p.h:372
+#: kmymoney/views/khomeview_p.h:1577
+#, kde-format
+msgid "Net Worth"
+msgstr "Puhasvara"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1346
+#: kmymoney/views/khomeview_p.h:1870
+#, kde-format
+msgid "Expenses"
+msgstr "Kulud"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
+#, fuzzy, kde-format
+#| msgid "Loading transactions..."
+msgid "No matching transactions."
+msgstr "Tehingute laadimine..."
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
+#, fuzzy, kde-format
+#| msgctxt "Go to previous page of the wizard"
+#| msgid "&Back"
+msgid "Back"
+msgstr "&Tagasi"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
+#, fuzzy, kde-format
+#| msgid "Assets & Liabilities"
+msgid "Assets, Liabilities & Net Worth"
+msgstr "Vara ja kohustised"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
+#, fuzzy, kde-format
+#| msgid "Income & Expenses"
+msgid "Income vs Expenses"
+msgstr "Tulud ja kulud"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
+#, kde-format
+msgid "Top 10 Withdrawals — Last 30 Days"
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
+#, fuzzy, kde-format
+#| msgid "Net Worth By Year"
+msgid "Net Worth — 10 Years"
+msgstr "Puhasvara aastate kaupa"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
+#, fuzzy, kde-format
+#| msgid "Balance: %1"
+msgid "Balance (%1)"
+msgstr "Bilanss: %1"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Month"
+msgstr "Käesolev kuu"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
+#, fuzzy, kde-format
+#| msgid "Current year"
+msgid "Current Year"
+msgstr "Käesolev aasta"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Net Worth"
+msgstr "Käesolev kuu"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth history"
+msgstr "Puhasvara täna"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
+#, kde-format
+msgid "Current month and current year chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
+#, kde-format
+msgid "Largest-withdrawal bars will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
+#, kde-format
+msgid "Historical net-worth chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
+#, kde-format
+msgid "Native report data is unavailable or could not be reconciled."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
+#, fuzzy, kde-format
+#| msgid "Enable reports plugin to see this chart."
+msgid "Enable the Reports plugin to display this panel."
+msgstr "Diagrammi näitamiseks aruandeplugina lubamine."
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
+#, kde-format
+msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
+#, kde-format
+msgid ""
+"Withdrawal ranking may be incomplete: %1 expense transaction omitted because "
+"an exchange rate is unavailable."
+msgid_plural ""
+"Withdrawal ranking may be incomplete: %1 expense transactions omitted "
+"because an exchange rate is unavailable."
+msgstr[0] ""
+msgstr[1] ""
+
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
 #: kmymoney/plugins/views/forecast/kforecastview.ui:272
@@ -16617,13 +16793,13 @@ msgstr[0] "1 päev"
 msgstr[1] "%1 päeva"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:382
-#: kmymoney/views/khomeview_p.h:1248
+#: kmymoney/views/khomeview_p.h:1266
 #, kde-format
 msgid "The balance of %1 is below the minimum balance %2 today."
 msgstr "%1 bilanss on täna allpool minimaalset bilanssi %2."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:387
-#: kmymoney/views/khomeview_p.h:1252
+#: kmymoney/views/khomeview_p.h:1270
 #, kde-format
 msgid "The balance of %2 will drop below the minimum balance %3 in %1 day."
 msgid_plural ""
@@ -16634,19 +16810,19 @@ msgstr[1] ""
 "%2 bilanss langeb allapoole minimaalset bilanssi %3 %1 päeva pärast."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:406
-#: kmymoney/views/khomeview_p.h:1270
+#: kmymoney/views/khomeview_p.h:1288
 #, kde-format
 msgid "The balance of %1 is below %2 today."
 msgstr "%1 bilanss on täna vähem kui %2."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:411
-#: kmymoney/views/khomeview_p.h:1275
+#: kmymoney/views/khomeview_p.h:1293
 #, kde-format
 msgid "The balance of %1 is above %2 today."
 msgstr "%1 bilanss on täna rohkem kui %2."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:418
-#: kmymoney/views/khomeview_p.h:1281
+#: kmymoney/views/khomeview_p.h:1299
 #, kde-format
 msgid "The balance of %2 will drop below %3 in %1 day."
 msgid_plural "The balance of %2 will drop below %3 in %1 days."
@@ -16654,7 +16830,7 @@ msgstr[0] "%2 bilanss langeb väiksemaks kui %3 %1 päeva pärast."
 msgstr[1] "%2 bilanss langeb väiksemaks kui %3 %1 päeva pärast."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:425
-#: kmymoney/views/khomeview_p.h:1288
+#: kmymoney/views/khomeview_p.h:1306
 #, kde-format
 msgid "The balance of %2 will raise above %3 in %1 day."
 msgid_plural "The balance of %2 will raise above %3 in %1 days."
@@ -16721,7 +16897,7 @@ msgid "No data provided by reports plugin for this chart."
 msgstr "Aruandeplugin ei pakkunud sellele diagrammile mingeid andmeid."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:670
-#: kmymoney/views/khomeview_p.h:578 kmymoney/views/khomeview_p.h:1585
+#: kmymoney/views/khomeview_p.h:596 kmymoney/views/khomeview_p.h:1603
 #, kde-format
 msgid "Enable reports plugin to see this chart."
 msgstr "Diagrammi näitamiseks aruandeplugina lubamine."
@@ -17625,7 +17801,7 @@ msgstr "Vahemik"
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.cpp:205
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.ui:49
 #: kmymoney/plugins/views/reports/kreporttab.cpp:403
-#: kmymoney/views/khomeview_p.h:1122
+#: kmymoney/views/khomeview_p.h:1140
 #, kde-format
 msgid "Report"
 msgstr "Aruanne"
@@ -17789,6 +17965,7 @@ msgstr ""
 "</qt>"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:311
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
 #, kde-format
 msgid "Income and Expenses"
 msgstr "Tulud ja kulud"
@@ -17880,12 +18057,6 @@ msgstr "Tulude ja kulude tulpdiagramm"
 #, kde-format
 msgid "Income and Expenses Pie Chart"
 msgstr "Tulude ja kulude sektordiagramm"
-
-#: kmymoney/plugins/views/reports/kreportsview_p.h:372
-#: kmymoney/views/khomeview_p.h:1559
-#, kde-format
-msgid "Net Worth"
-msgstr "Puhasvara"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:379
 #, kde-format
@@ -18079,7 +18250,7 @@ msgid "Budgeted vs. Actual This Year (YTM)"
 msgstr "Eelarveline ja tegelik käesoleval aastal (kuni käesoleva kuuni)"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:755
-#: kmymoney/plugins/views/reports/reportsview.cpp:181
+#: kmymoney/plugins/views/reports/reportsview.cpp:353
 #, kde-format
 msgid "Monthly Budgeted vs. Actual"
 msgstr "Igakuine eelarveline ja tegelik"
@@ -18164,9 +18335,11 @@ msgid "%1 YTD Account Transactions"
 msgstr "Konto %1 tehingud alates aasta algusest"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:953
-#: kmymoney/plugins/views/reports/reportsview.cpp:83
-#: kmymoney/plugins/views/reports/reportsview.cpp:124
-#: kmymoney/plugins/views/reports/reportsview.cpp:182
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
+#: kmymoney/plugins/views/reports/reportsview.cpp:255
+#: kmymoney/plugins/views/reports/reportsview.cpp:296
+#: kmymoney/plugins/views/reports/reportsview.cpp:354
 #, kde-format
 msgid "Generated Report"
 msgstr "Genereeritud aruanne"
@@ -18259,59 +18432,65 @@ msgstr "Aruande seadistamine"
 msgid "Configure"
 msgstr "Seadista"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:53
+#: kmymoney/plugins/views/reports/reportsview.cpp:64
 #, kde-format
 msgid "Reports"
 msgstr "Aruanded"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:82
-#: kmymoney/plugins/views/reports/reportsview.cpp:123
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth History"
+msgstr "Puhasvara täna"
+
+#: kmymoney/plugins/views/reports/reportsview.cpp:254
+#: kmymoney/plugins/views/reports/reportsview.cpp:295
 #, kde-format
 msgid "Net Worth Forecast"
 msgstr "Puhasvara ennustus"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:159
-#: kmymoney/views/khomeview_p.h:1581
+#: kmymoney/plugins/views/reports/reportsview.cpp:331
+#: kmymoney/views/khomeview_p.h:1599
 #, fuzzy, kde-format
 #| msgid "Budget"
 msgctxt "@title Home page section"
 msgid "Budget"
 msgstr "Eelarve"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:164
+#: kmymoney/plugins/views/reports/reportsview.cpp:336
 #, kde-format
 msgid "You have no budgets to display."
 msgstr "Pole ühtegi eelarvet näidata."
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:194
+#: kmymoney/plugins/views/reports/reportsview.cpp:366
 #, kde-format
 msgid "Current Month Summary"
 msgstr "Käesoleva kuu kokkuvõte"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:198
-#: kmymoney/plugins/views/reports/reportsview.cpp:235
+#: kmymoney/plugins/views/reports/reportsview.cpp:370
+#: kmymoney/plugins/views/reports/reportsview.cpp:407
 #, kde-format
 msgid "Budgeted"
 msgstr "Eelarveline"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:201
-#: kmymoney/plugins/views/reports/reportsview.cpp:238
+#: kmymoney/plugins/views/reports/reportsview.cpp:373
+#: kmymoney/plugins/views/reports/reportsview.cpp:410
 #, kde-format
 msgid "Actual"
 msgstr "Tegelik"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:204
-#: kmymoney/plugins/views/reports/reportsview.cpp:241
+#: kmymoney/plugins/views/reports/reportsview.cpp:376
+#: kmymoney/plugins/views/reports/reportsview.cpp:413
 #, kde-format
 msgid "Difference"
 msgstr "Erinevus"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:228
+#: kmymoney/plugins/views/reports/reportsview.cpp:400
 #, kde-format
 msgid "Budget Overruns"
 msgstr "Eelarve ülekulu"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:297
+#: kmymoney/plugins/views/reports/reportsview.cpp:469
 #, kde-format
 msgid "No Budget Categories have been overrun"
 msgstr "Üheski eelarvekategoorias pole ülekulu"
@@ -18707,7 +18886,7 @@ msgstr "<p>Aruandele nime valimine.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel7)
 #: kmymoney/plugins/views/reports/reporttabgeneral.ui:123
-#: kmymoney/views/khomeview_p.h:1124
+#: kmymoney/views/khomeview_p.h:1142
 #, kde-format
 msgid "Comment"
 msgstr "Kommentaar"
@@ -21314,7 +21493,7 @@ msgstr "Eira"
 msgid "Cancel processing of schedule entry."
 msgstr "Ajaplaani kirje töötlemise lõpetamine"
 
-#: kmymoney/views/khomeview.cpp:231
+#: kmymoney/views/khomeview.cpp:254
 #, kde-format
 msgid ""
 "Before KMyMoney can give you detailed information about your financial "
@@ -21325,153 +21504,153 @@ msgstr ""
 "siis, kui oled loonud vähemalt ühe konto. Seni näitab KMyMoney lihtsalt "
 "avalehekülge."
 
-#: kmymoney/views/khomeview_p.h:159
+#: kmymoney/views/khomeview_p.h:161
 #, fuzzy, kde-format
 #| msgid "Loading %1..."
 msgctxt "@info:placeholder Shown when the application starts up"
 msgid "Loading..."
 msgstr "%1 laadimine..."
 
-#: kmymoney/views/khomeview_p.h:501
+#: kmymoney/views/khomeview_p.h:519
 #, fuzzy, kde-format
 #| msgid "Preferred Accounts"
 msgctxt "@title Home page section"
 msgid "Preferred Accounts"
 msgstr "Eelistatud kontod"
 
-#: kmymoney/views/khomeview_p.h:506
+#: kmymoney/views/khomeview_p.h:524
 #, fuzzy, kde-format
 #| msgid "Payment Accounts"
 msgctxt "@title Home page section"
 msgid "Payment Accounts"
 msgstr "Maksekontod"
 
-#: kmymoney/views/khomeview_p.h:564
+#: kmymoney/views/khomeview_p.h:582
 #, fuzzy, kde-format
 #| msgid "Net Worth Forecast"
 msgctxt "@title Home page section"
 msgid "Net Worth Forecast"
 msgstr "Puhasvara ennustus"
 
-#: kmymoney/views/khomeview_p.h:615
+#: kmymoney/views/khomeview_p.h:633
 #, fuzzy, kde-format
 #| msgctxt "Go to next page of the wizard"
 #| msgid "&Next"
 msgid "Next"
 msgstr "&Edasi"
 
-#: kmymoney/views/khomeview_p.h:618
+#: kmymoney/views/khomeview_p.h:636
 #, kde-format
 msgid "Skip"
 msgstr "Jäta vahele"
 
 #. i18n: ectx: attribute (title), widget (QWizardPage, ScheduleWizardPage)
-#: kmymoney/views/khomeview_p.h:621
+#: kmymoney/views/khomeview_p.h:639
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:78
 #: kmymoney/wizards/newloanwizard/schedulewizardpage.ui:6
 #, kde-format
 msgid "Schedule"
 msgstr "Ajaplaan"
 
-#: kmymoney/views/khomeview_p.h:630
+#: kmymoney/views/khomeview_p.h:648
 #, kde-format
 msgid "Balance after"
 msgstr "Bilanss pärast"
 
-#: kmymoney/views/khomeview_p.h:684
+#: kmymoney/views/khomeview_p.h:702
 #, fuzzy, kde-format
 #| msgid "Schedule name:"
 msgctxt "@title Home page section"
 msgid "Scheduled Payments"
 msgstr "Ajaplaani nimi:"
 
-#: kmymoney/views/khomeview_p.h:692
+#: kmymoney/views/khomeview_p.h:710
 #, fuzzy, kde-format
 #| msgid "Overdue payments"
 msgctxt "@title Home page sub-section"
 msgid "Overdue payments"
 msgstr "Hilinenud maksed"
 
-#: kmymoney/views/khomeview_p.h:728
+#: kmymoney/views/khomeview_p.h:746
 #, fuzzy, kde-format
 #| msgid "Payments to"
 msgctxt "@title Home page sub-section"
 msgid "Payments due today"
 msgstr "Maksed saab"
 
-#: kmymoney/views/khomeview_p.h:743
+#: kmymoney/views/khomeview_p.h:761
 #, fuzzy, kde-format
 #| msgid "Future payments"
 msgctxt "@title Home page sub-section"
 msgid "Future payments"
 msgstr "Tulevased maksed"
 
-#: kmymoney/views/khomeview_p.h:806
+#: kmymoney/views/khomeview_p.h:824
 #, kde-format
 msgctxt "Less..."
 msgid "Show fewer schedules on the list"
 msgstr "Vähem ajaplaane nimekirjas"
 
-#: kmymoney/views/khomeview_p.h:808
+#: kmymoney/views/khomeview_p.h:826
 #, kde-format
 msgctxt "More..."
 msgid "Show more schedules on the list"
 msgstr "Rohkem ajaplaane nimekirjas"
 
-#: kmymoney/views/khomeview_p.h:861
+#: kmymoney/views/khomeview_p.h:879
 #, kde-format
 msgid "Enter schedule"
 msgstr "Sisenea ajaplaani"
 
-#: kmymoney/views/khomeview_p.h:866
+#: kmymoney/views/khomeview_p.h:884
 #, kde-format
 msgid "Skip schedule"
 msgstr "Jäta ajaplaan vahele"
 
-#: kmymoney/views/khomeview_p.h:872
+#: kmymoney/views/khomeview_p.h:890
 #, kde-format
 msgid "Edit schedule"
 msgstr "Muuda ajaplaani"
 
-#: kmymoney/views/khomeview_p.h:876
+#: kmymoney/views/khomeview_p.h:894
 #, kde-format
 msgid " (%1 payment)"
 msgid_plural " (%1 payments)"
 msgstr[0] " (%1 makse)"
 msgstr[1] " (%1 makset)"
 
-#: kmymoney/views/khomeview_p.h:1054
+#: kmymoney/views/khomeview_p.h:1072
 #, kde-format
 msgctxt "Header not marked"
 msgid "!M"
 msgstr "!M"
 
-#: kmymoney/views/khomeview_p.h:1057
+#: kmymoney/views/khomeview_p.h:1075
 #, kde-format
 msgctxt "Header cleared"
 msgid "C"
 msgstr "Kn"
 
-#: kmymoney/views/khomeview_p.h:1060
+#: kmymoney/views/khomeview_p.h:1078
 #, kde-format
 msgctxt "Header not reconciled"
 msgid "!R"
 msgstr "!Ko"
 
-#: kmymoney/views/khomeview_p.h:1073
+#: kmymoney/views/khomeview_p.h:1091
 #, fuzzy, kde-format
 #| msgid "To Minimum Balance / Maximum Credit"
 msgid "To Minimum Balance<br>/ Maximum Credit"
 msgstr "Jääk enne piiranguid"
 
-#: kmymoney/views/khomeview_p.h:1117
+#: kmymoney/views/khomeview_p.h:1135
 #, fuzzy, kde-format
 #| msgid "Favorite Reports"
 msgctxt "@title Home page section"
 msgid "Favorite Reports"
 msgstr "Lemmikaruanded"
 
-#: kmymoney/views/khomeview_p.h:1173
+#: kmymoney/views/khomeview_p.h:1191
 #, fuzzy, kde-format
 #| msgctxt "Forecast days"
 #| msgid "%1 Day Forecast"
@@ -21482,7 +21661,7 @@ msgid_plural "%1 Day Forecast"
 msgstr[0] "%1 päeva ennustus"
 msgstr[1] "%1 päeva ennustus"
 
-#: kmymoney/views/khomeview_p.h:1184
+#: kmymoney/views/khomeview_p.h:1202
 #, kde-format
 msgctxt "Forecast days"
 msgid "%1 day"
@@ -21490,14 +21669,14 @@ msgid_plural "%1 days"
 msgstr[0] "%1 päev"
 msgstr[1] "%1 päeva"
 
-#: kmymoney/views/khomeview_p.h:1407
+#: kmymoney/views/khomeview_p.h:1425
 #, fuzzy, kde-format
 #| msgid "Assets and Liabilities Summary"
 msgctxt "@title Home page section"
 msgid "Assets and Liabilities Summary"
 msgstr "Vara ja kohustiste kokkuvõte"
 
-#: kmymoney/views/khomeview_p.h:1431
+#: kmymoney/views/khomeview_p.h:1449
 #, fuzzy, kde-format
 #| msgctxt "Header not marked"
 #| msgid "!M"
@@ -21505,7 +21684,7 @@ msgctxt "@title:column table on home page: not marked"
 msgid "!M"
 msgstr "!M"
 
-#: kmymoney/views/khomeview_p.h:1435
+#: kmymoney/views/khomeview_p.h:1453
 #, fuzzy, kde-format
 #| msgctxt "Reconciliation flag C"
 #| msgid "C"
@@ -21513,7 +21692,7 @@ msgctxt "@title:column table on home page: cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1439
+#: kmymoney/views/khomeview_p.h:1457
 #, fuzzy, kde-format
 #| msgctxt "Header not reconciled"
 #| msgid "!R"
@@ -21521,112 +21700,97 @@ msgctxt "@title:column table on home page: not reconciled"
 msgid "!R"
 msgstr "!Ko"
 
-#: kmymoney/views/khomeview_p.h:1443
+#: kmymoney/views/khomeview_p.h:1461
 #, fuzzy, kde-format
 #| msgid "Reconciled"
 msgctxt "@title:column table on home page: last reconciliation date"
 msgid "Reconciled"
 msgstr "Kooskõlastatud"
 
-#: kmymoney/views/khomeview_p.h:1446
+#: kmymoney/views/khomeview_p.h:1464
 #, fuzzy, kde-format
 #| msgid "Balance"
 msgctxt "@title:column table on home page"
 msgid "Balance"
 msgstr "Bilanss"
 
-#: kmymoney/views/khomeview_p.h:1450
+#: kmymoney/views/khomeview_p.h:1468
 #, fuzzy, kde-format
 #| msgid "Asset Accounts"
 msgctxt "@title:column table on home page"
 msgid "Asset Accounts"
 msgstr "Varakontod"
 
-#: kmymoney/views/khomeview_p.h:1455
+#: kmymoney/views/khomeview_p.h:1473
 #, fuzzy, kde-format
 #| msgid "Liability Accounts"
 msgctxt "@title:column table on home page"
 msgid "Liability Accounts"
 msgstr "Kohustiskontod"
 
-#: kmymoney/views/khomeview_p.h:1540
-#, kde-format
-msgid "Total Assets"
-msgstr "Vara kokku"
-
-#: kmymoney/views/khomeview_p.h:1548
-#, kde-format
-msgid "Total Liabilities"
-msgstr "Kohustisi kokku"
-
-#: kmymoney/views/khomeview_p.h:1836
+#: kmymoney/views/khomeview_p.h:1854
 #, fuzzy, kde-format
 #| msgid "Cash Flow Summary"
 msgctxt "@title Home page section"
 msgid "Cash Flow Summary"
 msgstr "Rahakäibe kokkuvõte"
 
-#: kmymoney/views/khomeview_p.h:1841
+#: kmymoney/views/khomeview_p.h:1859
 #, kde-format
 msgid "Income and Expenses of Current Month"
 msgstr "Tulud ja kulud käesoleval kuul"
 
-#: kmymoney/views/khomeview_p.h:1849
+#: kmymoney/views/khomeview_p.h:1867
 #, kde-format
 msgid "Scheduled Income"
 msgstr "Planeeritud tulu"
 
-#: kmymoney/views/khomeview_p.h:1852
-#, kde-format
-msgid "Expenses"
-msgstr "Kulud"
-
-#: kmymoney/views/khomeview_p.h:1855
+#: kmymoney/views/khomeview_p.h:1873
 #, kde-format
 msgid "Scheduled Expenses"
 msgstr "Planeeritud kulu"
 
-#: kmymoney/views/khomeview_p.h:1883
+#: kmymoney/views/khomeview_p.h:1901
 #, kde-format
 msgid "Liquid Assets and Liabilities"
 msgstr "Likviidne vara ja kohustised"
 
-#: kmymoney/views/khomeview_p.h:1888
+#: kmymoney/views/khomeview_p.h:1906
 #, kde-format
 msgid "Liquid Assets"
 msgstr "Likviidne vara"
 
-#: kmymoney/views/khomeview_p.h:1891
+#: kmymoney/views/khomeview_p.h:1909
 #, kde-format
 msgid "Transfers to Liquid Liabilities"
 msgstr "Ülekanded likviidsetesse kohustistesse"
 
-#: kmymoney/views/khomeview_p.h:1894
+#: kmymoney/views/khomeview_p.h:1912
 #, kde-format
 msgid "Liquid Liabilities"
 msgstr "Likviidsed kohustised"
 
-#: kmymoney/views/khomeview_p.h:1897
+#: kmymoney/views/khomeview_p.h:1915
 #, kde-format
 msgid "Other Transfers"
 msgstr "Muud ülekanded"
 
-#: kmymoney/views/khomeview_p.h:1940
+#: kmymoney/views/khomeview_p.h:1958
 #, kde-format
 msgid "Cash Flow Status"
 msgstr "Rahakäibe staatus"
 
-#: kmymoney/views/khomeview_p.h:1945
+#: kmymoney/views/khomeview_p.h:1963
 #, kde-format
 msgid "Expected Liquid Assets"
 msgstr "Oodatav likviidne vara"
 
-#: kmymoney/views/khomeview_p.h:1948
+#: kmymoney/views/khomeview_p.h:1966
 #, kde-format
 msgid "Expected Liquid Liabilities"
 msgstr "Oodatavad likviidsed kohustised"
 
-#: kmymoney/views/khomeview_p.h:1951
+#: kmymoney/views/khomeview_p.h:1969
 #, kde-format
 msgid "Expected Profit/Loss"
 msgstr "Oodatav kasum/kahjum"
@@ -30877,12 +31041,6 @@ msgstr ""
 #~ msgid "Invalid settings"
 #~ msgstr "Vigased seadistused"
 
-#~ msgid "Assets"
-#~ msgstr "Vara"
-
-#~ msgid "Liabilities"
-#~ msgstr "Kohustised"
-
 #~ msgid "List View"
 #~ msgstr "Nimekirjavaade"
 
@@ -32587,10 +32745,6 @@ msgstr ""
 #~ msgctxt "@label user name of the database"
 #~ msgid "Username"
 #~ msgstr "Kasutajanimi"
-
-#, fuzzy
-#~ msgid "Financial Institution"
-#~ msgstr "Finantsiline"
 
 #, fuzzy
 #~ msgctxt "@title final page of online banking wizard"

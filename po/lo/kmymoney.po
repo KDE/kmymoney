@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:09+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2025-12-07 00:37+0700\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <kde-i18n-doc@kde.org>\n"
@@ -76,14 +76,14 @@ msgid ""
 msgstr "ໃບແຈ້ງຍອດທີ່ນຳເຂົ້ານີ້ ມີລາຍການເຄື່ອນໄຫວການລົງທຶນທີ່ບໍ່ມີຫຼັກຊັບ.  ລາຍການເຫຼົ່ານີ້ຈະຖືກລະເລີຍ."
 
 #: kmymoney/converter/mymoneystatementreader.cpp:786
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1621
 #, kde-format
 msgid "Security not found"
 msgstr "ບໍ່ພົບຫຼັກຊັບ"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:839
 #: kmymoney/converter/mymoneystatementreader.cpp:845
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1605
 #, kde-format
 msgid "Statement Importer"
 msgstr "ຕົວນຳເຂົ້າໃບແຈ້ງຍອດ"
@@ -261,7 +261,7 @@ msgstr "ເຈົ້າຕ້ອງເລືອກບັນຊີ, ສ້າງ�
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "ບໍ່ສາມາດປ້ອນລາຍການເຄື່ອນໄຫວຕາມຕາຕະລາງ '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2172
+#: kmymoney/converter/mymoneystatementreader.cpp:2170
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -273,7 +273,7 @@ msgstr ""
 "%1</b><br/>ລາຍການເຄື່ອນໄຫວ: <i>%2 %3</i><br/>ເຈົ້າຕ້ອງການໃຫ້ KMyMoney "
 "ປ້ອນຕາຕະລາງນີ້ດຽວນີ້ເລີຍບໍ່ ເພື່ອໃຫ້ລາຍການສາມາດຈັບຄູ່ກັນໄດ້?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2184
+#: kmymoney/converter/mymoneystatementreader.cpp:2182
 #, kde-format
 msgid ""
 "KMyMoney has found a scheduled transaction which matches an imported "
@@ -290,7 +290,7 @@ msgstr[0] ""
 "%2</b><br/>ລາຍການເຄື່ອນໄຫວ: <i>%3 %4</i><br/>ວັນທີຂອງລາຍການເຄື່ອນໄຫວຫ່າງກັນ %1 ມື້.<br/"
 ">ເຈົ້າຕ້ອງການໃຫ້ KMyMoney ປ້ອນຕາຕະລາງນີ້ດຽວນີ້ເລີຍບໍ່ ເພື່ອໃຫ້ລາຍການສາມາດຈັບຄູ່ກັນໄດ້?"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2201
+#: kmymoney/converter/mymoneystatementreader.cpp:2199
 #, kde-format
 msgid "Schedule found"
 msgstr "ພົບຕາຕະລາງ"
@@ -956,7 +956,7 @@ msgstr "ຕົວແກ້ໄຂ ອັດຕາແລກປ່ຽນ/ລາຄ�
 #: kmymoney/plugins/onlinetasks/sepa/ui/sepacredittransferedit.ui:61
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:246
 #: kmymoney/plugins/views/reports/core/listtable.cpp:687
-#: kmymoney/views/khomeview_p.h:627 kmymoney/views/newspliteditor.ui:32
+#: kmymoney/views/khomeview_p.h:645 kmymoney/views/newspliteditor.ui:32
 #: kmymoney/views/newtransactioneditor.ui:59
 #: kmymoney/views/newtransactionform.ui:145
 #: kmymoney/widgets/ktransactionfilter.cpp:124
@@ -1032,7 +1032,7 @@ msgstr "xxx"
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:119
 #: kmymoney/plugins/views/reports/core/listtable.cpp:685
 #: kmymoney/views/investtransactioneditor.ui:260
-#: kmymoney/views/khomeview_p.h:612 kmymoney/views/newtransactioneditor.ui:84
+#: kmymoney/views/khomeview_p.h:630 kmymoney/views/newtransactioneditor.ui:84
 #: kmymoney/views/newtransactionform.ui:110
 #: kmymoney/widgets/ktransactionfilter.cpp:116
 #: kmymoney/widgets/ktransactionfilter.ui:138
@@ -2286,7 +2286,7 @@ msgstr "ປະເພດ"
 #: kmymoney/dialogs/kmymoneyfileinfodlg.ui:285
 #: kmymoney/views/investtransactioneditor.ui:54
 #: kmymoney/views/investtransactioneditor.ui:236
-#: kmymoney/views/khomeview_p.h:1088
+#: kmymoney/views/khomeview_p.h:1106
 #, kde-format
 msgid "Total"
 msgstr "ລວມ"
@@ -2301,39 +2301,39 @@ msgstr "ລວມ"
 msgid "Closed"
 msgstr "ປິດແລ້ວ"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:281
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:295
 #, kde-format
 msgid "Do you really want to delete the selected price entry?"
 msgid_plural "Do you really want to delete the selected price entries?"
 msgstr[0] "ເຈົ້າຕ້ອງການລຶບລາຍການລາຄາທີ່ເລືອກແທ້ບໍ່?"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:282
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:296
 #, kde-format
 msgid "Delete price information"
 msgstr "ລຶບຂໍ້ມູນລາຄາ"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:348
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:362
 #, kde-format
 msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:349
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:402
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:363
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:416
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, fuzzy, kde-format
 #| msgid "Merge Transactions"
 msgid "Merge directions"
 msgstr "ຮວມທຸລະກຳ"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:391
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:405
 #, kde-format
 msgctxt "@info %1 and %2 are currency ids, %3 and %4 are numbers"
 msgid ""
@@ -2341,7 +2341,7 @@ msgid ""
 "price for that day"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:399
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:413
 #, kde-format
 msgid ""
 "The prices of the opposite direction of these pairs will be merged into the "
@@ -2352,33 +2352,33 @@ msgid ""
 "This cannot be undone. Do you want to continue?"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, fuzzy, kde-format
 #| msgid "Unable to delete investment: %1"
 msgid "Unable to merge the prices: %1"
 msgstr "ບໍ່ສາມາດລຶບການລົງທຶນ: %1"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:459
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:473
 #, kde-format
 msgid "New price..."
 msgstr "ລາຄາໃໝ່..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:460
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
 #, kde-format
 msgid "Edit price..."
 msgstr "ແກ້ໄຂລາຄາ..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:461
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:475
 #, kde-format
 msgid "Online Price Update..."
 msgstr "ອັບເດດລາຄາອອນລາຍ..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:462
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:476
 #, kde-format
 msgid "Delete price..."
 msgstr "ລຶບລາຄາ..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:488
 #, kde-format
 msgctxt "@title:menu"
 msgid "Price options"
@@ -2442,7 +2442,7 @@ msgstr "ປັບປຸງແກ້ໄຂ"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_onlineQuoteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:89
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:65
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
 #, kde-format
 msgid "Online Quotes"
 msgstr "ລາຄາອອນລາຍ"
@@ -2540,7 +2540,10 @@ msgid "Liability"
 msgstr "ໜີ້ສິນ"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:553 kmymoney/kmymoney.cpp:474
-#: kmymoney/models/ledgerfilterbase.cpp:75 kmymoney/views/khomeview_p.h:1846
+#: kmymoney/models/ledgerfilterbase.cpp:75
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1345
+#: kmymoney/views/khomeview_p.h:1864
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:78
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:394
@@ -4079,25 +4082,25 @@ msgstr ""
 "<html><head/><body><p align=\"center\">ຄຳແນະນຳ: ຕິດຕັ້ງຊຸດໄອຄອນ Oxygen, Tango ຫຼື "
 "Breeze ເພື່ອໃຫ້ມີຕົວເລືອກຫຼາຍຂຶ້ນ.</p></body></html>"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:55
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
 #, kde-format
 msgctxt "General settings"
 msgid "General"
 msgstr "ທົ່ວໄປ"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
 #: kmymoney/views/kmymoneyview.cpp:186
 #, kde-format
 msgid "Home"
 msgstr "ໜ້າຫຼັກ"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:58
 #, kde-format
 msgctxt "Ledger view settings"
 msgid "Ledger"
 msgstr "ປຶ້ມບັນຊີ"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:60
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:61
 #, fuzzy, kde-format
 #| msgid ""
 #| "Scheduled\n"
@@ -4110,22 +4113,22 @@ msgstr ""
 "ທຸລະກຳ\n"
 "ທີ່ກຳນົດເວລາ"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
 #, kde-format
 msgid "Colors"
 msgstr "ສີ"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:68
 #, kde-format
 msgid "Fonts"
 msgstr "ແບບຕົວອັກສອນ"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:69
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:70
 #, kde-format
 msgid "Icons"
 msgstr "ໄອຄອນ"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:71
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:72
 #, kde-format
 msgid "Plugins"
 msgstr "ປລັກອິນ"
@@ -4572,7 +4575,7 @@ msgstr "ຜ່ານແລ້ວ"
 #: kmymoney/dialogs/settings/ksettingsregister.ui:365
 #: kmymoney/plugins/views/reports/core/listtable.cpp:709
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:190
-#: kmymoney/views/khomeview_p.h:1063
+#: kmymoney/views/khomeview_p.h:1081
 #: kmymoney/widgets/kmymoneyreconcilecombo.cpp:32
 #, kde-format
 msgid "Reconciled"
@@ -6586,7 +6589,7 @@ msgstr "ລຶບລາຄາ"
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -6594,8 +6597,8 @@ msgstr "ເກີດຂໍ້ຜິດພາດຂະນະໂຫຼດໄຟລ
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -10701,7 +10704,7 @@ msgstr "ລຶບການເລືອກຟີວບັນທຶກຊ່ວຍ
 #: kmymoney/plugins/views/reports/core/listtable.cpp:759
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:216
 #: kmymoney/plugins/woob/dialogs/mapaccountwizard.ui:86
-#: kmymoney/views/khomeview_p.h:1067
+#: kmymoney/views/khomeview_p.h:1085
 #, kde-format
 msgid "Balance"
 msgstr "ຍອດເງິນ"
@@ -13225,11 +13228,11 @@ msgstr "(ບໍ່ຮູ້ຈັກ)"
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:484
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:616
 #: kmymoney/plugins/views/reports/core/listtable.cpp:697
-#: kmymoney/plugins/views/reports/reportsview.cpp:232
+#: kmymoney/plugins/views/reports/reportsview.cpp:404
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:203
 #: kmymoney/views/investtransactioneditor.ui:98
-#: kmymoney/views/khomeview_p.h:624 kmymoney/views/khomeview_p.h:1050
-#: kmymoney/views/khomeview_p.h:1179 kmymoney/views/newtransactioneditor.ui:17
+#: kmymoney/views/khomeview_p.h:642 kmymoney/views/khomeview_p.h:1068
+#: kmymoney/views/khomeview_p.h:1197 kmymoney/views/newtransactioneditor.ui:17
 #: kmymoney/widgets/ktransactionfilter.cpp:110
 #: kmymoney/widgets/ktransactionfilter.ui:113
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:73
@@ -14661,169 +14664,169 @@ msgstr "ໃບແຈ້ງຍອດທະນາຄານ"
 msgid "Other application"
 msgstr "ແອັບພລິເຄຊັນອື່ນ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:179
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:242
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested interest"
 msgstr "ດອກເບ້ຍທີ່ລົງທຶນຄືນ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:182
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:245
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend"
 msgstr "ເງິນປັນຜົນທີ່ລົງທຶນຄືນ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:185
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:248
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (long term)"
 msgstr "ເງິນປັນຜົນທີ່ລົງທຶນຄືນ (ໄລຍະຍາວ)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:188
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:251
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (short term)"
 msgstr "ເງິນປັນຜົນທີ່ລົງທຶນຄືນ (ໄລຍະສັ້ນ)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:191
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:254
 #, kde-format
 msgctxt "Category name"
 msgid "Dividend"
 msgstr "ເງິນປັນຜົນ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:194
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:257
 #, kde-format
 msgctxt "Category name"
 msgid "Interest"
 msgstr "ດອກເບ້ຍ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:197
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:260
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (short term)"
 msgstr "ກຳໄລຈາກການຂາຍຊັບສິນ (ໄລຍະສັ້ນ)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:200
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:263
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (mid term)"
 msgstr "ກຳໄລຈາກການຂາຍຊັບສິນ (ໄລຍະກາງ)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:203
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:266
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (long term)"
 msgstr "ກຳໄລຈາກການຂາຍຊັບສິນ (ໄລຍະຍາວ)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:206
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:269
 #, kde-format
 msgctxt "Category name"
 msgid "Returned capital"
 msgstr "ທຶນທີ່ສົ່ງຄືນ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:272
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous income"
 msgstr "ລາຍຮັບເບັດເຕລັດ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:275
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous expense"
 msgstr "ລາຍຈ່າຍເບັດເຕລັດ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:215
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:278
 #, fuzzy, kde-format
 #| msgid "Variable interest rate"
 msgctxt "Category name"
 msgid "Margin interest"
 msgstr "ອັດຕາດອກເບ້ຍແບບປ່ຽນແປງໄດ້"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:218
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:281
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "ຄ່າທຳນຽມການລົງທຶນ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:220
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:283
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "ບໍ່ຮູ້ຈັກປະເພດ QIF %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:261
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:324
 #, kde-format
 msgctxt "Name of equity account for imported cash adjustments"
 msgid "Cash Adjustments"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Date format selection"
 msgstr "ການເລືອກຮູບແບບວັນທີ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr "ເລືອກຮູບແບບວັນທີທີ່ເໝາະສົມກັບໄຟລ໌ປ້ອນເຂົ້າຂອງທ່ານ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:447
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:510
 #, kde-format
 msgid "Importing QIF..."
 msgstr "ກຳລັງນຳເຂົ້າ QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:546
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:616
 #, kde-format
 msgid "Reading QIF..."
 msgstr "ກຳລັງອ່ານ QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr "ເກີດຂໍ້ຜິດພາດຂະນະແລ່ນຟິວເຕີ '%1'."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Filter error"
 msgstr "ຟິວເຕີຜິດພາດ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:585
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:655
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "Oth L"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:590
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:660
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "Invst"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:605
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:675
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "Cat"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:608
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:678
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "Security"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:611
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:681
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "Prices"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:620
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:690
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Class"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:804
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:874
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -14833,29 +14836,29 @@ msgstr ""
 "ບັນຊີ %1 ປະຈຸບັນມຍອດຍົກມາແມ່ນ %2. ໄຟລ໌ QIF ນີ້ລາຍງານຍອດຍົກມາແມ່ນ %3. "
 "ທ່ານຕ້ອງການຂຽນທັບຍອດເງິນປະຈຸບັນດ້ວຍຍອດເງິນຈາກໄຟລ໌ QIF ບໍ່?"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:805
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:875
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "ຂຽນທັບຍອດຍົກມາ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:972
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1042
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "ບໍ່ພົບບັນຊີ: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:986
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:996
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1021
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1056
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1066
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1091
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "ສ້າງອັດຕະໂນມັດໂດຍຕົວນຳເຂົ້າ QIF"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1013
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1083
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "ນຳເຂົ້າ QIF ແລ້ວ, ບໍ່ມີຊື່ບັນຊີ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1119
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -14865,18 +14868,18 @@ msgstr ""
 "KMyMoney ໄດ້ນຳເຂົ້າທຸລະກຳຍອດຍົກມາທີສອງເຂົ້າໃນບັນຊີ <b>%1</b> "
 "ເຊິ່ງແຕກຕ່າງຈາກອັນທີ່ມີຢູ່ໃນໄຟລ໌ແລ້ວ. ກະລຸນາແກ້ໄຂດ້ວຍຕົນເອງເມື່ອການນຳເຂົ້າສຳເລັດ."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1052
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1122
 #, kde-format
 msgid "Opening balance problem"
 msgstr "ບັນຫາຍອດຍົກມາ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "ເກີດຂໍ້ຜິດພາດຂະນະສ້າງທຸລະກຳຍອດຍົກມາ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1178
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1417
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1248
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1487
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -14892,25 +14895,25 @@ msgstr ""
 "ການກົດ \"ສືບຕໍ່\" ຈະກຳນົດວັນທີມື້ນີ້ໃຫ້ກັບທຸລະກຳ. ການກົດ \"ຍົກເລີກ\" ຈະຍົກເລີກການນຳເຂົ້າ. "
 "ທ່ານສາມາດເລີ່ມການນຳເຂົ້າໃໝ່ ແລະ ເລືອກໂປຣໄຟລ໌ QIF ອື່ນ ຫຼື ສ້າງອັນໃໝ່."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1185
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1424
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1255
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1494
 #, kde-format
 msgid "Invalid date format"
 msgstr "ຮູບແບບວັນທີບໍ່ຖືກຕ້ອງ"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1549
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1619
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
 "involving this security will be ignored."
 msgstr "ບັນຊີການລົງທຶນນີ້ບໍ່ມີຫຼັກຊັບ \"%1\". ທຸລະກຳທີ່ກ່ຽວຂ້ອງກັບຫຼັກຊັບນີ້ຈະຖືກບໍ່ສົນໃຈ."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2122
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2209
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (ການລົງທຶນ)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2123
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2210
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr "ສ້າງອັດຕະໂນມັດໂດຍຕົວນຳເຂົ້າ QIF ຈາກລາຍການປະເພດບັນຊີກອງທຶນລວມ"
@@ -15712,6 +15715,182 @@ msgctxt "header of the budget name column"
 msgid "Name"
 msgstr "ຊື່"
 
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
+#, fuzzy, kde-format
+#| msgctxt "Investment action"
+#| msgid "Withdrawal"
+msgid "Withdrawal"
+msgstr "ຖອນເງິນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Liability accounts"
+msgid "Asset and liability accounts"
+msgstr "ບັນຊີໜີ້ສິນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Income and Expenses"
+msgid "Income and expense categories"
+msgstr "ລາຍຮັບ ແລະ ລາຍຈ່າຍ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
+#, fuzzy, kde-format
+#| msgid "Financial framework"
+msgctxt "@title Home page section"
+msgid "Financial Dashboard"
+msgstr "Framework ການເງິນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
+#, fuzzy, kde-format
+#| msgid "Asset"
+msgid "Assets"
+msgstr "ຊັບສິນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1098
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1358
+#: kmymoney/views/khomeview_p.h:1558
+#, kde-format
+msgid "Total Assets"
+msgstr "ຊັບສິນທັງໝົດ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
+#, fuzzy, kde-format
+#| msgid "Liability"
+msgid "Liabilities"
+msgstr "ໜີ້ສິນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
+#: kmymoney/views/khomeview_p.h:1566
+#, kde-format
+msgid "Total Liabilities"
+msgstr "ໜີ້ສິນທັງໝົດ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1112
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1366
+#: kmymoney/plugins/views/reports/kreportsview_p.h:372
+#: kmymoney/views/khomeview_p.h:1577
+#, kde-format
+msgid "Net Worth"
+msgstr "ມູນຄ່າຊັບສິນສຸດທິ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1346
+#: kmymoney/views/khomeview_p.h:1870
+#, kde-format
+msgid "Expenses"
+msgstr "ລາຍຈ່າຍ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
+#, fuzzy, kde-format
+#| msgid "Loading transactions..."
+msgid "No matching transactions."
+msgstr "ກຳລັງໂຫຼດທຸລະກຳ..."
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
+#, fuzzy, kde-format
+#| msgctxt "Go to previous page of the wizard"
+#| msgid "&Back"
+msgid "Back"
+msgstr "&ກັບຄືນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
+#, fuzzy, kde-format
+#| msgid "Assets & Liabilities"
+msgid "Assets, Liabilities & Net Worth"
+msgstr "ຊັບສິນ & ໜີ້ສິນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
+#, fuzzy, kde-format
+#| msgid "Income & Expenses"
+msgid "Income vs Expenses"
+msgstr "ລາຍຮັບ & ລາຍຈ່າຍ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
+#, kde-format
+msgid "Top 10 Withdrawals — Last 30 Days"
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
+#, fuzzy, kde-format
+#| msgid "Net Worth By Year"
+msgid "Net Worth — 10 Years"
+msgstr "ມູນຄ່າຊັບສິນສຸດທິຕາມປີ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
+#, fuzzy, kde-format
+#| msgid "Balance: %1"
+msgid "Balance (%1)"
+msgstr "ຍອດເງິນ: %1"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Month"
+msgstr "ເດືອນປັດຈຸບັນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
+#, fuzzy, kde-format
+#| msgid "Current year"
+msgid "Current Year"
+msgstr "ປີປັດຈຸບັນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Net Worth"
+msgstr "ເດືອນປັດຈຸບັນ"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth history"
+msgstr "ມູນຄ່າຊັບສິນສຸດທິມື້ນີ້"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
+#, kde-format
+msgid "Current month and current year chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
+#, kde-format
+msgid "Largest-withdrawal bars will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
+#, kde-format
+msgid "Historical net-worth chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
+#, kde-format
+msgid "Native report data is unavailable or could not be reconciled."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
+#, fuzzy, kde-format
+#| msgid "Enable reports plugin to see this chart."
+msgid "Enable the Reports plugin to display this panel."
+msgstr "ເປີດໃຊ້ງານປັກອິນລາຍງານເພື່ອເບິ່ງແຜນວາດນີ້."
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
+#, kde-format
+msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
+#, kde-format
+msgid ""
+"Withdrawal ranking may be incomplete: %1 expense transaction omitted because "
+"an exchange rate is unavailable."
+msgid_plural ""
+"Withdrawal ranking may be incomplete: %1 expense transactions omitted "
+"because an exchange rate is unavailable."
+msgstr[0] ""
+
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
 #: kmymoney/plugins/views/forecast/kforecastview.ui:272
@@ -15995,13 +16174,13 @@ msgid_plural "%1 days"
 msgstr[0] "%1 ມື້"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:382
-#: kmymoney/views/khomeview_p.h:1248
+#: kmymoney/views/khomeview_p.h:1266
 #, kde-format
 msgid "The balance of %1 is below the minimum balance %2 today."
 msgstr "ຍອດເຫຼືອຂອງ %1 ຕ່ຳກວ່າຍອດເຫຼືອຂັ້ນຕ່ຳ %2 ໃນມື້ນີ້."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:387
-#: kmymoney/views/khomeview_p.h:1252
+#: kmymoney/views/khomeview_p.h:1270
 #, kde-format
 msgid "The balance of %2 will drop below the minimum balance %3 in %1 day."
 msgid_plural ""
@@ -16009,26 +16188,26 @@ msgid_plural ""
 msgstr[0] "ຍອດເຫຼືອຂອງ %2 ຈະຫຼຸດລົງຕ່ຳກວ່າຍອດເຫຼືອຂັ້ນຕ່ຳ %3 ພາຍໃນ %1 ມື້."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:406
-#: kmymoney/views/khomeview_p.h:1270
+#: kmymoney/views/khomeview_p.h:1288
 #, kde-format
 msgid "The balance of %1 is below %2 today."
 msgstr "ຍອດເຫຼືອຂອງ %1 ຕ່ຳກວ່າ %2 ໃນມື້ນີ້."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:411
-#: kmymoney/views/khomeview_p.h:1275
+#: kmymoney/views/khomeview_p.h:1293
 #, kde-format
 msgid "The balance of %1 is above %2 today."
 msgstr "ຍອດເຫຼືອຂອງ %1 ສູງກວ່າ %2 ໃນມື້ນີ້."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:418
-#: kmymoney/views/khomeview_p.h:1281
+#: kmymoney/views/khomeview_p.h:1299
 #, kde-format
 msgid "The balance of %2 will drop below %3 in %1 day."
 msgid_plural "The balance of %2 will drop below %3 in %1 days."
 msgstr[0] "ຍອດເຫຼືອຂອງ %2 ຈະຫຼຸດລົງຕ່ຳກວ່າ %3 ພາຍໃນ %1 ມື້."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:425
-#: kmymoney/views/khomeview_p.h:1288
+#: kmymoney/views/khomeview_p.h:1306
 #, kde-format
 msgid "The balance of %2 will raise above %3 in %1 day."
 msgid_plural "The balance of %2 will raise above %3 in %1 days."
@@ -16094,7 +16273,7 @@ msgid "No data provided by reports plugin for this chart."
 msgstr "ບໍ່ມີຂໍ້ມູນຈາກປັກອິນລາຍງານສຳລັບແຜນວາດນີ້."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:670
-#: kmymoney/views/khomeview_p.h:578 kmymoney/views/khomeview_p.h:1585
+#: kmymoney/views/khomeview_p.h:596 kmymoney/views/khomeview_p.h:1603
 #, kde-format
 msgid "Enable reports plugin to see this chart."
 msgstr "ເປີດໃຊ້ງານປັກອິນລາຍງານເພື່ອເບິ່ງແຜນວາດນີ້."
@@ -16964,7 +17143,7 @@ msgstr "ຊ່ວງ"
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.cpp:205
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.ui:49
 #: kmymoney/plugins/views/reports/kreporttab.cpp:403
-#: kmymoney/views/khomeview_p.h:1122
+#: kmymoney/views/khomeview_p.h:1140
 #, kde-format
 msgid "Report"
 msgstr "ລາຍງານ"
@@ -17122,6 +17301,7 @@ msgid ""
 msgstr "<qt>ເຈົ້າແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບລາຍງານ <b>%1</b>? ຈະບໍ່ສາມາດກູ້ຄືນໄດ້.</qt>"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:311
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
 #, kde-format
 msgid "Income and Expenses"
 msgstr "ລາຍຮັບ ແລະ ລາຍຈ່າຍ"
@@ -17213,12 +17393,6 @@ msgstr "ກຣາຟແທ່ງລາຍຮັບ ແລະ ລາຍຈ່າ�
 #, kde-format
 msgid "Income and Expenses Pie Chart"
 msgstr "ແຜນພູມວົງມົນລາຍຮັບ ແລະ ລາຍຈ່າຍ"
-
-#: kmymoney/plugins/views/reports/kreportsview_p.h:372
-#: kmymoney/views/khomeview_p.h:1559
-#, kde-format
-msgid "Net Worth"
-msgstr "ມູນຄ່າຊັບສິນສຸດທິ"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:379
 #, kde-format
@@ -17412,7 +17586,7 @@ msgid "Budgeted vs. Actual This Year (YTM)"
 msgstr "ງົບປະມານ ທຽບກັບ ຕົວຈິງປີນີ້ (YTM)"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:755
-#: kmymoney/plugins/views/reports/reportsview.cpp:181
+#: kmymoney/plugins/views/reports/reportsview.cpp:353
 #, kde-format
 msgid "Monthly Budgeted vs. Actual"
 msgstr "ງົບປະມານ ທຽບກັບ ຕົວຈິງລາຍເດືອນ"
@@ -17497,9 +17671,11 @@ msgid "%1 YTD Account Transactions"
 msgstr "ທຸລະກຳບັນຊີ %1 ຕັ້ງແຕ່ຕົ້ນປີ (YTD)"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:953
-#: kmymoney/plugins/views/reports/reportsview.cpp:83
-#: kmymoney/plugins/views/reports/reportsview.cpp:124
-#: kmymoney/plugins/views/reports/reportsview.cpp:182
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
+#: kmymoney/plugins/views/reports/reportsview.cpp:255
+#: kmymoney/plugins/views/reports/reportsview.cpp:296
+#: kmymoney/plugins/views/reports/reportsview.cpp:354
 #, kde-format
 msgid "Generated Report"
 msgstr "ລາຍງານທີ່ຖືກສ້າງຂຶ້ນ"
@@ -17593,58 +17769,64 @@ msgstr "ຕັ້ງຄ່າລາຍງານນີ້"
 msgid "Configure"
 msgstr "ຕັ້ງຄ່າ"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:53
+#: kmymoney/plugins/views/reports/reportsview.cpp:64
 #, kde-format
 msgid "Reports"
 msgstr "ລາຍງານ"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:82
-#: kmymoney/plugins/views/reports/reportsview.cpp:123
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth History"
+msgstr "ມູນຄ່າຊັບສິນສຸດທິມື້ນີ້"
+
+#: kmymoney/plugins/views/reports/reportsview.cpp:254
+#: kmymoney/plugins/views/reports/reportsview.cpp:295
 #, kde-format
 msgid "Net Worth Forecast"
 msgstr "ການຄາດຄະເນມູນຄ່າຊັບສິນສຸດທິ"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:159
-#: kmymoney/views/khomeview_p.h:1581
+#: kmymoney/plugins/views/reports/reportsview.cpp:331
+#: kmymoney/views/khomeview_p.h:1599
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Budget"
 msgstr "ງົບປະມານ"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:164
+#: kmymoney/plugins/views/reports/reportsview.cpp:336
 #, kde-format
 msgid "You have no budgets to display."
 msgstr "ເຈົ້າບໍ່ມີງົບປະມານທີ່ຈະສະແດງ."
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:194
+#: kmymoney/plugins/views/reports/reportsview.cpp:366
 #, kde-format
 msgid "Current Month Summary"
 msgstr "ສະຫຼຸບເດືອນປັດຈຸບັນ"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:198
-#: kmymoney/plugins/views/reports/reportsview.cpp:235
+#: kmymoney/plugins/views/reports/reportsview.cpp:370
+#: kmymoney/plugins/views/reports/reportsview.cpp:407
 #, kde-format
 msgid "Budgeted"
 msgstr "ຕັ້ງງົບໄວ້"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:201
-#: kmymoney/plugins/views/reports/reportsview.cpp:238
+#: kmymoney/plugins/views/reports/reportsview.cpp:373
+#: kmymoney/plugins/views/reports/reportsview.cpp:410
 #, kde-format
 msgid "Actual"
 msgstr "ຕົວຈິງ"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:204
-#: kmymoney/plugins/views/reports/reportsview.cpp:241
+#: kmymoney/plugins/views/reports/reportsview.cpp:376
+#: kmymoney/plugins/views/reports/reportsview.cpp:413
 #, kde-format
 msgid "Difference"
 msgstr "ຄວາມແຕກຕ່າງ"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:228
+#: kmymoney/plugins/views/reports/reportsview.cpp:400
 #, kde-format
 msgid "Budget Overruns"
 msgstr "ງົບປະມານທີ່ໃຊ້ເກີນ"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:297
+#: kmymoney/plugins/views/reports/reportsview.cpp:469
 #, kde-format
 msgid "No Budget Categories have been overrun"
 msgstr "ບໍ່ມີໝວດໝູ່ງົບປະມານໃດໃຊ້ເກີນ"
@@ -18025,7 +18207,7 @@ msgstr "<p>ເລືອກຊື່ສຳລັບລາຍງານນີ້.</
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel7)
 #: kmymoney/plugins/views/reports/reporttabgeneral.ui:123
-#: kmymoney/views/khomeview_p.h:1124
+#: kmymoney/views/khomeview_p.h:1142
 #, kde-format
 msgid "Comment"
 msgstr "ຄຳເຫັນ"
@@ -20510,7 +20692,7 @@ msgstr "ບໍ່ສົນໃຈ"
 msgid "Cancel processing of schedule entry."
 msgstr "ຍົກເລີກການປະມວນຜົນລາຍການຕາຕະລາງ."
 
-#: kmymoney/views/khomeview.cpp:231
+#: kmymoney/views/khomeview.cpp:254
 #, kde-format
 msgid ""
 "Before KMyMoney can give you detailed information about your financial "
@@ -20520,278 +20702,263 @@ msgstr ""
 "ກ່ອນທີ່ KMyMoney ຈະສາມາດໃຫ້ຂໍ້ມູນລະອຽດກ່ຽວກັບສະຖານະການເງິນຂອງທ່ານໄດ້, "
 "ທ່ານຈໍາເປັນຕ້ອງສ້າງຢ່າງໜ້ອຍໜຶ່ງບັນຊີ. ຈົນກວ່ານັ້ນ, KMyMoney ຈະສະແດງໜ້າຍິນດີຕ້ອນຮັບແທນ."
 
-#: kmymoney/views/khomeview_p.h:159
+#: kmymoney/views/khomeview_p.h:161
 #, kde-format
 msgctxt "@info:placeholder Shown when the application starts up"
 msgid "Loading..."
 msgstr "ກຳລັງໂຫຼດ..."
 
-#: kmymoney/views/khomeview_p.h:501
+#: kmymoney/views/khomeview_p.h:519
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Preferred Accounts"
 msgstr "ບັນຊີທີ່ຕ້ອງການ"
 
-#: kmymoney/views/khomeview_p.h:506
+#: kmymoney/views/khomeview_p.h:524
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Payment Accounts"
 msgstr "ບັນຊີຊໍາລະເງິນ"
 
-#: kmymoney/views/khomeview_p.h:564
+#: kmymoney/views/khomeview_p.h:582
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Net Worth Forecast"
 msgstr "ການຄາດຄະເນມູນຄ່າຊັບສິນສຸດທິ"
 
-#: kmymoney/views/khomeview_p.h:615
+#: kmymoney/views/khomeview_p.h:633
 #, kde-format
 msgid "Next"
 msgstr "ຕໍ່ໄປ"
 
-#: kmymoney/views/khomeview_p.h:618
+#: kmymoney/views/khomeview_p.h:636
 #, kde-format
 msgid "Skip"
 msgstr "ຂ້າມ"
 
 #. i18n: ectx: attribute (title), widget (QWizardPage, ScheduleWizardPage)
-#: kmymoney/views/khomeview_p.h:621
+#: kmymoney/views/khomeview_p.h:639
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:78
 #: kmymoney/wizards/newloanwizard/schedulewizardpage.ui:6
 #, kde-format
 msgid "Schedule"
 msgstr "ຕາຕະລາງ"
 
-#: kmymoney/views/khomeview_p.h:630
+#: kmymoney/views/khomeview_p.h:648
 #, kde-format
 msgid "Balance after"
 msgstr "ຍອດເງິນຫຼັງຈາກ"
 
-#: kmymoney/views/khomeview_p.h:684
+#: kmymoney/views/khomeview_p.h:702
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Scheduled Payments"
 msgstr "ການຊໍາລະຕາມຕາຕະລາງ"
 
-#: kmymoney/views/khomeview_p.h:692
+#: kmymoney/views/khomeview_p.h:710
 #, kde-format
 msgctxt "@title Home page sub-section"
 msgid "Overdue payments"
 msgstr "ການຊໍາລະທີ່ກາຍກໍານົດ"
 
-#: kmymoney/views/khomeview_p.h:728
+#: kmymoney/views/khomeview_p.h:746
 #, kde-format
 msgctxt "@title Home page sub-section"
 msgid "Payments due today"
 msgstr "ການຊໍາລະທີ່ຄົບກໍານົດມື້ນີ້"
 
-#: kmymoney/views/khomeview_p.h:743
+#: kmymoney/views/khomeview_p.h:761
 #, kde-format
 msgctxt "@title Home page sub-section"
 msgid "Future payments"
 msgstr "ການຊໍາລະໃນອະນາຄົດ"
 
-#: kmymoney/views/khomeview_p.h:806
+#: kmymoney/views/khomeview_p.h:824
 #, kde-format
 msgctxt "Less..."
 msgid "Show fewer schedules on the list"
 msgstr "ສະແດງຕາຕະລາງໜ້ອຍລົງໃນລາຍການ"
 
-#: kmymoney/views/khomeview_p.h:808
+#: kmymoney/views/khomeview_p.h:826
 #, kde-format
 msgctxt "More..."
 msgid "Show more schedules on the list"
 msgstr "ສະແດງຕາຕະລາງຫຼາຍຂຶ້ນໃນລາຍການ"
 
-#: kmymoney/views/khomeview_p.h:861
+#: kmymoney/views/khomeview_p.h:879
 #, kde-format
 msgid "Enter schedule"
 msgstr "ປ້ອນຕາຕະລາງ"
 
-#: kmymoney/views/khomeview_p.h:866
+#: kmymoney/views/khomeview_p.h:884
 #, kde-format
 msgid "Skip schedule"
 msgstr "ຂ້າມຕາຕະລາງ"
 
-#: kmymoney/views/khomeview_p.h:872
+#: kmymoney/views/khomeview_p.h:890
 #, kde-format
 msgid "Edit schedule"
 msgstr "ແກ້ໄຂຕາຕະລາງ"
 
-#: kmymoney/views/khomeview_p.h:876
+#: kmymoney/views/khomeview_p.h:894
 #, kde-format
 msgid " (%1 payment)"
 msgid_plural " (%1 payments)"
 msgstr[0] " (%1 ການຊໍາລະ)"
 
-#: kmymoney/views/khomeview_p.h:1054
+#: kmymoney/views/khomeview_p.h:1072
 #, kde-format
 msgctxt "Header not marked"
 msgid "!M"
 msgstr "!M"
 
-#: kmymoney/views/khomeview_p.h:1057
+#: kmymoney/views/khomeview_p.h:1075
 #, kde-format
 msgctxt "Header cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1060
+#: kmymoney/views/khomeview_p.h:1078
 #, kde-format
 msgctxt "Header not reconciled"
 msgid "!R"
 msgstr "!R"
 
-#: kmymoney/views/khomeview_p.h:1073
+#: kmymoney/views/khomeview_p.h:1091
 #, kde-format
 msgid "To Minimum Balance<br>/ Maximum Credit"
 msgstr "ເຖິງຍອດເງິນຂັ້ນຕໍ່າ<br>/ ເຄຣດິດສູງສຸດ"
 
-#: kmymoney/views/khomeview_p.h:1117
+#: kmymoney/views/khomeview_p.h:1135
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Favorite Reports"
 msgstr "ລາຍງານທີ່ມັກ"
 
-#: kmymoney/views/khomeview_p.h:1173
+#: kmymoney/views/khomeview_p.h:1191
 #, kde-format
 msgctxt "@title Home page section Forecast days"
 msgid "%1 Day Forecast"
 msgid_plural "%1 Day Forecast"
 msgstr[0] "ການຄາດຄະເນ %1 ມື້"
 
-#: kmymoney/views/khomeview_p.h:1184
+#: kmymoney/views/khomeview_p.h:1202
 #, kde-format
 msgctxt "Forecast days"
 msgid "%1 day"
 msgid_plural "%1 days"
 msgstr[0] "%1 ມື້"
 
-#: kmymoney/views/khomeview_p.h:1407
+#: kmymoney/views/khomeview_p.h:1425
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Assets and Liabilities Summary"
 msgstr "ບົດສະຫຼຸບຊັບສິນ ແລະ ໜີ້ສິນ"
 
-#: kmymoney/views/khomeview_p.h:1431
+#: kmymoney/views/khomeview_p.h:1449
 #, kde-format
 msgctxt "@title:column table on home page: not marked"
 msgid "!M"
 msgstr "!M"
 
-#: kmymoney/views/khomeview_p.h:1435
+#: kmymoney/views/khomeview_p.h:1453
 #, kde-format
 msgctxt "@title:column table on home page: cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1439
+#: kmymoney/views/khomeview_p.h:1457
 #, kde-format
 msgctxt "@title:column table on home page: not reconciled"
 msgid "!R"
 msgstr "!R"
 
-#: kmymoney/views/khomeview_p.h:1443
+#: kmymoney/views/khomeview_p.h:1461
 #, kde-format
 msgctxt "@title:column table on home page: last reconciliation date"
 msgid "Reconciled"
 msgstr "ກວດສອບຍອດແລ້ວ"
 
-#: kmymoney/views/khomeview_p.h:1446
+#: kmymoney/views/khomeview_p.h:1464
 #, kde-format
 msgctxt "@title:column table on home page"
 msgid "Balance"
 msgstr "ຍອດເງິນ"
 
-#: kmymoney/views/khomeview_p.h:1450
+#: kmymoney/views/khomeview_p.h:1468
 #, kde-format
 msgctxt "@title:column table on home page"
 msgid "Asset Accounts"
 msgstr "ບັນຊີຊັບສິນ"
 
-#: kmymoney/views/khomeview_p.h:1455
+#: kmymoney/views/khomeview_p.h:1473
 #, kde-format
 msgctxt "@title:column table on home page"
 msgid "Liability Accounts"
 msgstr "ບັນຊີໜີ້ສິນ"
 
-#: kmymoney/views/khomeview_p.h:1540
-#, kde-format
-msgid "Total Assets"
-msgstr "ຊັບສິນທັງໝົດ"
-
-#: kmymoney/views/khomeview_p.h:1548
-#, kde-format
-msgid "Total Liabilities"
-msgstr "ໜີ້ສິນທັງໝົດ"
-
-#: kmymoney/views/khomeview_p.h:1836
+#: kmymoney/views/khomeview_p.h:1854
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Cash Flow Summary"
 msgstr "ບົດສະຫຼຸບກະແສເງິນສົດ"
 
-#: kmymoney/views/khomeview_p.h:1841
+#: kmymoney/views/khomeview_p.h:1859
 #, kde-format
 msgid "Income and Expenses of Current Month"
 msgstr "ລາຍຮັບ ແລະ ລາຍຈ່າຍຂອງເດືອນປັດຈຸບັນ"
 
-#: kmymoney/views/khomeview_p.h:1849
+#: kmymoney/views/khomeview_p.h:1867
 #, kde-format
 msgid "Scheduled Income"
 msgstr "ລາຍຮັບຕາມຕາຕະລາງ"
 
-#: kmymoney/views/khomeview_p.h:1852
-#, kde-format
-msgid "Expenses"
-msgstr "ລາຍຈ່າຍ"
-
-#: kmymoney/views/khomeview_p.h:1855
+#: kmymoney/views/khomeview_p.h:1873
 #, kde-format
 msgid "Scheduled Expenses"
 msgstr "ລາຍຈ່າຍຕາມຕາຕະລາງ"
 
-#: kmymoney/views/khomeview_p.h:1883
+#: kmymoney/views/khomeview_p.h:1901
 #, kde-format
 msgid "Liquid Assets and Liabilities"
 msgstr "ຊັບສິນຄ່ອງຕົວ ແລະ ໜີ້ສິນ"
 
-#: kmymoney/views/khomeview_p.h:1888
+#: kmymoney/views/khomeview_p.h:1906
 #, kde-format
 msgid "Liquid Assets"
 msgstr "ຊັບສິນຄ່ອງຕົວ"
 
-#: kmymoney/views/khomeview_p.h:1891
+#: kmymoney/views/khomeview_p.h:1909
 #, kde-format
 msgid "Transfers to Liquid Liabilities"
 msgstr "ໂອນໄປຍັງໜີ້ສິນຄ່ອງຕົວ"
 
-#: kmymoney/views/khomeview_p.h:1894
+#: kmymoney/views/khomeview_p.h:1912
 #, kde-format
 msgid "Liquid Liabilities"
 msgstr "ໜີ້ສິນຄ່ອງຕົວ"
 
-#: kmymoney/views/khomeview_p.h:1897
+#: kmymoney/views/khomeview_p.h:1915
 #, kde-format
 msgid "Other Transfers"
 msgstr "ການໂອນອື່ນໆ"
 
-#: kmymoney/views/khomeview_p.h:1940
+#: kmymoney/views/khomeview_p.h:1958
 #, kde-format
 msgid "Cash Flow Status"
 msgstr "ສະຖານະກະແສເງິນສົດ"
 
-#: kmymoney/views/khomeview_p.h:1945
+#: kmymoney/views/khomeview_p.h:1963
 #, kde-format
 msgid "Expected Liquid Assets"
 msgstr "ຊັບສິນຄ່ອງຕົວທີ່ຄາດຫວັງ"
 
-#: kmymoney/views/khomeview_p.h:1948
+#: kmymoney/views/khomeview_p.h:1966
 #, kde-format
 msgid "Expected Liquid Liabilities"
 msgstr "ໜີ້ສິນຄ່ອງຕົວທີ່ຄາດຫວັງ"
 
-#: kmymoney/views/khomeview_p.h:1951
+#: kmymoney/views/khomeview_p.h:1969
 #, kde-format
 msgid "Expected Profit/Loss"
 msgstr "ກໍາໄລ/ຂາດທຶນທີ່ຄາດຫວັງ"

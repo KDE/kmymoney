@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:09+0000\n"
+"POT-Creation-Date: 2026-12-27 01:04+0000\n"
 "PO-Revision-Date: 2016-10-23 22:14+0200\n"
 "Last-Translator: Petros Vidalis <pvidalis@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-doc@kde.org>\n"
@@ -83,14 +83,14 @@ msgstr ""
 "συναλλαγές αυτές θα αγνοηθούν."
 
 #: kmymoney/converter/mymoneystatementreader.cpp:786
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1621
 #, kde-format
 msgid "Security not found"
 msgstr "Δεν βρέθηκε αξιόγραφο"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:839
 #: kmymoney/converter/mymoneystatementreader.cpp:845
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1605
 #, kde-format
 msgid "Statement Importer"
 msgstr "Οδηγός εισαγωγής αποσπάσματος κίνησης λογαριασμού"
@@ -280,7 +280,7 @@ msgstr ""
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Αδυναμία εισαγωγής προγραμματισμένης συναλλαγής '%1'"
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2172
+#: kmymoney/converter/mymoneystatementreader.cpp:2170
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMyMoney has found a scheduled transaction which matches an imported "
@@ -298,7 +298,7 @@ msgstr ""
 "%2 %3</i><br/>Θέλετε το KMyMoney να συσχετίσει την εισαγωγή με την "
 "προγραμματισμένη συναλλαγή; "
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2184
+#: kmymoney/converter/mymoneystatementreader.cpp:2182
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMyMoney has found a scheduled transaction which matches an imported "
@@ -326,7 +326,7 @@ msgstr[1] ""
 "%2 %3</i><br/>Θέλετε το KMyMoney να συσχετίσει την εισαγωγή με την "
 "προγραμματισμένη συναλλαγή; "
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2201
+#: kmymoney/converter/mymoneystatementreader.cpp:2199
 #, kde-format
 msgid "Schedule found"
 msgstr "Βρέθηκε προγραμματισμένη συναλλαγή"
@@ -1056,7 +1056,7 @@ msgstr "Ισοτιμία/Επεξεργαστής τιμών"
 #: kmymoney/plugins/onlinetasks/sepa/ui/sepacredittransferedit.ui:61
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:246
 #: kmymoney/plugins/views/reports/core/listtable.cpp:687
-#: kmymoney/views/khomeview_p.h:627 kmymoney/views/newspliteditor.ui:32
+#: kmymoney/views/khomeview_p.h:645 kmymoney/views/newspliteditor.ui:32
 #: kmymoney/views/newtransactioneditor.ui:59
 #: kmymoney/views/newtransactionform.ui:145
 #: kmymoney/widgets/ktransactionfilter.cpp:124
@@ -1132,7 +1132,7 @@ msgstr "xxx"
 #: kmymoney/plugins/views/onlinejoboutbox/onlinejobmessagesmodel.cpp:119
 #: kmymoney/plugins/views/reports/core/listtable.cpp:685
 #: kmymoney/views/investtransactioneditor.ui:260
-#: kmymoney/views/khomeview_p.h:612 kmymoney/views/newtransactioneditor.ui:84
+#: kmymoney/views/khomeview_p.h:630 kmymoney/views/newtransactioneditor.ui:84
 #: kmymoney/views/newtransactionform.ui:110
 #: kmymoney/widgets/ktransactionfilter.cpp:116
 #: kmymoney/widgets/ktransactionfilter.ui:138
@@ -2438,7 +2438,7 @@ msgstr "Τύπος"
 #: kmymoney/dialogs/kmymoneyfileinfodlg.ui:285
 #: kmymoney/views/investtransactioneditor.ui:54
 #: kmymoney/views/investtransactioneditor.ui:236
-#: kmymoney/views/khomeview_p.h:1088
+#: kmymoney/views/khomeview_p.h:1106
 #, kde-format
 msgid "Total"
 msgstr "Σύνολο"
@@ -2453,40 +2453,40 @@ msgstr "Σύνολο"
 msgid "Closed"
 msgstr "Κλειστός"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:281
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:295
 #, kde-format
 msgid "Do you really want to delete the selected price entry?"
 msgid_plural "Do you really want to delete the selected price entries?"
 msgstr[0] "Επιθυμείτε πραγματικά την διαγραφή της επιλεγμένης τιμής;"
 msgstr[1] "Επιθυμείτε πραγματικά την διαγραφή των επιλεγμένων τιμών;"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:282
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:296
 #, kde-format
 msgid "Delete price information"
 msgstr "Διαγραφή των πληροφοριών της τιμής"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:348
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:362
 #, kde-format
 msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:349
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:402
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:363
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:416
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, fuzzy, kde-format
 #| msgid "Merge Transactions"
 msgid "Merge directions"
 msgstr "Συγχώνευση των συναλλαγών"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:384
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:398
 #, kde-format
 msgid "No prices are stored in the opposite direction of a preferred pair."
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:391
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:405
 #, kde-format
 msgctxt "@info %1 and %2 are currency ids, %3 and %4 are numbers"
 msgid ""
@@ -2494,7 +2494,7 @@ msgid ""
 "price for that day"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:399
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:413
 #, kde-format
 msgid ""
 "The prices of the opposite direction of these pairs will be merged into the "
@@ -2505,33 +2505,33 @@ msgid ""
 "This cannot be undone. Do you want to continue?"
 msgstr ""
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:430
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:444
 #, fuzzy, kde-format
 #| msgid "Unable to delete investment: %1"
 msgid "Unable to merge the prices: %1"
 msgstr "Αδυναμία διαγραφής επένδυσης: %1"
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:459
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:473
 #, kde-format
 msgid "New price..."
 msgstr "Νέα τιμή..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:460
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
 #, kde-format
 msgid "Edit price..."
 msgstr "Επεξεργασία τιμής..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:461
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:475
 #, kde-format
 msgid "Online Price Update..."
 msgstr "Ενημέρωση τιμής από το διαδίκτυο..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:462
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:476
 #, kde-format
 msgid "Delete price..."
 msgstr "Διαγραφή τιμής..."
 
-#: kmymoney/dialogs/kmymoneypricedlg.cpp:474
+#: kmymoney/dialogs/kmymoneypricedlg.cpp:488
 #, fuzzy, kde-format
 #| msgid "Price options"
 msgctxt "@title:menu"
@@ -2598,7 +2598,7 @@ msgstr "Τροποποίηση"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_onlineQuoteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:89
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:65
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
 #, kde-format
 msgid "Online Quotes"
 msgstr "Τιμές προσφοράς στο διαδίκτυο"
@@ -2696,7 +2696,10 @@ msgid "Liability"
 msgstr "Παθητικού"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:553 kmymoney/kmymoney.cpp:474
-#: kmymoney/models/ledgerfilterbase.cpp:75 kmymoney/views/khomeview_p.h:1846
+#: kmymoney/models/ledgerfilterbase.cpp:75
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1345
+#: kmymoney/views/khomeview_p.h:1864
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:78
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:201
 #: kmymoney/widgets/kmymoneyaccountselector.cpp:394
@@ -4339,25 +4342,25 @@ msgid ""
 msgstr ""
 "Χρησιμοποιήστε το για την διαγραφή όλων των διαχωρισμών αυτής της συναλλαγής"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:55
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
 #, kde-format
 msgctxt "General settings"
 msgid "General"
 msgstr "Γενικά"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:56
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
 #: kmymoney/views/kmymoneyview.cpp:186
 #, kde-format
 msgid "Home"
 msgstr "Αρχική"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:57
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:58
 #, kde-format
 msgctxt "Ledger view settings"
 msgid "Ledger"
 msgstr "Καθολικό"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:60
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:61
 #, fuzzy, kde-format
 #| msgid ""
 #| "Scheduled\n"
@@ -4370,22 +4373,22 @@ msgstr ""
 "Προγραμματισμένες\n"
 "συναλλαγές"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
 #, kde-format
 msgid "Colors"
 msgstr "Χρώματα"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:67
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:68
 #, kde-format
 msgid "Fonts"
 msgstr "Γραμματοσειρές"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:69
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:70
 #, kde-format
 msgid "Icons"
 msgstr "Εικονίδια"
 
-#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:71
+#: kmymoney/dialogs/settings/ksettingskmymoney.cpp:72
 #, kde-format
 msgid "Plugins"
 msgstr "Πρόσθετα"
@@ -4859,7 +4862,7 @@ msgstr "Εκκαθαρισμένο"
 #: kmymoney/dialogs/settings/ksettingsregister.ui:365
 #: kmymoney/plugins/views/reports/core/listtable.cpp:709
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:190
-#: kmymoney/views/khomeview_p.h:1063
+#: kmymoney/views/khomeview_p.h:1081
 #: kmymoney/widgets/kmymoneyreconcilecombo.cpp:32
 #, kde-format
 msgid "Reconciled"
@@ -7029,7 +7032,7 @@ msgstr "Διαγραφή τιμής..."
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -7037,8 +7040,8 @@ msgstr "Σφάλμα κατά τη φόρτωση του αρχείου «%1»."
 
 #: kmymoney/kmymoneyutils.cpp:507
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -11538,7 +11541,7 @@ msgstr "Καθαρισμός των επιλογών"
 #: kmymoney/plugins/views/reports/core/listtable.cpp:759
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:216
 #: kmymoney/plugins/woob/dialogs/mapaccountwizard.ui:86
-#: kmymoney/views/khomeview_p.h:1067
+#: kmymoney/views/khomeview_p.h:1085
 #, kde-format
 msgid "Balance"
 msgstr "Υπόλοιπο"
@@ -14257,11 +14260,11 @@ msgstr "(άγνωστο)"
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:484
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:616
 #: kmymoney/plugins/views/reports/core/listtable.cpp:697
-#: kmymoney/plugins/views/reports/reportsview.cpp:232
+#: kmymoney/plugins/views/reports/reportsview.cpp:404
 #: kmymoney/plugins/views/reports/reporttabrowcolquery.ui:203
 #: kmymoney/views/investtransactioneditor.ui:98
-#: kmymoney/views/khomeview_p.h:624 kmymoney/views/khomeview_p.h:1050
-#: kmymoney/views/khomeview_p.h:1179 kmymoney/views/newtransactioneditor.ui:17
+#: kmymoney/views/khomeview_p.h:642 kmymoney/views/khomeview_p.h:1068
+#: kmymoney/views/khomeview_p.h:1197 kmymoney/views/newtransactioneditor.ui:17
 #: kmymoney/widgets/ktransactionfilter.cpp:110
 #: kmymoney/widgets/ktransactionfilter.ui:113
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:73
@@ -15749,7 +15752,7 @@ msgstr "Απόσπασμα κίνησης λογαριασμού"
 msgid "Other application"
 msgstr "Άλλη εφαρμογή"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:179
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:242
 #, fuzzy, kde-format
 #| msgctxt "Category name"
 #| msgid "Reinvested dividend"
@@ -15757,73 +15760,73 @@ msgctxt "Category name"
 msgid "Reinvested interest"
 msgstr "Επανεπενδυθέντα μερίσματα"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:182
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:245
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend"
 msgstr "Επανεπενδυθέντα μερίσματα"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:185
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:248
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (long term)"
 msgstr "Επανεπενδυθέντα μερίσματα (μακροπρόθεσμα)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:188
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:251
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (short term)"
 msgstr "Επανεπενδυθέντα μερίσματα (βραχυπρόθεσμα)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:191
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:254
 #, kde-format
 msgctxt "Category name"
 msgid "Dividend"
 msgstr "Μέρισμα"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:194
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:257
 #, kde-format
 msgctxt "Category name"
 msgid "Interest"
 msgstr "Τόκος"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:197
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:260
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (short term)"
 msgstr "Κεφαλαιακή απόδοση (βραχυπρόθεσμη)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:200
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:263
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (mid term)"
 msgstr "Κεφαλαιακή απόδοση (μεσοπρόθεσμη)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:203
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:266
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (long term)"
 msgstr "Κεφαλαιακή απόδοση (μακροπρόθεσμη)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:206
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:269
 #, kde-format
 msgctxt "Category name"
 msgid "Returned capital"
 msgstr "Επιστροφή κεφαλαίου"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:272
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous income"
 msgstr "Διάφορα έσοδα"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:275
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous expense"
 msgstr "Διάφορα έξοδα"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:215
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:278
 #, fuzzy, kde-format
 #| msgctxt "noun, interest income"
 #| msgid "interest"
@@ -15831,90 +15834,90 @@ msgctxt "Category name"
 msgid "Margin interest"
 msgstr "τόκος"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:218
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:281
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "Αμοιβές επενδύσεων"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:220
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:283
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "Άγνωστος τύπος QIF %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:261
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:324
 #, kde-format
 msgctxt "Name of equity account for imported cash adjustments"
 msgid "Cash Adjustments"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Date format selection"
 msgstr "Επιλογή μορφής ημερομηνίας"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr "Επιλέξτε την μορφή ημερομηνίας που ταιριάζει με το αρχείο εισαγωγής"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:447
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:510
 #, kde-format
 msgid "Importing QIF..."
 msgstr "Εισαγωγή QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:546
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:616
 #, kde-format
 msgid "Reading QIF..."
 msgstr "Ανάγνωση QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr "Σφάλμα κατά την εκτέλεση του φίλτρου «%1»."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Filter error"
 msgstr "Σφάλμα φίλτρου"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:585
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:655
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "Oth L"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:590
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:660
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "Invst"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:605
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:675
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "Cat"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:608
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:678
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "Αξιόγραφο"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:611
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:681
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "Τιμές"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:620
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:690
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Κλάση"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:804
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:874
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -15925,29 +15928,29 @@ msgstr ""
 "αρχείο QIF αναφέρει έναν ισολογισμό ανοίγματος %3. Θέλετε να αντικαταστήσετε "
 "τον τρέχοντα ισολογισμό με αυτόν από το αρχείο QIF;"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:805
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:875
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "Αντικατάσταση του ισολογισμού ανοίγματος"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:972
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1042
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "Αδυναμία εύρεσης λογαριασμού: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:986
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:996
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1021
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1056
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1066
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1091
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "Αυτόματα παραγόμενο από τον οδηγό εισαγωγής QIF"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1013
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1083
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "Εισαγωγή από το QIF, δεν παρέχεται όνομα λογαριασμού"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1119
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -15959,18 +15962,18 @@ msgstr ""
 "αρχείο. Παρακαλώ κάνετε την διόρθωση χειροκίνητα μετά την ολοκλήρωση της "
 "εισαγωγής."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1052
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1122
 #, kde-format
 msgid "Opening balance problem"
 msgstr "Πρόβλημα ισολογισμού ανοίγματος"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "Σφάλμα κατά τη δημιουργία της συναλλαγής του ισολογισμού ανοίγματος"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1178
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1417
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1248
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1487
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -15988,13 +15991,13 @@ msgstr ""
 "εισαγωγής. Θα μπορείτε έτσι να επανεκκινήσετε τη διαδικασία εισαγωγής και να "
 "επιλέξετε ένα προφίλ QIF διαφορετικό ή να δημιουργήσετε ένα νέο."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1185
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1424
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1255
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1494
 #, kde-format
 msgid "Invalid date format"
 msgstr "Άκυρη μορφή ημερομηνίας"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1549
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1619
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
@@ -16003,12 +16006,12 @@ msgstr ""
 "Αυτός ο λογαριασμός επενδύσεων δεν περιέχει το αξιόγραφο «%1». Οι συναλλαγές "
 "που έχουν σχέση με αυτό το αξιόγραφο θα αγνοηθούν."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2122
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2209
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (Επενδύσεων)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2123
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2210
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr ""
@@ -16874,6 +16877,180 @@ msgctxt "header of the budget name column"
 msgid "Name"
 msgstr "Όνομα"
 
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
+#, fuzzy, kde-format
+#| msgid "&Withdrawal"
+msgid "Withdrawal"
+msgstr "Ανάλη&ψη"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Liability accounts"
+msgid "Asset and liability accounts"
+msgstr "Λογαριασμοί παθητικού"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
+#, fuzzy, kde-format
+#| msgid "Income and Expenses"
+msgid "Income and expense categories"
+msgstr "Έσοδα και έξοδα"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
+#, fuzzy, kde-format
+#| msgid "Financial Institution"
+msgctxt "@title Home page section"
+msgid "Financial Dashboard"
+msgstr "Χρηματιστικό ίδρυμα"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
+#, kde-format
+msgid "Assets"
+msgstr "Ενεργητικού"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1098
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1358
+#: kmymoney/views/khomeview_p.h:1558
+#, kde-format
+msgid "Total Assets"
+msgstr "Σύνολο ενεργητικού"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
+#, kde-format
+msgid "Liabilities"
+msgstr "Παθητικού"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
+#: kmymoney/views/khomeview_p.h:1566
+#, kde-format
+msgid "Total Liabilities"
+msgstr "Σύνολο παθητικού"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1112
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1366
+#: kmymoney/plugins/views/reports/kreportsview_p.h:372
+#: kmymoney/views/khomeview_p.h:1577
+#, kde-format
+msgid "Net Worth"
+msgstr "Καθαρή αξία"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1213
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1346
+#: kmymoney/views/khomeview_p.h:1870
+#, kde-format
+msgid "Expenses"
+msgstr "Έξοδα"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
+#, fuzzy, kde-format
+#| msgid "Loading transactions..."
+msgid "No matching transactions."
+msgstr "Φόρτωση συναλλαγών..."
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
+#, fuzzy, kde-format
+#| msgctxt "Go to previous page of the wizard"
+#| msgid "&Back"
+msgid "Back"
+msgstr "&Πίσω"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
+#, fuzzy, kde-format
+#| msgid "Assets & Liabilities"
+msgid "Assets, Liabilities & Net Worth"
+msgstr "Ενεργητικό & Παθητικό"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
+#, fuzzy, kde-format
+#| msgid "Income & Expenses"
+msgid "Income vs Expenses"
+msgstr "Έσοδα & Έξοδα"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
+#, kde-format
+msgid "Top 10 Withdrawals — Last 30 Days"
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
+#, fuzzy, kde-format
+#| msgid "Net Worth By Year"
+msgid "Net Worth — 10 Years"
+msgstr "Καθαρή αξία ανά έτος"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
+#, fuzzy, kde-format
+#| msgid "Balance: %1"
+msgid "Balance (%1)"
+msgstr "Υπόλοιπο: %1"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Month"
+msgstr "Τρέχων μήνας"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
+#, fuzzy, kde-format
+#| msgid "Current year"
+msgid "Current Year"
+msgstr "Τρέχον έτος"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
+#, fuzzy, kde-format
+#| msgid "Current month"
+msgid "Current Net Worth"
+msgstr "Τρέχων μήνας"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth history"
+msgstr "Καθαρή αξία σήμερα"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
+#, kde-format
+msgid "Current month and current year chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
+#, kde-format
+msgid "Largest-withdrawal bars will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
+#, kde-format
+msgid "Historical net-worth chart will appear here."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
+#, kde-format
+msgid "Native report data is unavailable or could not be reconciled."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
+#, fuzzy, kde-format
+#| msgid "Show the report version of this chart"
+msgid "Enable the Reports plugin to display this panel."
+msgstr "Εμφάνιση της έκδοσης αναφοράς του διαγράμματος"
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
+#, kde-format
+msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
+msgstr ""
+
+#: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
+#, kde-format
+msgid ""
+"Withdrawal ranking may be incomplete: %1 expense transaction omitted because "
+"an exchange rate is unavailable."
+msgid_plural ""
+"Withdrawal ranking may be incomplete: %1 expense transactions omitted "
+"because an exchange rate is unavailable."
+msgstr[0] ""
+msgstr[1] ""
+
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
 #: kmymoney/plugins/views/forecast/kforecastview.ui:272
@@ -17163,13 +17340,13 @@ msgstr[0] "1 ημέρα"
 msgstr[1] "%1 ημέρες"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:382
-#: kmymoney/views/khomeview_p.h:1248
+#: kmymoney/views/khomeview_p.h:1266
 #, kde-format
 msgid "The balance of %1 is below the minimum balance %2 today."
 msgstr "Το υπόλοιπο του %1 είναι κάτω από το ελάχιστο υπόλοιπο %2 σήμερα."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:387
-#: kmymoney/views/khomeview_p.h:1252
+#: kmymoney/views/khomeview_p.h:1270
 #, kde-format
 msgid "The balance of %2 will drop below the minimum balance %3 in %1 day."
 msgid_plural ""
@@ -17180,19 +17357,19 @@ msgstr[1] ""
 "Το υπόλοιπο του %2 θα πέσει κάτω από το ελάχιστο υπόλοιπο %3 σε %1 ημέρες."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:406
-#: kmymoney/views/khomeview_p.h:1270
+#: kmymoney/views/khomeview_p.h:1288
 #, kde-format
 msgid "The balance of %1 is below %2 today."
 msgstr "Το υπόλοιπο του %1 είναι κάτω από %2 σήμερα."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:411
-#: kmymoney/views/khomeview_p.h:1275
+#: kmymoney/views/khomeview_p.h:1293
 #, kde-format
 msgid "The balance of %1 is above %2 today."
 msgstr "Το υπόλοιπο του %1 είναι πάνω από %2 σήμερα."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:418
-#: kmymoney/views/khomeview_p.h:1281
+#: kmymoney/views/khomeview_p.h:1299
 #, kde-format
 msgid "The balance of %2 will drop below %3 in %1 day."
 msgid_plural "The balance of %2 will drop below %3 in %1 days."
@@ -17200,7 +17377,7 @@ msgstr[0] "Το υπόλοιπο του %2 θα μειωθεί κάτω του %
 msgstr[1] "Το υπόλοιπο του %2 θα μειωθεί κάτω του %3 σε %1 ημέρες."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:425
-#: kmymoney/views/khomeview_p.h:1288
+#: kmymoney/views/khomeview_p.h:1306
 #, kde-format
 msgid "The balance of %2 will raise above %3 in %1 day."
 msgid_plural "The balance of %2 will raise above %3 in %1 days."
@@ -17268,7 +17445,7 @@ msgid "No data provided by reports plugin for this chart."
 msgstr "Εμφάνιση της έκδοσης αναφοράς του διαγράμματος"
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:670
-#: kmymoney/views/khomeview_p.h:578 kmymoney/views/khomeview_p.h:1585
+#: kmymoney/views/khomeview_p.h:596 kmymoney/views/khomeview_p.h:1603
 #, fuzzy, kde-format
 #| msgid "Show the report version of this chart"
 msgid "Enable reports plugin to see this chart."
@@ -18186,7 +18363,7 @@ msgstr "Διάστημα"
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.cpp:205
 #: kmymoney/plugins/views/reports/kreportconfigurationfilterdlg.ui:49
 #: kmymoney/plugins/views/reports/kreporttab.cpp:403
-#: kmymoney/views/khomeview_p.h:1122
+#: kmymoney/views/khomeview_p.h:1140
 #, kde-format
 msgid "Report"
 msgstr "Αναφορά"
@@ -18354,6 +18531,7 @@ msgstr ""
 "η ανάκτησή της."
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:311
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
 #, kde-format
 msgid "Income and Expenses"
 msgstr "Έσοδα και έξοδα"
@@ -18446,12 +18624,6 @@ msgstr "Γράφημα εσόδων και εξόδων"
 #, kde-format
 msgid "Income and Expenses Pie Chart"
 msgstr "Διάγραμμα πίτας εσόδων και εξόδων"
-
-#: kmymoney/plugins/views/reports/kreportsview_p.h:372
-#: kmymoney/views/khomeview_p.h:1559
-#, kde-format
-msgid "Net Worth"
-msgstr "Καθαρή αξία"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:379
 #, kde-format
@@ -18649,7 +18821,7 @@ msgstr ""
 "λήξη)"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:755
-#: kmymoney/plugins/views/reports/reportsview.cpp:181
+#: kmymoney/plugins/views/reports/reportsview.cpp:353
 #, kde-format
 msgid "Monthly Budgeted vs. Actual"
 msgstr "Σύγκριση προϋπολογισθέντων και πραγματικών ανά μήνα"
@@ -18734,9 +18906,11 @@ msgid "%1 YTD Account Transactions"
 msgstr "%1 συναλλαγές λογαριασμού YTD"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:953
-#: kmymoney/plugins/views/reports/reportsview.cpp:83
-#: kmymoney/plugins/views/reports/reportsview.cpp:124
-#: kmymoney/plugins/views/reports/reportsview.cpp:182
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#: kmymoney/plugins/views/reports/reportsview.cpp:179
+#: kmymoney/plugins/views/reports/reportsview.cpp:255
+#: kmymoney/plugins/views/reports/reportsview.cpp:296
+#: kmymoney/plugins/views/reports/reportsview.cpp:354
 #, kde-format
 msgid "Generated Report"
 msgstr "Δημιουργημένη αναφορά"
@@ -18828,59 +19002,65 @@ msgstr "Διαμόρφωση αυτής της αναφοράς"
 msgid "Configure"
 msgstr "Διαμόρφωση"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:53
+#: kmymoney/plugins/views/reports/reportsview.cpp:64
 #, kde-format
 msgid "Reports"
 msgstr "Αναφορές"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:82
-#: kmymoney/plugins/views/reports/reportsview.cpp:123
+#: kmymoney/plugins/views/reports/reportsview.cpp:96
+#, fuzzy, kde-format
+#| msgid "Net Worth Today"
+msgid "Net Worth History"
+msgstr "Καθαρή αξία σήμερα"
+
+#: kmymoney/plugins/views/reports/reportsview.cpp:254
+#: kmymoney/plugins/views/reports/reportsview.cpp:295
 #, kde-format
 msgid "Net Worth Forecast"
 msgstr "Πρόβλεψη καθαρής αξίας"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:159
-#: kmymoney/views/khomeview_p.h:1581
+#: kmymoney/plugins/views/reports/reportsview.cpp:331
+#: kmymoney/views/khomeview_p.h:1599
 #, fuzzy, kde-format
 #| msgid "Budget"
 msgctxt "@title Home page section"
 msgid "Budget"
 msgstr "Προϋπολογισμός"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:164
+#: kmymoney/plugins/views/reports/reportsview.cpp:336
 #, kde-format
 msgid "You have no budgets to display."
 msgstr ""
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:194
+#: kmymoney/plugins/views/reports/reportsview.cpp:366
 #, kde-format
 msgid "Current Month Summary"
 msgstr "Σύνοψη του τρέχοντος μήνα"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:198
-#: kmymoney/plugins/views/reports/reportsview.cpp:235
+#: kmymoney/plugins/views/reports/reportsview.cpp:370
+#: kmymoney/plugins/views/reports/reportsview.cpp:407
 #, kde-format
 msgid "Budgeted"
 msgstr "Προϋπολογισθέν"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:201
-#: kmymoney/plugins/views/reports/reportsview.cpp:238
+#: kmymoney/plugins/views/reports/reportsview.cpp:373
+#: kmymoney/plugins/views/reports/reportsview.cpp:410
 #, kde-format
 msgid "Actual"
 msgstr "Πραγματικό"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:204
-#: kmymoney/plugins/views/reports/reportsview.cpp:241
+#: kmymoney/plugins/views/reports/reportsview.cpp:376
+#: kmymoney/plugins/views/reports/reportsview.cpp:413
 #, kde-format
 msgid "Difference"
 msgstr "Διαφορά"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:228
+#: kmymoney/plugins/views/reports/reportsview.cpp:400
 #, kde-format
 msgid "Budget Overruns"
 msgstr "Υπέρβαση προϋπολογισμού"
 
-#: kmymoney/plugins/views/reports/reportsview.cpp:297
+#: kmymoney/plugins/views/reports/reportsview.cpp:469
 #, kde-format
 msgid "No Budget Categories have been overrun"
 msgstr "Σε καμιά κατηγορία δεν υπήρξε υπέρβαση του προϋπολογισμού"
@@ -19286,7 +19466,7 @@ msgstr "<p>Επιλέξτε όνομα για την αναφορά αυτή.</p
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel7)
 #: kmymoney/plugins/views/reports/reporttabgeneral.ui:123
-#: kmymoney/views/khomeview_p.h:1124
+#: kmymoney/views/khomeview_p.h:1142
 #, kde-format
 msgid "Comment"
 msgstr "Σχόλιο"
@@ -22014,7 +22194,7 @@ msgstr "Παράβλεψη"
 msgid "Cancel processing of schedule entry."
 msgstr "Ακυρώστε την εισαγωγή της προγραμματισμένης συναλλαγής."
 
-#: kmymoney/views/khomeview.cpp:231
+#: kmymoney/views/khomeview.cpp:254
 #, kde-format
 msgid ""
 "Before KMyMoney can give you detailed information about your financial "
@@ -22026,135 +22206,135 @@ msgstr ""
 "τουλάχιστο ένα λογαριασμό. Μέχρι τότε, το KMyMoney εμφανίζει την εισαγωγική "
 "σελίδα στη θέση του."
 
-#: kmymoney/views/khomeview_p.h:159
+#: kmymoney/views/khomeview_p.h:161
 #, fuzzy, kde-format
 #| msgid "Loading %1..."
 msgctxt "@info:placeholder Shown when the application starts up"
 msgid "Loading..."
 msgstr "Φόρτωση %1..."
 
-#: kmymoney/views/khomeview_p.h:501
+#: kmymoney/views/khomeview_p.h:519
 #, fuzzy, kde-format
 #| msgid "Preferred Accounts"
 msgctxt "@title Home page section"
 msgid "Preferred Accounts"
 msgstr "Προτιμώμενοι λογαριασμοί"
 
-#: kmymoney/views/khomeview_p.h:506
+#: kmymoney/views/khomeview_p.h:524
 #, fuzzy, kde-format
 #| msgid "Payment Accounts"
 msgctxt "@title Home page section"
 msgid "Payment Accounts"
 msgstr "Λογαριασμοί πληρωμών"
 
-#: kmymoney/views/khomeview_p.h:564
+#: kmymoney/views/khomeview_p.h:582
 #, fuzzy, kde-format
 #| msgid "Net Worth Forecast"
 msgctxt "@title Home page section"
 msgid "Net Worth Forecast"
 msgstr "Πρόβλεψη καθαρής αξίας"
 
-#: kmymoney/views/khomeview_p.h:615
+#: kmymoney/views/khomeview_p.h:633
 #, fuzzy, kde-format
 #| msgctxt "Go to next page of the wizard"
 #| msgid "&Next"
 msgid "Next"
 msgstr "&Επόμενο"
 
-#: kmymoney/views/khomeview_p.h:618
+#: kmymoney/views/khomeview_p.h:636
 #, kde-format
 msgid "Skip"
 msgstr "Παράλειψη"
 
 #. i18n: ectx: attribute (title), widget (QWizardPage, ScheduleWizardPage)
-#: kmymoney/views/khomeview_p.h:621
+#: kmymoney/views/khomeview_p.h:639
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:78
 #: kmymoney/wizards/newloanwizard/schedulewizardpage.ui:6
 #, kde-format
 msgid "Schedule"
 msgstr "Προγραμματισμένες συναλλαγές"
 
-#: kmymoney/views/khomeview_p.h:630
+#: kmymoney/views/khomeview_p.h:648
 #, kde-format
 msgid "Balance after"
 msgstr "Υπόλοιπο μετά"
 
-#: kmymoney/views/khomeview_p.h:684
+#: kmymoney/views/khomeview_p.h:702
 #, fuzzy, kde-format
 #| msgid "Schedule name:"
 msgctxt "@title Home page section"
 msgid "Scheduled Payments"
 msgstr "Όνομα προγραμματισμένης συναλλαγής:"
 
-#: kmymoney/views/khomeview_p.h:692
+#: kmymoney/views/khomeview_p.h:710
 #, fuzzy, kde-format
 #| msgid "Overdue payments"
 msgctxt "@title Home page sub-section"
 msgid "Overdue payments"
 msgstr "Καθυστερήσεις πληρωμών"
 
-#: kmymoney/views/khomeview_p.h:728
+#: kmymoney/views/khomeview_p.h:746
 #, fuzzy, kde-format
 #| msgid "Payments to"
 msgctxt "@title Home page sub-section"
 msgid "Payments due today"
 msgstr "Πληρωμές προς"
 
-#: kmymoney/views/khomeview_p.h:743
+#: kmymoney/views/khomeview_p.h:761
 #, fuzzy, kde-format
 #| msgid "Future payments"
 msgctxt "@title Home page sub-section"
 msgid "Future payments"
 msgstr "Μελλοντικές πληρωμές"
 
-#: kmymoney/views/khomeview_p.h:806
+#: kmymoney/views/khomeview_p.h:824
 #, kde-format
 msgctxt "Less..."
 msgid "Show fewer schedules on the list"
 msgstr "Εμφάνιση λιγότερων συναλλαγών στη λίστα."
 
-#: kmymoney/views/khomeview_p.h:808
+#: kmymoney/views/khomeview_p.h:826
 #, kde-format
 msgctxt "More..."
 msgid "Show more schedules on the list"
 msgstr "Εμφάνιση περισσότερων συναλλαγών στη λίστα."
 
-#: kmymoney/views/khomeview_p.h:861
+#: kmymoney/views/khomeview_p.h:879
 #, kde-format
 msgid "Enter schedule"
 msgstr "Εισαγωγή προγραμματισμένης συναλλαγής"
 
-#: kmymoney/views/khomeview_p.h:866
+#: kmymoney/views/khomeview_p.h:884
 #, kde-format
 msgid "Skip schedule"
 msgstr "Παράλειψη της συναλλαγής"
 
-#: kmymoney/views/khomeview_p.h:872
+#: kmymoney/views/khomeview_p.h:890
 #, kde-format
 msgid "Edit schedule"
 msgstr "Επεξεργασία προγραμματισμένων συναλλαγών"
 
-#: kmymoney/views/khomeview_p.h:876
+#: kmymoney/views/khomeview_p.h:894
 #, kde-format
 msgid " (%1 payment)"
 msgid_plural " (%1 payments)"
 msgstr[0] " (%1 πληρωμή)"
 msgstr[1] " (%1 πληρωμές)"
 
-#: kmymoney/views/khomeview_p.h:1054
+#: kmymoney/views/khomeview_p.h:1072
 #, kde-format
 msgctxt "Header not marked"
 msgid "!M"
 msgstr ""
 
-#: kmymoney/views/khomeview_p.h:1057
+#: kmymoney/views/khomeview_p.h:1075
 #, fuzzy, kde-format
 #| msgid "C"
 msgctxt "Header cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1060
+#: kmymoney/views/khomeview_p.h:1078
 #, fuzzy, kde-format
 #| msgctxt "Reconciliation flag R"
 #| msgid "R"
@@ -22162,20 +22342,20 @@ msgctxt "Header not reconciled"
 msgid "!R"
 msgstr "R"
 
-#: kmymoney/views/khomeview_p.h:1073
+#: kmymoney/views/khomeview_p.h:1091
 #, fuzzy, kde-format
 #| msgid "To Minimum Balance / Maximum Credit"
 msgid "To Minimum Balance<br>/ Maximum Credit"
 msgstr "Προς το ελάχιστο υπόλοιπο / μέγιστη πίστωση"
 
-#: kmymoney/views/khomeview_p.h:1117
+#: kmymoney/views/khomeview_p.h:1135
 #, fuzzy, kde-format
 #| msgid "Favorite Reports"
 msgctxt "@title Home page section"
 msgid "Favorite Reports"
 msgstr "Προτιμώμενες αναφορές"
 
-#: kmymoney/views/khomeview_p.h:1173
+#: kmymoney/views/khomeview_p.h:1191
 #, fuzzy, kde-format
 #| msgid "%1 Day Forecast"
 msgctxt "@title Home page section Forecast days"
@@ -22184,7 +22364,7 @@ msgid_plural "%1 Day Forecast"
 msgstr[0] "Πρόβλεψη %1 ημερών"
 msgstr[1] "Πρόβλεψη %1 ημερών"
 
-#: kmymoney/views/khomeview_p.h:1184
+#: kmymoney/views/khomeview_p.h:1202
 #, kde-format
 msgctxt "Forecast days"
 msgid "%1 day"
@@ -22192,20 +22372,20 @@ msgid_plural "%1 days"
 msgstr[0] "%1 ημέρα"
 msgstr[1] "%1 ημέρες"
 
-#: kmymoney/views/khomeview_p.h:1407
+#: kmymoney/views/khomeview_p.h:1425
 #, fuzzy, kde-format
 #| msgid "Assets and Liabilities Summary"
 msgctxt "@title Home page section"
 msgid "Assets and Liabilities Summary"
 msgstr "Περίληψη ενεργητικού και παθητικού"
 
-#: kmymoney/views/khomeview_p.h:1431
+#: kmymoney/views/khomeview_p.h:1449
 #, kde-format
 msgctxt "@title:column table on home page: not marked"
 msgid "!M"
 msgstr ""
 
-#: kmymoney/views/khomeview_p.h:1435
+#: kmymoney/views/khomeview_p.h:1453
 #, fuzzy, kde-format
 #| msgctxt "Reconciliation flag C"
 #| msgid "C"
@@ -22213,7 +22393,7 @@ msgctxt "@title:column table on home page: cleared"
 msgid "C"
 msgstr "C"
 
-#: kmymoney/views/khomeview_p.h:1439
+#: kmymoney/views/khomeview_p.h:1457
 #, fuzzy, kde-format
 #| msgctxt "Reconciliation flag R"
 #| msgid "R"
@@ -22221,112 +22401,97 @@ msgctxt "@title:column table on home page: not reconciled"
 msgid "!R"
 msgstr "R"
 
-#: kmymoney/views/khomeview_p.h:1443
+#: kmymoney/views/khomeview_p.h:1461
 #, fuzzy, kde-format
 #| msgid "Reconciled"
 msgctxt "@title:column table on home page: last reconciliation date"
 msgid "Reconciled"
 msgstr "Συμφωνημένο"
 
-#: kmymoney/views/khomeview_p.h:1446
+#: kmymoney/views/khomeview_p.h:1464
 #, fuzzy, kde-format
 #| msgid "Balance"
 msgctxt "@title:column table on home page"
 msgid "Balance"
 msgstr "Υπόλοιπο"
 
-#: kmymoney/views/khomeview_p.h:1450
+#: kmymoney/views/khomeview_p.h:1468
 #, fuzzy, kde-format
 #| msgid "Asset Accounts"
 msgctxt "@title:column table on home page"
 msgid "Asset Accounts"
 msgstr "Λογαριασμοί ενεργητικού"
 
-#: kmymoney/views/khomeview_p.h:1455
+#: kmymoney/views/khomeview_p.h:1473
 #, fuzzy, kde-format
 #| msgid "Liability Accounts"
 msgctxt "@title:column table on home page"
 msgid "Liability Accounts"
 msgstr "Λογαριασμοί παθητικού"
 
-#: kmymoney/views/khomeview_p.h:1540
-#, kde-format
-msgid "Total Assets"
-msgstr "Σύνολο ενεργητικού"
-
-#: kmymoney/views/khomeview_p.h:1548
-#, kde-format
-msgid "Total Liabilities"
-msgstr "Σύνολο παθητικού"
-
-#: kmymoney/views/khomeview_p.h:1836
+#: kmymoney/views/khomeview_p.h:1854
 #, fuzzy, kde-format
 #| msgid "Cash Flow Summary"
 msgctxt "@title Home page section"
 msgid "Cash Flow Summary"
 msgstr "Περίληψη ταμειακής ρευστότητας"
 
-#: kmymoney/views/khomeview_p.h:1841
+#: kmymoney/views/khomeview_p.h:1859
 #, kde-format
 msgid "Income and Expenses of Current Month"
 msgstr "Έσοδα και έξοδα του τρέχοντος μήνα"
 
-#: kmymoney/views/khomeview_p.h:1849
+#: kmymoney/views/khomeview_p.h:1867
 #, kde-format
 msgid "Scheduled Income"
 msgstr "Προγραμματισμένα έσοδα"
 
-#: kmymoney/views/khomeview_p.h:1852
-#, kde-format
-msgid "Expenses"
-msgstr "Έξοδα"
-
-#: kmymoney/views/khomeview_p.h:1855
+#: kmymoney/views/khomeview_p.h:1873
 #, kde-format
 msgid "Scheduled Expenses"
 msgstr "Προγραμματισμένα έξοδα"
 
-#: kmymoney/views/khomeview_p.h:1883
+#: kmymoney/views/khomeview_p.h:1901
 #, kde-format
 msgid "Liquid Assets and Liabilities"
 msgstr "Διαθέσιμα ενεργητικού και παθητικού"
 
-#: kmymoney/views/khomeview_p.h:1888
+#: kmymoney/views/khomeview_p.h:1906
 #, kde-format
 msgid "Liquid Assets"
 msgstr "Διαθέσιμα ενεργητικού"
 
-#: kmymoney/views/khomeview_p.h:1891
+#: kmymoney/views/khomeview_p.h:1909
 #, kde-format
 msgid "Transfers to Liquid Liabilities"
 msgstr "Μεταφορές στα διαθέσιμα παθητικού"
 
-#: kmymoney/views/khomeview_p.h:1894
+#: kmymoney/views/khomeview_p.h:1912
 #, kde-format
 msgid "Liquid Liabilities"
 msgstr "Διαθέσιμα παθητικού"
 
-#: kmymoney/views/khomeview_p.h:1897
+#: kmymoney/views/khomeview_p.h:1915
 #, kde-format
 msgid "Other Transfers"
 msgstr "Άλλες μεταφορές"
 
-#: kmymoney/views/khomeview_p.h:1940
+#: kmymoney/views/khomeview_p.h:1958
 #, kde-format
 msgid "Cash Flow Status"
 msgstr "Κατάσταση ταμειακής ρευστότητας"
 
-#: kmymoney/views/khomeview_p.h:1945
+#: kmymoney/views/khomeview_p.h:1963
 #, kde-format
 msgid "Expected Liquid Assets"
 msgstr "Αναμενόμενη ρευστότητα στοιχείων ενεργητικού"
 
-#: kmymoney/views/khomeview_p.h:1948
+#: kmymoney/views/khomeview_p.h:1966
 #, kde-format
 msgid "Expected Liquid Liabilities"
 msgstr "Αναμενόμενη ρευστότητα στοιχείων παθητικού"
 
-#: kmymoney/views/khomeview_p.h:1951
+#: kmymoney/views/khomeview_p.h:1969
 #, kde-format
 msgid "Expected Profit/Loss"
 msgstr "Αναμενόμενο κέρδος / ζημιά"
@@ -31950,12 +32115,6 @@ msgstr ""
 #~ msgid "Invalid settings"
 #~ msgstr "Μη έγκυρες ρυθμίσεις"
 
-#~ msgid "Assets"
-#~ msgstr "Ενεργητικού"
-
-#~ msgid "Liabilities"
-#~ msgstr "Παθητικού"
-
 #~ msgid "List View"
 #~ msgstr "Λίστα"
 
@@ -33525,9 +33684,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Payee source"
 #~ msgstr "Δικαιούχοι"
-
-#~ msgid "Financial Institution"
-#~ msgstr "Χρηματιστικό ίδρυμα"
 
 #~ msgctxt "@title final page of online banking wizard"
 #~ msgid "Finish"
