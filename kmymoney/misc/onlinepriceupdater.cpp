@@ -40,7 +40,9 @@ constexpr int dateRangeDays = 7;
 
 const QLatin1String financeQuoteName("Finance::Quote");
 const QLatin1String defaultProfileName("kmymoney5");
-const QLatin1String manualPriceSource("KMyMoney");
+// rates KMyMoney creates itself, such as the fixed rates of the currencies replaced by the euro,
+// see MyMoneyFile::ancientCurrencies()
+const QLatin1String builtInPriceSource("KMyMoney");
 const QLatin1String doNotUpdateSource("Do not update");
 const QLatin1String currencyPriceSource("KMyMoney Currency");
 // key in the data file for the day of the last update that stored prices
@@ -157,7 +159,7 @@ bool OnlinePriceUpdater::isOnlineSource(const QString& source)
 
 bool OnlinePriceUpdater::officialReplaces(const QString& existingSource, const QString& officialSource, bool existingIsOnline)
 {
-    return !officialSource.isEmpty() && existingSource != officialSource && existingSource != manualPriceSource && existingIsOnline;
+    return !officialSource.isEmpty() && existingSource != officialSource && existingSource != builtInPriceSource && existingIsOnline;
 }
 
 bool OnlinePriceUpdater::keepsOfficial(const QString& existingSource, const QString& newSource, const QString& officialSource)
@@ -171,8 +173,8 @@ QString OnlinePriceUpdater::ownSource(const MyMoneyPriceEntries& entries, const 
         --it;
         const auto source = it.value().source();
         if (officialSource.isEmpty() || source != officialSource) {
-            // a price entered by hand in the past does not say which source to ask
-            return (source == manualPriceSource || isUserSource(source)) ? QString(currencyPriceSource) : source;
+            // a fixed rate or a price entered by hand does not say which source to ask
+            return (source == builtInPriceSource || isUserSource(source)) ? QString(currencyPriceSource) : source;
         }
     }
     return currencyPriceSource;

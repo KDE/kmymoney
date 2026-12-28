@@ -98,7 +98,8 @@ public:
     /**
      * Returns true if a rate of the official source takes the place of a stored one
      * with the source @a existingSource. @a existingIsOnline tells whether that is
-     * an online source: prices entered by hand or taken from transactions stay.
+     * an online source: prices entered by hand or taken from transactions stay, and so
+     * do the fixed rates of replaced currencies.
      */
     static bool officialReplaces(const QString& existingSource, const QString& officialSource, bool existingIsOnline);
 
