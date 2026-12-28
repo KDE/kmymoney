@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:04+0000\n"
-"PO-Revision-Date: 2026-12-23 20:03+0300\n"
+"PO-Revision-Date: 2026-12-27 17:39+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -15964,37 +15964,31 @@ msgid "Name"
 msgstr "Ad"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "Investment action"
-#| msgid "Withdrawal"
+#, kde-format
 msgid "Withdrawal"
-msgstr "Para çek"
+msgstr "Para Çekim"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Liability accounts"
+#, kde-format
 msgid "Asset and liability accounts"
-msgstr "Yükümlülük hesapları"
+msgstr "Varlık ve Yükümlülük Hesapları"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Income and Expenses"
+#, kde-format
 msgid "Income and expense categories"
-msgstr "Gelirler ve Giderler"
+msgstr "Gelir ve Gider Kategorileri"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
-#, fuzzy, kde-format
-#| msgid "Financial framework"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Financial Dashboard"
-msgstr "Finansal çatı"
+msgstr "Finansal Gösterge Tablosu"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
-#, fuzzy, kde-format
-#| msgid "Asset"
+#, kde-format
 msgid "Assets"
-msgstr "Varlık"
+msgstr "Varlıklar"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1098
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1358
@@ -16005,10 +15999,9 @@ msgstr "Toplam Varlıklar"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
-#, fuzzy, kde-format
-#| msgid "Liability"
+#, kde-format
 msgid "Liabilities"
-msgstr "Yükümlülük"
+msgstr "Yükümlülükler"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
@@ -16033,75 +16026,64 @@ msgid "Expenses"
 msgstr "Giderler"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
-#, fuzzy, kde-format
-#| msgid "Loading transactions..."
+#, kde-format
 msgid "No matching transactions."
-msgstr "İşlemler yükleniyor…"
+msgstr "Eşleşen işlem yok."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
-#, fuzzy, kde-format
-#| msgctxt "Go to previous page of the wizard"
-#| msgid "&Back"
+#, kde-format
 msgid "Back"
-msgstr "&Geri"
+msgstr "Geri"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Assets & Liabilities"
+#, kde-format
 msgid "Assets, Liabilities & Net Worth"
-msgstr "Varlıklar ve Yükümlülükler"
+msgstr "Varlıklar, Yükümlülükler ve Toplam Değer"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
-#, fuzzy, kde-format
-#| msgid "Income & Expenses"
+#, kde-format
 msgid "Income vs Expenses"
 msgstr "Gelir ve Gider"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
 #, kde-format
 msgid "Top 10 Withdrawals — Last 30 Days"
-msgstr ""
+msgstr "En Büyük 30 Para Çekim — Son 30 Gün"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
-#, fuzzy, kde-format
-#| msgid "Net Worth By Year"
+#, kde-format
 msgid "Net Worth — 10 Years"
-msgstr "Yıla Göre Net Değer"
+msgstr "Toplam Değer — On Yıl"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
-#, fuzzy, kde-format
-#| msgid "Balance: %1"
+#, kde-format
 msgid "Balance (%1)"
-msgstr "Bakiye: %1"
+msgstr "Bakiye (%1)"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Month"
-msgstr "Bu ay"
+msgstr "Geçerli Ay"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
-#, fuzzy, kde-format
-#| msgid "Current year"
+#, kde-format
 msgid "Current Year"
-msgstr "Bu yıl"
+msgstr "Geçerli Yıl"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Net Worth"
-msgstr "Bu ay"
+msgstr "Geçerli Toplam Değer"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth history"
-msgstr "Bugünün Net Değeri"
+msgstr "Toplam Değer Geçmişi"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
 #, kde-format
 msgid "Current month and current year chart will appear here."
-msgstr ""
+msgstr "Geçerli ay ve geçerli yıl çizelgesi burada görünür."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
 #, kde-format

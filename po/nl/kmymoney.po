@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:04+0000\n"
-"PO-Revision-Date: 2026-12-24 15:15+0100\n"
+"PO-Revision-Date: 2026-12-27 17:02+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -16082,30 +16082,25 @@ msgid "Name"
 msgstr "Naam"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "Investment action"
-#| msgid "Withdrawal"
+#, kde-format
 msgid "Withdrawal"
 msgstr "Opname"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Liability accounts"
+#, kde-format
 msgid "Asset and liability accounts"
-msgstr "Rekening voor schulden"
+msgstr "Activa- en passivarekeningen"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Income and Expenses"
+#, kde-format
 msgid "Income and expense categories"
-msgstr "Inkomsten en Uitgaven"
+msgstr "Inkomsten- en uitgavencategorieën"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
-#, fuzzy, kde-format
-#| msgid "Financial framework"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Financial Dashboard"
-msgstr "Financieel framework"
+msgstr "Financieel dashboard"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
@@ -16149,101 +16144,94 @@ msgid "Expenses"
 msgstr "Uitgaven"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
-#, fuzzy, kde-format
-#| msgid "Loading transactions..."
+#, kde-format
 msgid "No matching transactions."
-msgstr "Bezig met laden van transacties..."
+msgstr "Geen overeenkomende transacties."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
-#, fuzzy, kde-format
-#| msgctxt "Go to previous page of the wizard"
-#| msgid "&Back"
+#, kde-format
 msgid "Back"
-msgstr "&Terug"
+msgstr "Terug"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Assets & Liabilities"
+#, kde-format
 msgid "Assets, Liabilities & Net Worth"
-msgstr "Bezittingen & Schulden"
+msgstr "Activa, passiva en eigen vermogen"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
-#, fuzzy, kde-format
-#| msgid "Income & Expenses"
+#, kde-format
 msgid "Income vs Expenses"
-msgstr "Inkomsten & Uitgaven"
+msgstr "Inkomsten vs Uitgaven"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
 #, kde-format
 msgid "Top 10 Withdrawals — Last 30 Days"
-msgstr ""
+msgstr "Top 10 opnames — afgelopen 30 dagen"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
-#, fuzzy, kde-format
-#| msgid "Net Worth By Year"
+#, kde-format
 msgid "Net Worth — 10 Years"
-msgstr "Netto Waarde Per Jaar"
+msgstr "Vermogen — 10 jaar"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
-#, fuzzy, kde-format
-#| msgid "Balance: %1"
+#, kde-format
 msgid "Balance (%1)"
-msgstr "Saldo: %1"
+msgstr "Saldo (%1)"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Month"
 msgstr "Huidige maand"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
-#, fuzzy, kde-format
-#| msgid "Current year"
+#, kde-format
 msgid "Current Year"
-msgstr "Huidig jaar"
+msgstr "Huidige jaar"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Net Worth"
-msgstr "Huidige maand"
+msgstr "Huidig vermogen"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth history"
-msgstr "Netto Waarde Vandaag"
+msgstr "Geschiedenis van vermogen"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
 #, kde-format
 msgid "Current month and current year chart will appear here."
 msgstr ""
+"De grafiek voor de huidige maand en het huidige jaar zal hier verschijnen."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
 #, kde-format
 msgid "Largest-withdrawal bars will appear here."
-msgstr ""
+msgstr "Hier verschijnen de balken voor de grootste opnames."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
 #, kde-format
 msgid "Historical net-worth chart will appear here."
-msgstr ""
+msgstr "Hier verschijnt een overzicht van het historisch vermogen."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
 #, kde-format
 msgid "Native report data is unavailable or could not be reconciled."
 msgstr ""
+"Inheemse rapportgegevens zijn niet beschikbaar of konden niet worden "
+"gevalideerd."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
-#, fuzzy, kde-format
-#| msgid "Enable reports plugin to see this chart."
+#, kde-format
 msgid "Enable the Reports plugin to display this panel."
-msgstr "Plug-in voor rapporten om deze grafiek te zien."
+msgstr "De rapporteerplug-in inschakelen om dit paneel te tonen."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
 #, kde-format
 msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
 msgstr ""
+"Negatieve bedragen zijn netto correcties. De lengte van de balken geeft de "
+"absolute bedragen weer."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
 #, kde-format
@@ -16254,7 +16242,11 @@ msgid_plural ""
 "Withdrawal ranking may be incomplete: %1 expense transactions omitted "
 "because an exchange rate is unavailable."
 msgstr[0] ""
+"De rangschikking van opnames is mogelijk onvolledig: %1 uitgavetransactie is "
+"weggelaten omdat er geen wisselkoers beschikbaar is."
 msgstr[1] ""
+"De rangschikking van opnames is mogelijk onvolledig: %1 uitgavetransacties "
+"zijn weggelaten omdat er geen wisselkoers beschikbaar is."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
@@ -18148,10 +18140,9 @@ msgid "Reports"
 msgstr "Rapporten"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth History"
-msgstr "Netto Waarde Vandaag"
+msgstr "Geschiedenis van vermogen"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:254
 #: kmymoney/plugins/views/reports/reportsview.cpp:295

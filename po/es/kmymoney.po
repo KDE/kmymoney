@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:04+0000\n"
-"PO-Revision-Date: 2026-12-22 18:25+0100\n"
+"PO-Revision-Date: 2026-12-27 19:40+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -1901,139 +1901,118 @@ msgid "Account"
 msgstr "Cuenta"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:92
-#, fuzzy, kde-format
-#| msgid "Transaction report"
+#, kde-format
 msgctxt "@title:column"
 msgid "Transaction currency"
-msgstr "Informe de asientos"
+msgstr "Divisa de la transacción"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:93
-#, fuzzy, kde-format
-#| msgid "To currency"
+#, kde-format
 msgctxt "@title:column"
 msgid "Account currency"
-msgstr "A divisa"
+msgstr "Divisa de la cuenta"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:94
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Enter the amount of the transaction."
+#, kde-format
 msgctxt "@title:column"
 msgid "Amount of the transaction"
-msgstr "Introduzca el importe de la transacción."
+msgstr "Importe de la transacción"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:95
-#, fuzzy, kde-format
-#| msgid "To a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old amount"
-msgstr "A ca&ntidad"
+msgstr "Importe anterior"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net a&mount"
+#, kde-format
 msgctxt "@title:column"
 msgid "New amount"
-msgstr "I&mporte neto"
+msgstr "Nuevo importe"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:97
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Old rate"
-msgstr "Tasa de comisión"
+msgstr "Tasa anterior"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:98
-#, fuzzy, kde-format
-#| msgid "Fee rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate"
-msgstr "Tasa de comisión"
+msgstr "Tasa nueva"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:99
-#, fuzzy, kde-format
-#| msgid "Difference"
+#, kde-format
 msgctxt "@title:column"
 msgid "Difference"
 msgstr "Diferencia"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:100
-#, fuzzy, kde-format
-#| msgid "Current rate"
+#, kde-format
 msgctxt "@title:column"
 msgid "Current rate source"
-msgstr "Tasa actual"
+msgstr "Fuente tasas actual"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:101
-#, fuzzy, kde-format
-#| msgid "New report"
+#, kde-format
 msgctxt "@title:column"
 msgid "New rate source"
-msgstr "Nuevo informe"
+msgstr "Nueva fuente de tasas"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:102
-#, fuzzy, kde-format
-#| msgid "Notes"
+#, kde-format
 msgctxt "@title:column"
 msgid "Notes"
 msgstr "Notas"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:104
-#, fuzzy, kde-format
-#| msgid "Accounts"
+#, kde-format
 msgid "All accounts"
-msgstr "Cuentas"
+msgstr "Todas las cuentas"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:124
-#, fuzzy, kde-format
-#| msgid "Apply Difference"
+#, kde-format
 msgctxt "@action:button"
 msgid "Apply selected"
-msgstr "Aplicar la diferencia"
+msgstr "Aplicar seleccionadas"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:333
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Not Reconciled'"
-#| msgid "not reconciled"
+#, kde-format
 msgctxt "@item the amounts are equal, the split was not converted"
 msgid "not converted"
-msgstr "no conciliada"
+msgstr "no convertida"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:335
 #, kde-format
 msgctxt "@item the split has no note about the source of its rate"
 msgid "no note"
-msgstr ""
+msgstr "sin notas"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:346
 #, kde-format
 msgctxt "@item the rate has no note, its origin is unknown"
 msgid "origin unknown, check before applying"
-msgstr ""
+msgstr "origen desconocido, compruebe antes de aplicar"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:349
-#, fuzzy, kde-format
-#| msgid "Vanuatu Vatu"
+#, kde-format
 msgctxt "@item split with a manual rate"
 msgid "manual rate"
-msgstr "Vatu vanuatano (VUV)"
+msgstr "tasa manual"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:352
-#, fuzzy, kde-format
-#| msgctxt "Reconciliation status 'Reconciled'"
-#| msgid "reconciled"
+#, kde-format
 msgctxt "@item reconciled split"
 msgid "reconciled"
 msgstr "conciliada"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:390
-#, fuzzy, kde-format
-#| msgctxt "@info online update price info"
-#| msgid "No security selected."
+#, kde-format
 msgid "%2 of %1 split selected"
 msgid_plural "%2 of %1 splits selected"
-msgstr[0] "No se ha seleccionado ningún valor bursátil."
-msgstr[1] "No se ha seleccionado ningún valor bursátil."
+msgstr[0] "%2 de %1 partida seleccionada"
+msgstr[1] "%2 de %1 partidas seleccionadas"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:411
 #, kde-format
@@ -2046,50 +2025,50 @@ msgid_plural ""
 "and the file is only changed on disk when you save it. Do you want to "
 "continue?"
 msgstr[0] ""
+"Se cambiará la tasa de %1 partida. Se puede deshacer con Editar/Deshacer y "
+"el archivo solo cambia en el disco cuando lo guarde. ¿Desea continuar?"
 msgstr[1] ""
+"Se cambiará la tasa de %1 partidas. Se puede deshacer con Editar/Deshacer y "
+"el archivo solo cambia en el disco cuando lo guarde. ¿Desea continuar?"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:416
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:467
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates"
-msgstr "Fijar asientos"
+msgstr "Fijar tasas de transacciones"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:426
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "Undo action description"
 msgid "Fix transaction rates"
-msgstr "Fijar asientos"
+msgstr "Fijar tasas de transacciones"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:457
-#, fuzzy, kde-format
-#| msgid "Unable to add scheduled transaction: %1"
+#, kde-format
 msgid "Unable to change the transactions: %1"
-msgstr "No ha sido posible añadir el asiento planificado: %1"
+msgstr "No se han podido cambiar las transacciones: %1"
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:462
 #, kde-format
 msgid "The rate of %1 split was changed."
 msgid_plural "The rate of %1 splits was changed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Se ha cambiado la tasa de %1 partida."
+msgstr[1] "Se ha cambiado la tasa de %1 partidas."
 
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:464
 #, kde-format
 msgid "%1 transaction could not be changed:"
 msgid_plural "%1 transactions could not be changed:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "No se ha podido cambiar %1 transacción."
+msgstr[1] "No se han podido cambiar %1 transacciones."
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KFixTransactionRatesDlg)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:18
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgctxt "@title:window"
 msgid "Fix transaction rates"
-msgstr "Fijar asientos"
+msgstr "Fijar tasas de transacciones"
 
 #. i18n: ectx: property (text), widget (QLabel, m_intro)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:24
@@ -2102,32 +2081,33 @@ msgid ""
 "comes from an online source are not listed, because that rate is not final "
 "before the day is over."
 msgstr ""
+"El tipo de cambio de las siguientes partidas se recalcula a partir de los "
+"precios guardados. El importe en la divisa de la cuenta cambia. Las partidas "
+"de una cuenta que contengan dinero (una cuenta bancaria o una tarjeta de "
+"crédito) no se listan, ya que su importe es el importe del banco. Las "
+"partidas de hoy cuyas tasas provengan de una fuente en línea tampoco se "
+"listan, ya que dicho tipo no es definitivo antes de que acabe el día."
 
 #. i18n: ectx: property (text), widget (QLabel, accountLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:36
-#, fuzzy, kde-format
-#| msgid "Account:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Account:"
 msgstr "Cuenta:"
 
 #. i18n: ectx: property (text), widget (QLabel, fromLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:56
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "From"
+#, kde-format
 msgctxt "@label:textbox first date"
 msgid "From:"
-msgstr "Desde"
+msgstr "Desde:"
 
 #. i18n: ectx: property (text), widget (QLabel, toLabel)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:69
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Date"
-#| msgid "To"
+#, kde-format
 msgctxt "@label:textbox last date"
 msgid "To:"
-msgstr "Hasta"
+msgstr "Hasta:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:86
@@ -2137,13 +2117,15 @@ msgid ""
 "A split with a rate that was entered by hand is treated as a rate that was "
 "entered on purpose. It is left alone unless this is checked."
 msgstr ""
+"Una partida con una tasa introducida a mano se trata como un tipo que se ha "
+"introducido a propósito. Se deja sola hasta que se compruebe."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeManual)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:89
 #, kde-format
 msgctxt "@option:check"
 msgid "Include splits with a manual rate"
-msgstr ""
+msgstr "Incluir partidas con una tasa manual"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:96
@@ -2153,34 +2135,33 @@ msgid ""
 "Changing the amount of a reconciled split no longer matches the statement of "
 "the account."
 msgstr ""
+"El cambio del importe de una partida conciliada dejará de coincidir con el "
+"extracto de la cuenta."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_includeReconciled)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:99
-#, fuzzy, kde-format
-#| msgid "Hide reconciled transactions"
+#, kde-format
 msgctxt "@option:check"
 msgid "Include reconciled splits"
-msgstr "Ocultar las transacciones conciliadas"
+msgstr "Incluir partidas conciliadas"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_scanButton)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:119
 #, kde-format
 msgctxt "@action:button"
 msgid "Show splits to fix"
-msgstr ""
+msgstr "Mostrar partidas a corregir"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectAll)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:148
-#, fuzzy, kde-format
-#| msgid "Select all"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select all"
 msgstr "Seleccionar todo"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_selectNone)
 #: kmymoney/dialogs/kfixtransactionratesdlg.ui:155
-#, fuzzy, kde-format
-#| msgid "Select none"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select none"
 msgstr "No seleccionar nada"
@@ -2576,13 +2557,14 @@ msgstr "Direcciones de combinación…"
 #, kde-format
 msgid "Recalculate the exchange rate of transactions from the stored prices"
 msgstr ""
+"Recalcular el tipo de cambio de las transacciones a partir de los precios "
+"guardados"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_fixRatesButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:112
-#, fuzzy, kde-format
-#| msgid "Fix transactions"
+#, kde-format
 msgid "Fix transaction rates..."
-msgstr "Fijar asientos"
+msgstr "Fijar tasas de transacciones…"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_deleteButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:119
@@ -16115,35 +16097,29 @@ msgid "Name"
 msgstr "Nombre"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "Investment action"
-#| msgid "Withdrawal"
+#, kde-format
 msgid "Withdrawal"
-msgstr "Retirada de fondos"
+msgstr "Retirada de efectivo"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Liability accounts"
+#, kde-format
 msgid "Asset and liability accounts"
-msgstr "Cuentas de pasivos"
+msgstr "Cuentas de activos y pasivos"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Income and Expenses"
+#, kde-format
 msgid "Income and expense categories"
-msgstr "Ingresos y gastos"
+msgstr "Categorías de ingresos y gastos"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
-#, fuzzy, kde-format
-#| msgid "Financial framework"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Financial Dashboard"
-msgstr "Infraestructura financiera"
+msgstr "Tablero financiero"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
-#, fuzzy, kde-format
-#| msgid "Asset"
+#, kde-format
 msgid "Assets"
 msgstr "Activos"
 
@@ -16156,8 +16132,7 @@ msgstr "Total de activos"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
-#, fuzzy, kde-format
-#| msgid "Liability"
+#, kde-format
 msgid "Liabilities"
 msgstr "Pasivos"
 
@@ -16184,101 +16159,92 @@ msgid "Expenses"
 msgstr "Gastos"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
-#, fuzzy, kde-format
-#| msgid "Loading transactions..."
+#, kde-format
 msgid "No matching transactions."
-msgstr "Cargando transacciones…"
+msgstr "No hay transacciones coincidentes."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
-#, fuzzy, kde-format
-#| msgctxt "Go to previous page of the wizard"
-#| msgid "&Back"
+#, kde-format
 msgid "Back"
-msgstr "A&trás"
+msgstr "Volver"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Assets & Liabilities"
+#, kde-format
 msgid "Assets, Liabilities & Net Worth"
-msgstr "Activos y pasivos"
+msgstr "Activos, pasivos y valor neto"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
-#, fuzzy, kde-format
-#| msgid "Income & Expenses"
+#, kde-format
 msgid "Income vs Expenses"
-msgstr "Ingresos y gastos"
+msgstr "Ingresos frente a gastos"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
 #, kde-format
 msgid "Top 10 Withdrawals — Last 30 Days"
-msgstr ""
+msgstr "10 mayores retiradas de efectivo en los últimos 30 días"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
-#, fuzzy, kde-format
-#| msgid "Net Worth By Year"
+#, kde-format
 msgid "Net Worth — 10 Years"
-msgstr "Valor neto por año"
+msgstr "Valor neto a 10 años"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
-#, fuzzy, kde-format
-#| msgid "Balance: %1"
+#, kde-format
 msgid "Balance (%1)"
-msgstr "Saldo: %1"
+msgstr "Saldo (%1)"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Month"
 msgstr "Este mes"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
-#, fuzzy, kde-format
-#| msgid "Current year"
+#, kde-format
 msgid "Current Year"
 msgstr "Este año"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Net Worth"
-msgstr "Este mes"
+msgstr "Valor neto actual"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth history"
-msgstr "Valor neto hoy"
+msgstr "Histórico de valor neto"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
 #, kde-format
 msgid "Current month and current year chart will appear here."
-msgstr ""
+msgstr "El gráfico de este mes y de este año se mostrará aquí."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
 #, kde-format
 msgid "Largest-withdrawal bars will appear here."
-msgstr ""
+msgstr "Aquí se mostrarán las barras de las mayores retiradas de efectivo."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
 #, kde-format
 msgid "Historical net-worth chart will appear here."
-msgstr ""
+msgstr "Aquí se mostrará el gráfico del valor neto histórico."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
 #, kde-format
 msgid "Native report data is unavailable or could not be reconciled."
 msgstr ""
+"Los datos del informe nativo no están disponible so no se pueden conciliar."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
-#, fuzzy, kde-format
-#| msgid "Enable reports plugin to see this chart."
+#, kde-format
 msgid "Enable the Reports plugin to display this panel."
-msgstr "Activar el complemento de informes para ver este gráfico."
+msgstr "Active el complemento de informes para mostrar este panel."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
 #, kde-format
 msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
 msgstr ""
+"Los importes negativos son reversiones netas. La longitud de las barras "
+"muestra los importes en valor absoluto."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
 #, kde-format
@@ -16289,7 +16255,11 @@ msgid_plural ""
 "Withdrawal ranking may be incomplete: %1 expense transactions omitted "
 "because an exchange rate is unavailable."
 msgstr[0] ""
+"La lista de retiradas de efectivo puede estar incompleta: se ha omitido %1 "
+"transacción de gastos porque un tipo de cambio no está disponible."
 msgstr[1] ""
+"La lista de retiradas de efectivo puede estar incompleta: se han omitido %1 "
+"transacciones de gastos porque un tipo de cambio no está disponible."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
@@ -18183,10 +18153,9 @@ msgid "Reports"
 msgstr "Informes"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth History"
-msgstr "Valor neto hoy"
+msgstr "Histórico de valor neto"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:254
 #: kmymoney/plugins/views/reports/reportsview.cpp:295

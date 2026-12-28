@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:04+0000\n"
-"PO-Revision-Date: 2026-12-25 16:35+0200\n"
+"PO-Revision-Date: 2026-12-27 19:03+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -16165,35 +16165,29 @@ msgid "Name"
 msgstr "Назва"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "Investment action"
-#| msgid "Withdrawal"
+#, kde-format
 msgid "Withdrawal"
 msgstr "Зняття"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Liability accounts"
+#, kde-format
 msgid "Asset and liability accounts"
-msgstr "Рахунки пасивів"
+msgstr "Рахунки активів і зобов'язань"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Income and Expenses"
+#, kde-format
 msgid "Income and expense categories"
-msgstr "Прибутки і витрати"
+msgstr "Категорії прибутків і витрат"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
-#, fuzzy, kde-format
-#| msgid "Financial framework"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Financial Dashboard"
-msgstr "Фінансова бібліотека"
+msgstr "Фінансова панель приладів"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
-#, fuzzy, kde-format
-#| msgid "Asset"
+#, kde-format
 msgid "Assets"
 msgstr "Активи"
 
@@ -16206,10 +16200,9 @@ msgstr "Загальні активи"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
-#, fuzzy, kde-format
-#| msgid "Liability"
+#, kde-format
 msgid "Liabilities"
-msgstr "Пасиви"
+msgstr "Зобов'язання"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
@@ -16234,101 +16227,91 @@ msgid "Expenses"
 msgstr "Витрати"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
-#, fuzzy, kde-format
-#| msgid "Loading transactions..."
+#, kde-format
 msgid "No matching transactions."
-msgstr "Завантаження операцій…"
+msgstr "Немає відповідних операцій."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
-#, fuzzy, kde-format
-#| msgctxt "Go to previous page of the wizard"
-#| msgid "&Back"
+#, kde-format
 msgid "Back"
-msgstr "&Назад"
+msgstr "Назад"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Assets & Liabilities"
+#, kde-format
 msgid "Assets, Liabilities & Net Worth"
-msgstr "Активи і зобов'язання"
+msgstr "Активи, зобов'язання і залишкова вартість"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
-#, fuzzy, kde-format
-#| msgid "Income & Expenses"
+#, kde-format
 msgid "Income vs Expenses"
 msgstr "Прибутки і витрати"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
 #, kde-format
 msgid "Top 10 Withdrawals — Last 30 Days"
-msgstr ""
+msgstr "Найбільші 10 зняття коштів — попередні 30 днів"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
-#, fuzzy, kde-format
-#| msgid "Net Worth By Year"
+#, kde-format
 msgid "Net Worth — 10 Years"
-msgstr "Залишкова вартість за роками"
+msgstr "Залишкова вартість — 10 років"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
-#, fuzzy, kde-format
-#| msgid "Balance: %1"
+#, kde-format
 msgid "Balance (%1)"
-msgstr "Баланс: %1"
+msgstr "Баланс (%1)"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Month"
 msgstr "Поточний місяць"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
-#, fuzzy, kde-format
-#| msgid "Current year"
+#, kde-format
 msgid "Current Year"
 msgstr "Поточний рік"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Net Worth"
-msgstr "Поточний місяць"
+msgstr "Поточна залишкова вартість"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth history"
-msgstr "Залишкова вартість сьогодні"
+msgstr "Журнал залишкової вартості"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
 #, kde-format
 msgid "Current month and current year chart will appear here."
-msgstr ""
+msgstr "Тут буде показано діаграму поточного місяця і поточного року."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
 #, kde-format
 msgid "Largest-withdrawal bars will appear here."
-msgstr ""
+msgstr "Тут буде показано панелі найбільших операцій зняття"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
 #, kde-format
 msgid "Historical net-worth chart will appear here."
-msgstr ""
+msgstr "Тут буде показано діаграму зміни чистих статків."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
 #, kde-format
 msgid "Native report data is unavailable or could not be reconciled."
-msgstr ""
+msgstr "Вихідні дані звіту недоступні або їх не вдалося узгодити."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
-#, fuzzy, kde-format
-#| msgid "Enable reports plugin to see this chart."
+#, kde-format
 msgid "Enable the Reports plugin to display this panel."
-msgstr "Щоб переглянути цю діаграму, увімкніть додаток звітів."
+msgstr "Щоб переглянути цю панель, увімкніть додаток звітів."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
 #, kde-format
 msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
 msgstr ""
+"Від’ємні суми — це чисті збитки. Висота стовпчиків показує абсолютні "
+"величини."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
 #, kde-format
@@ -16339,9 +16322,17 @@ msgid_plural ""
 "Withdrawal ranking may be incomplete: %1 expense transactions omitted "
 "because an exchange rate is unavailable."
 msgstr[0] ""
+"Рейтинг зняття коштів може бути неповним: %1 операція з витратами не "
+"врахована, оскільки обмінний курс недоступний."
 msgstr[1] ""
+"Рейтинг зняття коштів може бути неповним: %1 операції з витратами не "
+"врахована, оскільки обмінний курс недоступний."
 msgstr[2] ""
+"Рейтинг зняття коштів може бути неповним: %1 операцій з витратами не "
+"врахована, оскільки обмінний курс недоступний."
 msgstr[3] ""
+"Рейтинг зняття коштів може бути неповним: %1 операція з витратами не "
+"врахована, оскільки обмінний курс недоступний."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
@@ -18248,10 +18239,9 @@ msgid "Reports"
 msgstr "Звіти"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth History"
-msgstr "Залишкова вартість сьогодні"
+msgstr "Журнал залишкової вартості"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:254
 #: kmymoney/plugins/views/reports/reportsview.cpp:295

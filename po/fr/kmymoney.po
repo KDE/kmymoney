@@ -16258,7 +16258,8 @@ msgstr "Environnement de développement pour la finance"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Assets"
 msgid "Assets"
 msgstr "Actif"
 
@@ -16271,7 +16272,8 @@ msgstr "Actif Total"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Liabilities"
 msgid "Liabilities"
 msgstr "Passif"
 

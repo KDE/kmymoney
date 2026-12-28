@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:04+0000\n"
-"PO-Revision-Date: 2026-12-23 05:38-0300\n"
+"PO-Revision-Date: 2026-12-27 05:59-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -16057,37 +16057,31 @@ msgid "Name"
 msgstr "Nome"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "Investment action"
-#| msgid "Withdrawal"
+#, kde-format
 msgid "Withdrawal"
 msgstr "Retirada"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Liability accounts"
+#, kde-format
 msgid "Asset and liability accounts"
-msgstr "Contas de passivo"
+msgstr "Contas de ativo e passivo"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Income and Expenses"
+#, kde-format
 msgid "Income and expense categories"
-msgstr "Receitas e despesas"
+msgstr "Categorias de receitas e despesas"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
-#, fuzzy, kde-format
-#| msgid "Financial framework"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Financial Dashboard"
-msgstr "Framework financeiro"
+msgstr "Painel financeiro"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
-#, fuzzy, kde-format
-#| msgid "Asset"
+#, kde-format
 msgid "Assets"
-msgstr "Ativo"
+msgstr "Ativos"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1098
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1358
@@ -16098,10 +16092,9 @@ msgstr "Ativos totais"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
-#, fuzzy, kde-format
-#| msgid "Liability"
+#, kde-format
 msgid "Liabilities"
-msgstr "Passivo"
+msgstr "Passivos"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
@@ -16126,101 +16119,93 @@ msgid "Expenses"
 msgstr "Despesas"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
-#, fuzzy, kde-format
-#| msgid "Loading transactions..."
+#, kde-format
 msgid "No matching transactions."
-msgstr "Carregando transações..."
+msgstr "Nenhuma transação correspondente."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
-#, fuzzy, kde-format
-#| msgctxt "Go to previous page of the wizard"
-#| msgid "&Back"
+#, kde-format
 msgid "Back"
-msgstr "&Voltar"
+msgstr "Voltar"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Assets & Liabilities"
+#, kde-format
 msgid "Assets, Liabilities & Net Worth"
-msgstr "Ativos & passivos"
+msgstr "Ativos, passivos e patrimônio líquido"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
-#, fuzzy, kde-format
-#| msgid "Income & Expenses"
+#, kde-format
 msgid "Income vs Expenses"
-msgstr "Receitas & despesas"
+msgstr "Receitas vs despesas"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
 #, kde-format
 msgid "Top 10 Withdrawals — Last 30 Days"
-msgstr ""
+msgstr "Top 10 retiradas — últimos 30 dias"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
-#, fuzzy, kde-format
-#| msgid "Net Worth By Year"
+#, kde-format
 msgid "Net Worth — 10 Years"
-msgstr "Valor líquido por ano"
+msgstr "Patrimônio líquido — 10 anos"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
-#, fuzzy, kde-format
-#| msgid "Balance: %1"
+#, kde-format
 msgid "Balance (%1)"
-msgstr "Saldo: %1"
+msgstr "Saldo (%1)"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Month"
 msgstr "Mês atual"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
-#, fuzzy, kde-format
-#| msgid "Current year"
+#, kde-format
 msgid "Current Year"
 msgstr "Ano atual"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Net Worth"
-msgstr "Mês atual"
+msgstr "Patrimônio líquido atual"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth history"
-msgstr "Valor líquido hoje"
+msgstr "Histórico de patrimônio líquido"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
 #, kde-format
 msgid "Current month and current year chart will appear here."
-msgstr ""
+msgstr "O gráfico referente ao mês e ao ano atuais aparecerá aqui."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
 #, kde-format
 msgid "Largest-withdrawal bars will appear here."
-msgstr ""
+msgstr "As barras referentes às maiores retiradas aparecerão aqui."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
 #, kde-format
 msgid "Historical net-worth chart will appear here."
-msgstr ""
+msgstr "O gráfico do patrimônio líquido ao longo do tempo aparecerá aqui."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
 #, kde-format
 msgid "Native report data is unavailable or could not be reconciled."
 msgstr ""
+"Os dados nativos do relatório estão indisponíveis ou não puderam ser "
+"conciliados."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
-#, fuzzy, kde-format
-#| msgid "Enable reports plugin to see this chart."
+#, kde-format
 msgid "Enable the Reports plugin to display this panel."
-msgstr "Ative o plugin de relatórios para ver este gráfico."
+msgstr "Ative o plugin de Relatórios para exibir este painel."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
 #, kde-format
 msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
 msgstr ""
+"Valores negativos representam estornos líquidos. O comprimento das barras "
+"indica valores absolutos."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
 #, kde-format
@@ -16231,7 +16216,11 @@ msgid_plural ""
 "Withdrawal ranking may be incomplete: %1 expense transactions omitted "
 "because an exchange rate is unavailable."
 msgstr[0] ""
+"O ranking de retiradas pode estar incompleto: %1 transação de despesa foi "
+"omitida porque a taxa de câmbio não está disponível."
 msgstr[1] ""
+"O ranking de retiradas pode estar incompleto: %1 transações de despesa foram "
+"omitidas porque a taxa de câmbio não está disponível."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
@@ -17751,17 +17740,17 @@ msgstr "Gráfico de setores de receitas e despesas"
 #: kmymoney/plugins/views/reports/kreportsview_p.h:379
 #, kde-format
 msgid "Net Worth By Month"
-msgstr "Valor líquido por mês"
+msgstr "Patrimônio líquido por mês"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:386
 #, kde-format
 msgid "Net Worth Today"
-msgstr "Valor líquido hoje"
+msgstr "Patrimônio líquido hoje"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:394
 #, kde-format
 msgid "Net Worth By Year"
-msgstr "Valor líquido por ano"
+msgstr "Patrimônio líquido por ano"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:401
 #, kde-format
@@ -18125,10 +18114,9 @@ msgid "Reports"
 msgstr "Relatórios"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth History"
-msgstr "Valor líquido hoje"
+msgstr "Histórico de patrimônio líquido"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:254
 #: kmymoney/plugins/views/reports/reportsview.cpp:295
@@ -18607,7 +18595,7 @@ msgstr "Barra empilhada"
 #, kde-format
 msgctxt "type of graphic chart"
 msgid "Net Worth"
-msgstr "Valor líquido"
+msgstr "Patrimônio líquido"
 
 #: kmymoney/plugins/views/reports/reporttabimpl.cpp:45
 #, kde-format
@@ -20664,13 +20652,13 @@ msgstr[1] "Etiquetas: "
 #, kde-format
 msgctxt "Approximate net worth"
 msgid "Net Worth: ~%1"
-msgstr "Valor líquido: ~%1"
+msgstr "Patrimônio líquido: ~%1"
 
 #: kmymoney/views/kaccountsview.cpp:172
 #: kmymoney/views/kinstitutionsview.cpp:205
 #, kde-format
 msgid "Net Worth: %1"
-msgstr "Valor líquido: %1"
+msgstr "Patrimônio líquido: %1"
 
 #: kmymoney/views/kaccountsview.cpp:245
 #, kde-format

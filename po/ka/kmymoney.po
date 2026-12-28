@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:04+0000\n"
-"PO-Revision-Date: 2026-12-23 07:47+0100\n"
+"PO-Revision-Date: 2026-12-27 05:42+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -2514,7 +2514,7 @@ msgstr "აქტივი"
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.cpp:75
 #, kde-format
 msgid "Liability"
-msgstr "პასუხიმგებლობა"
+msgstr "ვალდებულება"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:553 kmymoney/kmymoney.cpp:474
 #: kmymoney/models/ledgerfilterbase.cpp:75
@@ -5953,7 +5953,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Opening balance for liability"
-msgstr "პასუხისმგებლობის ბალანსის გახსნა"
+msgstr "ვალდებულების ბალანსის გახსნა"
 
 #: kmymoney/kmymoney.cpp:3997
 #: kmymoney/wizards/newloanwizard/interestcategorywizardpage.cpp:98
@@ -7011,7 +7011,7 @@ msgstr "აქტივი"
 #, kde-format
 msgctxt "Account type"
 msgid "Liability"
-msgstr "პასუხიმგებლობა"
+msgstr "ვალდებულება"
 
 #: kmymoney/mymoney/mymoneyaccount.cpp:572
 #, kde-format
@@ -15560,37 +15560,31 @@ msgid "Name"
 msgstr "სახელი"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "Investment action"
-#| msgid "Withdrawal"
+#, kde-format
 msgid "Withdrawal"
 msgstr "გამოტანა"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Liability accounts"
+#, kde-format
 msgid "Asset and liability accounts"
-msgstr "პასუხიმგებლობის ანგარიშები"
+msgstr "აქტივები და ვალდებულების ანგარიშები"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Income and Expenses"
+#, kde-format
 msgid "Income and expense categories"
-msgstr "შემოსავალი და ხარჯები"
+msgstr "შემოსავლისა და ხარჯის კატეგორები"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
-#, fuzzy, kde-format
-#| msgid "Financial framework"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Financial Dashboard"
-msgstr "ფინანსური ბიბლიოთეკა"
+msgstr "ფინანსური სამუშაო დაფა"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
-#, fuzzy, kde-format
-#| msgid "Asset"
+#, kde-format
 msgid "Assets"
-msgstr "აქტივი"
+msgstr "აქტივები"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1098
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1358
@@ -15601,10 +15595,9 @@ msgstr "სულ აქტივები"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
-#, fuzzy, kde-format
-#| msgid "Liability"
+#, kde-format
 msgid "Liabilities"
-msgstr "პასუხიმგებლობა"
+msgstr "ვალდებულებები"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1104
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1363
@@ -15629,29 +15622,24 @@ msgid "Expenses"
 msgstr "ხარჯები"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
-#, fuzzy, kde-format
-#| msgid "Loading transactions..."
+#, kde-format
 msgid "No matching transactions."
-msgstr "ტრანზაქციების ჩატვირთვა..."
+msgstr "შესაბამისი ტრანზაქციების გარეშე."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
-#, fuzzy, kde-format
-#| msgctxt "Go to previous page of the wizard"
-#| msgid "&Back"
+#, kde-format
 msgid "Back"
-msgstr "&უკან"
+msgstr "უკან"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Assets & Liabilities"
+#, kde-format
 msgid "Assets, Liabilities & Net Worth"
-msgstr "აქტივები და ვალდებულებები"
+msgstr "აქტივები, ვალდებულებები და სუფთა მოგება"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
-#, fuzzy, kde-format
-#| msgid "Income & Expenses"
+#, kde-format
 msgid "Income vs Expenses"
-msgstr "შემოსავალი და ხარჯები"
+msgstr "შემოსავალი vs ხარჯები"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
 #, kde-format
@@ -15659,40 +15647,34 @@ msgid "Top 10 Withdrawals — Last 30 Days"
 msgstr ""
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
-#, fuzzy, kde-format
-#| msgid "Net Worth By Year"
+#, kde-format
 msgid "Net Worth — 10 Years"
-msgstr "წმინდა ქონება წელიწადში"
+msgstr "წმინდა ქონება — 10 წელი"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
-#, fuzzy, kde-format
-#| msgid "Balance: %1"
+#, kde-format
 msgid "Balance (%1)"
-msgstr "ბალანსი: %1"
+msgstr "ბალანსი (%1)"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Month"
 msgstr "მიმდინარე თვე"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
-#, fuzzy, kde-format
-#| msgid "Current year"
+#, kde-format
 msgid "Current Year"
 msgstr "მიმდინარე წელი"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Net Worth"
-msgstr "მიმდინარე თვე"
+msgstr "მიმდინარე წმინდა კაპიტალი"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth history"
-msgstr "წმინდა ქონება დღეს"
+msgstr "წმინდა ქონების ისტორია"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
 #, kde-format
@@ -15715,10 +15697,9 @@ msgid "Native report data is unavailable or could not be reconciled."
 msgstr ""
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
-#, fuzzy, kde-format
-#| msgid "Enable reports plugin to see this chart."
+#, kde-format
 msgid "Enable the Reports plugin to display this panel."
-msgstr "ამ დიაგრამის სანახავად ჩართეთ ანგარიშების დამატება."
+msgstr "ამ პანელის სანახავად ჩართეთ ანგარიშების დამატება."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
 #, kde-format
@@ -17614,10 +17595,9 @@ msgid "Reports"
 msgstr "ანგარიში"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth History"
-msgstr "წმინდა ქონება დღეს"
+msgstr "წმინდა ქონების ისტორია"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:254
 #: kmymoney/plugins/views/reports/reportsview.cpp:295
@@ -20656,7 +20636,7 @@ msgstr "ანგარიშების შემოწმება"
 #, kde-format
 msgctxt "@title:column table on home page"
 msgid "Liability Accounts"
-msgstr "პასუხიმგებლობის ანგარიშები"
+msgstr "ვალდებულების ანგარიშები"
 
 #: kmymoney/views/khomeview_p.h:1854
 #, kde-format
