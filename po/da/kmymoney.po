@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: da\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 04:28+0000\n"
+"POT-Creation-Date: 2026-12-29 03:53+0000\n"
 "PO-Revision-Date: 2015-02-19 20:48+0100\n"
 "Last-Translator: Martin Schlander <mschlander@opensuse.org>\n"
 "Language-Team: Danish <kde-i18n-doc@kde.org>\n"
@@ -79,14 +79,14 @@ msgstr ""
 "værdipapir. Disse transaktioner vil blive ignoreret."
 
 #: kmymoney/converter/mymoneystatementreader.cpp:786
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1621
 #, kde-format
 msgid "Security not found"
 msgstr "Værdipapir ikke fundet"
 
 #: kmymoney/converter/mymoneystatementreader.cpp:839
 #: kmymoney/converter/mymoneystatementreader.cpp:845
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1535
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1605
 #, kde-format
 msgid "Statement Importer"
 msgstr "Opgørelsesimport"
@@ -263,7 +263,7 @@ msgstr ""
 msgid "Unable to enter scheduled transaction '%1'"
 msgstr "Kan ikke gå ind i skemalagt transaktion \"%1\""
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2157
+#: kmymoney/converter/mymoneystatementreader.cpp:2155
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMyMoney has found a scheduled transaction which matches an imported "
@@ -280,7 +280,7 @@ msgstr ""
 "transaktion.<br/> Skemanavn: <b>%1</b><br/>Transaktion: <i>%2 %3</i><br/>Vil "
 "du at KMyMoney skal gå ind i dette skema nu så transaktionen kan matches? "
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2169
+#: kmymoney/converter/mymoneystatementreader.cpp:2167
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMyMoney has found a scheduled transaction which matches an imported "
@@ -306,7 +306,7 @@ msgstr[1] ""
 "transaktion.<br/> Skemanavn: <b>%1</b><br/>Transaktion: <i>%2 %3</i><br/>Vil "
 "du at KMyMoney skal gå ind i dette skema nu så transaktionen kan matches? "
 
-#: kmymoney/converter/mymoneystatementreader.cpp:2186
+#: kmymoney/converter/mymoneystatementreader.cpp:2184
 #, kde-format
 msgid "Schedule found"
 msgstr "Skema fundet"
@@ -6439,7 +6439,7 @@ msgstr "Slet pris..."
 
 #: kmymoney/kmymoneyutils.cpp:506
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:137
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
 #: kmymoney/templates/templateloader.cpp:78
 #, kde-format
 msgid "Error while loading file '%1'."
@@ -6447,8 +6447,8 @@ msgstr "Fejl under indlæsning af \"%1\"."
 
 #: kmymoney/kmymoneyutils.cpp:506
 #: kmymoney/plugins/qif/import/kimportdlg.cpp:139
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:499
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:569
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #: kmymoney/templates/templateloader.cpp:80
 #, kde-format
 msgid "File access error"
@@ -14912,7 +14912,7 @@ msgstr "Bankopgørelse"
 msgid "Other application"
 msgstr "Andet program"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:179
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:242
 #, fuzzy, kde-format
 #| msgctxt "Category name"
 #| msgid "Reinvested dividend"
@@ -14920,73 +14920,73 @@ msgctxt "Category name"
 msgid "Reinvested interest"
 msgstr "Reinvesteret dividende"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:182
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:245
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend"
 msgstr "Reinvesteret dividende"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:185
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:248
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (long term)"
 msgstr "Reinvesteret dividende (lang sigt)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:188
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:251
 #, kde-format
 msgctxt "Category name"
 msgid "Reinvested dividend (short term)"
 msgstr "Reinvesteret dividende (kort sigt)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:191
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:254
 #, kde-format
 msgctxt "Category name"
 msgid "Dividend"
 msgstr "Dividende"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:194
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:257
 #, kde-format
 msgctxt "Category name"
 msgid "Interest"
 msgstr "Rente"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:197
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:260
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (short term)"
 msgstr "Kapitalgevinst (kort sigt)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:200
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:263
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (mid term)"
 msgstr "Kapitalgevinst (mellemlang sigt)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:203
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:266
 #, kde-format
 msgctxt "Category name"
 msgid "Capital Gain (long term)"
 msgstr "Kapitalgevinst (lang sigt)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:206
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:269
 #, kde-format
 msgctxt "Category name"
 msgid "Returned capital"
 msgstr "Returneret kapital"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:209
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:272
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous income"
 msgstr "Diverse indtægter"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:212
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:275
 #, kde-format
 msgctxt "Category name"
 msgid "Miscellaneous expense"
 msgstr "Diverse udgifter"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:215
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:278
 #, fuzzy, kde-format
 #| msgctxt "noun, interest income"
 #| msgid "interest"
@@ -14994,90 +14994,90 @@ msgctxt "Category name"
 msgid "Margin interest"
 msgstr "rente"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:218
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:281
 #, kde-format
 msgctxt "Category name"
 msgid "Investment fees"
 msgstr "Investeringsgebyrer"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:220
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:283
 #, kde-format
 msgid "Unknown QIF type %1"
 msgstr "Ukendt QIF-type %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:261
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:324
 #, kde-format
 msgctxt "Name of equity account for imported cash adjustments"
 msgid "Cash Adjustments"
 msgstr ""
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Date format selection"
 msgstr "Valg af datoformat"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:418
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:481
 #, kde-format
 msgid "Pick the date format that suits your input file"
 msgstr "Vælg det datoformat der passer til din input-fil"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:447
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:510
 #, kde-format
 msgid "Importing QIF..."
 msgstr "Importerer QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:546
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:616
 #, kde-format
 msgid "Reading QIF..."
 msgstr "Læser QIF..."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Error while running the filter '%1'."
 msgstr "Fejl under kørsel af filtret \"%1\"."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:551
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:621
 #, kde-format
 msgid "Filter error"
 msgstr "Filterfejl"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:585
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:655
 #, kde-format
 msgctxt "QIF tag for liability account"
 msgid "Oth L"
 msgstr "Oth L"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:590
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:660
 #, kde-format
 msgctxt "QIF tag for investment account"
 msgid "Invst"
 msgstr "Invst"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:605
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:675
 #, kde-format
 msgctxt "QIF tag for category"
 msgid "Cat"
 msgstr "Kat"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:608
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:678
 #, kde-format
 msgctxt "QIF tag for security"
 msgid "Security"
 msgstr "Security"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:611
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:681
 #, kde-format
 msgctxt "QIF tag for prices"
 msgid "Prices"
 msgstr "Priser"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:620
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:690
 #, kde-format
 msgctxt "QIF tag for a class"
 msgid "Class"
 msgstr "Kontanter"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:804
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:874
 #, kde-format
 msgid ""
 "The %1 account currently has an opening balance of %2. This QIF file reports "
@@ -15088,29 +15088,29 @@ msgstr ""
 "startsaldo på %3. Vil du overskrive den nuværende saldo med den fra QIF-"
 "filen?"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:805
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:875
 #, kde-format
 msgid "Overwrite opening balance"
 msgstr "Overskriv startsaldo"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:972
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1042
 #, kde-format
 msgid "Unable to find account: %1"
 msgstr "Kan ikke finde konto: %1"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:986
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:996
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1021
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1056
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1066
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1091
 #, kde-format
 msgid "Autogenerated by QIF importer"
 msgstr "Autogenereret af QIF-importør"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1013
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1083
 #, kde-format
 msgid "QIF imported, no account name supplied"
 msgstr "QIF importeret, intet kontonavn oplyst"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1049
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1119
 #, kde-format
 msgid ""
 "KMyMoney has imported a second opening balance transaction into account <b>"
@@ -15121,18 +15121,18 @@ msgstr ""
 "b> som afviger fra den der allerede findes i filen. Ret venligst dette "
 "manuelt når importen er gennemført."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1052
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1122
 #, kde-format
 msgid "Opening balance problem"
 msgstr "Problem med startsaldo"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1074
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1144
 #, kde-format
 msgid "Error while creating opening balance transaction"
 msgstr "Fejl under oprettelse af startsaldo-transaktion"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1178
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1417
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1248
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1487
 #, kde-format
 msgid ""
 "The date entry \"%1\" read from the file cannot be interpreted through the "
@@ -15149,13 +15149,13 @@ msgstr ""
 "\"Annullér\" for at afbryde importhandlingen. Du kan genstarte importen og "
 "vælge en anden QIF-profil eller opret en ny."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1185
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1424
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1255
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1494
 #, kde-format
 msgid "Invalid date format"
 msgstr "Ugyldigt datoformat"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1549
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:1619
 #, kde-format
 msgid ""
 "This investment account does not contain the \"%1\" security.  Transactions "
@@ -15164,12 +15164,12 @@ msgstr ""
 "Denne investeringskonto indeholder ikke værdipapiret \"%1\". Transaktioner "
 "der involverer dette værdipapir vil blive ignoreret."
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2122
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2209
 #, kde-format
 msgid "%1 (Investment)"
 msgstr "%1 (investering)"
 
-#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2123
+#: kmymoney/plugins/qif/import/mymoneyqifreader.cpp:2210
 #, kde-format
 msgid "Autogenerated by QIF importer from type Mutual account entry"
 msgstr "Autogenereret af QIF-importør fra typen gensidig konto-indgang"
