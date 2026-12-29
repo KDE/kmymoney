@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2026-12-27 17:39+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -964,7 +964,7 @@ msgstr "Bu plandaki diğer tüm oluşları bu değerler olarak ayarla"
 
 #: kmymoney/dialogs/kcurrencycalculator.cpp:421
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:222
-#: kmymoney/misc/onlinepriceupdater.cpp:70
+#: kmymoney/misc/onlinepriceupdater.cpp:72
 #: kmymoney/mymoney/mymoneyfile.cpp:3907
 #, kde-format
 msgctxt "@info price source"

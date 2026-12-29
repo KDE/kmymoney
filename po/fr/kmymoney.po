@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2026-08-22 10:06+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -1010,7 +1010,7 @@ msgstr ""
 
 #: kmymoney/dialogs/kcurrencycalculator.cpp:421
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:222
-#: kmymoney/misc/onlinepriceupdater.cpp:70
+#: kmymoney/misc/onlinepriceupdater.cpp:72
 #: kmymoney/mymoney/mymoneyfile.cpp:3907
 #, kde-format
 msgctxt "@info price source"
@@ -16258,8 +16258,7 @@ msgstr "Environnement de développement pour la finance"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
-#, fuzzy, kde-format
-#| msgid "Assets"
+#, kde-format
 msgid "Assets"
 msgstr "Actif"
 
@@ -16272,8 +16271,7 @@ msgstr "Actif Total"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
-#, fuzzy, kde-format
-#| msgid "Liabilities"
+#, kde-format
 msgid "Liabilities"
 msgstr "Passif"
 

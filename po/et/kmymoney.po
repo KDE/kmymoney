@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:04+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2020-05-02 10:27+0300\n"
 "Last-Translator: Marek Laane <qiilaq69@gmail.com>\n"
 "Language-Team: Estonian <kde-et@lists.linux.ee>\n"
@@ -963,7 +963,7 @@ msgstr "Need väärtused om&istatakse kõigil järgmistel kordadel ajaplaanis"
 
 #: kmymoney/dialogs/kcurrencycalculator.cpp:421
 #: kmymoney/dialogs/kfixtransactionratesdlg.cpp:222
-#: kmymoney/misc/onlinepriceupdater.cpp:70
+#: kmymoney/misc/onlinepriceupdater.cpp:72
 #: kmymoney/mymoney/mymoneyfile.cpp:3907
 #, fuzzy, kde-format
 #| msgid "User"
