@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 00:59+0000\n"
-"PO-Revision-Date: 2026-12-27 17:39+0300\n"
+"PO-Revision-Date: 2026-12-29 23:40+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -1357,7 +1357,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Enter the monetary symbol of the currency here (e.g. € for the Euro)"
-msgstr "Buraya, para biriminin sembölünü girin (örn. Avro için €)"
+msgstr "Buraya, para biriminin sembolünü girin (örn. Avro için €)"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, leAccountFraction)
 #: kmymoney/dialogs/kcurrencyeditordlg.ui:111
@@ -1499,7 +1499,7 @@ msgstr "Yuvarla"
 #: kmymoney/dialogs/keditequityentry.ui:17
 #, kde-format
 msgid "Edit Equity"
-msgstr "Özkaynağı Düzenle"
+msgstr "Hisseyi Düzenle"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, cmbInvestmentType)
 #: kmymoney/dialogs/keditequityentry.ui:32
@@ -1552,7 +1552,7 @@ msgstr "Yatırım türü:"
 #: kmymoney/dialogs/knewequityentrydlg.ui:25
 #, kde-format
 msgid "Equity Name:"
-msgstr "Özkaynak adı:"
+msgstr "Hisse adı:"
 
 #. i18n: ectx: property (text), widget (QLabel, lblSymbol)
 #: kmymoney/dialogs/keditequityentry.ui:111
@@ -1703,11 +1703,11 @@ msgid ""
 "updating this security during future price updates or <b>Cancel</b> to stop "
 "the current update operation."
 msgstr ""
-"%2 konumundan %1 için döviz kuru alınamadı. Çevrim içi fiyat kaynağını bu "
-"menkul kıymetten kalıcı olarak kaldırmak için <b>Hayır</b>’a basın, "
-"gelecekteki fiyat güncellemeleri sırasında bu menkul kıymeti güncellemeyi "
-"sürdürmek için <b>Evet</b>’e basın veya geçerli güncelleme işlemini "
-"durdurmak için <b>İptal</b>’i kullanın."
+"%2 konumundan %1 için fiyat alınamadı. Çevrim içi fiyat kaynağını bu menkul "
+"kıymetten kalıcı olarak kaldırmak için <b>Hayır</b>’a basın, gelecekteki "
+"fiyat güncellemeleri sırasında bu menkul kıymeti güncellemeyi sürdürmek için "
+"<b>Evet</b>’e basın veya geçerli güncelleme işlemini durdurmak için "
+"<b>İptal</b>’i kullanın."
 
 #: kmymoney/dialogs/kequitypriceupdatedlg.cpp:579
 #, kde-format
@@ -2364,8 +2364,8 @@ msgid ""
 "There are no preferred currency pairs. Enter them on the Online Quotes page "
 "of the settings first, for example USD>EUR."
 msgstr ""
-"Tercih edilen para birimi çifti yok. Onları, ayarlardaki “Çevrim İçi Kurlar” "
-"sekmesinde girin; örneğin, TRY>EUR."
+"Tercih edilen para birimi çifti yok. Onları, ayarlardaki “Çevrim İçi "
+"Fiyatlar” sekmesinde girin; örneğin, TRY>EUR."
 
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:363
 #: kmymoney/dialogs/kmymoneypricedlg.cpp:398
@@ -2499,7 +2499,7 @@ msgstr "Değiştir"
 #: kmymoney/dialogs/settings/ksettingskmymoney.cpp:66
 #, kde-format
 msgid "Online Quotes"
-msgstr "Çevrim İçi Kurlar"
+msgstr "Çevrim İçi Fiyatlar"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:96
@@ -2515,8 +2515,8 @@ msgid ""
 "which is set on the Online Quotes page of the settings, to the preferred "
 "direction."
 msgstr ""
-"Ayarların “Çevrim İçi Kurlar” sayfasında belirlenen her tercih edilen döviz "
-"çiftinin ters yönünün fiyatlarını tercih edilen yöne taşır."
+"Ayarların “Çevrim İçi Fiyatlar” sayfasında belirlenen her tercih edilen "
+"döviz çiftinin ters yönünün fiyatlarını tercih edilen yöne taşır."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_mergeButton)
 #: kmymoney/dialogs/kmymoneypricedlg.ui:102
@@ -3151,7 +3151,7 @@ msgstr "Bütçelerde gelir olarak içer"
 #: kmymoney/dialogs/knewequityentrydlg.ui:14
 #, kde-format
 msgid "New Equity"
-msgstr "Yeni Özkaynak"
+msgstr "Yeni Hisse"
 
 #. i18n: ectx: property (toolTip), widget (KLineEdit, edtMarketSymbol)
 #. i18n: ectx: property (whatsThis), widget (KLineEdit, edtMarketSymbol)
@@ -3159,7 +3159,7 @@ msgstr "Yeni Özkaynak"
 #: kmymoney/dialogs/knewequityentrydlg.ui:48
 #, kde-format
 msgid "Trading Symbol of the stock or mutual fund, not required."
-msgstr "Hisse senedinin veya yatırım fonunun ticari simgesi, gerekli değildir."
+msgstr "Hisse senedinin veya yatırım fonunun ticarî simgesi, gerekli değildir."
 
 #. i18n: ectx: property (toolTip), widget (KLineEdit, edtEquityName)
 #. i18n: ectx: property (whatsThis), widget (KLineEdit, edtEquityName)
@@ -3701,13 +3701,13 @@ msgstr "Tutulacak yedek sayısı (0=kapalı)"
 #: kmymoney/dialogs/settings/ksettingsgeneral.ui:180
 #, kde-format
 msgid "Fiscal Year"
-msgstr "Mali Yıl"
+msgstr "Malî Yıl"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel1_2_2)
 #: kmymoney/dialogs/settings/ksettingsgeneral.ui:186
 #, kde-format
 msgid "Your fiscal year starts on"
-msgstr "Mali yılınızın başlangıcı"
+msgstr "Malî yılınızın başlangıcı"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_FiscalYearBegin)
 #: kmymoney/dialogs/settings/ksettingsgeneral.ui:204
@@ -3941,7 +3941,7 @@ msgstr "Sıfır bakiyeli hesapları hesaplardan gizle"
 #: kmymoney/dialogs/settings/ksettingsgeneral.ui:487
 #, kde-format
 msgid "Do not show zero balance equities"
-msgstr "Sıfır bakiyeli özkaynakları gösterme"
+msgstr "Sıfır bakiyeli hisseleri gösterme"
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, kcfg_HideFinishedSchedules)
 #: kmymoney/dialogs/settings/ksettingsgeneral.ui:503
@@ -4130,8 +4130,8 @@ msgid ""
 "Show number of not reconciled (not marked + cleared) transactions per "
 "account [!R]"
 msgstr ""
-"Hesap başına mutabık kılınmamış (imlenmemiş + temizlenmiş) geçirmeyi göster "
-"[!R]"
+"Hesap başına mutabık kılınmamış (imlenmemiş + temizlenmiş) işlemlerin "
+"sayısını göster [!R]"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowLimitInfo)
 #: kmymoney/dialogs/settings/ksettingshome.ui:231
@@ -4458,7 +4458,7 @@ msgstr "İşlemler arasındaki grup başlıklarını göster"
 #: kmymoney/dialogs/settings/ksettingsregister.ui:118
 #, kde-format
 msgid "Show header for the previous and current fiscal year"
-msgstr "Önceki ve geçerli mali yıl için başlığı göster"
+msgstr "Önceki ve geçerli malî yıl için başlığı göster"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ShowReconciliationMarker)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:126
@@ -4640,7 +4640,7 @@ msgstr "Yıl"
 #: kmymoney/dialogs/settings/ksettingsregister.ui:341
 #, kde-format
 msgid "Default reconciliation state"
-msgstr "Varsayılan uzlaştırma durumu"
+msgstr "Varsayılan mutabakat durumu"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_defaultReconciliationState)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:351
@@ -4719,7 +4719,7 @@ msgstr ""
 #, kde-format
 msgid "Same transaction if amount differs less than percentage set below"
 msgstr ""
-"Tutar aşağıda belirtilen yüzden daha az farklılık gösteriyorsa aynı işlem"
+"Tutar aşağıda belirtilen yüzdeden daha az farklılık gösteriyorsa aynı işlem"
 
 #. i18n: ectx: property (whatsThis), widget (QRadioButton, radioButton3)
 #: kmymoney/dialogs/settings/ksettingsregister.ui:428
@@ -5037,7 +5037,7 @@ msgstr "İlk fikir, ilk kaynak kodlar, proje yöneticisi"
 #, kde-format
 msgctxt "Roles in project"
 msgid "Forecast, Reports"
-msgstr "Öngörüler, raporlar"
+msgstr "Ön görüler, raporlar"
 
 #: kmymoney/kcreditswindow.cpp:68
 #, kde-format
@@ -6278,8 +6278,8 @@ msgstr "Çevrim içi fiyatlar şu an güncel."
 #, kde-format
 msgid "%1 quote could not be retrieved: %2"
 msgid_plural "%1 quotes could not be retrieved: %2"
-msgstr[0] "%1 kur alınamadı: %2"
-msgstr[1] "%1 kur alınamadı: %2"
+msgstr[0] "%1 fiyat alınamadı: %2"
+msgstr[1] "%1 fiyat alınamadı: %2"
 
 #: kmymoney/kmymoney.cpp:4451
 #, kde-format
@@ -6488,7 +6488,7 @@ msgstr "&İşlem"
 #: kmymoney/kmymoneyui.rc:89 kmymoney/kmymoneyui.rc:239
 #, kde-format
 msgid "Mark transaction as..."
-msgstr "İşlemi Farklı İmle…"
+msgstr "İşlemi Şöyle İmle…"
 
 #. i18n: ectx: Menu (transaction_mark_menu)
 #. i18n: ectx: Menu (transaction_context_mark_menu)
@@ -6624,15 +6624,15 @@ msgstr "Sık Kullanılan Raporlar"
 
 #: kmymoney/kmymoneyutils.cpp:117
 msgid "Forecast (schedule)"
-msgstr "Öngörü (Plan)"
+msgstr "Ön Görü (Plan)"
 
 #: kmymoney/kmymoneyutils.cpp:118
 msgid "Net worth forecast"
-msgstr "Net Değer Öngörüsü"
+msgstr "Net Değer Ön Görüsü"
 
 #: kmymoney/kmymoneyutils.cpp:119
 msgid "Forecast (history)"
-msgstr "Öngörü (Geçmiş)"
+msgstr "Ön Görü (Geçmiş)"
 
 #: kmymoney/kmymoneyutils.cpp:120
 msgid "Assets and Liabilities"
@@ -6697,7 +6697,7 @@ msgid ""
 "<p>All price quotes for %1 <b>%2</b> will be lost.</p><p>Do you still want "
 "to continue?</p>"
 msgstr ""
-"<p>%1 <b>%2</b> için olan tüm kurlar kaybolacak.</p><p>Sürdürmeyi hâlâ "
+"<p>%1 <b>%2</b> için olan tüm fiyatlar kaybolacak.</p><p>Sürdürmeyi hâlâ "
 "istiyor musunuz?</p>"
 
 #: kmymoney/kmymoneyutils.cpp:439
@@ -6839,7 +6839,7 @@ msgstr "Eksik veya çalışmayan Finance::Quote kurulumu."
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Online quote source with name '%1' unknown."
-msgstr "Bilinmeyen “%1” adındaki çevrim içi kur kaynağı."
+msgstr "Bilinmeyen “%1” adındaki çevrim içi fiyat kaynağı."
 
 #: kmymoney/misc/kmmyesno.cpp:21
 #, kde-format
@@ -7163,13 +7163,13 @@ msgstr "SWIFT olarak da bilinen bir İş Tanımlayıcı Kod (BIC)."
 #, kde-format
 msgctxt "Brokerage (suffix for account names)"
 msgid "Brokerage"
-msgstr "Komisyon"
+msgstr "Aracı Kurum"
 
 #: kmymoney/mymoney/mymoneyaccount.cpp:552
 #, kde-format
 msgctxt "Account type"
 msgid "Checking"
-msgstr "Cari"
+msgstr "Carî"
 
 #: kmymoney/mymoney/mymoneyaccount.cpp:554
 #, kde-format
@@ -9887,7 +9887,7 @@ msgstr "Bitti"
 #: kmymoney/mymoney/storage/securitiesmodel.cpp:85
 #, kde-format
 msgid "Market"
-msgstr "Pazar"
+msgstr "Piyasa"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel2_2_2)
 #: kmymoney/mymoney/storage/securitiesmodel.cpp:89
@@ -9952,17 +9952,17 @@ msgstr "Sonraki ay"
 #: kmymoney/widgets/kmymoneyperiodcombo.cpp:38
 #, kde-format
 msgid "Current fiscal year"
-msgstr "Bu mali yıl"
+msgstr "Bu malî yıl"
 
 #: kmymoney/mymoney/storage/specialdatesmodel.cpp:95
 #, kde-format
 msgid "Previous fiscal year"
-msgstr "Önceki mali yıl"
+msgstr "Önceki malî yıl"
 
 #: kmymoney/mymoney/storage/specialdatesmodel.cpp:96
 #, kde-format
 msgid "Next fiscal year"
-msgstr "Gelecek mali yıl"
+msgstr "Gelecek malî yıl"
 
 #: kmymoney/mymoney/storage/tagsmodel.cpp:52
 #, kde-format
@@ -12163,7 +12163,7 @@ msgstr "Her hisse senedine bir yatırım hesabı için &uyar"
 #: kmymoney/plugins/gnc/import/kgncimportoptionsdlg.ui:81
 #, kde-format
 msgid "Online price quotes"
-msgstr "Çevrim İçi Kurlar"
+msgstr "Çevrim İçi Fiyatlar"
 
 #. i18n: ectx: property (text), widget (QCheckBox, checkFinanceQuote)
 #: kmymoney/plugins/gnc/import/kgncimportoptionsdlg.ui:87
@@ -12239,13 +12239,13 @@ msgstr "Yatırım: %1"
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.cpp:59
 #, kde-format
 msgid "Quote source: %1"
-msgstr "Kur kaynağı: %1"
+msgstr "Fiyat kaynağı: %1"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KGncPriceSourceDlg)
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.ui:20
 #, kde-format
 msgid "Online Quotes - Select price source"
-msgstr "Çevrim İçi Kurlar — Fiyat Kaynağı Seç"
+msgstr "Çevrim İçi Fiyatlar — Fiyat Kaynağı Seç"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel4)
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.ui:46
@@ -12260,7 +12260,7 @@ msgstr ""
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.ui:62
 #, kde-format
 msgid "Do &not perform online quotes for this investment"
-msgstr "Bu yatırım için çevrim içi kurları &alma"
+msgstr "Bu yatırım için çevrim içi fiyatları &alma"
 
 #. i18n: ectx: property (text), widget (QRadioButton, buttonSelectSource)
 #: kmymoney/plugins/gnc/import/kgncpricesourcedlg.ui:72
@@ -12495,8 +12495,8 @@ msgstr ""
 #, kde-format
 msgid "%1 commodity (equity)\n"
 msgid_plural "%1 commodities (equities)\n"
-msgstr[0] "%1 emtia (özkaynak)}\n"
-msgstr[1] "%1 emtia (özkaynaklar)\n"
+msgstr[0] "%1 emtia (hisse)\n"
+msgstr[1] "%1 emtia (hisse)\n"
 
 #: kmymoney/plugins/gnc/import/mymoneygncreader.cpp:2463
 #, kde-format
@@ -13848,7 +13848,7 @@ msgstr "Gereksinim duyan kurumlar için OFX <MÜŞTERİ_UID’Sİ>"
 #: kmymoney/plugins/ofx/import/dialogs/konlinebankingstatusdecl.ui:278
 #, kde-format
 msgid "Import Details"
-msgstr "Ayrıntılar İçe Aktar"
+msgstr "İçe Aktarma Ayrıntıları"
 
 #. i18n: ectx: property (title), widget (QGroupBox, buttonGroupBox2)
 #: kmymoney/plugins/ofx/import/dialogs/konlinebankingstatusdecl.ui:284
@@ -15194,15 +15194,15 @@ msgstr "Banka hesap özetindeki başlangıç bakiyesi"
 #, kde-format
 msgid "%1 cleared payment"
 msgid_plural "%1 cleared payments in total"
-msgstr[0] "%1 silinmiş ödeme"
-msgstr[1] "%1 toplamda silinmiş ödeme"
+msgstr[0] "%1 temizlenmiş ödeme"
+msgstr[1] "%1 toplamda temizlenmiş ödeme"
 
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:151
 #, kde-format
 msgid "%1 cleared deposit"
 msgid_plural "%1 cleared deposits in total"
-msgstr[0] "%1 silinmiş mevduat"
-msgstr[1] "%1 toplamda silinmiş mevduat"
+msgstr[0] "%1 temizlenmiş mevduat"
+msgstr[1] "%1 toplamda temizlenmiş mevduat"
 
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:157
 #, kde-format
@@ -15212,7 +15212,7 @@ msgstr "Banka hesabındaki kapanış bakiyesi"
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:167
 #, kde-format
 msgid "Cleared balance"
-msgstr "Silinmiş bilanço"
+msgstr "Temizlenmiş bakiye"
 
 #: kmymoney/plugins/reconciliationreport/reconciliationreport.cpp:173
 #, kde-format
@@ -15799,7 +15799,7 @@ msgstr "Bütçeyi kopyala"
 #: kmymoney/plugins/views/budget/kbudgetview.cpp:492
 #, kde-format
 msgid "Budget based on forecast"
-msgstr "Öngörü temelli bütçe"
+msgstr "Ön görü temelli bütçe"
 
 #: kmymoney/plugins/views/budget/kbudgetview.cpp:500
 #, kde-format
@@ -16088,28 +16088,29 @@ msgstr "Geçerli ay ve geçerli yıl çizelgesi burada görünür."
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
 #, kde-format
 msgid "Largest-withdrawal bars will appear here."
-msgstr ""
+msgstr "En büyük para çekme çubukları burada görünür."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
 #, kde-format
 msgid "Historical net-worth chart will appear here."
-msgstr ""
+msgstr "Geçmiş net değer çizelgesi burada görünür."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
 #, kde-format
 msgid "Native report data is unavailable or could not be reconciled."
-msgstr ""
+msgstr "Yerel rapor verisi kullanılamıyor veya mutabık kılınamadı."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
-#, fuzzy, kde-format
-#| msgid "Enable reports plugin to see this chart."
+#, kde-format
 msgid "Enable the Reports plugin to display this panel."
-msgstr "Bu grafiği görmek için rapor eklentisini etkinleştirin."
+msgstr "Bu paneli görüntülemek için Raporlar eklentisini etkinleştirin."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
 #, kde-format
 msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
 msgstr ""
+"Eksi tutarlar net ters kayıtlardır. Çubuk uzunlukları mutlak tutarları "
+"gösterir."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
 #, kde-format
@@ -16120,7 +16121,11 @@ msgid_plural ""
 "Withdrawal ranking may be incomplete: %1 expense transactions omitted "
 "because an exchange rate is unavailable."
 msgstr[0] ""
+"Para çekme sıralaması eksik olabilir: Bir döviz kuru kullanılamadığından %1 "
+"gider işlemi atlandı."
 msgstr[1] ""
+"Para çekme sıralaması eksik olabilir: Bir döviz kuru kullanılamadığından %1 "
+"gider işlemi atlandı."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
@@ -16128,21 +16133,21 @@ msgstr[1] ""
 #: kmymoney/plugins/views/reports/kreportsview_p.h:803
 #, kde-format
 msgid "Forecast"
-msgstr "Öngörü"
+msgstr "Ön Görü"
 
 #. i18n: ectx: label, entry (forecastMethod), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:11
 #: kmymoney/settings/kmymoney.kcfg:471
 #, kde-format
 msgid "Method to calculate forecast"
-msgstr "Öngörü hesaplama yöntemi"
+msgstr "Ön görü hesaplama yöntemi"
 
 #. i18n: ectx: label, entry (forecastDays), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:15
 #: kmymoney/settings/kmymoney.kcfg:475
 #, kde-format
 msgid "Days to forecast"
-msgstr "Öngörülecek günler"
+msgstr "Ön görülecek günler"
 
 #. i18n: ectx: label, entry (forecastAccountCycle), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:21
@@ -16156,7 +16161,7 @@ msgstr "Normal hesap döngüsünün günleri"
 #: kmymoney/settings/kmymoney.kcfg:487
 #, kde-format
 msgid "Number of historic cycles to use in forecast"
-msgstr "Öngörüde kullanmak için tarihi döngüler sayısı"
+msgstr "Ön görüde kullanmak için tarihi döngüler sayısı"
 
 #. i18n: ectx: label, entry (beginForecastDay), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:33
@@ -16170,7 +16175,7 @@ msgstr "Tahmini başlatma günü"
 #: kmymoney/settings/kmymoney.kcfg:499
 #, kde-format
 msgid "Method to calculate history-based forecast"
-msgstr "Geçmişe dayalı öngörüyü hesaplama yöntemi"
+msgstr "Geçmişe dayalı ön görüyü hesaplama yöntemi"
 
 #. i18n: ectx: label, entry (skipOpeningDate), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:43
@@ -16184,14 +16189,14 @@ msgstr "İşlemler getirilirken açılış tarihini atla"
 #: kmymoney/settings/kmymoney.kcfg:507
 #, kde-format
 msgid "Include future transaction when using Schedule Forecast"
-msgstr "Plan Öngörüsü kullanırken gelecek işlemleri içer"
+msgstr "Plan Ön Görüsü kullanırken gelecek işlemleri içer"
 
 #. i18n: ectx: label, entry (includeScheduledTransactions), group (Forecast Options)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.kcfg:51
 #: kmymoney/settings/kmymoney.kcfg:511
 #, kde-format
 msgid "Include scheduled transactions when using Schedule Forecast"
-msgstr "Plan Öngörüsü kullanırken planlı işlemleri içer"
+msgstr "Plan Ön Görüsü kullanırken planlı işlemleri içer"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox3)
 #. i18n: ectx: property (windowTitle), widget (QWidget, ForecastViewSettings)
@@ -16199,7 +16204,7 @@ msgstr "Plan Öngörüsü kullanırken planlı işlemleri içer"
 #: kmymoney/plugins/views/forecast/kforecastview.ui:29
 #, kde-format
 msgid "Forecast Settings"
-msgstr "Öngörü Ayarları"
+msgstr "Ön Görü Ayarları"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel2)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.ui:44
@@ -16213,19 +16218,19 @@ msgstr "Hesap döngüsü gün sayısı:"
 #: kmymoney/plugins/views/forecast/kforecastview.ui:107
 #, kde-format
 msgid "Day of Month to start Forecast:"
-msgstr "Öngörünün başlatılacağı ayın günü:"
+msgstr "Ön görünün başlatılacağı ayın günü:"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel4)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.ui:70
 #, kde-format
 msgid "Number of Days to Forecast:"
-msgstr "Öngörülecek gün sayısı:"
+msgstr "Ön görülecek gün sayısı:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, kcfg_forecastMethod)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.ui:100
 #, kde-format
 msgid "Forecast Method"
-msgstr "Öngörü Yöntemi"
+msgstr "Ön Görü Yöntemi"
 
 #. i18n: ectx: property (text), widget (QRadioButton, radioButton9)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.ui:106
@@ -16249,7 +16254,7 @@ msgstr "Geçmiş Temelli Ayarlar"
 #: kmymoney/plugins/views/forecast/forecastviewsettings.ui:131
 #, kde-format
 msgid "Number of Cycles to use in Forecast:"
-msgstr "Öngörüde kullanılacak döngülerin sayısı:"
+msgstr "Ön görüde kullanılacak döngülerin sayısı:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, m_historyMethodGroupBox)
 #. i18n: ectx: property (title), widget (QGroupBox, kcfg_historyMethod)
@@ -16257,7 +16262,7 @@ msgstr "Öngörüde kullanılacak döngülerin sayısı:"
 #: kmymoney/plugins/views/forecast/kforecastview.ui:281
 #, kde-format
 msgid "History Forecast Method"
-msgstr "Geçmiş Öngörü Yöntemi"
+msgstr "Geçmiş Ön Görü Yöntemi"
 
 #. i18n: ectx: property (text), widget (QRadioButton, radioButton11)
 #: kmymoney/plugins/views/forecast/forecastviewsettings.ui:168
@@ -16284,7 +16289,7 @@ msgstr "Doğrusal Bağlanım"
 #: kmymoney/plugins/views/forecast/kforecastview.ui:49
 #, kde-format
 msgid "Days to Forecast:"
-msgstr "Öngörülecek günler:"
+msgstr "Ön görülecek günler:"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel3)
 #: kmymoney/plugins/views/forecast/kforecastview.ui:81
@@ -16345,7 +16350,7 @@ msgstr "Toplamlar"
 #: kmymoney/plugins/views/forecast/kforecastview.ui:224
 #, kde-format
 msgid "Current Forecast Method:"
-msgstr "Geçerli öngörü yöntemi:"
+msgstr "Geçerli ön görü yöntemi:"
 
 #. i18n: ectx: property (text), widget (QLabel, m_forecastMethod)
 #: kmymoney/plugins/views/forecast/kforecastview.ui:246
@@ -16372,7 +16377,7 @@ msgstr "Gelişmiş"
 #: kmymoney/plugins/views/forecast/kforecastview.ui:441
 #, kde-format
 msgid "Budget Forecast"
-msgstr "Bütçe Öngörüsü"
+msgstr "Bütçe Ön Görüsü"
 
 #. i18n: ectx: attribute (title), widget (QWidget, m_tabChart)
 #. i18n: ectx: property (text), widget (QToolButton, buttonChart)
@@ -16500,7 +16505,7 @@ msgstr "Toplam"
 msgctxt "@info Hint about the base of the budget forecast"
 msgid ""
 "Budget forecast is based on historic transactions found between %1 and %2."
-msgstr "Bütçe öngörüsü, %1 ve %2 arasındaki geçmiş işlemlere dayanır."
+msgstr "Bütçe ön görüsü, %1 ve %2 arasındaki geçmiş işlemlere dayanır."
 
 #: kmymoney/plugins/views/forecast/kforecastview_p.h:668
 #, kde-format
@@ -17161,7 +17166,7 @@ msgstr "Fark"
 #, kde-format
 msgctxt "@title:column report header"
 msgid "Forecast"
-msgstr "Öngörü"
+msgstr "Ön Görü"
 
 #: kmymoney/plugins/views/reports/core/pivottable.cpp:2436
 #, kde-format
@@ -17647,7 +17652,7 @@ msgstr "Yıla Göre Net Değer"
 #: kmymoney/plugins/views/reports/kreportsview_p.h:401
 #, kde-format
 msgid "7-day Cash Flow Forecast"
-msgstr "Yedi Günlük Nakit Akışı Öngörüsü"
+msgstr "Yedi Günlük Nakit Akışı Ön Görüsü"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:411
 #, kde-format
@@ -17798,12 +17803,12 @@ msgstr "Alacaklıya Göre Vergi İşlemleri"
 #: kmymoney/plugins/views/reports/kreportsview_p.h:709
 #, kde-format
 msgid "Tax Transactions by Category Last Fiscal Year"
-msgstr "Son Mali Yıl Kategorilerine Göre Vergi İşlemleri"
+msgstr "Son Malî Yıl Kategorilerine Göre Vergi İşlemleri"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:718
 #, kde-format
 msgid "Tax Transactions by Payee Last Fiscal Year"
-msgstr "Son Mali Yıl Alacaklılarına Göre Vergi İşlemleri"
+msgstr "Son Malî Yıl Alacaklılarına Göre Vergi İşlemleri"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:724
 #, kde-format
@@ -17849,22 +17854,22 @@ msgstr "Yıllık Bütçelenmiş — Gerçekleşen Grafiği"
 #: kmymoney/plugins/views/reports/kreportsview_p.h:810
 #, kde-format
 msgid "Forecast By Month"
-msgstr "Aya Göre Öngörü"
+msgstr "Aya Göre Ön Görü"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:819
 #, kde-format
 msgid "Forecast Next Quarter"
-msgstr "Sonraki Çeyrek Öngörüsü"
+msgstr "Sonraki Çeyrek Ön Görüsü"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:829
 #, kde-format
 msgid "Income and Expenses Forecast This Year"
-msgstr "Bu Yılın Gelir–Gider Öngörüleri"
+msgstr "Bu Yılın Gelir–Gider Ön Görüleri"
 
 #: kmymoney/plugins/views/reports/kreportsview_p.h:838
 #, kde-format
 msgid "Net Worth Forecast Graph"
-msgstr "Net Değer Öngörüsü Grafiği"
+msgstr "Net Değer Ön Görüsü Grafiği"
 
 #. i18n: ectx: attribute (title), widget (QWizardPage, NewGeneralInfoWizardPage)
 #. i18n: ectx: property (title), widget (QWizardPage, CheckingStartWizardPage)
@@ -18006,16 +18011,15 @@ msgid "Reports"
 msgstr "Raporlar"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth History"
-msgstr "Bugünün Net Değeri"
+msgstr "Net Değer Geçmişi"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:254
 #: kmymoney/plugins/views/reports/reportsview.cpp:295
 #, kde-format
 msgid "Net Worth Forecast"
-msgstr "Net Değer Öngörüsü"
+msgstr "Net Değer Ön Görüsü"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:331
 #: kmymoney/views/khomeview_p.h:1599
@@ -18573,7 +18577,7 @@ msgstr "Tarih Erimi"
 #: kmymoney/plugins/views/reports/reporttabrange.ui:52
 #, kde-format
 msgid "Ticks"
-msgstr "Çevrimler"
+msgstr "İmler"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, m_comboColumns)
 #: kmymoney/plugins/views/reports/reporttabrange.ui:65
@@ -18585,7 +18589,7 @@ msgstr "<p>Her sütunun ne büyüklükte bir zaman dilimi içereceğini seçin</
 #: kmymoney/plugins/views/reports/reporttabrange.ui:120
 #, kde-format
 msgid "Data range"
-msgstr "Tarih Erimi"
+msgstr "Veri Erimi"
 
 #. i18n: ectx: property (text), widget (QLabel, lblDataRangeStart)
 #: kmymoney/plugins/views/reports/reporttabrange.ui:138
@@ -18598,7 +18602,7 @@ msgstr "Tarih başlangıcı"
 #: kmymoney/plugins/views/reports/reporttabrange.ui:145
 #, kde-format
 msgid "Major tick length"
-msgstr "Majör çevrim uzunluğu"
+msgstr "Ana im uzunluğu"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, m_dataLock)
 #: kmymoney/plugins/views/reports/reporttabrange.ui:179
@@ -18617,7 +18621,7 @@ msgstr "Kullanıcı tanımlı"
 #: kmymoney/plugins/views/reports/reporttabrange.ui:192
 #, kde-format
 msgid "Minor tick length"
-msgstr "Minör çevrim uzunluğu"
+msgstr "Ara im uzunluğu"
 
 #. i18n: ectx: property (text), widget (QLabel, lblDataRangeEnd)
 #: kmymoney/plugins/views/reports/reporttabrange.ui:202
@@ -19157,13 +19161,13 @@ msgstr "Yukarıda bulunan bütün kullanıcı kimlikleri için anahtarlar"
 #: kmymoney/views/kaccountsview.cpp:313
 #, kde-format
 msgid " (Brokerage)"
-msgstr " (Komisyon)"
+msgstr " (Aracı Kurum)"
 
 #: kmymoney/plugins/xml/mymoneyanonwriter.cpp:420
 #: kmymoney/plugins/xml/mymoneyanonwriter.cpp:421
 #, kde-format
 msgid "%1 (Brokerage)"
-msgstr "%1 (Komisyon)"
+msgstr "%1 (Aracı Kurum)"
 
 #: kmymoney/plugins/xml/mymoneyxmlreader.cpp:445
 #, kde-format
@@ -19531,7 +19535,8 @@ msgid ""
 "Online quote source whose exchange rates replace those of other online "
 "sources"
 msgstr ""
-"Döviz kurları diğer çevrim içi kaynakların yerini alan çevrim içi kur kaynağı"
+"Döviz kurları diğer çevrim içi kaynakların yerini alan çevrim içi fiyat "
+"kaynağı"
 
 #. i18n: ectx: label, entry (OfficialPriceTime), group (General Options)
 #: kmymoney/settings/kmymoney.kcfg:70
@@ -19697,7 +19702,7 @@ msgstr "Her hesap için işaretlenmemiş işlem sayılarını ana sayfada göste
 #: kmymoney/settings/kmymoney.kcfg:197
 #, kde-format
 msgid "Show number of cleared transactions per account on the Homepage [C]"
-msgstr "Her hesap için silinmiş işlem sayılarını ana sayfada göster [C]"
+msgstr "Her hesap için temizlenmiş işlem sayılarını ana sayfada göster [C]"
 
 #. i18n: ectx: label, entry (ShowCountOfNotReconciledTransactions), group (Homepage Options)
 #: kmymoney/settings/kmymoney.kcfg:201
@@ -19706,7 +19711,7 @@ msgid ""
 "Show number of not reconciled (not marked + cleared) transactions per "
 "account on the Homepage [!R]"
 msgstr ""
-"Her hesap için uzlaştırılmamış (işaretlenmemiş + silinmiş) işlemlerin "
+"Her hesap için mutabık kılınmamış (imlenmemiş + temizlenmiş) işlemlerin "
 "sayılarını ana sayfada göster [!R]"
 
 #. i18n: ectx: label, entry (ShowDateOfLastReconciliation), group (Homepage Options)
@@ -19785,7 +19790,7 @@ msgstr "Hesap görünümündeki kategorileri göster"
 #: kmymoney/settings/kmymoney.kcfg:265
 #, kde-format
 msgid "Hide zero balance equities"
-msgstr "Sıfır bakiyeli varlıkları gizle"
+msgstr "Sıfır bakiyeli hisseleri gizle"
 
 #. i18n: ectx: label, entry (HideZeroBalanceAccounts), group (List Options)
 #: kmymoney/settings/kmymoney.kcfg:269
@@ -19845,7 +19850,7 @@ msgstr "Süslü grup imleyicilerini göster"
 #: kmymoney/settings/kmymoney.kcfg:309
 #, kde-format
 msgid "Show fancy markers for previous and current fiscal year"
-msgstr "Geçerli ve önceki mali yıl için gösterişli imleyicileri göster"
+msgstr "Geçerli ve önceki malî yıl için gösterişli imleyicileri göster"
 
 #. i18n: ectx: label, entry (ShowReconciliationMarker), group (List Options)
 #: kmymoney/settings/kmymoney.kcfg:313
@@ -19857,13 +19862,13 @@ msgstr "Mutabakat girdilerini tarih ve bakiyeyle göster"
 #: kmymoney/settings/kmymoney.kcfg:322
 #, kde-format
 msgid "Starting month of the fiscal year"
-msgstr "Mali yılın başlangıç ayı"
+msgstr "Malî yılın başlangıç ayı"
 
 #. i18n: ectx: label, entry (FiscalYearBeginDay), group (List Options)
 #: kmymoney/settings/kmymoney.kcfg:328
 #, kde-format
 msgid "Starting day of the fiscal year"
-msgstr "Mali yılın başlangıç günü"
+msgstr "Malî yılın başlangıç günü"
 
 #. i18n: ectx: label, entry (StartDate), group (List Options)
 #: kmymoney/settings/kmymoney.kcfg:334
@@ -19942,7 +19947,7 @@ msgstr "nakit hesap için ek adlar"
 #: kmymoney/settings/kmymoney.kcfg:418
 #, kde-format
 msgid "additional names for checking account"
-msgstr "cari hesap için ek adlar"
+msgstr "carî hesap için ek adlar"
 
 #. i18n: ectx: label, entry (qifCreditCard), group (QIF Options)
 #: kmymoney/settings/kmymoney.kcfg:422
@@ -20425,7 +20430,7 @@ msgstr "Faiz tutarı"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Asset or brokerage account"
-msgstr "Varlık veya komisyon hesabı"
+msgstr "Varlık veya aracı kurum hesabı"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, securityAccountCombo)
 #: kmymoney/views/investtransactioneditor.ui:267
@@ -20554,15 +20559,15 @@ msgid ""
 "account. Please cancel if you intended to map the investment account, "
 "continue otherwise"
 msgstr ""
-"Bir komisyon hesabını çevrim içi bir hesapla eşleştirmeye çalışıyorsunuz. Bu "
-"genellikle önerilmez. Genel olarak, yatırım hesabının çevrim içi hesapla "
+"Bir aracı kurum hesabını çevrim içi bir hesapla eşleştirmeye çalışıyorsunuz. "
+"Bu genellikle önerilmez. Genel olarak, yatırım hesabının çevrim içi hesapla "
 "eşleştirilmesi gerekir. Yatırım hesabını eşleştirmek istiyorsanız lütfen "
-"iptal edin, aksi takdirde sürdürün"
+"iptal edin, aksi takdirde sürdürün."
 
 #: kmymoney/views/kaccountsview.cpp:318
 #, kde-format
 msgid "Mapping brokerage account"
-msgstr "Komisyon hesabı eşleştiriliyor"
+msgstr "Aracı kurum hesabı eşleştiriliyor"
 
 #: kmymoney/views/kaccountsview.cpp:337
 #, kde-format
@@ -20898,13 +20903,13 @@ msgstr "Bu planı her zaman ayın son gününde işle"
 #: kmymoney/views/keditscheduledlg.ui:255
 #, kde-format
 msgid "Enter this schedule into the register automatically when it is due"
-msgstr "Zamanı geldiğinde kayıt yerine bu planı kendiliğinden gir"
+msgstr "Vadesi geldiğinde bu planı deftere kendiliğinden gir"
 
 #. i18n: ectx: property (text), widget (QCheckBox, endSeriesOption)
 #: kmymoney/views/keditscheduledlg.ui:265
 #, kde-format
 msgid "This schedule will end at some time"
-msgstr "Bu plan yakın zamanda sonlanacak"
+msgstr "Bu plan bir zaman sonra sonlanacak"
 
 #. i18n: ectx: property (text), widget (QLabel, endLabel1)
 #: kmymoney/views/keditscheduledlg.ui:312
@@ -21006,7 +21011,7 @@ msgid ""
 "status, you need to create at least one account. Until then, KMyMoney shows "
 "the welcome page instead."
 msgstr ""
-"KMyMoney size mali durumunuzla ilgili ayrıntılı bilgi vermeden önce en "
+"KMyMoney size malî durumunuzla ilgili ayrıntılı bilgi vermeden önce en "
 "azından bir hesap oluşturmanız gerekir. O zamana kadar KMyMoney yalnızca "
 "karşılama sayfasını gösterecektir."
 
@@ -21149,8 +21154,8 @@ msgstr "Sık Kullanılan Raporlar"
 msgctxt "@title Home page section Forecast days"
 msgid "%1 Day Forecast"
 msgid_plural "%1 Day Forecast"
-msgstr[0] "%1 Günlük Öngörü"
-msgstr[1] "%1 Günlük Öngörü"
+msgstr[0] "%1 Günlük Ön Görü"
+msgstr[1] "%1 Günlük Ön Görü"
 
 #: kmymoney/views/khomeview_p.h:1202
 #, kde-format
@@ -21332,7 +21337,7 @@ msgstr "Yatırım Özeti"
 #: kmymoney/views/kinvestmentview.ui:24
 #, kde-format
 msgid "Equities"
-msgstr "Özkaynaklar"
+msgstr "Hisseler"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #: kmymoney/views/kinvestmentview.ui:44
@@ -21353,7 +21358,7 @@ msgid ""
 "Summary of the equities contained in this account, showing your holdings and "
 "their most recent price."
 msgstr ""
-"Bu hesabın içerdiği özkaynakların özeti, hisselerinizi ve en son fiyatlarını "
+"Bu hesabın içerdiği hisselerin özeti; elinizdekileri ve en son fiyatlarını "
 "gösteriyor."
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, m_searchSecurities)
@@ -21434,7 +21439,7 @@ msgstr "Bütçe sayfasını göster"
 #: kmymoney/views/kmymoneyview.cpp:586
 #, kde-format
 msgid "Show forecast page"
-msgstr "Öngörü sayfasını göster"
+msgstr "Ön görü sayfasını göster"
 
 #: kmymoney/views/kmymoneyview.cpp:588
 #, kde-format
@@ -22342,7 +22347,7 @@ msgid ""
 "A cost center assignment is required for a transaction in the selected "
 "category."
 msgstr ""
-"Seçili kategorideki bir işlem için bir masraf merkezi ataması gereklidir."
+"Seçili kategorideki bir işlem için bir maliyet merkezi ataması gereklidir."
 
 #: kmymoney/views/multitransactioneditor.cpp:279
 #, kde-format
@@ -22408,7 +22413,7 @@ msgstr "Notu Temizle"
 #, kde-format
 msgctxt "@info:tooltip costcenter combo in split editor"
 msgid "The cost center this transaction should be assigned to."
-msgstr "Bu işlemin atanması gereken masraf merkezi."
+msgstr "Bu işlemin atanması gereken maliyet merkezi."
 
 #: kmymoney/views/newspliteditor.cpp:192
 #, kde-format
@@ -22417,7 +22422,7 @@ msgid ""
 "A cost center assignment is required for a transaction in the selected "
 "category."
 msgstr ""
-"Seçili kategorideki bir işlem için bir masraf merkezi ataması gereklidir."
+"Seçili kategorideki bir işlem için bir maliyet merkezi ataması gereklidir."
 
 #: kmymoney/views/newspliteditor.cpp:203
 #, kde-format
@@ -23250,7 +23255,7 @@ msgstr "Geçen yıl"
 #: kmymoney/widgets/kmymoneyperiodcombo.cpp:46
 #, kde-format
 msgid "Last fiscal year"
-msgstr "Geçen mali yıl"
+msgstr "Geçen malî yıl"
 
 #: kmymoney/widgets/kmymoneyperiodcombo.cpp:47
 #, kde-format
@@ -23737,7 +23742,7 @@ msgid ""
 "will create transactions and mark them as cleared."
 msgstr ""
 "Gerekirse faiz veya harçlarla ilgili bilgileri buraya girin. KMyMoney "
-"işlemler oluşturacak ve bunları temizlenmiş olarak işaretleyecektir."
+"işlemler oluşturacak ve bunları temizlenmiş olarak imleyecektir."
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox2)
 #: kmymoney/wizards/endingbalancedlg/interestchargecheckingswizardpage.ui:134
@@ -23895,13 +23900,13 @@ msgstr "IBAN: %1"
 #: kmymoney/wizards/newaccountwizard/kaccountsummarypage.cpp:134
 #, kde-format
 msgid "Brokerage Account"
-msgstr "Komisyon Hesabı"
+msgstr "Aracı Kurum Hesabı"
 
 #: kmymoney/wizards/newaccountwizard/kaccountsummarypage.cpp:137
 #, kde-format
 msgctxt "Account name"
 msgid "Name: %1 (Brokerage)"
-msgstr "Ad: %1 (Komisyon)"
+msgstr "Ad: %1 (Aracı Kurum)"
 
 #: kmymoney/wizards/newaccountwizard/kaccountsummarypage.cpp:151
 #, kde-format
@@ -24036,7 +24041,7 @@ msgstr ""
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.cpp:61
 #, kde-format
 msgid "Checking"
-msgstr "Cari"
+msgstr "Carî"
 
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.cpp:63
 #, kde-format
@@ -24160,8 +24165,8 @@ msgid ""
 "friends. For amortization loans like mortgages you should create a loan "
 "account.</p>"
 msgstr ""
-"<p><b>Cari</b>\n"
-"Cari hesabınızdaki etkinlikleri yönetmek için cari hesap türünü kullanın; "
+"<p><b>Carî</b>\n"
+"Carî hesabınızdaki etkinlikleri yönetmek için carî hesap türünü kullanın; "
 "örn. ödemeler, çekler ve nakit kart satın alımları.</p>\n"
 "\n"
 "<p><b>Tasarruf</b>\n"
@@ -24281,7 +24286,7 @@ msgstr ""
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:226
 #, kde-format
 msgid "Online quote"
-msgstr "Çevrim İçi Kurlar"
+msgstr "Çevrim İçi Fiyatlar"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, m_preferredAccount)
 #: kmymoney/wizards/newaccountwizard/kaccounttypepage.ui:259
@@ -24321,20 +24326,20 @@ msgid ""
 "You should also uncheck it if the account is not maintained by a bank or "
 "broker."
 msgstr ""
-"Bu yatırım hesabının komisyon hesabı var mı?<p>\n"
+"Bu yatırım hesabının aracı kurum hesabı var mı?<p>\n"
 "\n"
-"Bu yatırım hesabının, yatırılmayan para için ilişkili bir hesabı olup "
-"olmadığını <b>denetleyin</b>.<br>\n"
+"Bu yatırım hesabının, yatırılmayan para için ilişkili bir hesabı varsa bunu "
+"<b>işaretleyin</b>.<br>\n"
 "\n"
-"Bu hesabı etkin borsa komisyonculuğu için kullanmıyorsanız <b>işaretini "
-"kaldırın</b>. Hesap bir banka veya komisyoncu tarafından yönetilmiyorsa da "
+"Bu hesabı etkin aracı kurum işlemleri için kullanmıyorsanız <b>işaretini "
+"kaldırın</b>. Hesap bir banka veya aracı kurum tarafından yönetilmiyorsa da "
 "işaretini kaldırmalısınız."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_createBrokerageButton)
 #: kmymoney/wizards/newaccountwizard/kbrokeragepage.ui:37
 #, kde-format
 msgid "Create brokerage account"
-msgstr "Komisyon hesabı oluştur"
+msgstr "Aracı kurum hesabı oluştur"
 
 #. i18n: ectx: property (text), widget (QLabel, m_accountNumberLabel)
 #. i18n: ectx: property (text), widget (QLabel, textLabel5)
@@ -24691,7 +24696,7 @@ msgstr ""
 "İlk ödemenin vade tarihini girin<p>\n"
 "\n"
 "<b>Bu yılki ödemelerle başlayın</b><br>\n"
-"Cari yıldaki ilk ödemenin vade tarihini girin"
+"Carî yıldaki ilk ödemenin vade tarihini girin"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel4)
 #: kmymoney/wizards/newaccountwizard/kgeneralloaninfopage.ui:218
@@ -25197,7 +25202,7 @@ msgstr ""
 "eder. Bu krediden alınan para, oluşturduğunuz veya seçtiğiniz varlık "
 "hesabına havale edilir.\n"
 "Bu kredi bir “tüketici kredisi” ise (istediğiniz şekilde kullanabileceğiniz "
-"para), bunun yerine bir cari hesap kullanabilirsiniz."
+"para), bunun yerine bir carî hesap kullanabilirsiniz."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_dontCreatePayoutCheckBox)
 #. i18n: ectx: property (text), widget (QCheckBox, m_noPayoutTransaction)
@@ -25298,7 +25303,7 @@ msgid ""
 "a checking account."
 msgstr ""
 "Dönemsel ödemelerinizi yapacağınız veya borç vermeniz durumunda düzenli "
-"ödeme alacağınız hesabı seçin. Çoğu durumda, bu bir cari hesaptır."
+"ödeme alacağınız hesabı seçin. Çoğu durumda, bu bir carî hesaptır."
 
 #. i18n: ectx: property (text), widget (QLabel, TextLabel1_3)
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
@@ -25316,7 +25321,7 @@ msgstr "KMyMoney Yeni Hesap Ayarları"
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:74
 #, kde-format
 msgid "Broker"
-msgstr "Komisyoncu"
+msgstr "Aracı Kurum"
 
 #: kmymoney/wizards/newaccountwizard/knewaccountwizard.cpp:79
 #, kde-format
@@ -25504,7 +25509,7 @@ msgstr ""
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.ui:158
 #, kde-format
 msgid "Trading symbol"
-msgstr "Al–Sat sembölü"
+msgstr "Al–Sat sembolü"
 
 #. i18n: ectx: property (text), widget (QLabel, textLabel4)
 #: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.ui:168
@@ -25657,7 +25662,7 @@ msgstr "Çarpan"
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:121
 #, kde-format
 msgid "Online Quote Identifier"
-msgstr "Çevrim İçi Kurlar Tanımlayıcısı"
+msgstr "Çevrim İçi Fiyat Tanımlayıcısı"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, m_onlineQuoteId)
 #: kmymoney/wizards/newinvestmentwizard/konlineupdatewizardpage.ui:134
@@ -25666,9 +25671,9 @@ msgid ""
 "The symbol to use for online quotes, if it's different from the security "
 "default. For instance \"BRK-B\" for \"BRKB\". Leave empty to use the default."
 msgstr ""
-"Çevrim içi fiyat teklifleri için kullanılacak sembol; menkul kıymetin "
-"varsayılan sembolünden farklıysa buraya girilmelidir. Örneğin, “BRKB” yerine "
-"“BRK-B” gibi. Varsayılan sembolü kullanmak için bu alanı boş bırakın."
+"Çevrim içi fiyatlar için kullanılacak sembol; menkul kıymetin varsayılan "
+"sembolünden farklıysa buraya girilmelidir. Örneğin, “BRKB” yerine “BRK-B” "
+"gibi. Varsayılan sembolü kullanmak için bu alanı boş bırakın."
 
 #: kmymoney/wizards/newloanwizard/additionalfeeswizardpage.cpp:42
 #, kde-format
@@ -25736,7 +25741,7 @@ msgid ""
 "If no additional fees are included in your periodical payment or you have "
 "entered all such fees, then click on \"Next\"."
 msgstr ""
-"Dönemsel ödemenize ek ücretler dahil değilse veya bu ücretlerin tümünü "
+"Dönemsel ödemenize ek ücretler dâhil değilse veya bu ücretlerin tümünü "
 "girdiyseniz “Sonraki” düğmesine tıklayın."
 
 #: kmymoney/wizards/newloanwizard/assetaccountwizardpage.cpp:50
@@ -26787,7 +26792,7 @@ msgid ""
 "and uses it to receive money or pay bills. If this is not the case, please "
 "deselect the checkbox below and continue on the next page."
 msgstr ""
-"Tipik bir KMyMoney kullanıcısının bir kurumda bir cari hesabı vardır ve bunu "
+"Tipik bir KMyMoney kullanıcısının bir kurumda bir carî hesabı vardır ve bunu "
 "para almak veya faturaları ödemek için kullanır. Aksi takdirde, lütfen "
 "aşağıdaki onay kutusunun işaretini kaldırın ve bir sonraki sayfadan sürdürün."
 
@@ -26795,7 +26800,7 @@ msgstr ""
 #: kmymoney/wizards/newuserwizard/kaccountpage.ui:30
 #, kde-format
 msgid "I have a checking account that I want to manage with KMyMoney"
-msgstr "KMyMoney ile yönetmek istediğim bir cari hesabım var"
+msgstr "KMyMoney ile yönetmek istediğim bir carî hesabım var"
 
 #. i18n: ectx: property (whatsThis), widget (KLineEdit, m_institutionNameEdit)
 #: kmymoney/wizards/newuserwizard/kaccountpage.ui:58
@@ -26838,7 +26843,7 @@ msgid ""
 "Enter a descriptive name that will be used by KMyMoney to identify your "
 "checking account."
 msgstr ""
-"Cari hesabınızı tanımlamak için KMyMoney tarafından kullanılacak açıklayıcı "
+"Carî hesabınızı tanımlamak için KMyMoney tarafından kullanılacak açıklayıcı "
 "bir ad girin."
 
 #. i18n: ectx: property (whatsThis), widget (KMyMoneyDateEdit, m_openingDateEdit)
@@ -26882,7 +26887,7 @@ msgid ""
 "account. Once this wizard finishes, the account will be created for you "
 "within KMyMoney."
 msgstr ""
-"Aşağıdaki alanlar, cari hesabınızla ilgili bazı bilgileri girmenize izin "
+"Aşağıdaki alanlar, carî hesabınızla ilgili bazı bilgileri girmenize izin "
 "verir. Bu sihirbaz tamamlandığında, hesap sizin için KMyMoney içinde "
 "oluşturulacaktır."
 
