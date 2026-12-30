@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 03:53+0000\n"
-"PO-Revision-Date: 2026-12-22 14:15+0100\n"
+"PO-Revision-Date: 2026-12-29 10:19+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -6143,7 +6143,7 @@ msgstr "Premi qui per filtrare i conti"
 
 #: kmymoney/kmymoneyutils.cpp:112
 msgid "Scheduled payments"
-msgstr "Pagamenti panificati"
+msgstr "Pagamenti pianificati"
 
 #: kmymoney/kmymoneyutils.cpp:113
 msgid "Preferred accounts"
@@ -20272,7 +20272,7 @@ msgstr "Saldo dopo"
 #, kde-format
 msgctxt "@title Home page section"
 msgid "Scheduled Payments"
-msgstr "Pagamenti panificati"
+msgstr "Pagamenti pianificati"
 
 #: kmymoney/views/khomeview_p.h:692
 #, kde-format
