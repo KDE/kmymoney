@@ -760,8 +760,14 @@ MyMoneyAccount MyMoneySchedule::transferAccount() const
 
 QDate MyMoneySchedule::dateAfter(int transactions) const
 {
-    auto counter = 1;
-    QDate paymentDate(startDate());
+    auto counter = 0;
+    QDate paymentDate(lastPayment());
+    // in case no payments have been executed, we need to
+    // use the start date but treat it as already counted.
+    if (!paymentDate.isValid()) {
+        paymentDate = startDate();
+        ++counter;
+    }
 
     if (transactions <= 0)
         return paymentDate;

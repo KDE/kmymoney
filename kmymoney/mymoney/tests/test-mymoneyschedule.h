@@ -39,6 +39,7 @@ private Q_SLOTS:
     void testFixDate();
     void testPaymentDates();
     void testNextPaymentWithSimpleOccurrence();
+    void testNumberOfPaymentsRemaining();
 };
 
 #endif
