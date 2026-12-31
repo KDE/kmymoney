@@ -4143,7 +4143,7 @@ void KMyMoneyApp::Private::consistencyCheck(bool alwaysDisplayResult)
             QVBoxLayout* vLayout = new QVBoxLayout(txInfo);
             vLayout->addWidget(textBrowser);
 
-            QHBoxLayout* hLayout = new QHBoxLayout(txInfo);
+            QHBoxLayout* hLayout = new QHBoxLayout();
             hLayout->addWidget(refreshButton);
             hLayout->addWidget(doneButton);
 
