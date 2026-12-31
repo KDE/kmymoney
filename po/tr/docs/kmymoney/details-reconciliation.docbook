@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.reconcile">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Michael.T.Edwardes; &Michael.T.Edwardes.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Mutabakat</title>
+
+<sect1 id="details.reconcile.whatis"
+><title
+>Mutabakat Nedir?</title>
+<para
+>Mutabakat, bir hesapla ilgili kayıtlarınızın kurumun o hesaba ilişkin kayıtlarıyla uyuştuğundan emin olma sürecidir. Bu, &kmymoney; içine girdiğiniz işlemlerin kurumun o hesap için listelediği işlemlerle eşleştirilmesiyle yapılır. Çoğunlukla bir banka, kredi kartı, kredi veya başka bir hesap özetindeki işlem listesiyle yapılır. Daha az yaygın olsa da hesabın çevrim içi listesiyle de yapılabilir. Tutarsızlık bulunursa ya siz ya da hesap özetini oluşturan kişi hata yapmıştır. </para>
+
+<para
+>Bir hesabın mutabakat sürecini tamamlamak, o hesabın mutabakat tarihine kadarki kayıtlarının doğru olduğundan emin olduğunuzu gösterir. Bu, çoğunlukla bankalar veya mağazalar gibi kurumlardaki hesaplar için yapılır; ancak bazı kullanıcılar bunu nakit gibi diğer hesaplar için de yapmayı seçer. Bu durumda, mutabakat tarihine kadarki kayıtlardan emin olduğunuz, başka nakit fişi bulmayacağınızdan emin olduğunuz ve &kmymoney; içindeki hesap bakiyesinin cebinizdeki gerçek nakit tutarıyla aynı olduğu anlamına gelir. </para>
+
+<para
+>Mutabakat hiçbir hesap için zorunlu değildir; ancak bir hesabın mutabakatını ayda bir gibi düzenli olarak yaparsanız bir tutarsızlık bulduğunuzda inceleyecek daha az kaydınız olur. </para>
+</sect1>
+
+<sect1 id="details.reconcile.wizard"
+><title
+>Mutabakat Sihirbazı</title>
+<para
+>Mutabakat sürecinde ilerlerken, özellikle &kmymoney; ile hesap özeti arasındaki bir tutarsızlığı bulup düzeltmeniz gerekiyorsa gerekli tüm verileri girmenin birden çok olası yolu olduğunu unutmayın. Hepsi geçerlidir ve hiçbiri diğerinden daha iyi değildir. &kmymoney; içindeki birçok etkinlikte olduğu gibi, zamanla gereksinimlerinize ve malî durumunuzu yönetme yaklaşımınıza en uygun yolu bulursunuz. </para>
+
+<para
+>Bir hesabın mutabakatını yapmak için hesabı Hesaplar veya Kurumlar Görünümü’nde seçin veya defterde görüntüleyin, ardından <guiicon
+><inlinemediaobject
+><imageobject
+><imagedata fileref="reconcile.png" format="PNG"/></imageobject
+></inlinemediaobject
+></guiicon
+> mutabakat simgesine tıklayın, <menuchoice
+><guimenu
+>Hesap</guimenu
+> <guimenuitem
+>Mutabakat Yap…</guimenuitem
+> </menuchoice
+> menü ögesini seçin veya <keycombo
+>&Ctrl;&Shift;<keycap
+>R</keycap
+></keycombo
+> kısayolunu kullanın. </para>
+
+<para
+>Bu, mutabakat sihirbazını açar. Sihirbazın ilk sayfası, izleyeceğiniz süreci kısaca açıklar. Sihirbazı gerçekten başlatmak için <guibutton
+>Sonraki</guibutton
+> düğmesine tıklayın. </para>
+
+<screenshot>
+  <screeninfo
+>mutabakat sihirbazı giriş</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reconcile1.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>mutabakat sihirbazı giriş</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<sect2 id="details.reconcile.wizard.statement"
+><title
+>Hesap Özeti Ayrıntıları</title>
+<para
+>&kmymoney; tarafından sunulan ilk hesap özeti tarihi, genellikle o hesabın en son mutabakatından 30 gün sonrasıdır. Sunulan başlangıç bakiyesi, önceki mutabakatın bitiş bakiyesidir. Bu aslında hesapta, önceki mutabakat tarihine kadar temizlenen veya mutabık kılınan tüm işlemlerin tutarlarının toplamı olarak hesaplanır. Sunulan bitiş bakiyesi, başlangıç bakiyesi ile önceki mutabakattan bu yana hesapta temizlenen tüm işlemlerin tutarlarının (mevduatlar için eklenerek, para çekmeler için çıkarılarak) toplamıdır. (Bu, önceki mutabakat tarihinden önceki temizlenmiş işlemleri de içerir.) Başlangıç bakiyesi hesap özetiyle eşleşmiyorsa önceki mutabakatın doğru yapıldığını doğrulamanız gerekir. </para>
+
+<para
+>Kuramsal olarak önceki mutabakattaki bitiş bakiyesi, bu seferki başlangıç bakiyesinden farklı olmamalıdır. Ancak &kmymoney;, en son mutabakattan önceki işlemlerde değişiklik yapmanızı engellemez. Bu tür düzenlemeler, böyle tutarsızlıkların olağan nedenidir. &kmymoney; büyük olasılıkla bir noktada, böyle bir düzenleme yapıldığında bunu kullanıcıya çok daha açık gösterecek biçimde geliştirilecektir. </para>
+
+<para
+>Hesap özeti tarihi, başlangıç bakiyesi ve bitiş bakiyesi hesap özetinizde bulunabilir. Rakamların eşleştiğinden emin olun ve <guibutton
+>Sonraki</guibutton
+> düğmesine tıklayın. Başlangıç bakiyesi eşleşmiyorsa önceki paragraflara bakın. Hesap özeti tarihi veya bitiş bakiyesi eşleşmiyorsa rakamları hesap özetinizde listelendiği gibi girin ve <guibutton
+>Sonraki</guibutton
+> düğmesine tıklayın. </para>
+
+<screenshot>
+  <screeninfo
+>mutabakat sihirbazı başlangıç bilgileri</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reconcile2.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>mutabakat sihirbazı başlangıç bilgileri</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect2>
+
+<sect2 id="details.reconcile.wizard.interest"
+><title
+>Faiz</title>
+<para
+>Bir banka hesabının veya faizi ve/veya harcı ya da ücreti olan herhangi bir hesabın mutabakatını yapıyorsanız bu değerleri uygun alanlara girin. Her iki alan da isteğe bağlıdır; ancak kullanılırlarsa girilen her tutar için bir kategori atanmalıdır. İşlemleri doğrudan veya indirilmiş bir dosya aracılığıyla içe aktarıyorsanız bu tutarların hâlihazırda girilmiş olabileceğini unutmayın; bu durumda onları burada yeniden girmemelisiniz, yoksa yinelenen işlemleriniz olur. </para>
+
+<note
+><title
+>Faiz veya Harç</title>
+<para
+>Faiz alanı, kazandığınız faiz içindir. &eg; bir kredi kartı hesabı için faiz ödemeniz gerekiyorsa bu, harç olarak girilmelidir. Her iki durumda da tutar için uygun kategoriyi seçebilirsiniz. </para>
+</note>
+
+<screenshot>
+  <screeninfo
+>mutabakat sihirbazı faiz ve harçlar</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reconcile3.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>mutabakat sihirbazı faiz ve harçlar</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Hesap özetinizi girdiklerinizle eşleştirmeye başlamak için <guibutton
+>Sürdür</guibutton
+> düğmesine tıklayın. Bunun Mutabakat Sihirbazı’nı tamamladığını, ancak mutabakat sürecini tamamlamadığını unutmayın. Bu noktada &kmymoney;, bu hesap için Defterler Görünümü’nü görüntüler; ancak defter görüntüsünü iki biçimde değiştirir. Birincisi, yalnızca hâlihazırda mutabık olarak imlenmemiş işlemleri gösterir. İkincisi, ana defter görüntüsünün altındaki satırın solunda hesap özetindeki bitiş bakiyesini, ortasında hesabın temizlenmiş bakiyesini, sağında ise ikisi arasındaki farkı gösterir. Aşağıda açıklandığı gibi, hâlâ işlemleri temizlemeniz ve ardından &kmymoney; uygulamasına hesabın mutabık olduğunu söylemeniz gerekir. </para>
+</sect2>
+
+<sect2 id="details.reconcile.wizard.clearing"
+><title
+>İşlemleri Temizleme</title>
+<para
+>Mutabakat sırasında herhangi bir işlem, hesap özetiyle eşleşecek biçimde düzenlenebilir ve her zamanki gibi yeni işlemler oluşturulabilir. Bir işlemi temizlendi olarak imlemek için defterde işlemin <guilabel
+>T</guilabel
+> sütununa tıklayın. <menuchoice
+><guimenu
+>İşlemler</guimenu
+></menuchoice
+> menüsünü de seçebilir veya işleme sağ tıklayıp “İşlem seçenekleri” bağlam menüsünü açabilir ve ardından <menuchoice
+> <shortcut
+> <keycombo
+> <keysym
+>&Ctrl;</keysym
+> <keysym
+>&Alt;</keysym
+> <keysym
+>&Space;</keysym
+> </keycombo
+></shortcut
+> <guisubmenu
+>İşlemi Şöyle İmle…</guisubmenu
+> <guimenuitem
+>Temizlendi</guimenuitem
+> </menuchoice
+> ögesini seçebilirsiniz. Bir işlem, hesap özetinizdeki işlemle eşleştiğinde temizlenmiş sayılır. </para>
+
+<para
+>İşlemleri temizlendi olarak imledikçe defterin altında gösterilen Temizlendi ve Fark tutarları güncellenir. </para>
+
+<para
+>Ancak mutabakat, hesabınızdaki verileri bir hesap özetindekilerle eşleştirme süreci olduğundan defterin altında gösterilen temizlenmiş tutarın, hesap özeti tarihindeki temizlenmiş tutar olduğunu unutmayın. Sihirbazda girdiğiniz hesap özeti tarihinden sonraki tarihli işlemlerde yapılan değişiklikler kaydedilir; ancak defter görüntüsünün altında gösterilen temizlenmiş tutarı etkilemez. </para>
+
+<screenshot>
+  <screeninfo
+>mutabakat sırasında defter</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reconcile4.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>mutabakat sırasında defter</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect2>
+
+<sect2 id="details.reconcile.complete"
+><title
+>Mutabakatı Tamamlama</title>
+
+<sect3 id="details.reconcile.finish"
+><title
+>Mutabakatı Bitirme</title>
+<para
+>Hesap özeti ile temizlenmiş bakiye arasındaki fark sıfır olduğunda hesap mutabıktır ve <guibutton
+>Bitir</guibutton
+> düğmesine tıklayabilirsiniz. Bunu yaptığınızda &kmymoney;, temizlendi olarak imlenen tüm işlemleri (yalnızca hesap özeti tarihinden önceki tarihli olanları) alıp mutabık olarak imler ve <guilabel
+>T</guilabel
+> sütunundaki değer <quote
+>C</quote
+> yerine <quote
+>R</quote
+> olur. Ayrıca değişiklikleri kaydeder ve hesabın mutabık kılındığını kayda geçirir. (Tüm değişiklikleri kalıcı olarak kaydetmek için dosyayı yine de kaydetmeniz gerekir.) </para>
+</sect3>
+
+<sect3 id="details.reconcile.report"
+><title
+>Mutabakat Raporu</title>
+<para
+>Mutabakat sihirbazının yaptığı son şey, iki sekmeli bir açılır pencere biçiminde bir rapor sunmaktır. </para>
+
+<sect4
+><title
+>Özet Sekmesi</title>
+<para
+>Bu sekme; başlangıç ve bitiş bakiyeleri ile temizlenmiş, bekleyen ve mutabakat tarihinden sonraki ödemelerin ve mevduatların sayısı ve tutarı dâhil, mutabakatın bir özetini gösterir. </para>
+</sect4>
+
+<sect4
+><title
+>Ayrıntılar Sekmesi</title>
+<para
+>Bu sekme, bekleyen ödemelerin ve harçların bir listesini gösterir. Bunlar, mutabakatın hesap özeti tarihinden önceki imlenmemiş işlemlerdir. </para>
+</sect4>
+</sect3>
+
+<sect3 id="details.reconcile.postpone"
+><title
+>Mutabakatı Erteleme</title>
+<para
+>Mutabakatı tamamlamakta zorlanıyorsanız veya süreci tamamlamadan önce ek bilgi toplamanız gerekiyorsa <guibutton
+>Ertele</guibutton
+> düğmesine tıklayarak süreci daha sonraya erteleyebilirsiniz. Bunu yaptığınızda &kmymoney;, sihirbazı başlatırken girdiğiniz değerleri anımsar, temizlenmiş işlemleri mutabık olarak imlemez ve defteri olağan görünümüne döndürür. <guibutton
+>Bitir</guibutton
+> veya <guibutton
+>Ertele</guibutton
+> düğmesine tıklamadan &kmymoney; uygulamasından çıkarsanız bu, <guibutton
+>Ertele</guibutton
+> düğmesine tıklamakla aynı etkiyi yapar. İşlemleri temizlendi olarak imleme veya yeni işlem girme gibi yaptığınız düzenlemelere dokunulmaz ve &kmymoney; uygulamasından çıkmadan önce onları yine de kaydedebilirsiniz. Ancak hesabın mutabakatını yapmak için mutabakat sihirbazını yeniden çalıştırmanız gerekir. </para>
+
+<para
+><guilabel
+>Ertele</guilabel
+> düğmesine tıklarsanız bu hesapta mutabakat sihirbazını bir daha çalıştırdığınızda &kmymoney;, sihirbazı önceki çalıştırmanızda girdiğiniz değerleri anımsar ve gerekirse onları değiştirebilirsiniz. Bu durumda size bunu anımsatmak için sihirbazın ilk ekranı farklıdır. </para>
+
+<screenshot>
+  <screeninfo
+>mutabakat sihirbazı bitiş</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reconcile-redo.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>mutabakat sihirbazı bitiş</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect3>
+</sect2>
+</sect1>
+</chapter>

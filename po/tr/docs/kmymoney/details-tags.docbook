@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.tags">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Cristian.Onet; &Cristian.Onet.mail;</author>
+    <author
+>&Michael.Carpino; &Michael.Carpino.mail;</author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Künyeler</title>
+
+<para
+>Künyeler, işlemleri gruplandırmanız ve kategorilere ayırmanız için ek bir yol sağlar. Çoğu zaman <link linkend="details.search"
+>işlem aramada</link
+> ve <link linkend="details.reports.avail"
+>rapor oluşturmada</link
+> yararlıdırlar. </para>
+
+<sect1 id="details.tags.view"
+><title
+>Künyeler Görünümü</title>
+<screenshot>
+  <screeninfo
+>künyeler görünümü işlemler sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="tags.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>künyeler görünümü işlemler sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Künyeler Görünümü, veri dosyasına eklenmiş tüm künyeler hakkında bilgi sağlar. Görüntü iki alana bölünmüştür. </para>
+
+<sect2 id="details.tags.list"
+><title
+>Künye Listesi</title>
+<para
+>Solda künye ekleme, yeniden adlandırma ve silme düğmeleriyle birlikte bir künye listesi vardır. </para>
+
+<para
+>Sağda, soldaki listede seçili künyeyle ilgili daha ayrıntılı bilgileri iki sekmeden birinde görebilirsiniz: İşlemler ve Ayrıntılar. <guilabel
+>İşlemler</guilabel
+> sekmesi, künyeyle ilişkili tüm işlemleri görüntüler. <guilabel
+>Ayrıntılar</guilabel
+> sekmesi, kullanıcının seçebileceği bir renk ve başka yerde kullanılmayan notlar içerir. İlişkili işlemlerde künye adından önce görüntülenen simgede kullanılan rengi değiştirirseniz kaydedilmesi için Ayrıntılar alanının sağ altındaki <guibutton
+>Güncelle</guibutton
+> düğmesine tıklamanız gerektiğini unutmayın. </para>
+</sect2>
+  
+<sect2
+><title
+>Künye Ekleme</title>
+<para
+>&kmymoney; içindeki çoğu eylemde olduğu gibi yeni bir künye oluşturmanın birden çok yolu vardır. Birincisi, <guiicon
+><inlinemediaobject
+><imageobject
+><imagedata fileref="tag-new.svg" format="SVG"/></imageobject
+></inlinemediaobject
+></guiicon
+> yeni künye simgesine tıklayabilirsiniz. İkincisi, herhangi bir künyeye sağ tıklayıp <guimenuitem
+>Yeni Künye…</guimenuitem
+> ögesini seçebilirsiniz. Bu, <quote
+>Yeni künye</quote
+> adında yeni bir künye oluşturur. Künyenin nasıl yeniden adlandırılacağı için sonraki kısma bakın. Son olarak, künye alanına künyenin adını yazarak doğrudan defterde veya bölünmüş bir işlemin içinde yeni bir künye ekleyebilirsiniz. &kmymoney;, bu künyeyi eklemek isteyip istemediğinizi sorar; <quote
+>evet</quote
+> seçildikten sonra künye eklenir. </para>
+</sect2>
+
+<sect2
+><title
+>Künyeyi Yeniden Adlandırma</title>
+<para
+>Bir künyeyi yeniden adlandırmak için ya künye adına tıklayıp onu seçin ve <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="tag-edit.svg" format="SVG"/></imageobject
+> </inlinemediaobject
+> </guiicon
+> Künyeyi Yeniden Adlandır düğmesine tıklayın ya da ada sağ tıklayıp <guimenuitem
+>Künyeyi Yeniden Adlandır</guimenuitem
+> ögesini seçin. Ad düzenlenebilir duruma gelir. Adı değiştirmek, göründüğü tüm işlemlerdeki adı etkiler. </para>
+</sect2>
+
+<sect2
+><title
+>Künye Silme</title>
+<para
+>Bir künyeyi silmek için ya onu seçip <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="tag-delete.svg" format="SVG"/></imageobject
+> </inlinemediaobject
+> </guiicon
+> künyeyi sil düğmesine tıklayın ya da künye adına sağ tıklayıp <guimenuitem
+>Künyeyi Sil</guimenuitem
+> ögesini seçin. Künyenin işlemleri varsa onları farklı bir künyeye yeniden atamanızı sağlayan bir iletişim kutusu sunulur. </para>
+
+<note>
+<para
+>Künyeler &kmymoney; uygulamasına 4.7 sürümünde eklenmiştir; ancak veri içe aktarma yöntemlerinin tümü künye içe aktaramaz. Bunun önemli bir özellik olduğu bilinmektedir ve sonunda tüm içe aktarma yöntemlerine eklenecektir. </para>
+</note>
+</sect2>
+</sect1>
+
+<sect1 id="details.tags.info"
+><title
+>Künyeli İşlemler ve Künye Ayrıntıları</title>
+<para
+>İşlemleri görüntülemek veya belirli bir künyeyle ilişkili bilgileri görüntüleyip düzenlemek için künyeyi listeden, iletişim kutusunun sağ tarafında da uygun sekmeyi seçin. </para>
+
+<screenshot>
+  <screeninfo
+>künyeler görünümü ayrıntılar sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="tag_details.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>künyeler görünümü ayrıntılar sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<sect2 id="details.tags.info.transactions"
+><title
+>Künyeli İşlemler</title>
+<para
+>Seçili künyeyle ilişkili işlemlerin listesini görmek için <guilabel
+>İşlemler</guilabel
+> sekmesini seçin. Bu liste, bir alacaklının işlem listesine benzer. Bir işlemi düzenlemek için ona çift tıklayabilir veya işlemin künyelendiği hesapta o işlemin Defterler Görünümü’ne gitmek için işleme sağ tıklayıp <guimenuitem
+>“Hesap adı” Hesabına Git</guimenuitem
+> ögesini seçebilirsiniz. </para>
+</sect2>
+
+<sect2 id="details.tags.info.details"
+><title
+>Künye Ayrıntıları</title>
+<para
+>Belirli bir künyeyle ilişkili bilgileri görüntülemek ve düzenlemek için <guilabel
+>Ayrıntılar</guilabel
+> sekmesini seçin. </para>
+  <itemizedlist>
+    <listitem>
+      <para
+>Bu künyenin ilişkilendirildiği işlemleri vurgulamak için kullanılan rengi seçebilirsiniz. Renk çubuğuna tıklarsanız bir renk seçici iletişim kutusu açılır. </para>
+    </listitem>
+    <listitem>
+      <para
+><guilabel
+>Kapalı</guilabel
+> onay kutusuna tıklamak, künyeyle hâlihazırda ilişkili işlemleri değiştirmez; ancak künyenin ek işlemlere atanmasını önler. </para>
+    </listitem>
+    <listitem>
+      <para
+>Künyeyle ilişkili notları değiştirmek için kutudaki metni düzenlemeniz yeterlidir. </para>
+    </listitem>
+  </itemizedlist>
+<para
+>Bitirdiğinizde pencerenin sağ altındaki <guiicon
+>Güncelle</guiicon
+> düğmesine tıklamayı unutmayın; ancak bunu yapmadan iletişim kutusundan ayrılmaya çalışırsanız size sorulur. </para>
+</sect2>
+</sect1>
+</chapter>
+

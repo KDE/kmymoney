@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="makingmostof">
+<chapterinfo>
+  <authorgroup>
+    <author
+><personname
+><firstname
+>Joe</firstname
+><surname
+>(joe1011010)</surname
+></personname
+> <email
+>joe1011010_km@users.sourceforge.net</email
+> </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>&kmymoney; Uygulamasından En İyi Biçimde Yararlanma</title>
+
+<note
+><title
+>Bu El Kitabının Geliştirilmesine Yardımcı Olun</title>
+  <para
+>Bu ve izleyen bölümlerde, &kmymoney; uygulamasının çok erken sürümlerinden bu yana önemli bir güncelleme yapılmamıştır. Muhasebenin temelleri yıllar içinde değişmemiş olsa ve burada yanlış veya yanıltıcı bir şey bulunmasa da bu alanın güncellenmesi için istekler gelmiştir. Bununla ilgili belirli önerileriniz veya fikirleriniz varsa yazar, <ulink url="https://kmymoney.org/"
+>&kmymoney; web sitesindeki</ulink
+> <ulink url="https://kmymoney.org/support.html"
+>Destek sayfasında</ulink
+> listelenen yollardan biriyle sizden haber almak ister. </para>
+</note>
+
+<para
+>&kmymoney; uygulamasının büyük bölümü deneyimsiz bir kullanıcıya açık görünebilir ve bazı düğmelere tıklayıp bazı verileri doldurarak ilerleyebilirsiniz; ancak bir süre sonra, &kmymoney; uygulamasının her bölümünün belgelerini okumuş olsanız bile yanlış yaptığınıza karar verip baştan başlamak isteyebilirsiniz. </para>
+
+<para
+>Önce &kmymoney; uygulamasını nasıl kullanacağınızı planlamaya biraz zaman ayırırsanız daha verimli ve etkili bir sistem elde eder ve zamanınızı çok daha iyi kullanırsınız; bu nedenle burada verilen adımları izleyin. Bu çok basit görünebilir ve gerçekten de basittir; ancak işlerin nasıl yürüdüğüne ilişkin anlayışınızın &kmymoney; uygulamasınınkiyle aynı olduğundan emin olmak için zaman ayırmak, sonradan size neredeyse kesinlikle zaman kazandırır. </para>
+
+<sect1 id="makingmostof.basicaccounting"
+><title
+>Temel Muhasebe</title>
+<para
+>Paranızı bilyeler veya fasulyeler olarak düşünün; yuvarlanıp kaybolmasınlar diye onları bir kutuda veya kapta saklarsınız. Muhasebe veya defter tutma, kaptaki, daha da önemlisi birkaç kaptaki fasulyeleri sayma ve izleme sürecidir. </para>
+
+<para
+><quote
+>Nakit</quote
+> yazılı kapta bir miktar paranız var. Bir mal satın alırsınız; nakit kabından birkaç fasulye alıp <quote
+>Tedarikçi</quote
+> yazılı başka bir kaba koyarsınız. Tedarikçi, nakit karşılığında size malı verir; siz de fasulyeleri <quote
+>Tedarikçi</quote
+> yazılı kaptan alıp <quote
+>Mallar</quote
+> yazılı kaba koyarsınız. </para>
+
+<para
+>Malların bir değeri (ödediğiniz fiyat) vardır; bu nedenle bazıları nakdi, bazıları malları temsil eden aynı miktarda fasulyeniz hâlâ vardır. </para>
+
+<para
+>Bu durumda iki fasulye hareketi, yani iki işlem vardır. Her işlem, biri fasulyeleri çıkarmak, diğeri koymak için olmak üzere iki girdi gerektirir. Buna <quote
+>çift girişli defter tutma</quote
+> veya <quote
+>çift girişli muhasebe</quote
+> denir. İşlemlerin kaydı bir <quote
+>Defter</quote
+>de tutulur; her kap bir <quote
+>Hesap</quote
+> veya <quote
+>Defter Kodu</quote
+> olarak bilinir. </para>
+
+<para
+>Şimdi mallardan bazılarını alıp karşılığında size nakit veren bir müşteriye verirsiniz. Mallar birkaç fasulye değerindeydi ve umarız müşteri bize bundan daha çok fasulye vererek kâr etmemizi sağlamıştır. Aşırı basitleştirirsek Mallar kabındaki fasulyeler Nakit olarak geri gelir; ancak bunu <quote
+>Satılan malın maliyeti</quote
+> ve <quote
+>Kâr</quote
+> olarak bölebiliriz. Bu işlemin üç girdisi vardır; <quote
+>çift girişin</quote
+> bir tarafı bölünmüştür. </para>
+
+<para
+>Bu, bu el kitabının ilerisindeki <link linkend="details.ledgers.split"
+>bölünmüş işlemler</link
+> kısmında daha ayrıntılı ele alınacaktır. </para>
+
+<sect2 id="makingmostof.basicaccounting.personalaccounts">
+  <title
+>Hesapları Tanımlama (Kişisel Kayıtlar)</title>
+<para
+>Yukarıda açıklandığı gibi çoğu hesap veya kap, <quote
+>değerimizin</quote
+> bir ölçüsünü temsil eder. Nakit ve mallar <quote
+>varlıklarımızı</quote
+> temsil eder; bunlar, sağladığımız mallar veya verdiğimiz borçlar için birinin bize borçlu olduğu tutarları da içerir. Örneğin tedarikçilerimize ödeme yapmadıysak başkalarına borçlu olduğumuz para <quote
+>yükümlülüklerimizdir</quote
+>. Bu hesaplar nakde çevrilebilir ve bir değerleri vardır. </para>
+
+<para
+>Değer biçilemeyen kaplar <quote
+>Gelir</quote
+> veya <quote
+>Gider</quote
+> olarak geçer. Telefon faturamıza (veya faturayı ödediğimiz telefon şirketine) değer biçilemez; ne kadar ödediğimizi biliriz; ancak başkalarının ne kadar ödediğini bilmeyiz. İşverenimizin bize ne kadar ödediğini biliriz; ancak başkalarına ne kadar ödediğini veya gelecek ay bize ödeyecek ne kadar parası kaldığını bilmeyiz. Bu kaplar için gerçek bir değer belirleyemesek de her birine ne kadar koyduğumuzu veya her birinden ne kadar aldığımızı izlemek yararlıdır. </para>
+
+<para
+>Bazı durumlarda bir tedarikçi <quote
+>Yükümlülük</quote
+>, bazılarında ise <quote
+>Gider</quote
+> olur. Bu, her durum için düşünüp karar vermemiz gereken bir şeydir. Benzer biçimde, özellikle parayı banka hesabınıza aktarıyorsanız bir krediyi Yükümlülük olarak ayarlayabilirsiniz; ancak mobilya satın almak içinse bir Gider olabilir. </para>
+
+<para
+>Gelir ve giderlerinizi nasıl izlemek ve çözümlemek istediğinizi düşünün. Bu, onları &kmymoney; içinde nasıl ayarlayacağınıza karar vermenize yardımcı olur. </para>
+
+<para
+>Son olarak her şeyi tek bir hesap kümesinde mi yoksa iki veya daha çok kümede mi istediğinizi düşünün. Bu, yaşadığınız yerdeki yasal çerçeveye veya yalnızca her şeyi nasıl çözümlemek istediğinize bağlı olabilir. Her hesap kümesi ayrı ele alınır. </para>
+</sect2>
+
+<sect2 id="makingmostof.basicaccounting.businessaccounts"
+><title
+>Hesapları Tanımlama (İş Kayıtları)</title>
+<para
+>Kişisel kullanım için hesap ayarlamayla benzerlikleri vardır; ancak yasal yönergeler ve gereksinimler dâhil, dikkate alınacak ek konular bulunur. &kmymoney;, bir <quote
+>kişisel</quote
+> finans yöneticisi olarak tasarlandığından bu konuların hiçbirini açıkça ele almaz. Ayrıca bu ek konular bu el kitabında da ele alınmamıştır; ancak &kmymoney; uygulamasını bir işletme için kullanmayı deneyecekseniz bunların ayırdında olmalısınız. </para>
+</sect2>
+</sect1>
+
+<sect1 id="makingmostof.mapping"
+><title
+>Malî Durumunuzu &kmymoney; ile Eşleştirme</title>
+<para
+>Şimdi son malî belgelerinizi toplayın ve kendi malî durumunuzu &kmymoney; uygulamasının farklı alanlarının her biriyle nasıl eşleştirebileceğiniz hakkında daha çok bilgi için aşağıdaki kısımları inceleyin. Aşağıdaki kısımların her birinin, bu el kitabının sonraki bölümlerinde daha ayrıntılı sunulduğunu unutmayın. </para>
+
+<sect2 id="makingmostof.mapping.accounts"
+><title
+>Hesaplar</title>
+<para
+>&kmymoney; içindeki bir <quote
+>Hesap</quote
+>, önceki kısımdaki <quote
+>kaplardan</quote
+> birini temsil eder: İzlemek istediğiniz paranızı ve mal varlığınızı tutan herhangi bir yer olabilir. Genellikle <quote
+>gerçek yaşamdaki</quote
+> her farklı hesabınızı temsil etmek üzere &kmymoney; içinde bir hesap oluşturursunuz; bu hesap bir bankada veya başka bir malî kurumda, bir mağazada veya yalnızca cüzdanınızdaki nakit olabilir. Paranızın bulunabileceği farklı yer türlerini temsil eden birkaç hesap türü vardır. </para>
+
+<para
+>İşlemler (ileride daha ayrıntılı açıklanacaktır), bir veya daha çok hesaba giren veya hesaptan çıkan parayı belirtmek için oluşturulur. </para>
+
+<para
+>Aşağıda açıklandığı gibi hesaplar, ya gerçekten sizin olan parayı (varlıklar) ya da borçlu olduğunuz parayı (yükümlülükler) tutabilir. Yükümlülükler, içinde gerçekte fasulye olmasa bile fasulye alabildiğiniz ancak sonunda yerine koymanız gereken sihirli kaplar olarak düşünülebilir. </para>
+
+
+<sect3 id="makingmostof.mapping.accounts.asset"
+><title
+>Hesaplar — Varlık</title>
+<para
+>Birden çok varlık hesabı türü vardır. Paranızı tutmaları bakımından hepsi temelde aynıdır; ancak paranın farklı hesap türlerine nasıl girip çıktığının ayrıntılarında bazı farklar vardır. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Carî</term>
+    <listitem>
+      <para
+>Standart banka carî hesabı. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Tasarruf</term>
+    <listitem>
+      <para
+>Standart banka tasarruf hesabı. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Nakit</term>
+    <listitem>
+      <para
+>Cebinizdeki, cüzdanınızdaki, raftaki bir kavanoz veya kutudaki ya da yatağınızın altındaki para. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Kredi</term>
+    <listitem>
+      <para
+>Başkasına verdiğiniz krediler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Yatırım</term>
+    <listitem>
+      <para
+>Yatırım yaptığınız para. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Varlık</term>
+    <listitem>
+      <para
+>Mülkler, koleksiyonlar &etc; </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect3>
+
+<sect3 id="makingmostof.mapping.accounts.liability"
+><title
+>Hesaplar — Yükümlülük</title>
+<para
+>Bu hesaplar, borçlarınızı ve başkalarına borçlu olduğunuz parayı temsil eder. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Kredi Kartı</term>
+    <listitem>
+      <para
+>Standart kredi kartı hesabı. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Kredi</term>
+    <listitem>
+      <para
+>Size verilen krediler, ipotekler &etc; </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Yükümlülük</term>
+    <listitem>
+      <para
+>Diğer yükümlülük hesabı türlerine uymayan diğer borçlarınız. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect3>
+</sect2>
+
+<sect2 id="makingmostof.mapping.institutions"
+><title
+>Kurumlar</title>
+<para
+>Bunlar bankalar, mağazalar veya yatırım aracı kurumları gibi malî kurumları temsil eder. Hesapları gruplandırmak için kullanılabilirler ve o kurumdaki tüm hesaplarınızın toplam değerini gösterebilirler. Gerçek kuruluşları yansıtmaları gerekmez; hesaplarınızı gruplandırmada size kolaylık sağlamak içindirler. Kullanımları tümüyle isteğe bağlıdır. </para>
+</sect2>
+
+<sect2 id="makingmostof.mapping.categories"
+><title
+>Kategoriler</title>
+<para
+>Kategori, &kmymoney; tarafından gelir ve giderleri izlemek için içeride kullanılan özel bir hesap türüdür. Bu hesaplar yönetilmez; çünkü daha önce belirtildiği gibi gerçek değerleri yoktur ve yalnızca onlardan ne aldığınızı veya onlara ne verdiğinizi gösterirler. Her kategori, ondan söz eden işlemlerin toplam değerini gösterir. Çift girişli muhasebe ilkesi, her işlemin bir kategori veya havale hesabı içermesini gerektirir. Bu da el kitabının ilerisinde daha ayrıntılı açıklanacaktır. </para>
+
+<para
+>Gelir kategorileri para aldığınız yerler olarak kullanılır; gider kategorileri ise parayı ne amaçla harcadığınızı temsil eder. Nadir durumlarda, fazla ödenen bir fatura için geri ödeme almak gibi, para “ters” yönde akabilir. </para>
+
+<sect3 id="makingmostof.mapping.subcategories"
+><title
+>Alt Kategoriler</title>
+<para
+>Kategoriler alt kategorilere bölünebilir; ancak bu ilişki öncelikle size kolaylık sağlamak içindir ve görüntüleme amacıyla kullanılır. Çoğu zaman alt kategori toplamları üst düzey kategori toplamına katılmaz; ancak bunun yapılabildiği belirli raporlar ve görüntüler vardır. </para>
+</sect3>
+
+</sect2>
+
+<sect2 id="makingmostof.mapping.tags"
+><title
+>Künyeler</title>
+<para
+>Künyeler de değeri olmayan, yönetilmeyen hesaplar olduklarından kategorilere çok benzer. Ancak kategorilerin aksine künyelerin kullanımı tümüyle isteğe bağlıdır. Raporlama amacıyla işlemleri gruplandırmak için kullanılabilirler. </para>
+</sect2>
+
+<sect2 id="makingmostof.mapping.payees"
+><title
+>Alacaklılar</title>
+<para
+>Alacaklı (veya ödeyen), para ödediğiniz veya size para ödeyen bir kişiyi veya grubu temsil eder. Künyeler gibi yönetilmezler ve bir değerleri yoktur. Öncelikle birine ne kadar para gönderdiğinizi veya belirli bir mağazada ne kadar harcadığınızı raporlayabilmek için bir kolaylıktır. Çoğu işlem için isteğe bağlıdır; ancak aşağıda açıklanan planlı işlemler için gereklidir. Her alacaklı için kategorileriyle birlikte bir işlem geçmişi gösterilebilir. </para>
+</sect2>
+
+<sect2 id="makingmostof.mapping.schedules"
+><title
+>Planlı İşlemler</title>
+<para
+>Maaş veya faturalar gibi düzenli olarak gerçekleşen işlemler bir planla ayarlanabilir. İşlemler planlardan oluşturulur. Hem yaklaşan planlı işlemler hem de vadesi geçmiş olanlar ana sayfada gösterilebilir. </para>
+</sect2>
+</sect1>
+
+<sect1 id="makingmostof.usefultips"
+><title
+>Yararlı İpuçları</title>
+<para
+>&kmymoney; uygulamasını başlattığınızda Ana Sayfa Görünümü veya Ana Sayfa, malî durumunuzun üst düzey bir genel görünümünü gösterir. Birkaç bölüme ayrılmıştır; hangilerinin hangi sırayla görüntüleneceğini özelleştirebilirsiniz. Sol tarafta ana görünümlerin her biri için simgeler bulunur. &kmymoney;, her görünümü giriş veya gözden geçirme için farklı türde bir veri sunmak üzere kullanır. </para>
+
+<para
+>Paranızı yatağınızın veya döşemenin altında saklamıyorsanız büyük olasılıkla alacaklı veya borçlu olabileceğiniz hesaplarınızın bulunduğu bir veya daha çok kurumdan yararlanıyorsunuzdur. &kmymoney; uygulamasının çalışma biçimine alışmak için &kmymoney; ile izlemek istediğiniz bir hesap seçin ve bir veri dosyası ayarlamak üzere <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Yeni</guimenuitem
+> </menuchoice
+> menü ögesini seçin. </para>
+
+<para
+>Başka bir kişisel finans yöneticisi kullandıysanız ondaki verileri &kmymoney; içine aktarabilirsiniz. </para>
+
+<para
+>Bu hesaba düzenli giren veya hesaptan düzenli çıkan paranız varsa Alacaklılar Görünümü’ne gidip hem ödeyenlerin hem de alacaklıların adlarını girebilirsiniz; ardından Planlı İşlemler Görünümü’ne gidip yinelenen her işlem için yeni bir plan doldurun. Alacaklıyı veya ödeyeni girmediyseniz &kmymoney;, planı girerken bunu yapma fırsatı sunar. </para>
+
+<para
+>Başka işlemler eklemek için Defterler Görünümü’ne gidin; bir işlem girerken veya işlemi girmeden önce Alacaklılar veya Kategoriler Görünümü’ne giderek yeni alacaklılar ve kategoriler ekleyebilirsiniz. </para>
+
+<para
+>Veri dosyasını ayarlarken hangi seçeneği seçtiğinize bağlı olarak varsayılan kategorilerin gereksinimlerinize tam olarak uymadığını büyük olasılıkla göreceksiniz; hiçbir zaman gereksinim duymayacağınızı bildiklerinizi kolayca silebilir ve gereksinim duyduklarınızı ekleyebilirsiniz. Ancak bir işlem girerken bir kategorinin yalnızca birkaç harfini yazmanız yeterlidir; &kmymoney;, aralarından seçim yapabileceğiniz eşleşen kategorilerin bir açılır listesini sunar. </para>
+
+<para
+>Farklı kurumlar tarafından yönetilen farklı hesaplar ekleyebilirsiniz; &kmymoney; uygulamasını açtığınızda sık kullanılanlar (yeğlenen de denir) gösterilir; ancak diğerlerinden herhangi birine tezce geçebilirsiniz. </para>
+
+<para
+>Bir ödeme yaptığınızda &kmymoney;, sonraki çek numarasının ne olması gerektiğini belirler; çekle ödeme yapmıyorsanız bunu silin, girdiğiniz ilk çek 1 numaralı değilse düzenleyin. Alternatif olarak çek numaralarının kendiliğinden artırılmasını kapatmak olanaklıdır. </para>
+
+<para
+>Kullandığınız kurumlardan zaman zaman hesap özetleri alabilirsiniz. Malî durumunuzun geçerli hâlinin doğru bir temsiline sahip olduğunuzdan emin olmak için &kmymoney; hesaplarınızın bu özetlerle mutabakatını yapabilirsiniz. </para>
+
+<para
+>Raporlar Görünümü’ne giderseniz birkaç varsayılan rapor bulursunuz. Bunları özelleştirmek için yeğlediğiniz türe en çok benzeyeni açın ve ardından “Yeni” ögesini (“Kopyala” değil) seçin. Ardından bunu gereksinimlerinize göre özelleştirebilir ve isterseniz sık kullanılan rapor olarak imleyebilirsiniz. </para>
+
+<para
+>&kmymoney; iş bağlamında kullanılmak üzere tasarlanmamış olsa da tek başınıza bir iş yürütüyorsanız ve bu nedenle bordro işlevlerine gereksiniminiz yoksa, özellikle bütçeleme ve ön görü özellikleriyle birlikte geldiğinden ve özelleştirilmiş raporlarınızı CSV aracılığıyla başka uygulamalara aktarabildiğinizden, &kmymoney; uygulamasının gereksinimlerinizi karşılayacak kadar özelleştirilebilir olduğunu görebilirsiniz. </para>
+</sect1>
+
+<sect1 id="makingmostof.plugins"
+><title
+>Eklentiler</title>
+<para
+>&kmymoney; kullanmak için eklentiler hakkında ayrıntılı bilgi gerekmese de bu kavramdan bu el kitabının birçok yerinde söz edildiğinden temel bir anlayış yararlıdır. &kmymoney; ilk tasarlandığında tüm özellikler ve işlevler programın kaynak kodunda gerçekleştirilmişti. Programa daha çok özellik ve işlev eklendikçe, çekirdek kaynak kod dosyalarının hiçbirinin değiştirilmesini gerektirmeden ek işlevler eklenebilmesi için bir eklenti sistemi tasarlandı. &kmymoney; başlatıldığında eklentiler için belirli bir dizine bakar ve bulduklarının uygun menü ve yapılandırma girdilerini oluşturur. </para>
+
+<para
+>İlk eklentiler yazıldığında, kaynak kodları &kmymoney; uygulamasının tam kaynak koduna katılmış olsa da &Linux; dağıtımlarının tümü onları derledikleri sürümlere katmıyordu. Bir süre el kitabında bunu denetleme ve gerekirse onları kendiniz derleme yönergeleri yer aldı. Şu anda &kmymoney; uygulamasının temel özelliklerinin birçoğu eklenti olarak gerçekleştirilmiştir ve tüm dağıtımlarda, ayrıca <ulink url="https://www.kmymoney.org"
+>&kmymoney; web sitesinde</ulink
+> dağıtılan &Windows;, &macOS;, AppImage ve diğer sürümlerde bulunurlar. </para>
+
+<para
+>Hangi eklentilerin kurulu ve etkin olduğunu belirleme ve onları yapılandırma hakkında daha çok bilgi için <link linkend="details.settings"
+>Ayarlar</link
+> bölümündeki <link linkend="details.settings.plugins"
+>Eklentiler</link
+> kısmına bakın. </para>
+
+<para
+>Verileri özel bir biçimde içe veya dışa aktarmak gibi yeni bir özelliği gerçekleştirmek için kendi eklentinizi yazmak isterseniz örnek olarak var olan içe veya dışa aktarıcı eklentilerinden birini kullanmalısınız. Bunu yaparsanız birinin hâlihazırda benzer bir çalışmaya başlamış olması olasılığına karşı ve çalışmanız diğer kullanıcıların ilgisini çekebileceğinden lütfen &devlist; adresindeki geliştirici posta listesine yazın. </para>
+
+</sect1>
+</chapter>

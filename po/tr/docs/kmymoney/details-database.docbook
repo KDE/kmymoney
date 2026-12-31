@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.database">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Tony.Bloomfield; &Tony.Bloomfield.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Veri Tabanı</title>
+
+<sect1 id="details.database.usage"
+><title
+>İlişkisel Veri Tabanları Kullanma</title>
+
+<sect2
+><title
+>Giriş</title>
+<para
+>&kmymoney;, 1.0 sürümünden bu yana verilerinizi ilişkisel bir veri tabanında tutmanıza izin verir. Bu endüstri standardı biçimi kullanmanın üstünlüklerinden biri, verilerinizi <trademark
+>OpenOffice.org</trademark
+> veya <trademark
+>LibreOffice</trademark
+> gibi grafik ön uçlardan birini kullanarak veya &kmymoney; uygulamasının şu anda sağlamadığı bir biçimde görüntülemenizi sağlayabilmesidir. Ayrıca biraz <acronym
+><ulink url="https://en.wikipedia.org/wiki/SQL"
+>SQL</ulink
+> </acronym
+> bilgisi (<quote
+>Structured Query Language</quote
+> – Yapılandırılmış Sorgu Dili; ilişkisel veri tabanlarına erişmek için dünya çapında kullanılan dil), verileri örneğin bir bütçeleme uygulaması gibi dış bir programa daha kolay aktarmanızı sağlayacaktır. </para>
+
+<note>
+  <para
+>Çoğu ilişkisel veri tabanı sistemi, bir veri tabanına aynı anda birden çok kullanıcının erişmesine izin verse de &kmymoney; ile bu olanaklı değildir. &kmymoney;, verilerini ilişkisel bir veri tabanında depolayabilse de veri tabanını aslında yalnızca farklı bir dosya deposu türü olarak kullanır. Dosyanızı açtığınızda program tüm verileri veri tabanından okur. Verilerinizle çalışırken değişiklikler yalnızca iç depoda yapılır; veri tabanına hemen geri yazılmaz. &kmymoney;, dosyanın tümünü ancak verilerinizi kaydettiğinizde veri tabanına geri yazar. </para>
+
+  <para
+>&kmymoney; uygulamasının her veri değişikliğinde veri tabanını güncellemesi için istekler gelmiştir; ancak bu, programın iç veri yapılarını yönetme biçiminin tümünde önemli bir değişiklik gerektireceğinden ön görülebilir gelecekte gerçekleşmesi son derece düşük bir olasılıktır. </para>
+</note>
+</sect2>
+
+<sect2
+><title
+>Hazırlık</title>
+<para
+>&kmymoney;, veri tabanına erişmek için &Qt; programlama sisteminin bir parçası olarak &Qt; Software tarafından sağlanan SQL modülünü kullanır. Bu modül, bir sürücü koleksiyonu aracılığıyla birçok veri tabanı sistemini destekler. &Qt;; <trademark
+>MySQL</trademark
+>, PostgreSQL ve SQLCipher dâhil çok sayıda açık kaynaklı ve özel mülk ilişkisel veri tabanı sistemi için sürücü içerir. Modül, <trademark class="registered"
+>Oracle</trademark
+> ve IBM <trademark class="registered"
+>DB2</trademark
+> gibi daha “ağır”, daha endüstriyel bazı sistemleri de destekler. </para>
+
+<para
+>Önceki &kmymoney; sürümleri <ulink url="https://www.sqlite.org"
+>SQLite</ulink
+>’ı destekliyordu. Bunun yerini, SQLite veri tabanı kitaplığının 256 bit AES şifrelemesi ve başka güvenlik özellikleri ekleyen bağımsız bir çatalı olan <ulink url="https://www.zetetic.net/sqlcipher"
+>SQLCipher</ulink
+> desteği almıştır. SQLCipher sürücüsü, var olan SQLite dosyalarını okur. Daha çok ayrıntı için aşağıdaki <link linkend="details.database.sqlcipher"
+>SQLCipher</link
+> bölümüne bakın. </para>
+
+<para
+>SQLCipher dışında bu sistemler bir istemci/sunucu modeli kullanır; “istemci” yazılımı “sizin” makinenizdeyken sunucu, ağın başka bir yerinde olabilecek veri tabanının kendisiyle aynı makinede bulunur. Elbette &kmymoney; gibi bir kişisel finans uygulamasının olağan senaryosunda “sizin” makineniz hem istemci hem de sunucu olabilir. Bu nedenle, hangi veri tabanı sistemini kullanmak istediğinize karar verdikten sonra ilk işiniz istemci ve büyük olasılıkla sunucu yazılımını kurmaktır. </para>
+
+<para
+>Veri tabanı yazılımının kendisine ek olarak ilgili &Qt; sürücü modülünü de kurmalısınız. Çoğu &Linux; dağıtımı, daha popüler veri tabanları için sürücü modülleri içerir. Aksi takdirde <ulink url="https://www.qt.io/"
+>&Qt; yazılımı web sitesine</ulink
+> bakın ve <quote
+>SQL drivers</quote
+> ifadesini aratın. </para>
+
+<note>
+  <para
+>SQLCipher ve SQLite, istemci/sunucu modeliyle çalışmaz; her veri tabanı, altta yatan işletim sisteminin sağladığı olağan yöntemlerle erişilen, yerel veya uzak, sıradan bir dosyada tutulur. Bu nedenle bu durumda yalnızca bir yazılım paketinin ve sürücünün kurulması gerekir. Ayrıca aşağıdaki bilgilerin bazıları, özellikle yönetimle ilgili olanlar, geçerli olmayabilir. </para>
+</note>
+</sect2>
+
+<sect2
+><title
+>Yönetim</title>
+<para
+>Veri tabanlarına bakmak, sıradan dosyalarla uğraşmaktan biraz daha karmaşıktır. Veri tabanı oluşturma, çeşitli kullanıcılara izin atama veya yedek alma gibi gerekli yönetim görevlerini gerçekleştirmek için her sistemin farklı yöntemleri vardır. Bu görevleri açıklamak bu kılavuzun kapsamı dışındadır; ancak desteklenen tüm ürünler kapsamlı başvuru belgeleri sağlar ve web’de tez bir arama sizi konuyla ilgili birçok öğreticiye götürecektir. </para>
+
+<sect3
+><title
+>Veri Tabanını Oluşturma</title>
+<para
+>&kmymoney;, verilerinizi tutacak bir veri tabanı yoksa ilk veri tabanını oluşturmak için SQL kodu içerir. Ancak çoğu ürün, konuyla ilgili olabilecek bir dizi seçenek sağladığından veri tabanını önceden oluşturmanız önemle önerilir. Bazıları için özellikle önemli olabilecek bir seçenek, metin alanları için kullanılacak karakter kümesinin (&eg; UTF-8) belirlenmesidir. </para>
+
+<para
+>Bu sırada çeşitli kullanıcıların veri tabanında farklı işlemler gerçekleştirebilmesi için izinleri de belirtmeniz gerekir. Çoğu sistemde veri tabanını oluşturan kullanıcıya tüm izinler kendiliğinden atanır; ancak bu, belgelere başvurulması gereken bir konudur. </para>
+
+<para
+>Veri tabanını ilk kullanışınızda ve ara sıra veri tabanı yerleşimi değiştiğinde tablo ve görünüm oluşturma ve değiştirme iznine (ayrıcalık da denir) gereksiniminiz olur (sonraki paragrafa bakın). İznin/ayrıcalığın farklı sistemlerde farklı adları olabilir; ancak <literal
+>CREATE</literal
+> ve <literal
+>ALTER</literal
+> gibi adlar yaygın olmalıdır. Olağan çalışma için kayıtları okuyabilmeniz ve yazabilmeniz gerekir; bunlar SQL’de normalde <literal
+>SELECT</literal
+>, <literal
+>INSERT</literal
+>, <literal
+>UPDATE</literal
+> ve <literal
+>DELETE</literal
+> izinleri olarak tanımlanır. </para>
+</sect3>
+
+<sect3
+><title
+>Tabloları Oluşturma</title>
+<para
+>&kmymoney;, ilk kullanımınızda gerekli tablo yapılarını oluşturmayı dener. Çeşitli veri tabanı türleri arasında en yüksek uyumluluğu sağlamak için yaygın veri türlerinin yalnızca bir alt kümesi kullanılır. Yine de belirli bir türün desteklenmediği durumlar olabilir; bu durumda tabloları oluşturmak için gereken SQL kodunu üretme olanağı sağlanmıştır. Bu kod, gerektiği gibi değiştirilip tabloları &kmymoney; dışında oluşturmak için kullanılabilir. Kendinizi bu durumda bulursanız genellikle <link linkend="firsttime.contact"
+>Yardım Alma</link
+> bölümünde listelenen kanallardan birinden yardım alabilirsiniz. Daha çok bilgi için bkz. <link linkend="details.database.generatesql"
+>Elle Veri Tabanı Oluşturma</link
+>. </para>
+</sect3>
+</sect2>
+
+<sect2 id="details.database.selectdatabase"
+><title
+>Veri Tabanı Oluşturma</title>
+<para
+>&kmymoney; içinde var olan bir veri dosyasını açın veya içe aktarın ya da yeni bir tane oluşturun. Ardından <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Veri Tabanı Olarak Kaydet</guimenuitem
+></menuchoice
+> menü ögesini seçin. <guilabel
+>Veriniz için kullanılacak depolama türü</guilabel
+> açılır listesinden <guilabel
+>SQL</guilabel
+> ögesini seçip <guibutton
+>Tamam</guibutton
+> düğmesine tıklayın. Aşağıdaki iletişim kutusunu görürsünüz: </para>
+
+<screenshot>
+  <screeninfo
+>veri tabanı oluşturma</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="select_database.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>veri tabanı oluşturma</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Seçtiğiniz veri tabanı türüne uygun alanları doldurun (her zamanki gibi zorunlu alanlar vurgulanır) ve veri tabanını oluşturmak için <guibutton
+>Tamam</guibutton
+> düğmesine tıklayın. </para>
+
+<sect3
+><title
+>Veri Tabanı Türü</title>
+<para
+>Bu açılır liste, sisteminizde kurulu tüm &Qt; SQL sürücülerini listeler. Veri tabanı türünüzün sürücüsünü seçin. İstediğiniz listede yoksa uygun sürücüyü kurmanız gerekir. Dağıtımınızın belgelerine bakın veya <ulink url="https://www.qt.io/"
+>&Qt; yazılımı web sitesini</ulink
+> ziyaret edip “SQL drivers” ifadesini aratın. </para>
+</sect3>
+
+<sect3 id="details.database.sqlcipher"
+><title
+>Dosya (Yalnızca SQLite/SQLCipher)</title>
+<para
+>SQLCipher’da dosya başına bir veri tabanı vardır; bu nedenle veri tabanını oluşturmak istediğiniz dosya adını girin. Dosya sisteminde gezinmek için dosya adının sağındaki simgeye tıklayın. SQLCipher veri tabanları için <guilabel
+>Veri tabanı adı</guilabel
+>, <guilabel
+>Makine adı</guilabel
+> ve <guilabel
+>Kullanıcı adı</guilabel
+> alanları geçerli değildir. Oturum açmış geçerli kullanıcıya uygun erişimi sağlamak için SQLCipher dosyasının, altta yatan dosya sisteminde ayarlanmış uygun okuma/yazma izinleri olmalıdır. </para>
+
+<para
+><ulink url="https://www.zetetic.net/sqlcipher"
+>SQLCipher</ulink
+> yaratıcıları, 4.0 sürümünü Kasım 2018’de yayımladı. Ancak birçok &kmymoney; kullanıcısı, özellikle de çok sık yükseltme yapmayanlar veya LTS (Uzun Süreli Destek) &Linux; dağıtımları kullananlar, hâlâ SQLCipher’ın 3 sürümüyle oluşturulmuş bir veri tabanı kullanıyor olabilir. Bir noktada, genellikle &kmymoney; uygulamasını veya dağıtımlarını yükselttikten sonra, pek bilgilendirici veya yararlı olmayan bir hatayla veri tabanlarını açamadıklarını görürler. Bu durumda gereken, veri tabanının kendisini 3 sürümünden 4 sürümüne yükseltmektir. Bunun yönergeleri <ulink url="https://discuss.zetetic.net/t/upgrading-to-sqlcipher-4/3283"
+>SQLCipher web sitesinde</ulink
+> bulunabilir. </para>
+</sect3>
+
+<sect3>
+<title
+>Veri tabanı adı (diğerleri)</title>
+<para
+>Varsayılan veri tabanı adı <literal
+>KMyMoney</literal
+> biçimindedir; ancak isterseniz başka bir ad seçebilirsiniz. Bazı veri tabanı türlerinde &kmymoney; veri tabanını oluşturamayabilir; bu nedenle veri tabanının, uygun yönetim yordamı kullanılarak önceden oluşturulması gerekir. Ancak &kmymoney;, genellikle gerektiğinde tüm tablo yapılarını oluşturabilir. Oluşturamazsa bunları kendiniz oluşturabilirsiniz. Daha çok bilgi için bkz. <link linkend="details.database.generatesql"
+>Elle Veri Tabanı Oluşturma</link
+>. </para>
+</sect3>
+
+<sect3
+><title
+>Makine adı</title>
+<para
+>Ortalama kullanıcı için, şu anda kullandığınız makine olan varsayılan <quote
+>localhost</quote
+> adı doğrudur. Ağ üzerindeki veri tabanları için veri tabanı sunucusunun bağlı olduğu makine adını girin. </para>
+</sect3>
+
+<sect3
+><title
+>Kullanıcı Adı ve Parola</title>
+<para
+>Burada kullanılacak doğru değerler için veri tabanınızda ayarlanmış izinleri denetleyin veya veri tabanı yöneticisiyle iletişime geçin. Kullanıcı adının kayıtları seçme, ekleme, güncelleme ve silme yetkisi olmalıdır. Kullanıcı adı, oturum açma adınızla aynıysa normalde parola gerekmez. </para>
+</sect3>
+</sect2>
+
+<sect2
+><title
+>Verilerinize Erişme</title>
+
+<sect3
+><title
+>Tablo Tasarımı</title>
+<para
+>&kmymoney; içindeki verilerinize erişmek için <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Veri Tabanı Aç</guimenuitem
+> </menuchoice
+> menü ögesini kullanın. Bu, yukarıdakine benzer bir iletişim kutusu açar. </para>
+
+<note>
+  <para
+>Veri tabanınızı yukarıda açıklandığı gibi önce bir dosya açıp ardından <guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Kaydet</guimenuitem
+> ögesini ve <guilabel
+>SQL</guilabel
+> seçeneğini seçerek oluşturduysanız verilerinizde sonradan yapılan değişiklikler dosyaya değil, yalnızca veri tabanına kaydedilir. Bu, dosyayı verilerinizin belirli bir andaki yedeği veya anlık görüntüsü olarak kullanabileceğiniz anlamına gelir. Böyle yeni bir yedek almak için veri tabanınızı açın, <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Farklı Kaydet…</guimenuitem
+></menuchoice
+> menü ögesini seçin, depolama türü olarak <guilabel
+>XML</guilabel
+> seçeneğini seçin ve uygun bir dosya adı verin. &kmymoney; uygulamasının dosyayı kullanmayı sürdürmemesi için veri tabanınızı yeniden açmayı unutmayın. </para>
+</note>
+
+<para
+>Verilerinize başka biçimlerde erişmek için onların ilişkisel veri tabanlarında nasıl tutulduğunu biraz bilmeniz gerekir. Bunu kavramanın açık ara en kolay yolu, veri tabanını <trademark
+>OpenOffice.org</trademark
+> gibi bir ön uçta açmaktır. Bu, veri tabanını oluşturan çeşitli tabloların bir listesini sunar ve her birinin yerleşimini görmenizi sağlar. </para>
+
+<para
+>Verileri &eg; bir hesap tablosuna veya dış bir dosyaya çıkarmak için neredeyse her zaman birden çok tablodan bağlantılı verileri seçmek gerekir. Bu, tabloların ortak bir alan kullanılarak <quote
+>birleştirilmesiyle</quote
+> yapılır. Bunun nasıl yapıldığıyla ilgili çok daha fazla bilgiyi, yukarıda sözü edilen çevrim içi veri tabanı öğreticilerinde bulabilirsiniz. Aşağıdaki tablo, tablolar arası bu ilişkileri tanımlamak için kullanılan alanları listeler. </para>
+
+<informaltable pgwide="1">
+  <tgroup cols="3">
+    <thead>
+      <row>
+        <entry valign="top">
+          <para
+>İlişki</para>
+        </entry>
+        <entry valign="top">
+          <para
+>Eşleşen</para>
+        </entry>
+        <entry valign="top">
+          <para
+>Karşılığı</para>
+        </entry>
+      </row>
+    </thead>
+    <tbody>
+      <row>
+        <entry valign="top">
+          <para
+>Kurumlar ve Hesaplar</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmInstitutions.id</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmAccounts.institutionId</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+>Üst/Alt Hesaplar</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmAccounts.id</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmAccounts.parentId</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+>İşlemler ve Bölmeler (bkz. Not 1)</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmTransactions.id</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmSplits.transactionId</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+>Hesaplar ve Bölmeler</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmAccounts.id</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmSplits.accountId</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+>Alacaklılar ve Bölmeler</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmPayees.id</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmSplits.payeeId</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+>Planlı İşlemler ve İşlemler</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmSchedules.id</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmTransactions.id</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+>İşlemler ve Para Birimleri</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmTransactions.currencyId</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmCurrencies.ISOCode</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+><literal
+>Hesaplar ve Menkul Kıymetler (bkz. Not 2)</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmAccounts.currencyId</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmSecurities.id</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+>Menkul Kıymetler ve Fiyatlar</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmSecurities.id</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmPrices.fromId</literal
+> veya <literal
+>kmmPrices.toId</literal
+></para>
+        </entry>
+      </row>
+      <row>
+        <entry valign="top">
+          <para
+>Döviz Kurları</para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmCurrencies.ISOCode</literal
+></para>
+        </entry>
+        <entry valign="top">
+          <para
+><literal
+>kmmPrices.fromId</literal
+> veya <literal
+>kmmPrices.toId</literal
+></para>
+        </entry>
+      </row>
+    </tbody>
+  </tgroup>
+</informaltable>
+
+<para
+>Notlar </para>
+
+<!-- For ndash and right and left double quotes I switched from Unicode &#x2013,
+     &#x201C, and &#x201D. to direct names, but couldn't find one for left double
+     quote.  JHO -->
+<para
+>1 &mdash; olağan işlemler için txType = "N&rdquor;, planlı işlemler için "S&rdquor; </para>
+
+<para
+>2 &mdash; kmmAccounts.isStockAccount = "Y&rdquor; ise </para>
+</sect3>
+
+<sect3
+><title
+>Alan Biçimleri</title>
+<para
+>Veri alanlarının birkaçı, dış programlar için doğrudan yararlı olmayabilecek bir iç biçimde tutulur. Bu durumlarda bilgi, hem iç hem de dış biçimlerde yinelenmiştir. </para>
+
+<para
+>Parasal tutarlar ve hisse değerleri hem pay/payda biçiminde hem de alan adının sonuna <quote
+> <literal
+>Formatted</literal
+> </quote
+> eklenmiş olarak, genellikle görüntülendikleri biçimde gösterilir. </para>
+
+<para
+>Benzer biçimde, hesap türü gibi bazı alanlar hem sayısal kod olarak hem de sonuna “<literal
+>String</literal
+>” eklenmiş bir alanda, uygulamanın biçiminde ve dilinde görünür. </para>
+</sect3>
+
+<sect3
+><title
+>Verilerinizi Güncelleme</title>
+<para
+>Verilerin endüstri standardı bir biçimde olması, onları &kmymoney; uygulaması dışında değiştirebilmenizi sağlar. Ne yaptığınızı gerçekten bilmiyorsanız BUNU YAPMAYIN ve her zaman önce verilerinizin bir yedek kopyasını aldığınızdan emin olun. Yanlış yaparsanız &kmymoney; verilerinize erişemeyebilir, hatta onları tümüyle yitirebilirsiniz. Uyarmadı demeyin! </para>
+</sect3>
+
+<sect3
+><title
+>Depolanan Sorgular</title>
+<para
+>Çoğu veri tabanı sistemi, sık kullanılan sorguları ve yordamları depolamanızı sağlar; bazı durumlarda bunlar, veri tabanınızın içinde tablo veya başka nesneler olarak tutulabilir. Yukarıdan tahmin edeceğiniz gibi, &kmymoney; tarafından kullanılan tüm tablolar küçük “<literal
+>kmm</literal
+>” harfleriyle başlar. Bu standart korunacak ve yalnızca bu harflerle başlayan tablolar güncellenecektir. Dolayısıyla sorgularınızı &etc; adlandırırken bunlardan kaçınırsanız sorun yaşamazsınız. </para>
+</sect3>
+</sect2>
+
+<sect2 id="details.database.generatesql"
+><title
+>Elle Veri Tabanı Oluşturma</title>
+<note>
+  <para
+>Bu bölüm daha gelişmiş veri tabanı kullanımını ele alır ve genel kullanıcı tarafından atlanabilir. </para>
+</note>
+
+<sect3
+><title
+>Ne Zaman Kullanılmalı?</title>
+<para
+>&kmymoney; uygulamasının veri tabanını kendiliğinden oluşturamadığı veya kullanıcının gereksinim duyduğu bazı seçenekler olmadan oluşturduğu durumlar olabilir. Örneğin kullanılan veri tabanı sistemi, standart SQL kullanımına tam uymuyor olabilir veya &kmymoney; içinde tam olarak sınanmamış yeni sistemler için destek eklenmiş olabilir. </para>
+
+<para
+>Bu olanağı kullanmadan önce yalnızca veri tabanı girdisinin kendisini oluşturmayı (&ie; <literal
+>CREATE DATABASE</literal
+> deyimiyle) denemelisiniz. Veri tabanı varsa &kmymoney;, yukarıda açıklanan olağan veri tabanı kaydetme yordamında tabloları &etc; pekâlâ oluşturabilir. </para>
+</sect3>
+
+<sect3
+><title
+>SQL Üretme</title>
+<para
+>Bu işe yaramazsa uygulamanın gerektirdiği çeşitli tabloları, görünümleri ve dizinleri oluşturmak için gereken temel SQL komutlarını üretmek olanaklıdır. <menuchoice
+> <guimenu
+>Araçlar</guimenu
+> <guimenuitem
+>SQL Veri Tabanı Üret</guimenuitem
+> </menuchoice
+> menü ögesini seçin. Bu, aşağıdaki iletişim kutusunu sunar: </para>
+
+<screenshot>
+  <screeninfo
+>veri tabanı oluşturmak için SQL üret</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="generate_sql.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>veri tabanı oluşturmak için SQL üret</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Veri tabanı türü seçildiğinde uygun SQL, <guilabel
+>Üretilecek SQL</guilabel
+> metin kutusunda görünür; bu, kullanıcı tarafından düzenlenebilir veya <guibutton
+>SQL Kaydet</guibutton
+> düğmesine tıklanarak bir metin dosyasına kaydedilebilir. İkinci durumda veri tabanı, veri tabanı sisteminin sağladığı yönetim işlevleri kullanılarak oluşturulmalıdır. </para>
+
+<para
+>İletişim kutusundaki metni düzenledikten sonra veri tabanını &kmymoney; uygulamasının oluşturmasını istiyorsanız iletişim kutusundaki diğer alanları yukarıda <link linkend="details.database.selectdatabase"
+>Veri Tabanı Oluşturma</link
+> bölümünde açıklandığı gibi doldurup <guibutton
+>Tablolar Oluştur</guibutton
+> düğmesine tıklamanız gerekir. SQLite dışında, ya ilk komut olarak uygun bir <literal
+>CREATE DATABASE</literal
+> deyimi eklemeniz ya da böyle bir komutu daha önce &kmymoney; dışında vermiş olmanız gerektiğini unutmayın. </para>
+</sect3>
+
+<sect3
+><title
+>Uyarı</title>
+<para
+>Temel tabloların veya görünümlerin (adları “<literal
+>kmm</literal
+>” ile başlayanların) tanımlarını düzenlerken çok dikkatli olmalısınız. Bir tam sayı alanının uzunluğunu artırmak gibi bazı değişikliklerin etkisi az olabilir; ancak hiçbir alanı kaldırmamalı veya sırasını değiştirmemelisiniz; yoksa &kmymoney; çalışmayı reddedebilir veya verilerinizi bozabilir. </para>
+
+<para
+>Dizin eklemek veya kaldırmak başarımı artırabilse de tersinin de olabileceğini bilmelisiniz. &kmymoney; uygulamasının iç işleyişiyle ilgili biraz bilgi, bu gibi durumlarda en iyi başarımı elde etmeye yardımcı olabilir. </para>
+</sect3>
+</sect2>
+
+<sect2
+><title
+>Şifreleme</title>
+<para
+>Veri tabanınızdaki verilerin şifrelenmesi şu anda desteklenmemektedir. </para>
+</sect2>
+</sect1>
+</chapter>

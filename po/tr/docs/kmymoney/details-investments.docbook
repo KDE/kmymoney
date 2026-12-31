@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.investments">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Ace.Jones; &Ace.Jones.mail; </author>
+    <author
+>&Michael.Carpino; &Michael.Carpino.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Yatırımlar</title>
+
+<sect1 id="details.investments.overview"
+><title
+>&kmymoney; İçindeki Yatırımlar</title>
+<para
+>Çok genel anlamda <emphasis
+>yatırım</emphasis
+>, gelecekte bir yarar beklentisiyle para ayrılmasıdır. &kmymoney; yatırım hesapları belirli bir yatırım türü için tasarlanmıştır: menkul kıymetler. Menkul kıymet yatırımı (veya kısaca menkul kıymet); değer artışı, faiz veya temettü gibi gelirler ya da ikisinin birleşimi biçiminde kârlı bir getiri amacıyla bir piyasada alınıp satılan bir para yatırma aracıdır. Hisse senetleri ve yatırım fonları en yaygın menkul kıymetlerdir ve &kmymoney; içinde özellikle desteklenenler de bunlardır. Tahvillerin malî yapısı farklıdır; ancak genellikle &kmymoney; tarafından işlenebilir. Vadeli işlemler, emtialar, opsiyonlar ve türevler gibi daha karmaşık yatırım araçları başka yatırım türleridir; ancak &kmymoney; içinde bunlar için özel bir işlev yoktur. Bir yatırımın özellikleri hisse senedine veya yatırım fonuna benzediği sürece izlenebilir. </para>
+
+<sect2
+><title
+>Yatırım Hesapları</title>
+<para
+>&kmymoney; yatırım hesabı, hisseler de denen bir menkul kıymet koleksiyonu tutar. Yatırım hesabı; bu yatırımların alış, satış, temettü, yeniden yatırma, getiri, bölünme ve gelir gibi etkinliklerini kaydeden işlemler içerir. Yatırım hesabındaki her işlem belirli bir menkul kıymetle ilgili olmalıdır. </para>
+
+<para
+>Bir aracı kurumdaki hesabın hem menkul kıymet hem de nakit içermesi yaygındır. &kmymoney; içinde ise yatırım hesabı <emphasis
+>yalnızca</emphasis
+> menkul kıymet tutar. Nakit bakiye içeremez. Bu, yatırım hesapları &kmymoney; uygulamasına ilk eklendiğinde verilmiş bir tasarım kararıydı. Gelecekte değişebilir; ancak bu büyük olasılıkla &kmymoney; uygulamasının yatırımları işleme biçiminin tümünde yapılacak önemli bir gözden geçirmenin parçası olacaktır. Şimdilik bir menkul kıymet almak için gereken veya bir satış ya da temettü işleminden elde edilen nakit, bir aracı kurum hesabının kullanılmasını gerektirir. </para>
+</sect2>
+
+<sect2 id="details.investments.brokerage"
+><title
+>Aracı Kurum Hesapları</title>
+<para
+>Bir yatırım işlemi (menkul kıymet almak için) nakit kullandığında veya satış ya da temettü gibi nakit ürettiğinde o işlem, parayı tutabilecek başka bir hesaba, çoğunlukla bir carî hesaba başvurmalıdır. Bunu gerektiren herhangi bir yatırım işlemi için uygun herhangi bir hesabı belirtebilirsiniz. Ancak &kmymoney; içinde, bazen <quote
+>Nakit Hesabı</quote
+> da denen ve bu tür işlemler için varsayılan hesap olan bir <emphasis
+>Aracı Kurum Hesabı</emphasis
+> kavramı vardır. </para>
+
+<para
+>Bir yatırım hesabı oluşturduğunuzda onunla ilişkili bir aracı kurum hesabı oluşturma seçeneğiniz vardır. Aracı kurum hesabının varsayılan adı, yatırım hesabının adının sonuna “ (Aracı Kurum)” eklenmiş biçimidir. &kmymoney;, yatırımlarla ilgili birkaç eylemde bu adlandırma kuralını varsayar. Kurala uymak kesinlikle zorunlu değildir; ancak uyulmazsa işlemlerin girilmesini tamamlamak için çoğu zaman ek adımlar atmanız gerekir. </para>
+</sect2>
+
+<sect2
+><title
+>Temel para birimi</title>
+<para
+>&kmymoney; veri dosyanızın, dosya oluşturulurken belirtilen bir temel para birimi vardır. Ayrıca bir yatırım hesabının, oluşturulurken belirtilen bir temel para birimi vardır. Bunlardan ayrı olarak her menkul kıymetin kendi temel para birimi bulunur. Bu, alınıp satıldığı para birimidir. Bir yatırım için fiyat girildiğinde verilen değerin para birimi her zaman onun temel para birimidir. NYSE’deki (New York Borsası) bir hisse senedi ABD doları (USD), Avustralya piyasasındaki biri Avustralya doları (AUD) cinsinden olur. Bir menkul kıymetin temel para biriminin, onu tutan yatırım hesabının temel para birimiyle aynı olması gerekmez. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.investments.view"
+><title
+>Yatırımlar Görünümü</title>
+<para
+>Yatırımlar Görünümü, diğer ana görünümlerin birkaçına benzer biçimde tüm yatırımlarınızın bir özetini sunar. İki sekmeli tek bir görüntüleme alanı vardır. İlk sekme olan <guilabel
+>Özkaynaklar</guilabel
+>, <guilabel
+>Hesap seç</guilabel
+> açılır listesinde belirtilen tek bir yatırım hesabında tutulan menkul kıymetlerin üst düzey bir görünümünü sağlar. İkinci sekme olan <guilabel
+>Menkul Kıymetler</guilabel
+> benzerdir; ancak &kmymoney; içinde izlediğiniz tüm hisse senetleri, yatırım fonları, tahviller &etc; hakkında biraz farklı bilgiler sunar. </para>
+
+<sect2 id="details.investments.view.equities"
+><title
+>Hisseler Sekmesi</title>
+<screenshot>
+  <screeninfo
+>yatırımlar görünümü hisseler sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="investments_view_equities.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yatırımlar görünümü hisseler sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu iki sekmedeki hisseler ve menkul kıymetler ayrımı biraz keyfî görünebilir ve karışıklığa yol açtığı bilinmektedir. Aynı veya başka sorunları olmayan farklı bir terim kümesi önerilebilirse belki gelecekte terimler değiştirilebilir. Ancak yukarıda belirtildiği gibi, geçerli terimlere göre Hisseler sekmesinde gösterilen bir hisse, bir yatırım hesabı içindeki bir yatırımın ayrıntılarını ifade eder. &kmymoney; içinde bu, bir yatırım hesabının menkul kıymet cinsinden bir alt hesabıdır. Menkul Kıymetler sekmesinde gösterilen bir menkul kıymet ise herhangi bir hesapla ilgisi olmayan menkul kıymet bilgilerine erişim sağlar. Bir menkul kıymete birden çok hissede başvurulabilir; başka bir deyişle farklı hisseler aynı menkul kıymet cinsinden olabilir. </para>
+
+<para
+>Hisse listesinin üstünde, belirli yatırımlarını görmek istediğiniz yatırım hesabını seçebileceğiniz <guilabel
+>Hesap seç</guilabel
+> açılır listesi bulunur. Yapılandırma iletişim kutusunda <link linkend="details.settings.general.views"
+>Defterler Görünümü ile Yatırımlar Görünümü’nün hesap seçimini eşzamanla</link
+> seçeneğini işaretlediyseniz Defterler Görünümü’nde bir yatırım hesabına bakarken Yatırımlar Görünümü’ne geçtiğinizde o hesap hâlihazırda seçili olur. </para>
+
+<para
+>Kurumlar Görünümü’ne ve diğer birkaç görünüme benzer biçimde Hisseler sekmesi, her hisseyle ilgili açıklayıcı ve özet bilgiler içeren birkaç sütun görüntüler. Kurumlar Görünümü’nde olduğu gibi, herhangi bir sütun başlığına sağ tıklayıp sütun adının yanındaki onay kutusunu seçerek veya seçimini kaldırarak hangi sütunların gösterileceğini seçebilirsiniz. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Ad</term>
+    <listitem>
+      <para
+>Hissenin adı. Bu sütun her zaman görüntülenir. Diğer tüm sütunlar, yukarıda açıklandığı gibi isteğe bağlı olarak görüntülenir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Simge</term>
+    <listitem>
+      <para
+>Bu, hissenin alınıp satıldığı piyasada kullanılan işlem sembolüdür. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Nicelik</term>
+    <listitem>
+      <para
+>Bu, hisseden bu yatırım hesabında sahip olduğunuz adet sayısıdır. Bunun ve diğer değer sütunlarının kesinliği, bu kısımda ileride açıklandığı gibi ayarlanabilir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Fiyat</term>
+    <listitem>
+      <para
+>Bu, bu hisse için &kmymoney; tarafından bilinen en son fiyattır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Değer</term>
+    <listitem>
+      <para
+>Bu, bu yatırımın bu yatırım hesabındaki toplam değeridir. Nicelik ile Fiyat’ın çarpımıyla aynı olmalıdır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Son Fiyat Güncellemesi</term>
+    <listitem>
+      <para
+>Bu, en son fiyatın tarihidir. Fiyatlar, tümü bu kısımda ileride açıklanan birkaç yolla güncellenebilir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>Ad dışındaki sütunların sırası, sütun başlığına sol tıklayıp sola veya sağa sürükleyerek değiştirilebilir. </para>
+</sect2>
+
+<sect2 id="details.investments.view.securities"
+><title
+>Menkul Kıymetler Sekmesi</title>
+<screenshot>
+  <screeninfo
+>yatırımlar görünümü menkul kıymetler sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="investments_view_securities.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yatırımlar görünümü menkul kıymetler sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Menkul kıymet listesinin üstünde bir arama kutusu vardır. Bu sekme, tüm yatırım hesaplarında sahip olduğunuz tüm yatırımları listelediğinden uzayabilir; listede belirli bir girdiyi bulmak için arama kutusunu kullanıp adının herhangi bir bölümünü yazabilirsiniz. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Menkul Kıymet</term>
+    <listitem>
+      <para
+>Menkul kıymetin adı. Bu sütun her zaman görüntülenir. Diğer tüm sütunlar, yukarıda açıklandığı gibi isteğe bağlı olarak görüntülenir. Adlar, Hisseler sekmesindeki Ad sütununda gösterilen adlarla aynı olmalıdır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Simge</term>
+    <listitem>
+      <para
+>Bu, hissenin alınıp satıldığı piyasada kullanılan işlem sembolüdür. Hisseler sekmesindeki aynı sütunla da aynıdır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Tür</term>
+    <listitem>
+      <para
+>Bu, izlenen yatırımın belirli türüdür. Şu anda yalnızca Hisse Senedi, Tahvil ve Yatırım Fonu olası değerlerdir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Pazar</term>
+    <listitem>
+      <para
+>Bu, bu yatırımın alınıp satıldığı piyasadır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Para Birimi</term>
+    <listitem>
+      <para
+>Bu, bu yatırımın alınıp satıldığı para biriminin simgesini görüntüler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Kesir</term>
+    <listitem>
+      <para
+>Bu, herhangi bir işlemde bu yatırımın miktarı girilirken kullanılan en küçük kesirdir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>Hisseler sekmesinde olduğu gibi, Menkul Kıymet dışındaki sütunların sırası, sütun başlığına sol tıklayıp sola veya sağa sürükleyerek değiştirilebilir. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.investments.investment"
+><title
+>Yatırım Hesabı Oluşturma</title>
+<para
+>Yatırımlarla çalışmanın ilk adımı, tanımlı menkul kıymetlerinizi tutacak bir yatırım hesabı oluşturmaktır. Süreci başlatmak için <guimenu
+>Hesap</guimenu
+> <guimenuitem
+>Yeni Hesap…</guimenuitem
+> menü ögesini seçin. Hesap türü olarak <quote
+>Yatırım</quote
+> seçtiğinizden emin olarak daha önce <link linkend="details.accounts.create.account"
+><guilabel
+>Hesap</guilabel
+></link
+> bölümünde açıklandığı gibi bir hesap oluşturun. </para>
+
+<para
+>Yeni yatırım hesabıyla çalışmak için o hesabı daha önce açıklandığı gibi Defterler Görünümü’nde açın. </para>
+
+<sect2
+><title
+>Fiyat girişi</title>
+<para
+>Bir alış, satış veya yeniden yatırma işlemi girdiğinizde veya düzenlediğinizde hisse sayısını, hisse başına fiyatı ve işlemin toplam tutarını belirtmeniz gerekir. <link linkend="details.investments.priceentry"
+>Burada</link
+> açıklandığı gibi aslında bu değerlerden yalnızca ikisini belirtirsiniz; üçüncüsünü &kmymoney; hesaplar. Yeni yatırım hesapları için varsayılan fiyat girişi ayarı <quote
+>Hisse başına fiyat</quote
+>tır; ancak <link linkend="details.accounts.edit"
+>hesabı düzenlerken</link
+> bu <quote
+>Toplam tutar</quote
+> olarak değiştirilebilir. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.investments.securities"
+><title
+>Hesabınıza Yatırım Ekleme</title>
+<para
+>Yatırım hesabınıza tek tek menkul kıymet eklemek için <guibutton
+>Yatırımlar</guibutton
+> görünümüne gidin, <guibutton
+>Özkaynaklar</guibutton
+> sekmesini seçin ve <guilabel
+>Hesap seç</guilabel
+> açılır listesinden yatırımın tutulduğu yatırım hesabını seçin. </para>
+
+<para
+>Görünümde boş bir yere sağ tıklayın. Bu, <guimenu
+>Yatırım seçenekleri</guimenu
+> bağlam menüsünü açar. Bu menüden <guimenuitem
+>Yeni Yatırım…</guimenuitem
+> ögesini seçin. Bu, yeni yatırımınızı oluşturmak için kullanacağınız <guilabel
+>Yeni Yatırım Sihirbazı</guilabel
+> iletişim kutusunu başlatır. </para>
+
+<sect2 id="details.investments.newinvestmentwizard"
+><title
+>Yeni Yatırım Sihirbazı</title>
+
+<para
+>Girmeniz istenecek ilk şey yatırımın adıdır. Bu, Hisseler sekmesinde kullanılacak addır. Yatırımın türünü belirtmeniz de istenir. Şu anda kullanılabilen değerler Hisse Senedi, Tahvil ve Yatırım Fonu’dur. Yatırımınız tam olarak bu türlerden biri değilse burada yanlış etiketlemenizde sakınca yoktur; tür şu anda yatırımla neler yapabileceğinizi kısıtlamak veya denetlemek için kullanılmamaktadır. </para>
+
+<screenshot>
+  <screeninfo
+>yeni yatırım sihirbazı türü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="investments_new_type.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni yatırım sihirbazı türü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Ardından yatırım ayrıntıları sayfası sunulur. Bu sayfada aşağıdaki bilgiler girilir: </para>
+
+<screenshot>
+  <screeninfo
+>yeni yatırım sihirbazı ayrıntıları</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="investments_new_details.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni yatırım sihirbazı ayrıntıları</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Al–Sat sembolü. İşlem veya borsa sembolü, belirli bir piyasada veya borsada halka açık olarak alınıp satılan belirli bir menkul kıymeti tanımlamak için kullanılan bir kısaltmadır. &kmymoney;, tüm menkul kıymetler için bir işlem sembolü gerektirir; ancak bazı yatırımların sembolü yoktur. Bu durumda onun için bir sembol uydurmanız gerekir. </para>
+
+    <para
+>Açılır liste, veri dosyanızda şu anda var olan tüm işlem sembollerini içerir. Bunlardan birini seçerseniz &kmymoney;, yeni hisse için başvurulan menkul kıymeti yeniden kullanır; “Sembolün yinelemelerini oluştur” seçeneğini işaretlerseniz aynı sembolle yeni bir menkul kıymet oluşturulur. </para>
+
+    <para
+>Bu yatırımın fiyatlarını almak için <link linkend="details.investments.onlinequotes"
+>Çevrim İçi Fiyatlar</link
+> özelliğini kullanmayı planlıyorsanız sembolün, fiyat kaynağınızın kullandığı sembolle tam olarak eşleştiğinden emin olun. Yahoo dünya piyasalarının çoğunu kapsar ve ABD dışındaki sembollerin sonuna ülkeyi veya piyasayı belirten bir son ek gerektirir. Örneğin Yeni Zelanda piyasasındaki Rubicon Limited, <quote
+>RBC.NZ</quote
+> olarak girilmelidir. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Yatırımın tam adı; ancak bu, &eg; <quote
+>Advanced Micro Devices, Inc.</quote
+> gibi kolay anlaşılır, okunabilir bir ad olabilir. Bu ada menkul kıymet de denir. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Kesir. Bu, elinizdeki varlıkların ölçüldüğü kesinlik derecesini belirtir. Örneğin ABD’de çoğu yatırım fonu varlıkları üç ondalık basamakla ölçer; bu nedenle bu alana 1000 girersiniz. Hisse senetleri çoğunlukla yalnızca tam birimlerle ölçülür; böyle bir hisse senedi için 1 girebilirsiniz; ancak dört ondalık basamakla ölçülen bir hisse senedi için 10000 kullanırsınız. İşlem tutarlarının &kmymoney; içinde eşleşmesi için aracı kurumunuzun menkul kıymetlerinizi kaydederken kullandığı ondalık basamak sayısının aynısını kullanmak istersiniz. Fazladan kesinlik kullanmak sorun yaratmaz; ancak pek az kesinlik kullanmak, &kmymoney; uygulamasının aracı kurumunuzun gösterdiği bilgilerle tam olarak eşleşememesine neden olabilecek yuvarlama hatalarına yol açabilir. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>İşlem piyasası. Yatırımın alınıp satıldığı yer. Bu, size kolaylık sağlaması için sunulan isteğe bağlı bir alandır. Bu bilgi &kmymoney; içinde başka hiçbir yerde kullanılmaz. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Tanımlama numarası. İzlemek isteyebileceğiniz ek tanımlama bilgilerini girmek için isteğe bağlı bir alan. Hisse senetlerinin çoğu zaman böyle bir numarası olur; bu numara bazen hisseyle ilgili bilgi almak için sembol gibi kullanılabilir. Bu bilgi de başka hiçbir yerde kullanılmaz. </para>
+  </listitem>
+  
+  <listitem>
+    <para
+>İşlem para birimi. Bu yatırımın alınıp satıldığı piyasa para birimi. Genellikle menkul kıymetin işlem gördüğü ülkenin para birimidir. Çoğunlukla o menkul kıymeti tutan yatırım hesabının varsayılan para birimiyle aynıdır; ancak böyle olması zorunlu değildir. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Fiyat girişi. Bu yatırım için bir alış, satış veya yeniden yatırma işlemi girdiğinizde veya düzenlediğinizde bu açılır liste; hisse başına fiyatı mı yoksa tüm hisselerin toplamını mı girmek istediğinizi ya da yatırım hesabı oluşturulurken belirtilen hesap varsayılanının mı izleneceğini belirtir. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Fiyat kesinliği. Bu, bu yatırımın fiyatını belirtilen para biriminde belirtmek için kullanılan ondalık basamak sayısını gösteren küçük bir tam sayıdır. Hem alış ve satış fiyatı, hem geçerli fiyat hem de yatırımın toplam değeri için kullanılır. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Kalan. Bu; &kmymoney; uygulamasının değerlerin son ondalık basamağında ne yapacağını belirten Yuvarla, Yukarı yuvarla, Aşağı yuvarla ve Kırp değerlerini içeren bir açılır listedir. Örneğin hisse başına kesin bir fiyat yerine alışın toplam fiyatını belirttiğinizde bu önemli olabilir. </para>
+  </listitem>
+</itemizedlist>
+
+<para
+>Son olarak Çevrim İçi Güncelleme ekranı sunulur. Çevrim içi bir kaynak kullanmak istiyorsanız yatırımınızın fiyatlarının nasıl güncelleneceğini &kmymoney; uygulamasına burada belirtirsiniz. Burada aşağıdaki ögeler ayarlanır: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Finance::Quote kullan. Bu, bu tarz fiyat almaya alışkın &gnucash; kullanıcıları için bir seçenektir. Çoğu kullanıcı bunu işaretlemeden bırakabilir. Finance::Quote bir Perl modülüdür; bu nedenle kullanmak için hem Perl’ün hem de Finance::Quote modülünün kurulu olması gerekir. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Çevrim içi kaynak. Bu belirli yatırım için kullanmak istediğiniz çevrim içi kaynak. En yaygın seçim <quote
+>Yahoo Finance</quote
+>tır. Önce onu deneyin; yatırım bu kaynakta bulunamıyorsa diğerlerini deneyin. </para>
+
+    <para
+>&kmymoney;, Yahoo ve başka birçok kaynaktan alınan web sayfalarından menkul kıymet fiyatlarını nasıl çıkaracağını bilse de bu kaynakların o sayfaların biçimini değiştirdiği görülmüştür ve bu, &kmymoney; uygulamasının istenen bilgileri çıkarmasını engelleyebilir. Bu, çeşitli destek kanallarında ne yazık ki pek sık tartışılan bir konudur. Ancak fiyat alma uzun süre çalışır ve sonra hata almaya başlarsanız lütfen bu olasılığı göz önünde bulundurun. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Çarpan. Bu yatırım için alınan fiyatlara uygulanması gereken bir çarpan. Buna çoğunlukla fiyatın peni (1/100) olarak verildiği, hisse senedinin ise sterlin cinsinden olduğu Birleşik Krallık hisse senetleri için gerek duyulur. Bu durumda Çarpan için 0,01 girin. </para>
+  </listitem>
+</itemizedlist>
+</sect2>
+
+<sect2
+><title
+>Bir Menkul Kıymeti Birden Çok Yatırım Hesabında Kullanma</title>
+<note
+><title
+>Dikkat</title>
+  <para
+>Aynı menkul kıymetin hisselerine, örneğin olağan bir yatırım hesabında ve ayrıca bir emeklilik hesabında olmak üzere birden çok yatırım hesabında sahip olmak olanaklıdır. Önceki &kmymoney; sürümlerinde &kmymoney; uygulamasının bunları istemeden, her biri farklı bir yatırımmış gibi işlemesine neden olmak kolaydı. Bu çoğu zaman karışıklığa ve hissenin tüm fiyat geçmişinin iki kopyasının bulunması gibi yinelenen depolamaya yol açıyordu. Şu anda bu durumdan kaçınmak çok daha kolaydır; ancak bir yatırım hesabında yeni hisseler oluştururken dikkatli olmak önemlidir. </para>
+</note>
+
+<para
+>Bir yatırım hesabına menkul kıymet eklediğinizde ve o yatırım başka bir yatırım hesabında hâlihazırda varsa yeni, yinelenen bir girdi oluşturmak yerine onu yeniden kullanmak istiyorsanız dikkatli olmanız gerekir. <guilabel
+>Yeni Yatırım Sihirbazı</guilabel
+> içinde yatırımın adını ve türünü seçip <guibutton
+>Sonraki</guibutton
+> düğmesine tıkladıktan sonra var olan bir <guilabel
+>Al–Sat sembölü</guilabel
+> seçtiğinizde formdaki diğer alanların bazıları var olan menkul kıymetin ilgili bilgileriyle doldurulur ve “Sembolün yinelemesini oluştur” onay kutusunu seçmedikçe var olan menkul kıymet kullanılır. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.investments.edit"
+><title
+>Yatırım Düzenleme</title>
+<para
+>Yatırımlar Görünümü’nün <guilabel
+>Özkaynaklar</guilabel
+> sekmesi, bu yatırım hesabında elinizde bulunan varlıkları listeler. Bu hesaba tek bir yatırım ekleyebileceğiniz, onu düzenleyebileceğiniz veya silebileceğiniz <guimenu
+>Yatırım seçenekleri</guimenu
+> bağlam menüsünü açmak için yatırımlardan herhangi birine sağ tıklayın. Ayrıca burada bir yatırımın fiyatını elle veya çevrim içi kaynağı aracılığıyla güncelleyebilirsiniz. Boş bir hesabı kapatmak veya kapalı bir hesabı yeniden açmak da olanaklıdır. </para>
+
+<para
+>Bir yatırımı düzenlemeyi seçerseniz önceki kısımda açıklanan <guilabel
+>Yeni Yatırım Sihirbazı</guilabel
+> gibi görünen ve çalışan <guilabel
+>Yatırım ayrıntıları sihirbazı</guilabel
+> kullanılır. </para>
+
+<para
+>Menkul Kıymetler sekmesindeki bir girdiye sağ tıklamak, bir menkul kıymeti düzenleyebileceğiniz veya silebileceğiniz <guilabel
+>Menkul kıymet seçenekleri</guilabel
+> bağlam menüsünü açar. Menkul kıymetin gerçekten oluşturulması ise yukarıda ele alındığı gibi, bir yatırım hesabında bir hisse oluşturduğunuzda ve var olan bir menkul kıymeti yeniden kullanmayı seçmediğinizde yapılır. </para>
+</sect1>
+
+<sect1 id="details.investments.ledger"
+><title
+>Yatırım İşlemleri</title>
+<screenshot>
+  <screeninfo
+>yatırım işlemi formu</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="investment-transactionform.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yatırım işlemi formu</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Yatırım işlemleri, diğer hesap türlerindeki işlemler gibi <link linkend="details.ledgers"
+>Defterler</link
+> görünümünde girilir ve düzenlenir. Ancak gösterilen alanlar farklıdır ve etkinlik veya işlem türüne göre değişir. Yatırım işlemlerinin aşağıda açıklanan bazı ek ögeleri vardır. </para>
+
+<sect2
+><title
+>Etkinlik</title>
+<para
+>Bir yatırım işleminin etkinliği, menkul kıymet üzerinde ne tür bir eylem gerçekleştiğini açıklar. Aşağıdaki etkinlikler desteklenir: </para>
+
+<variablelist>
+  <varlistentry>
+  <term
+>Al/Sat</term>
+  <listitem>
+    <para
+>Tek bir menkul kıymetin alışını veya satışını kaydetmek için kullanın. Bu eylem, fonların aktarılacağı hesabı gerektirir; bu yatırım hesabı için bir aracı kurum hesabı tanımlanmışsa varsayılan odur. </para>
+  </listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+>Temettü/Getiri/Faiz Geliri</term>
+  <listitem>
+    <para
+><quote
+>Nakit Temettü</quote
+> de denen bu eylem, menkul kıymetinizden nakit bir faiz veya temettü ödemesi aldığınızda kullanılır. Bu eylem de fonların aktarılacağı bir hesap gerektirir. Üç terim birbirinin yerine kullanılır. </para>
+  </listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+>=a</term>
+  <listitem>
+    <para
+>Bu, geliri menkul kıymetin ek hisselerini satın almak için kullanılan bir temettüdür. </para>
+  </listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+>Hisse ekle/kaldır</term>
+  <listitem>
+    <para
+>Sahip olduğunuz hisse sayısında basit bir artış veya azalış. Bir alış, satış veya temettünün yeniden yatırılması dışında hisselerin hesabınızda öylece belirmesi (veya kaybolması) alışılmadık olduğundan bu çok seyrek kullanılmalıdır. Bu etkinliklerin bir kullanımı, bir menkul kıymetin belirli sayıda hissesinin farklı bir menkul kıymetin veya aynı menkul kıymetin farklı bir sınıfının farklı sayıda hissesiyle değiştirilmesi gibi &kmymoney; uygulamasının yerel olarak işlemediği bazı durumlardır. </para>
+  </listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+>Hisseleri böl</term>
+  <listitem>
+    <para
+>Bu, hisse senedi bölündüğünde kullanılır. Bölünme oranını <quote
+>Bölme oranı</quote
+> alanına girin. Örneğin 3:2 bölünme için 1,5 girin. Oranın birden küçük olduğu, 2:3 gibi ters bölünmeler alışılmadık olsa da bunlara izin verilir. </para>
+  </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2
+><title
+>Menkul Kıymet</title>
+<para
+>Her yatırım işlemi, tek bir menkul kıymetle ilişkilendirilmelidir. Açılır liste, geçerli yatırım hesabında sahip olduğunuz tüm menkul kıymetleri gösterir; bu işleme ait olanı seçin. </para>
+</sect2>
+
+<sect2
+><title
+>Hesap</title>
+<para
+>Para üreten veya gerektiren her işlem için paranın aktarılacağı veya alınacağı hesabı girmelisiniz. Yatırım hesabınızın ilişkili bir aracı kurum hesabı varsa fonları oraya aktarmak genellikle en iyisidir. Bu, menkul kıymetin alış veya satış fonlarının yanı sıra ödenen ücretler ve kazanılan faiz veya temettüler için de geçerlidir. </para>
+</sect2>
+
+<sect2 id="details.investments.priceentry"
+><title
+>Hisseler, Fiyat ve Toplam Tutar</title>
+<para
+>Alış, satış ve yeniden yatırma işlemleri için hisse sayısı, hisse başına fiyat ve işlemin toplam tutarı belirlenmelidir. Bunlardan herhangi ikisini girebilirsiniz; üçüncüsünü &kmymoney; hesaplar. İşlemin bilinen verileri bunlar olduğundan genellikle yalnızca toplam tutarı ve hisse sayısını girmek en iyisidir. &kmymoney;, hisse başına fiyatı kendiliğinden hesaplar. Fiyat için yalnızca bir giriş alanı olduğunu ve yatırım <link linkend="details.investments.newinvestmentwizard"
+>ayarlanırken</link
+> <guilabel
+>Fiyat girişi</guilabel
+> seçeneğinin değerine bağlı olarak bunun <quote
+>İşlem tutarı</quote
+> veya <quote
+>Fiyat/hisse</quote
+> olarak etiketleneceğini unutmayın. </para>
+</sect2>
+
+<sect2
+><title
+>Ücretler</title>
+<para
+>Birçok yatırım işleminde aracı kuruma ödediğiniz ücretleri (veya komisyonu) ekleyebilirsiniz. Ücret için bir kategori girerseniz sağda ücret tutarını girebileceğiniz bir alan gösterilir. İşlem için birden çok ücret girmeniz gerekiyorsa <link linkend="details.ledgers.split"
+>Bölünmüş İşlemler</link
+> özelliğini kullanabilirsiniz. Bu durumda tüm bölmeleri girmeyi tamamladığınızda ücretlerin toplam tutarı sağda gösterilir. </para>
+</sect2>
+
+<sect2
+><title
+>Faiz</title>
+<para
+>Bir menkul kıymetten gelen faiz veya temettü ödemesini bu yolla girersiniz. Ücretlerde olduğu gibi, bir kategori girerseniz sağda tutarı girebileceğiniz bir alan gösterilir. Gerekirse bölünmüş işlem özelliğini de kullanabilirsiniz. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.investments.foreign"
+><title
+>Yabancı Yatırımlarla Çalışma</title>
+<para
+>&kmymoney; birden çok para birimini destekler; bunun çok yararlı, hatta zorunlu olduğu durumlar vardır. Ancak bunu yapmak, kayıtların doğru olmasını sağlamak için ek özen gerektirir. Yukarıda belirtildiği gibi, bir menkul kıymet eklediğinizde işlem para birimini belirtmelisiniz. Bu, &kmymoney; dosyanızın temel para birimiyle aynı olmayabilir; menkul kıymeti tuttuğunuz yatırım hesabının veya alış/satış/temettü fonlarınızı aktardığınız hesabın temel para birimiyle de aynı olmayabilir. </para>
+
+<para
+>Temel para biriminizin USD olduğu varsayımsal bir durum düşünün. EUR cinsinden bir yatırım hesabınız ve yine EUR cinsinden bir aracı kurum hesabınız var. O yatırım hesabında, SEK cinsinden alınıp satılan TietoEnator hisselerini tutuyorsunuz. </para>
+
+<para
+>Bu yatırım için bir alış işlemi girdiğinizde para birimi olarak SEK kullanın. Yani 248,00 SEK fiyatla, toplam 24.800,00 SEK karşılığında 100 hisse alırsanız işlemde bu değerleri girin. </para>
+
+<para
+>Havalenin kaynağı olarak aracı kurum hesabını seçtiğinizde farklı bir para biriminde olduğu konusunda uyarılırsınız. </para>
+
+<screenshot>
+  <screeninfo
+>yatırım işlemi para birimi uyarısı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="investment-currencywarning.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yatırım işlemi para birimi uyarısı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>İşlemi girmeyi bitirdiğinizde yatırım hesabının para birimine göre bir fiyat güncellemesi istenir; bu durumda SEK -> EUR. Fiyat iletişim kutusuyla ilgili daha çok bilgi için <link linkend="details.currencies.prices"
+>Fiyatları Elle Girme</link
+> belgelerini gözden geçirin. </para>
+
+<screenshot>
+  <screeninfo
+>döviz kuru düzenleyicisi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="investment-exchangerateeditor.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>döviz kuru düzenleyicisi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Ardından aracı kurum hesabına geçerseniz, döviz kurunun 11,0000 SEK/EUR olduğu varsayıldığında işlemi 2.254,54 EUR olarak görürsünüz. </para>
+</sect1>
+
+<sect1 id="details.investments.prices"
+><title
+>Menkul Kıymet Fiyatlarını Güncelleme</title>
+<para
+>Yatırımlarınızın fiyatlarını güncellemenin iki yolu vardır. Fiyatı elle girebilir veya &kmymoney; uygulamasının onu web’den almasını sağlayabilirsiniz. </para>
+
+<sect2
+><title
+>Elle Fiyat Güncellemeleri</title>
+<para
+>Yatırımlarınızın fiyatlarını, para birimleri için kullanılan <link linkend="details.currencies.prices"
+>Fiyat Düzenleyicisi</link
+>’ni kullanarak girebilirsiniz. </para>
+</sect2>
+
+<sect2 id="details.investments.onlinequotes"
+><title
+>Çevrim İçi Kurlar</title>
+<para
+>&kmymoney;, menkul kıymetlerinizin ve para birimlerinizin en son fiyatlarını web üzerinden indirebilir. </para>
+
+<sect3
+><title
+>Çevrim İçi Fiyatlar Nasıl Çalışır?</title>
+<para
+>&kmymoney;, isteğiniz üzerine web’den her menkul kıymetin en son fiyatını içeren bir sayfa alır. Varsayılan olarak fiyatlar <ulink url="https://finance.yahoo.com"
+>finance.yahoo.com</ulink
+> adresinden alınır ve o sitenin hüküm ve koşullarına tabidir. </para>
+
+<para
+>Çevrim içi fiyat araması, fiyatı bulmak için menkul kıymetin işlem sembolünü kullanır. Bu nedenle sembolü doğru ayarlamak önemlidir. Yahoo, büyük dünya piyasalarının çoğundaki hisse senetlerini destekler; bu nedenle genellikle yalnızca doğru sembolü bulmak gerekir. Örneğin TietoEnator, Stockholm Borsası’nda işlem görür ve Yahoo sembolü TIEN.ST’dir. </para>
+
+<para
+>Yahoo tarafından desteklenen bir menkul kıymetin işlem sembolünü bulmak için <ulink url="https://finance.yahoo.com"
+>finance.yahoo.com</ulink
+> adresindeki <quote
+>Symbol Lookup</quote
+> özelliğini kullanın. İşlem sembolünü, menkul kıymeti &kmymoney; içine ilk girerken ayarlamış olmalısınız. </para>
+</sect3>
+
+<sect3
+><title
+>Fiyat Kaynağı Atama</title>
+<para
+>Çevrim içi fiyat almak için önce güncellenmesini istediğiniz her menkul kıymet veya para birimi için bir <quote
+>Çevrim İçi Fiyat Kaynağı</quote
+> ayarlayarak özelliği etkinleştirmeniz gerekir. Bu, fiyatın alınacağı hizmetin adıdır. &kmymoney;, aralarından seçim yapabileceğiniz birkaç kaynakla birlikte gelir. Yahoo önerilen varsayılan kaynaktır ve çoğu yatırım ve tüm para birimleri için çalışmalıdır. </para>
+
+<para
+>Bir yatırıma fiyat kaynağı atamak için menkul kıymetin tutulduğu hesabın yatırım özeti görünümüne gidin. Menkul kıymete sağ tıklayıp <guimenuitem
+>Yatırımı Düzenle…</guimenuitem
+> ögesini seçerek onu düzenleyin. Yatırım Ayrıntıları Sihirbazı’nda Çevrim İçi Güncelleme bölümüne gitmek için <guibutton
+>Sonraki</guibutton
+> düğmesine iki kez tıklayın. Çevrim içi kaynak açılır listesinden gereksinimlerinize uygun çevrim içi kaynağı seçin. </para>
+
+<para
+>&kmymoney;, 0.9 sürümünden itibaren çevrim içi fiyat almak için Perl Finance::Quote paketini destekler. Bu, öncelikle onu yerel yöntemi olarak kullanan &gnucash; finans paketinden geçen kullanıcılara kolaylık sağlamak içindir. Bu seçeneği seçerseniz Finance::Quote tarafından desteklenen farklı bir kaynak listesi görmelisiniz. Liste boşsa bu, paketin düzgün kurulmadığını düşündürür. Daha çok bilgi için <ulink url="http://finance-quote.sourceforge.net"
+> http://finance-quote.sourceforge.net</ulink
+> adresindeki web sitesine bakın. </para>
+</sect3>
+
+<sect3 id="details.investments.officialrates"
+><title
+>Döviz kurları için resmî kaynak</title>
+<para
+>Çoğu çevrim içi kaynak, sorulduğu andaki döviz kurunu bildirir. Merkez bankaları gibi bazı kurumlar ise günde bir resmî kur yayımlar. Çevrim içi kaynaklarınızdan biri, <link linkend="details.settings.onlinequote"
+>Çevrim İçi Fiyatlar</link
+> ayarlarında böyle bir resmî kaynak olarak seçilebilir. </para>
+
+<para
+>Otomatik fiyat güncellemesi etkinken &kmymoney;, her çiftin kaynağına ek olarak, ayarlarda verilen saatten sonra günde bir kez resmî kaynağa para birimi çiftlerinizi sorar. Resmî kur, başka bir çevrim içi kaynağın aynı gün için verdiği kurun yerini alır ve sonradan böyle bir kaynak tarafından değiştirilmez. Elle girilen veya işlemlerden alınan fiyatlar değiştirilmez. Resmî kaynağın kapsamadığı çiftler kurlarını korur. Değiştirilen kurlar, &kmymoney; veri klasöründeki <filename
+>official-rates.log</filename
+> dosyasında listelenir. </para>
+
+<para
+>Örneğin Avrupa Merkez Bankası’nın referans kurları, şu ayarlara sahip yeni bir çevrim içi kaynakla okunabilir: </para>
+
+<itemizedlist>
+  <listitem
+><para
+><guilabel
+>URL</guilabel
+>: <literal
+>https://data-api.ecb.europa.eu/service/data/EXR/D.%2.%1.SP00.A?format=csvdata&amp;detail=dataonly&amp;lastNObservations=30</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Veri biçimi</guilabel
+>: <literal
+>CSV</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Fiyat</guilabel
+>: <literal
+>OBS_VALUE</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Tarih</guilabel
+>: <literal
+>TIME_PERIOD</literal
+></para
+></listitem>
+  <listitem
+><para
+><guilabel
+>Tarih biçimi</guilabel
+>: <literal
+>%y-%m-%d</literal
+></para
+></listitem>
+</itemizedlist>
+
+<para
+>Bankanın avroya karşı yayımladığı para birimlerini her iki yönde de kapsar. Banka, bir iş gününün kurlarını Orta Avrupa Saati’yle öğleden sonra yayımlar. </para>
+</sect3>
+
+<sect3
+><title
+>Fiyatı Ayarlama</title>
+<para
+>Bazı çevrim içi kaynaklar fiyatı temel bir birimde (&eg; EUR) değil, bir kesrinde (&eg; sent) bildirir. Bu bilgiyi fiyat için kullanmak, yatırımlarınız için yanlış değerler üretir. </para>
+
+<para
+>Çevrim içi kaynağınızda durum buysa bir ayarlama çarpanı girmek için <guilabel
+>Çarpan</guilabel
+> alanını kullanabilirsiniz. Yukarıda sözü edilen örnek için çarpan 0,01 olur. </para>
+
+<para
+><guilabel
+>Çarpan</guilabel
+> alanı yalnızca bir <guibutton
+>Fiyat Kaynağı</guibutton
+> seçilmişse kullanılabilir. </para>
+</sect3>
+
+<sect3
+><title
+>Fiyatları Alma</title>
+<para
+>Genellikle tüm menkul kıymetlerinizin ve para birimlerinizin fiyatlarını tek bir işlemde güncellersiniz. Çevrim içi fiyatlar iletişim kutusunu açmak için <menuchoice
+><guimenu
+>Araçlar</guimenu
+><guimenuitem
+>Hisse Senedi/Para Birimi Fiyatlarını Güncelle…</guimenuitem
+></menuchoice
+> menü ögesini seçin. &kmymoney; dosyanızdaki tüm menkul kıymetlerin ve para birimlerinin fiyatlarını almak için <guibutton
+>Tümünü güncelle</guibutton
+> düğmesine basın. </para>
+
+<screenshot>
+  <screeninfo
+>hisse senedi ve para birimi fiyatlarını çevrim içi güncelleme</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="investment-onlineupdate.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>hisse senedi ve para birimi fiyatlarını çevrim içi güncelleme</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect3>
+
+<sect3
+><title
+>Fiyat Kaynağı Ekleme veya Düzenleme</title>
+<para
+>Fiyat kaynağı eklemek veya düzenlemek, en teknik kullanıcılar dışında kimseye önerilmez. HTML okumakta ve karmaşık düzenli ifadeler yazmakta rahat olmalısınız. Bu size uymuyorsa belirli bir kaynakla sorun yaşıyorsanız veya fiyat kaynaklarının hiçbiri sizin için çalışmıyorsa lütfen <link linkend="firsttime.contact"
+>önerilen destek kanallarından</link
+> birini kullanın. Var olan kaynaklardan birinde bulunmayan bir menkul kıymet için fiyat kaynağı arıyorsanız en iyisi bize bu fiyatların alınabileceği bir web sayfası göstermenizdir. Ayrıca gereksinimleriniz için hâlihazırda bir çözümleri olabileceğinden &kmymoney; KDE Topluluk Forumu üyelerine danışabilirsiniz. </para>
+
+<para
+>Bu zorluğa hazırsanız işte böyle çalışır: Fiyat kaynakları ayarlar iletişim kutusunda bulunur. <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>&kmymoney; Uygulamasını Yapılandır</guimenuitem
+></menuchoice
+> menü ögesini seçin. Oradan <guilabel
+>Çevrim İçi Kurlar</guilabel
+> bölümünü seçin. Düzenlemek için var olan bir kaynağı seçebilir veya yeni bir tane oluşturabilirsiniz. Değişikliklerinizi bitirdiğinizde iletişim kutusundan çıkmadan önce <guibutton
+>Güncelle</guibutton
+> düğmesine bastığınızdan emin olun. Değişiklikleriniz varsayılan olarak kaydedilmez. </para>
+
+<para
+>Çevrim içi fiyat kaynağında dikkate alınacak ilk şey URL’dir. Bu, web’den alınan sayfadır. Tüm kaynaklarda bir %1, para birimi kaynaklarında ayrıca bir %2 görürsünüz. Yatırımlar için %1, işlem sembolüyle değiştirilir. Para birimleri için %1 kaynak para birimiyle, %2 hedef para birimiyle değiştirilir. Ardından bu URL alınır, tüm HTML etiketleri (isteğe bağlı olarak) kaldırılır ve etiketleri ayıklanmış dosya sayfa ayrıştırıcısına gönderilir. </para>
+
+<para
+>URL’nin, fiyat alıcının yürütülebilir bir betiğin yolu olarak yorumladığı bir file: URL’si de olabileceğini unutmayın. Belirttiğiniz komut satırı argümanlarını ona geçirir ve o betiğin stdout çıktısını sayfa ayrıştırıcısına verir. Örneğin sembolü tek bir parametre olarak alan, özel fiyat mantığı içeren getquote.sh adında bir betiğiniz olabilir. URL’niz <quote
+>file:/path/to/getquote.sh %1</quote
+> olur. </para>
+
+<para
+>Sayfa ayrıştırıcısı bir sembol, bir tarih ve bir fiyat arar. Düzenli ifadeler, bu ögelerin sayfadan nasıl çıkarılacağını belirtir. &kmymoney; tarafından kullanılan düzenli ifadelerin tam söz dizimi için lütfen <ulink url="https://doc.qt.io/qt-5/qregularexpression.html"
+>QRegularExpression sınıfının</ulink
+> belgelerini gözden geçirin. Her düzenli ifade alanında, ayraç içine alınmış tam olarak bir yakalama ifadesi olmalıdır. Tarih biçimi ise tarih ayrıştırıcısına yıl, ay ve gün sırasını belirtir. Bu tarih biçimi her zaman “%x %x %x” biçiminde olmalıdır; burada x; y, m veya d olur. Tarih ayrıştırıcısı çok akıllıdır. <quote
+>%m %d %y</quote
+>, <quote
+>December 31st, 2005</quote
+> tarihini de <quote
+>12/31/05</quote
+> tarihi kadar kolay ayrıştırır. İki basamaklı yıllar 1950–2049 aralığında yorumlanır. </para>
+</sect3>
+</sect2>
+</sect1>
+
+<sect1 id="details.investments.unimplemented"
+><title
+>Gerçekleştirilmemiş Özellikler</title>
+<para
+>Normalde yatırımlarla ilişkilendirilen ancak &kmymoney; içinde henüz gerçekleştirilmemiş bazı özellikler vardır. Bunlar arasında türevler, opsiyonlar ve vadeli işlemler bulunur; ancak bunlarla sınırlı değildir. Ayrıca bir menkul kıymeti sattığınızda &kmymoney;, belirli hangi hisseleri, &ie; en eskileri mi yoksa en son alınanları mı sattığınızı bilmez; bu nedenle yatırım getirisini hesaplayamaz. Son olarak, herhangi bir ülkenin kendine özgü vergi bildirim gereksinimleriyle ilgili doğrudan bilgisi yoktur; ancak bunlar genellikle, vergi sonuçları olabilecek işlemler için kullandığınız tüm kategorileri vergiyle ilgili olarak imleyerek halledilebilir. </para>
+
+<para
+>&kmymoney; geliştirme takımı bunların ve başka konuların ayırdındadır ve programın yatırımları işleme biçiminin ileride büyük ölçüde yeniden yazılması için gereksinimleri ve notları toplamaktadır. Bu süreç başladığında (şu anda bir takvim yoktur) kullanıcıların bu alandaki ek gereksinimleri ve istekleri hakkında görüş bildirme fırsatı olacaktır. </para>
+</sect1>
+</chapter>

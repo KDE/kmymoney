@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.currencies">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Thomas.Baumgart; &Thomas.Baumgart.mail; </author>
+    <author
+>&Michael.Carpino; &Michael.Carpino.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Para Birimleri</title>
+
+<para
+>&kmymoney;, farklı hesaplarda birden çok para biriminin kullanılmasını destekler. Örneğin avro cinsinden bir tasarruf hesabı, İngiliz sterlini cinsinden bir carî hesap ayarlayabilir ve yine de kredi kartı hesabınızı ABD doları cinsinden tutabilirsiniz. </para>
+
+<sect1 id="details.currencies.basecurrency"
+><title
+>Temel para birimi</title>
+<para
+>İlk &kmymoney; <link linkend="firsttime.newfile"
+> Yeni Dosya Kurulumu</link
+> sırasında temel para birimini seçmeniz istenir. Temel para birimi genellikle ülkenizde kullandığınız para birimidir. Tüm gelir ve gider kategorileri temel para birimini kullanır ve raporlar ona dayanır. Yeni bir hesap ayarladığınızda &kmymoney;, kendiliğinden temel para birimini varsayılan alır. Hesabınız farklı bir para birimi kullanmanızı gerektiriyorsa bunu <link linkend="details.accounts.create.account"
+>Yeni Hesap Kurulumu</link
+> sırasında değiştirebilirsiniz. </para>
+
+<para
+>&kmymoney;, o sırada bilinen tüm para birimlerinin bir listesiyle yayımlanır ve veri dosyanızı oluştururken varsayılan para birimini bu listeden seçersiniz. Veri dosyanızda kullanılan para birimleri listesini <guilabel
+>Para Birimleri</guilabel
+> iletişim kutusunda yönetirsiniz. Bu iletişim kutusunu görüntülemek için <menuchoice
+><guimenu
+>Araçlar</guimenu
+><guimenuitem
+>Para Birimleri…</guimenuitem
+></menuchoice
+> menü ögesini seçin. </para>
+
+<sect2 id="details.currencies.addcurrency"
+><title
+>Veri Dosyanıza Para Birimi Ekleme</title>
+<screenshot>
+  <screeninfo
+>para birimleri iletişim kutusu</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="currency_dialog1.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>para birimleri iletişim kutusu</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Yeni oluşturulmuş bir veri dosyası için Para Birimleri iletişim kutusu yalnızca varsayılan para birimi olarak seçtiğiniz para birimini gösterir. Yeni bir hesap için farklı bir para birimi kullanmak istiyorsanız önce o para birimini eklemelisiniz. <guibutton
+>Ekle</guibutton
+> düğmesine tıkladığınızda, varsayılan para birimini seçtiğiniz listenin aynısı sunulur. Kullanmak istediğiniz para birimini bulmak için listeyi kaydırabilir veya üstteki arama kutusunu kullanabilirsiniz. O para birimine ve <guibutton
+>Tamam</guibutton
+> düğmesine tıklayın. Bunun üzerine Para Birimleri iletişim kutusu, görüntülenen listede o para birimini de içerir ve artık yeni bir hesap oluştururken onu seçebilirsiniz. </para>
+</sect2>
+
+<sect2 id="details.currencies.newcurrency"
+><title
+>Yeni Bir Para Birimi Ekleme</title>
+<screenshot>
+  <screeninfo
+>yeni bir para birimi ekle</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="select_currency.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni bir para birimi ekle</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Sık olmasa da bazen yeni bir para birimi çıkar. Bu, Bitcoin gibi yeni bir sanal para birimi veya bir ülkenin malî politika nedeniyle yaptığı bir değişiklik olabilir. Böyle bir para birimi sonraki &kmymoney; sürümüne eklenecek olsa da hemen kullanmaya başlamanız gerekiyorsa onu veri dosyanıza elle eklemeniz olanaklıdır. </para>
+
+<para
+>Bir para birimini elle eklemek için yukarıda gösterildiği gibi Para Birimleri iletişim kutusunu açın. Var olan herhangi bir para birimine sağ tıklayıp <guimenu
+>Para Birimi Seçenekleri</guimenu
+> bağlam menüsünden <guimenuitem
+>Yeni para birimi</guimenuitem
+> ögesini seçin veya <guibutton
+>Yeni</guibutton
+> düğmesine tıklayın. Bu, <guilabel
+>Para Birimi Düzenleyicisi</guilabel
+> iletişim kutusunu açar. </para>
+
+<screenshot>
+  <screeninfo
+>para birimi düzenleyicisi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="currency_editor.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>para birimi düzenleyicisi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Para Birimi Düzenleyicisi, menkul kıymet ayrıntılarını düzenleme iletişim kutusuna bazı yönlerden benzer. </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>ISO Kodu: para biriminin <ulink url="https://www.iso.org/iso-4217-currency-codes.html"
+>resmî harf kodu</ulink
+>. ISO bir sayısal kod da belirlemiştir; ancak bu, &kmymoney; içinde kullanılmaz. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Ad: Para biriminin tam adı. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Simge: Para birimini temsil eden grafik simge; örneğin ABD doları (USD) için $ veya avro (EUR) için €. Bazı durumlarda simge, yalnızca uygun glifi içeren belirli bir karakter kümesinde belirtilebilir. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>En küçük hesap birimi: Para biriminin resmî olarak desteklenen en küçük birimi. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>En küçük nakit birimi: Gerçekten bir banknotu veya madenî parası olan en küçük birim. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Yuvarlama yöntemi: Bu açılır liste, en küçük hesap biriminin izin verdiğinden daha kesin hesaplanan tutarları yuvarlamak için olası kuralların bir listesini sunar. </para>
+  </listitem>
+  
+  <listitem>
+    <para
+>Fiyat kesinliği: Para birimindeki değerleri kaydetmek için kullanılacak basamak veya ondalık basamak sayısı. </para>
+  </listitem>
+</itemizedlist>
+
+<para
+>Bilgileri girin ve <guilabel
+>Tamam</guilabel
+> düğmesine tıklayın; para birimi oluşturulur. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.currencies.transactions"
+><title
+>Farklı Para Birimleri Kullanan İşlemleri Girme</title>
+<para
+>Birden çok para birimine başvuran bir işlem girildiğinde döviz kuru düzenleyicisi açılır ve bir döviz kuru girmenizi sağlar. Başlangıçta döviz kuru olarak fiyat veri tabanındaki en son fiyat kullanılır. Döviz kurlarını elle girme ve çevrim içi fiyat bilgisi edinme hakkında daha çok bilgi için bkz. <link linkend="details.currencies.prices"
+>Para birimleri için döviz kurlarını girme</link
+>. </para>
+
+<para
+>Döviz kuru, kullanıcı tarafından girildikten sonra isteğe bağlı olarak fiyat veri tabanına kaydedilir. </para>
+</sect1>
+
+<sect1 id="details.currencies.prices"
+><title
+>Para Birimlerinin Döviz Kurları</title>
+
+<sect2
+><title
+>Fiyatları Elle Girme</title>
+<para
+>Fiyat veri tabanı düzenleyicisi de denen <guilabel
+>Fiyat Düzenleyicisi</guilabel
+>, hem yatırımların fiyatlarını hem de para birimleri arasındaki döviz kurlarını girmenizi veya değiştirmenizi sağlar. Onu <menuchoice
+><guimenu
+>Araçlar</guimenu
+><guimenuitem
+>Fiyatlar…</guimenuitem
+></menuchoice
+> menü ögesini kullanarak açabilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>menkul kıymet ve para birimi fiyat düzenleyicisi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="currency_priceeditor.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>menkul kıymet ve para birimi fiyat düzenleyicisi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>İletişim kutusundaki ilk sütun <guilabel
+>Emtia</guilabel
+> olarak etiketlenmiştir ve hem menkul kıymetlerin işlem simgelerini hem de para birimlerinin simgelerini görüntüler. &kmymoney; içinde <quote
+>Fiyat</quote
+>, bir menkul kıymetin bir para birimi cinsinden veya bir para biriminin ikinci bir para birimi cinsinden fiyatıdır. Örneğin bunu yazdığım sırada 1 USD’nin EUR cinsinden fiyatı 0,94’tür; yani 1 USD, 0,94 EUR tutar. İlk para birimi alınan veya satılan, ikincisi ise onu almak veya satmak için kullanılan para birimidir. </para>
+
+<para
+>Yeni bir döviz kurunu elle girmek için <guibutton
+>Yeni</guibutton
+> düğmesine basın; Yeni Fiyat Girdisi iletişim kutusu açılır. </para>
+
+<screenshot>
+  <screeninfo
+>yeni fiyat girdisi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="currency_newpriceentry.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni fiyat girdisi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>İlk para birimini (yukarıdaki örnekte USD) Menkul Kıymet alanına girin. İkinci para birimini (yukarıdaki örnekte EUR) Para Birimi alanına girin. Fiyatın geçerlilik tarihini Tarih alanına girin. </para>
+
+<para
+><guilabel
+>Tamam</guilabel
+> düğmesine basın; ardından <guilabel
+>Döviz Kuru/Fiyatı Düzenleyicisi</guilabel
+> iletişim kutusunu görürsünüz. </para>
+
+<screenshot>
+  <screeninfo
+>döviz kuru/fiyatı düzenleyicisi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="exchange_rate_editor.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>döviz kuru/fiyatı düzenleyicisi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bir fiyatı iki yolla belirtebilirsiniz. <guilabel
+>Şu tutara</guilabel
+> alanını, yani ilk para biriminin ikincisi cinsinden toplam fiyatını veya döviz kurunun kendisini girebilirsiniz. Bu durumda 1 USD’nin kaç EUR ettiğini girdiğinizden bu iki değer aynıdır. Ancak iki para birimi içeren bir işlem girdiğinizde döviz kurunu girmek için de aynı iletişim kutusu kullanılır. O durumda genellikle tutarı girer ve döviz kurunu, yuvarlamayı da halledecek biçimde &kmymoney; uygulamasının hesaplamasına bırakırsınız. </para>
+</sect2>
+
+<sect2
+><title
+>Çevrim İçi Para Birimi Güncellemeleri</title>
+<para
+>&kmymoney;, para birimi dönüşüm oranlarını web’den alabilir. Bir para birimi çifti için tek bir fiyat girdikten sonra çevrim içi kur özelliği, o çifti her zaman seçenekleri arasında listeler. </para>
+
+<para
+>Daha çok ayrıntı için Yatırımlar bölümündeki <link linkend="details.investments.onlinequotes"
+>Çevrim İçi Fiyatlar</link
+> kısmına bakın. </para>
+</sect2>
+</sect1>
+</chapter>
+

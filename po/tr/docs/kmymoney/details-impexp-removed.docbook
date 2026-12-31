@@ -1,0 +1,53 @@
+<!-- This is stuff that was commented out in details.impexp.docbook, from the QIF
+     import section.  I am moving it here to clean up that file, but it is still not
+     sure if this material is still needed anywhere.  I've modified the nesting to
+     make it look more legal.  -->
+
+<sect1 id="details.impexp.removed">
+<sect1info>
+  <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail;</author>
+</sect1info>
+<title
+>Kaldırılan şeyler</title>
+
+<sect2
+><title
+>İçe Aktarılan İşlemleri Kabul Etme</title>
+
+<para>
+<screenshot>
+  <screeninfo
+>İçe aktarılan işlemler</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="qifimportverify.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>İçe aktarılan işlemler</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</para>
+
+<para
+>İşlemlerinizin bazıları defterde kırmızı yanıp sönüyor olabilir. Bunun nedeni, onlara bir kategori atanması gerekmesidir. İçe aktarıcı, geçmiş işlem geçmişinize dayanarak kendiliğinden bir kategori atayamamıştır. </para>
+
+<para
+>İşlem verileri gerekirse düzenlenebilir, hatta silinebilir. Bir işlemi düzenlemek için girdiye çift tıklayın veya girdi vurgulanmışken Enter düğmesine basın. Bitirdiğinizde içe aktarılan işlemleri kabul etmek için <guibutton
+>Tamam</guibutton
+>, kaldırmak için <guibutton
+>İptal</guibutton
+> düğmesine tıklayın. </para>
+</sect2>
+
+
+<sect2
+><title
+>Yatırımları İçe Aktarma</title>
+<para
+>Yatırım işlemleri içeren bir dosyayı içe aktarıyorsanız bu yatırımların önce &kmymoney; dosyanızda bulunması gerektiğini lütfen unutmayın. Eşleştirme için işlem sembolü kullanılır; bu nedenle lütfen &kmymoney; içindeki sembolün, içe aktardığınız dosyadakiyle tam olarak aynı olduğundan emin olun. </para>
+</sect2>
+</sect1>
+

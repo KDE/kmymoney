@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.loans">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Darin.Strait; &Darin.Strait.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Krediler</title>
+
+<sect1 id="details.loans.general"
+><title
+>Kredileri Anlamak</title>
+<note
+><title
+>Geri bildirim isteniyor</title>
+  <para
+>Yazar, sabit bir yinelenen ödemeye ulaşmak için anapara ve faizin nasıl değiştiğini ele alacak biçimde bu bölümün genişletilip genişletilmemesi konusunda geri bildirim almaktan memnun olur. Bundan, &kmymoney; içinde kredi oluşturma bölümünde söz edilmektedir; ancak daha önce söz edilmesi gerekiyor gibi görünmektedir. </para>
+</note>
+
+<para
+>Bu bölüm, &kmymoney; uygulamasının kredileri nasıl işlediğini açıklar. Kredi düzenlemeleri ve uygulamaları yerden yere değişir. Kredilerin ayrıntılı açıklamaları ve yerel düzenlemeler ile uygulamalar hakkında bilgi için lütfen başka kaynaklara bakın. </para>
+
+<para
+>Kredi, borç alanın borç verenden para aldığı ve parayı gelecekte bir veya daha çok geri ödemeyle iade etmeyi kabul ettiği bir anlaşmadır. &kmymoney;, borç alan olarak başkasından para aldığınız veya borç veren olarak başkasına para verdiğiniz kredileri izlemenizi sağlar. Çoğu kişi verdiğinden çok borç alır; bu nedenle genellikle borç alan siz, borç veren ise bir finans şirketi olur. Bir aile üyesine veya arkadaşınıza borç verirseniz bu krediyi izlemek için de &kmymoney; kullanabilirsiniz. </para>
+
+<para
+>Bu kılavuz bir tür finans şirketinden borç aldığınızı varsayar; ancak burada ele alınan konular bir kişiye verebileceğiniz krediler için de aynı ölçüde geçerlidir. Borç almak ile borç vermek arasındaki temel fark, borç alırken faizi izlemek için bir gider kategorisinin, borç verirken ise bir gelir kategorisinin kullanılmasıdır. </para>
+
+<sect2
+><title
+>İlgili Bazı Terimler</title>
+<formalpara
+><title
+>Anapara</title>
+<para
+>Borç alınan tutara <quote
+>anapara</quote
+> veya <quote
+>kredi tutarı</quote
+> denir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Dönem</title>
+<para
+>Bir kredinin süresine kredinin <quote
+>dönemi</quote
+> denir. Dönemin sonunda anaparanın tümü borç verene geri ödenmiş olur. Dönemler genellikle hafta, ay veya yıl olarak ifade edilir. Bir dönem, ödeme sayısıyla da ifade edilebilir. Örneğin haftalık geri ödemeli bir yıllık kredi, bir yıllık kredi veya 52 geri ödemeli kredi olarak tanımlanabilir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Geri Ödemeler</title>
+<para
+>Anapara, borç verene genellikle toplu olarak geri ödenmez. Bunun yerine her biri anaparanın bir bölümünü temsil eden bir dizi geri ödeme yapılır. Bu tür geri ödemelere bazen <quote
+>itfa ödemeleri</quote
+> denir ve &kmymoney; içinde <quote
+>itfa</quote
+>, bir krediyi taksitlerle ödeme eylemi olarak tanımlanır. </para>
+</formalpara>
+
+<formalpara
+><title
+>Ödeme sıklığı</title>
+<para
+>Taksitlerin sıklığına <quote
+>Ödeme Sıklığı</quote
+> denir. Bunun örnekleri haftalık, iki haftalık, aylık, üç aylık veya yıllık olabilir. Buna bazen ödeme dönemi de denir. ABD’de dönemsel ödemeler en sık her ay yapılır; bu nedenle kredinin dönemi bir aydır. </para>
+</formalpara>
+
+<formalpara
+><title
+>Faiz oranı</title>
+<para
+>Borç alan, parayı kullanabilme ayrıcalığı için borç verene, normalde belirli bir dönemde anapara tutarının yüzdesi olarak ifade edilen, <quote
+>faiz</quote
+> adında bir ücret öder. Faiz oranları, kredi süresi boyunca değişmediğinde sabit, zaman içinde değişebildiğinde ise değişken olabilir. Faiz ödemeleri genellikle her dönemsel geri ödemeye katılır. </para>
+</formalpara>
+
+<para
+>&kmymoney; içindeki bir kredinin faiz oranının 0’dan büyük olması gerektiğini unutmayın. Faizsiz alınan veya verilen borçlar bir yükümlülük veya varlık hesabı olarak girilmelidir. </para>
+
+<formalpara
+><title
+>Dönemsel Geri Ödemeler</title>
+<para
+>Geri ödemeler genellikle haftalık, aylık, üç aylık veya yıllık gibi bir takvime göre yapıldığından bunlara <quote
+>dönemsel geri ödemeler</quote
+> denir. Tüm dönemsel geri ödemelerin ve son geri ödemenin toplamı, kredi anaparası ile faizin toplamına eşittir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Ücretler</title>
+<para
+>Faizin yanı sıra, olasılıkla her taksitle birlikte ödenmesi gereken başka ücretler olabilir. Bunlara <quote
+>yinelenen ücretler</quote
+> denir. Yinelenen ücretlere örnekler şunlardır (ancak bunlarla sınırlı değildir): <itemizedlist>
+    <listitem>
+      <para
+><quote
+>Impound</quote
+> veya <quote
+>escrow</quote
+> (emanet) hesabı ödemeleri. Bu tür ödemeler genellikle yıllık veya altı aylık emlak vergilerini ödeyecek fonları tutmak için kullanılır. </para>
+    </listitem>
+
+    <listitem
+><para
+>İpotek sigortası</para
+></listitem>
+
+    <listitem
+><para
+>Maluliyet sigortası</para
+></listitem>
+
+    <listitem
+><para
+>Kredi hesabı işletim ücretleri</para
+></listitem>
+  </itemizedlist>
+</para>
+</formalpara>
+</sect2>
+
+<sect2
+><title
+>Özet</title>
+<para
+>Özetle borç alan, kredinin başında borç verenden toplu bir tutar alır. Borç alan, borç verene dönemsel bir ödeme yapar. Dönemsel ödemenin tutarı; (kredinin bakiyesini veya kalan anaparasını azaltmak için kullanılan) anapara ödemesi, (borç verene, paranın kullanılmasına izin verdiği için ödenen) faiz ödemesi ve (ek giderleri karşılayan) yinelenen ücretlerin toplamıdır. Kredinin sonunda borç alan, anaparanın tümünü geri ödemiş olur. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.loans.example"
+><title
+>Örnek</title>
+<para
+>Örneğin yeni bir otomobil için 25.000,00 $ borç alıp bankaya 60 ay boyunca her ay bir ödeme yapmayı kabul edebilirsiniz. Kredinin faiz oranı yıllık %​5,5 olabilir. </para>
+
+<para
+>Bu senaryoda kredi tutarı 25.000,00 $’dır. Kredinin dönemi 60 ay veya 5 yıldır. 5 yıl boyunca ayda bir ödeme yapılacağından kredinin dönemi 60 ödeme olarak da tanımlanabilir. Dönemsel geri ödemeler ayda bir yapılacağından geri ödeme sıklığı bir aydır. &kmymoney; tarafından hesaplanan dönemsel geri ödeme 477,53 $ olur. </para>
+
+<para
+><quote
+>Kredi planı</quote
+>, bir geri ödemenin yapılması gereken tarihi ve her dönemsel geri ödemenin tutarını gösteren bir çizelge veya tablodur. Bu planlar çoğu zaman dönemsel ödemeyi bileşenlerine ayırır: anapara geri ödemesi, faiz ödemesi ve yinelenen ücret ödemesi. </para>
+</sect1>
+
+<!-- FIXME: this section needs expanding, screenshots of the new loan wizard, and more dtails on the various entry
+     fields.  In particular, it needs an explanation of how fixed payments are calculated by adjusting the amount of
+     principal and interest of each payment, sometimes resulting in a final payment different from the others.  -->
+<sect1 id="details.loans.creation"
+><title
+>Yeni Kredi Oluşturma</title>
+<para
+>&kmymoney; içinde kredi bir hesap türüdür. Bu nedenle yeni bir kredi oluşturmaya <menuchoice
+><guimenu
+>Hesap</guimenu
+><guimenuitem
+>Yeni Hesap</guimenuitem
+></menuchoice
+> menü ögesini seçerek başlarsınız. Sihirbazın size yönelttiği soruları yanıtlayarak sürdürün. </para>
+
+<note>
+<para
+><guilabel
+>Yeni Hesap Kurulumu</guilabel
+> sihirbazı yalnızca bir kredi hesabı ayarlamaz; dönemsel ödemeler için bir <guilabel
+>Planlı işlem</guilabel
+> de oluşturur. Kredi hesabını veya ilişkili planlı işlemi düzenlemeye çalışırsanız <guilabel
+>Kredi Hesabını Düzenleme Sihirbazı</guilabel
+> sunulur. Bu, kredilerin ayrıntılarının tümünü olmasa da birçoğunu ayarlamanızı sağlar. Ne yazık ki hesabın üst hesabı gibi kredi hesabının bazı yönleri şu anda değiştirilemez. </para>
+
+<para
+><link linkend="details.schedules"
+>Planlar Görünümü</link
+>’nü görüntüler, listelenen planlardan herhangi birine sağ tıklar ve açılan menüden <guimenuitem
+>Planlı İşlemi Düzenle</guimenuitem
+> ögesini seçerseniz &kmymoney;, <guilabel
+>Planlı İşlemi Düzenle</guilabel
+> iletişim kutusunu görüntüler. Buna karşılık bunu bir kredi planı için yaparsanız yukarıda sözü edilen <guilabel
+>Kredi Hesabını Düzenleme Sihirbazı</guilabel
+> gösterilir. Ancak <guimenuitem
+>Planlı İşlemi Düzenle</guimenuitem
+> ögesine tıklarken <keycap
+>&Shift;</keycap
+> düğmesini basılı tutarsanız kredi için, yinelenen işlemin bazı ayrıntılarını değiştirebileceğiniz <guilabel
+>Planlı İşlemi Düzenle</guilabel
+> iletişim kutusu gösterilir. </para>
+
+<para
+>Bir krediyle ilişkili planı silerseniz bu eylemi geri alamayacağınızı ve yeni bir kredi hesabı ve plan oluşturarak sıfırdan başlamanız gerekeceğini de unutmayın. </para>
+</note>
+
+<para
+>Diğer tüm hesaplar gibi bir kredi de isteğe bağlı olarak belirli bir kurumla ilişkilendirilebilir. Bir ipotek veya otomobil kredisi şirketinden borç alıyorsanız bu firmayı tanımlayan bir kurum oluşturabilir ve kredinizi o kurumla ilişkilendirebilirsiniz. Ted Amca’nızdan borç alıyorsanız kurum ayarlamaya gerek yoktur. </para>
+</sect1>
+
+<sect1 id="details.loans.extra-payments"
+><title
+>Kredilerde Ek Anapara Geri Ödemesi Yapma</title>
+<para
+>Ek bir anapara geri ödemesi yapmak isterseniz bunu yapabilirsiniz. Defteri kullanarak <link linkend="details.ledger.transactions"
+>bir işlem girmeniz</link
+> yeterlidir. Bu ek anapara geri ödemesi, sonraki dönemsel ödeme için yapılan faiz hesaplamasında dikkate alınır. </para>
+
+<para
+>Ek anapara ödemelerine örnekler şunlardır (ancak bunlarla sınırlı değildir): </para>
+
+<itemizedlist>
+  <listitem
+><para
+>Ayda fazladan $50 ödeme</para
+></listitem>
+
+  <listitem>
+    <para
+>Her dönem için dönemsel anapara geri ödemesini iki katına çıkarma. (Belirli bir dönemin anapara geri ödemesi, kredi planına bakılarak bulunabilir.) </para>
+  </listitem>
+
+  <listitem>
+    <para
+>Her yıl 13. bir anapara geri ödemesi yapma. (Bu, kredinin aylık taksitlerle geri ödendiğini varsayar.) </para>
+  </listitem>
+</itemizedlist>
+
+<note>
+  <para
+>Her dönemsel ödemede geri ödenen anaparayı iki katına çıkarıyorsanız kredi planını her taksit için yeniden hesaplamanız gerekir. Bu, her taksitte gereken anapara geri ödemesi için doğru bir değer bulunmasını sağlar. </para>
+</note>
+</sect1>
+</chapter>
+

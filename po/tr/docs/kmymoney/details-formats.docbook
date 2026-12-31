@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.formats">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Thomas.Baumgart; &Thomas.Baumgart.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Dosya Biçimleri</title>
+
+<para
+>&kmymoney;, <link linkend="details.database"
+>ilişkisel bir veri tabanı</link
+> kullanmayı seçmediğiniz sürece tüm malî bilgilerinizi bir dosyada depolar. Çoğunlukla dosya adı <filename class="extension"
+>.kmy</filename
+> ile biter. Ayrıca &kmymoney; başlatıldığında, bunu yapmamasını söyleyen bir <link linkend="firsttime.launch"
+>komut satırı seçeneği</link
+> kullanmadıkça son açık olan dosyayı açar. Ancak &kmymoney; uygulamasının malî verilerinizi tutmak için kullanabileceği birden çok dosya türü olduğunu bilmek önemlidir. </para>
+
+<para
+>Bu bölüm, &kmymoney; uygulamasının verilerini kalıcı biçimde depolayabileceği dosya biçimlerini açıklar. Verilerinizi yedeklemeyi de ele alır. </para>
+
+<sect1
+><title
+>Veri Dosyası Biçimleri</title>
+<para
+>Genel olarak &kmymoney;, bilgilerini bir &XML; belgesi biçiminde depolar. &kmymoney; yapılandırmasında ayarlanan gerçek biçime bağlı olarak bu &XML; belgesi şu biçimlerde yazılır: <itemizedlist
+> <listitem
+><para
+>UTF-8 ile kodlanmış bir düz metin dosyası olarak,</para
+></listitem
+> <listitem
+><para
+>GZIP sıkıştırması kullanılan sıkıştırılmış bir dosya olarak,</para
+></listitem
+> <listitem
+><para
+>GPG şifrelemesi kullanılan şifrelenmiş bir dosya olarak veya</para
+></listitem
+> <listitem
+> <para
+> UTF-8 ile kodlanmış; ancak tüm kişisel verileriniz karıştırılmış anonim bir düz metin dosyası olarak. </para
+> </listitem
+> </itemizedlist
+> Bunların her biri aşağıdaki kısımlarda daha ayrıntılı açıklanmıştır. </para>
+
+<sect2 id="details.formats.plain"
+><title
+>Düz Metin Dosyası</title>
+<para
+>Sıkıştırma yapılmadığından bu, desteklenen biçimler arasında en çok yer kaplayanıdır. Olağan kullanım için değildir; hata ayıklama amaçlarını ve dosyayı elle değiştirebilmeyi desteklemek için sağlanmıştır. Bir dosya adını <filename class="extension"
+>.xml</filename
+> ile bitirirseniz dosya bu biçimde depolanır. <note
+> <para
+>Dosyanın elle değiştirilmesi olağan kullanıcıya önerilmez ve yalnızca &kmymoney; uygulamasının iç işleyişi tam olarak anlaşılmışsa veya geliştiricilerin yönergeleri ne yapacağınızı söylüyorsa yapılmalıdır. Verilerinize zarar verir veya onları yok ederseniz &kmymoney; geliştiricilerini suçlamayın: Uyarmadı demeyin! </para>
+</note>
+</para>
+</sect2>
+
+<sect2 id="details.formats.compressed"
+><title
+>GZIP ile Sıkıştırılmış Dosya</title>
+<para
+>Bu, dosyayı <filename class="extension"
+>.kmy</filename
+> uzantısıyla depoladığınızda &kmymoney; tarafından kullanılan olağan biçimdir. </para>
+
+<note>
+  <para
+>Yapılandırmada <link linkend="details.formats.encrypted"
+>şifreleme</link
+> seçilmişse dosya, sonraki kısımda açıklandığı gibi şifrelenmiş olarak depolanır. </para>
+</note>
+
+<para
+>GZIP ile sıkıştırılmış bir dosyanın içeriğine bakmak istiyorsanız dosyayı <filename class="extension"
+>.gz</filename
+> ile biten bir dosya adına yeniden adlandırın (&eg; <filename
+>myfinances.kmy</filename
+> dosyasını <filename
+>myfinances.kmy.gz</filename
+> olarak), ardından sıkıştırmayı açmak için <command
+>gunzip</command
+> kullanın ve dosyaya bakın. &kmymoney; sıkıştırılmamış verileri de okuyabildiğinden bir dahaki sefere &kmymoney; içine yüklemeden önce onu sıkıştırmanız gerekmez. Yine de sonrasında kaydederseniz yeniden sıkıştırılmış olarak kaydedilir. Sıkıştırılmamış biçimde yazmak için <link linkend="details.formats.plain"
+><filename class="extension"
+>.xml</filename
+></link
+> uzantısını kullanın. </para>
+</sect2>
+
+<sect2 id="details.formats.encrypted"
+><title
+>GPG ile Şifrelenmiş Dosya</title>
+<para
+>GPG ile şifrelenmiş dosya biçimini kullanmak, kişisel malî verilerinizi depolama aygıtınızda saklamanın çok güvenli bir yöntemidir. &kmymoney; uygulamasına ayarlar iletişim kutusu aracılığıyla verilerinizi şifrelenmiş olarak depolaması söylendiğinde, verileri depolamadan önce GPG’yi ve sağladığınız anahtarı kullanarak şifreler. Şifrelenmiş bir dosyayı açarken anahtarlığınızı açmak için gereken anahtar parolasını girmeniz gerekir. Şifrelenmiş dosyanın kendisi, GPG’nin <emphasis
+>&ASCII; zırhlı</emphasis
+> biçiminde depolanır. <note
+> <para
+>GPG şifrelemesi kullanıldığında GPG, dosyayı gzip kullanarak sıkıştırır da; bu nedenle ek sıkıştırma gerekmez. </para>
+  </note>
+</para>
+
+<sect3 id="details.formats.encrypted.gpgkeys"
+><title
+>GPG Anahtarları</title>
+<para
+>Daha önce posta şifreleme için yapmadıysanız &kmymoney; uygulamasının GPG şifreleme özelliğini kullanmak için bir anahtar çifti oluşturmanız gerekir. Ayrıca <application
+>GPG</application
+> sisteminizde kurulu olmalıdır. </para>
+
+<para
+>Anahtar çiftinin nasıl oluşturulacağı ve ona nasıl bakılacağıyla ilgili ayrıntılar bu belgenin kapsamı dışındadır. Bu konuda kısa bir nasıl yapılır belgesi <ulink url="https://www.gnupg.org/documentation/howtos.en.html"
+>https://www.gnupg.org/documentation/howtos.en.html</ulink
+> adresinde bulunabilir. Çoğu &Linux; dağıtımının web sitesi de o dağıtımda GPG kullanımıyla ilgili yönergeler içerir. </para>
+</sect3>
+
+<sect3 id="details.formats.encrypted.keysettings"
+><title
+>&kmymoney; İçinde Anahtarları Ayarlama</title>
+<para
+>Ayarlar iletişim kutusunun şifreleme sayfasında, şifreleme ve şifre çözme için kullanılacak anahtarı seçebileceğiniz bir açılır liste vardır. Ayrıca liste kutusunda olmayan bir anahtarın kimliğini girebileceğiniz bir alan bulunur. Bu alanın değeri olarak anahtar kimliğini, bu anahtarla ilişkili e-posta adresini veya başka herhangi bir geçerli GPG anahtar tanımlayıcısını kullanabilirsiniz. Anahtar kimliğini girdiğinizde &kmymoney;, geçerliliğini denetler ve bir anahtar bulunursa iletişim kutusunda yeşil bir LED simgesi görüntüler. <caution
+> <para
+>Bu kimlik için hem genel hem de özel anahtarın elinizde olduğundan emin olun. Girilen kimliğin özel anahtarı sizde yoksa dosyayı yeniden açamazsınız. </para>
+  </caution>
+</para>
+</sect3>
+
+<sect3 id="details.formats.encrypted.recoverkey"
+><title
+>&kmymoney; Kurtarma Anahtarı</title>
+<para
+>Ayarlar iletişim kutusunun bu sayfasında, &kmymoney; kurtarma anahtarıyla ek şifreleme yapmayı da seçebilirsiniz. Bu seçenek, o anahtar <application
+>GPG</application
+> anahtarlığınızda depolanmışsa kullanılabilir. Bu seçeneği seçmek, kendi özel anahtarınızı yitirmeniz durumunda bile verilerinizi kurtarmanızı sağlar. Veriler yalnızca kendi anahtarınız için değil, &kmymoney; kurtarma anahtarı için de şifrelendiğinden bu olanaklıdır. Bu anahtara yalnızca seçilmiş &kmymoney; geliştiricileri erişebilir (yazıldığı sırada yalnızca yazarın kendisi). Mayıs 2024 itibarıyla kurtarma anahtarının süresi 7 Ocak 2025’te dolacak biçimde ayarlanmıştır. </para>
+
+<para
+>Olağan koşullarda dosyanızı her zamanki gibi açar, kaydeder ve kapatırsınız. Anahtarınızı yitirmeniz gibi olağan dışı bir durumda, &kmymoney; kurtarma anahtarına erişimi olan geliştiricilerden biriyle iletişime geçip verilerinizi kurtarmak için yardım isteme şansınız vardır. Geliştiricilerle &devlist; adresindeki &kmymoney; geliştirici posta listesine e-posta göndererek iletişime geçebilirsiniz. </para>
+
+<para
+>Kurtarma anahtarını almak için &kmymoney; web sitesinin <ulink url="https://kmymoney.org/recovery.html"
+> KMyMoney kurtarma anahtarı</ulink
+> sayfasına gidin. <quote
+>PGP PUBLIC KEY BLOCK</quote
+> bölümünü (<quote
+>BEGIN</quote
+> ve <quote
+>END</quote
+> satırları dâhil) kopyalayıp bir metin dosyasına kaydedin ve ardından gpg ile içe aktarın. </para>
+
+<para
+>Geliştiricinin veri dosyanızı kurtarmanıza ancak dosyayı kendi anahtarınıza ek olarak kurtarma anahtarıyla da şifrelerseniz yardımcı olabileceğini unutmayın. </para>
+</sect3>
+</sect2>
+
+<sect2 id="details.formats.anonymous"
+><title
+>Anonim Dosya</title>
+<para
+>Bu biçim, olağan veri depolama için kullanılmak üzere tasarlanmamıştır. Bir sorun durumunda, malî verilerinizdeki gizli ayrıntıları açığa vurmadan dosyanızı &kmymoney; geliştirme takımına verebilmeniz için desteklenir. Örneğin kurum, hesap, alacaklı ve kategori adlarını “I000001” ve “A000001” gibi dizgelere değiştirir; hesap numaraları gibi tüm verilerde benzer değişiklikler yapar ve işlem tutarlarını da rastgele değiştirir. </para>
+
+<para
+>Geliştiriciler isterse süzgeç olarak <literal role="filter"
+>Anonymous files</literal
+> seçip <guimenuitem
+>Farklı Kaydet…</guimenuitem
+> menü ögesini kullanarak verilerinizi anonim biçimde depolayın. Bu, dosya uzantısını da <filename class="extension"
+>.anon.xml</filename
+> olarak değiştirir. </para>
+
+<para
+>Sorununuzun hâlâ var olduğunu doğrulamak için bu anonimleştirilmiş dosyayı yeniden yükleyin ve sorununuzu yinelemeye çalışın. Sorun hâlâ varsa daha çok araştırılması için dosyayı &devlist; adresindeki geliştirici posta listesine gönderin. Sorun ortaya çıkmazsa… Şey, şimdi bu senaryoyu düşünmek istemiyorum. </para>
+</sect2>
+
+<sect2
+><title
+>Veri Dosyası Konumları</title>
+<para
+>Yukarıdaki dosya türlerinin tümü yerel bir sabit diskte, USB bellek gibi çıkarılabilir bir aygıtta veya bir ağ konumunda depolanabilir. İşletim sisteminize bağlı olarak uzak bir konumun kullanılmadan önce eşlenmesi veya bağlanması gerekebilir. </para>
+
+<note
+><title
+>Windows’taki Sınırlama</title>
+  <para
+>&Windows; üzerinde bir ağ veya uzak dosya konumunu kullanmak için o konumun bir sürücü harfiyle eşlenmiş olması gerekir. </para>
+</note>
+
+</sect2>
+</sect1>
+
+<sect1 id="details.formats.backup"
+><title
+>Yedekleme</title>
+<para
+>Burada sizi, verilerinizin yedek kopyalarını almanın son derece iyi bir fikir olduğuna inandırmaya çalışmayacağız; umarız buna zaten inanıyorsunuzdur. Bu kısım, bunu yapmanın üç yolunu açıklar; bunlardan birini, ikisini, hatta üçünü birden kullanabilirsiniz. Bunun bir veri dosyasını yedeklemekle ilgili olduğunu unutmayın; verilerinizi depolamak için SQL arka ucu kullanıyorsanız yedek alma yönergeleri için o veri tabanı sisteminin belgelerine bakın. </para>
+
+<sect2
+><title
+>Yedek Dosyası Konumu</title>
+<para
+>Malî durumunuzun daha önceki bir andaki bir yönünü doğrulamak veya birçok veriyi yanlış hesaba aktarmayı geri almak gibi nedenlerle önceki bir duruma dönmek için verilerinizin yedek kopyasına gereksiniminiz varsa yedek kopyanın yerelde mi yoksa bağlı bir ağ sürücüsü gibi başka bir yerde mi depolandığı önemli değildir. Ancak örneğin disk sürücünüzün bozulması durumunda veri kaybından kurtulmak için bir yedek gerekiyorsa yedeğin, birincil veri dosyanızla aynı sürücüde <emphasis
+>olmaması</emphasis
+> çok önemlidir. Ev yangını gibi daha büyük bir felakette ise yangına dayanıklı bir kasada veya fiziksel olarak farklı bir konumda depolanan bir yedek kopyaya gereksiniminiz olur. Yedekleme stratejinizi oluştururken lütfen bunu aklınızda bulundurun. </para>
+</sect2>
+
+<sect2
+><title
+>Otomatik Kaydet</title>
+<para
+>&kmymoney;, veri dosyanızın bir kopyasını düzenli aralıklarla kendiliğinden kaydedebilir. Veriler değiştiyse bunu programı kapatırken de yapabilir. Bu davranış, &kmymoney; <link linkend="details.settings.general.global"
+>yapılandırma iletişim kutusunun Genel bölümündeki Genel sekmesinde</link
+> yapılandırılabilir. </para>
+</sect2>
+
+<sect2
+><title
+>Dosya Kopyası</title>
+<para
+>SQL deposu kullanmıyorsanız verileriniz sıkıştırılmış ve şifrelenmiş olabilir; ancak sıradan bir dosyada tutulur. Verilerinizi <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Kaydet</guimenuitem
+></menuchoice
+> menü ögesiyle her kaydettiğinizde tüm verileriniz, önceki sürümün yerini alacak biçimde bir dosyaya yazılır. Verilerinizi yedeklemenin en kolay yolu o dosyanın bir kopyasını oluşturmaktır. Tek bir kopya, özgün dosyanızdan farklı bir klasördeyse aynı dosya adını bile taşıyabilir; ancak birden çok kopya saklayacaksanız her dosya adına geçerli tarih ve saatin bir biçimini eklemek mantıklıdır. Bunları bir ağ sürücüsüne, bir USB depolama aygıtına veya hatta bir optik aygıta kaydedebilirsiniz. Bu yöntemin başlıca olumsuz yönü, tüm yedekleri izlemenizin gerekmesidir; ancak en çok esnekliği sağlar. </para>
+</sect2>
+
+<sect2
+><title
+>Yedekle Komutu</title>
+<para
+>İşleri biraz kolaylaştırmak için <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Yedekle</guimenuitem
+> </menuchoice
+> menü ögesini seçebilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>dosya yedekleme</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="file-backup.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>dosya yedekleme</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+><guibutton
+>Tamam</guibutton
+> düğmesine tıkladığınızda &kmymoney;, adının sonuna tarih (YYYY‒AA‒GG biçiminde) eklenmiş olarak veri dosyanızın bir kopyasını oluşturur. Bunun, bu yöntemle günde yalnızca bir yedek oluşturulabileceği anlamına geldiğini unutmayın. Aynı gün hâlihazırda bir yedek oluşturduysanız &kmymoney;, önceki yedeği değiştirmek mi yoksa iptal etmek mi istediğinizi sorar. </para>
+
+<para
+>&kmymoney;, bu dosyayı <guilabel
+>Bağlama noktası</guilabel
+> alanında belirtilen dizine kaydeder. Dizinin tam yolunu elle yazabilir veya <guibutton
+>Seç…</guibutton
+> düğmesine tıklayıp dosya tarayıcısını kullanarak ona gidebilirsiniz. Dizin, yerel bir depolama aygıtında olabilir veya bir ağ klasörü olabilir. </para>
+
+<para
+>Belirtilen dizin aslında her zaman bağlı olmayan bir depolama aygıtının bağlama noktasıysa <guilabel
+>Yedeklemeden önce bu dizini bağla</guilabel
+> onay kutusunu işaretleyebilirsiniz. Bunu, her zaman bağlı olan sıradan bir ağ dosya paylaşımı için kullanmayın. </para>
+</sect2>
+</sect1>
+</chapter>

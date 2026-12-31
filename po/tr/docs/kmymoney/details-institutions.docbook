@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.institutions">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Roger.Lum; &Roger.Lum.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Kurumlar</title>
+
+<para
+>&kmymoney; içindeki kurumlar, hesapları gruplandırmanın bir yoludur. Çoğunlukla bankalar ve aracı kurumlar gibi malî kurumlardır; ancak cebinizdeki nakit ve aslında bir malî kurumda tutulmayan diğer varlıkların hesapları için <quote
+>Kendim</quote
+> veya perakende mağazalardaki tüm kredi kartı ve diğer hesaplarınızı gruplandırmak için <quote
+>Mağazalar</quote
+> gibi istediğiniz herhangi bir şey de olabilir. </para>
+
+<sect1 id="details.institutions.view"
+><title
+>Kurumlar Görünümü</title>
+<para
+>Kurumlar Görünümü, ilgili kurumlarının altında gruplandırılmış tüm hesapların bir özetini sunar. Herhangi bir kurumun altındaki hesap listesi, kurum adının solundaki oka tıklanarak genişletilebilir veya daraltılabilir. Listelenen son kurum “Kurum atanmamış hesaplar”dır. </para>
+
+<para
+>Kurumlar Görünümü, hesapla ilgili bilgileri gösteren birkaç sütun görüntüler. Her kurumdaki tüm hesapların toplam değerini de gösterir. Herhangi bir sütun başlığına sağ tıklayıp sütun adının yanındaki onay kutusunu seçerek veya seçimini kaldırarak hangi sütunların gösterileceğini seçebilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>kurum görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="institution_view.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>kurum görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Ad</term>
+    <listitem>
+      <para
+>Kurumun veya hesabın adı. Bu sütun her zaman görüntülenir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Bakiye</term>
+    <listitem>
+      <para
+>Hesabın geçerli bakiyesi. Kurumlar için değer görüntülenmez. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Toplam Değer</term>
+    <listitem>
+      <para
+>Hesaplar için bu, bakiyeyle aynı değerdir. Kurumlar için o kurumdaki tüm hesapların bakiyelerinin toplamıdır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>IBAN</term>
+    <listitem>
+      <para
+>Hesap bilgileri iletişim kutusundaki ilgili alana bir değer girilmişse <acronym
+><ulink url="https://en.wikipedia.org/wiki/International_Bank_Account_Number"
+>IBAN</ulink
+> </acronym
+> (Uluslararası Banka Hesap Numarası) gösterilir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Banka Kodu</term>
+    <listitem>
+      <para
+><ulink url="https://en.wikipedia.org/wiki/Bank_code"
+>Banka Kodu</ulink
+>. Bu tanımlayıcı, farklı ülkelerde farklı biçimlendirilir ve kullanılır. ABD’de routing veya routing transit number, Birleşik Krallık’ta sort code olarak bilinir. Şu anda &kmymoney; tarafından kullanılmamaktadır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>SWIFT/BIC</term>
+    <listitem>
+      <para
+><acronym
+><ulink url="https://en.wikipedia.org/wiki/ISO_9362"
+>SWIFT/BIC</ulink
+></acronym
+> (Society for Worldwide Interbank Financial Telecommunication/Business Identifier Code — Dünya Bankalar Arası Malî Telekomünikasyon Birliği/Kurum Tanımlama Kodu) </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+</sect1>
+
+<sect1 id="details.institutions.institution"
+><title
+>Kurum seçenekleri</title>
+<para
+>Bir kurum adına sağ tıklamak, size birkaç seçenek sunan bir Kurum Seçenekleri menüsü açar. <guimenuitem
+>Yeni Kurum…</guimenuitem
+> ögesini seçmek, yeni bir kurum oluşturmak için gereken tüm bilgileri girebileceğiniz Yeni Kurum iletişim kutusunu açar. <guimenuitem
+>Kurumu Düzenle…</guimenuitem
+> ögesini seçmek, kurum ayrıntılarını değiştirebileceğiniz düzenlenebilir bir pencere açar. <guimenuitem
+>Kurumu Sil</guimenuitem
+> ögesini seçmek, kurumu veri dosyasından tümüyle kaldırır. O kurumla ilişkili hesaplar kalır; ancak hiçbir kurumla ilişkili olmaz. <guimenuitem
+>Yeni Hesap…</guimenuitem
+> ögesini seçmek, sonraki kısımda daha ayrıntılı açıklanan yeni hesap sürecinde size adım adım yol gösterir. </para>
+
+<screenshot>
+  <screeninfo
+>kurum seçenekleri alt menüsü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="institution_options.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>kurum seçenekleri alt menüsü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<sect2 id="details.institutions.new"
+><title
+>Yeni Kurum</title>
+<screenshot>
+  <screeninfo
+>yeni kurum</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="newinst.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni kurum</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<note
+><para
+>Yeni bir kurum oluşturabilmek için önce açık bir dosyanız olmalıdır. Var olan bir dosyanız yoksa <link linkend="firsttime.newfile"
+>bir tane oluşturmanız</link
+> gerekir. </para
+></note>
+
+<para
+>Yeni Kurum iletişim kutusunda yalnızca ad zorunludur; diğer tüm alanlar isteğe bağlıdır. Kişisel bilgiler iletişim kutusunda olduğu gibi, bu veriler şu anda &kmymoney; tarafından kullanılmamaktadır; ancak bazı ögeler gelecek sürümlerde belirli özellikler için gerekli olabilir. Özellikle <ulink url="https://en.wikipedia.org/wiki/Bank_code"
+>Banka Kodu</ulink
+> ve <acronym
+> <ulink url="https://en.wikipedia.org/wiki/ISO_9362"
+>BIC (Bank Identifier Code)</ulink
+></acronym
+> çevrim içi bankacılık için gerekli olacaktır; ancak bu, bankanızın bulunduğu ülkeye bağlı olabilir. </para>
+</sect2>
+
+<sect2
+><title
+>Hesap Seçenekleri</title>
+<para
+>Yukarıda ele alınan seçenekler, Kurumlar Görünümü’nde listelenen kurumlarla ilgilidir. Bu görünümdeki satırların çoğu hesaptır. Bir hesap adına sağ tıklamak Hesap Seçenekleri menüsünü açar. Bu menünün girdileri ve ayrıntıları <link linkend="details.accounts.options"
+>Hesaplar bölümünün</link
+> sonunda ele alınmıştır. </para>
+</sect2>
+</sect1>
+</chapter>

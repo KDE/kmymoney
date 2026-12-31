@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.categories">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Roger.Lum; &Roger.Lum.mail;</author>
+    <author
+>&Michael.Carpino; &Michael.Carpino.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+
+<title
+>Kategoriler</title>
+
+<para
+>Kategoriler, &kmymoney; içinde özel bir hesap türü olarak işlenir; bu nedenle kategorilerin birçok özelliği diğer hesaplarınkine çok benzer. </para>
+
+<sect1 id="details.categories.view"
+><title
+>Kategoriler Görünümü</title>
+<screenshot>
+  <screeninfo
+>kategoriler görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="categories.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>kategoriler görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Kategoriler Görünümü, geçerli veri dosyanızda var olan tüm kategorilerin bir özetini sunar. Hesaplar Görünümü’ne benzer biçimde kategoriler, gelir ve gider olarak gruplandırılır. Kurumlar ve Hesaplar görünümlerinde olduğu gibi, kategori listesi türün veya adın solundaki oka tıklanarak genişletilebilir veya daraltılabilir. Varlık ve yükümlülük hesaplarında olduğu gibi kategoriler de üst ögeleri en üst düzeydeki Gelir veya Gider yerine başka bir kategori olan alt kategoriler olabilir. </para>
+
+<para
+>Hesaplar Görünümü’ne benzer biçimde Kategoriler Görünümü de her kategoriyle ilgili açıklayıcı ve özet bilgiler içeren birkaç sütun görüntüler. Hesaplar Görünümü’nde olduğu gibi, herhangi bir sütun başlığına sağ tıklayıp sütun adının yanındaki onay kutusunu seçerek veya seçimini kaldırarak hangi sütunların gösterileceğini seçebilirsiniz. </para>
+
+<para
+>Kategoriler için kullanılabilen Ad, Tür, Vergi, KDV, Bakiye ve Toplam Değer sütunları, hesaplardakilerle aynıdır. Çevrim İçi, Hesap Numarası ve IBAN kategoriler için geçerli değildir. Kullanılabilir bir ek sütun vardır. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>MM</term>
+    <listitem>
+      <para
+>Bu kategori için işlem girilirken belirli koşullarda maliyet merkezi atamasının gerekli olduğunu belirtir. Bu, yakın zamanda eklenmiş ve henüz gerçekleştirilmemiş bir özelliktir; bu nedenle bu sütun şu anda kullanılmamaktadır. Ayrıca yapım zamanındaki bir yapılandırma ayarının değerine bağlı olarak hiç görünmeyebilir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="details.categories.create"
+><title
+>Kategori Oluşturma</title>
+<para
+>Yeni bir kategori oluşturmanın üç yolu vardır: <menuchoice
+> <guimenu
+>Kategori</guimenu
+> <guimenuitem
+>Yeni Kategori</guimenuitem
+></menuchoice
+> menü ögesini seçmek, Kategoriler Görünümü’ndeki ağaçta bir üst ögeye sağ tıklayıp <guimenuitem
+>Yeni Kategori</guimenuitem
+> seçeneğini seçmek veya defterde bir işlem eklerken veya düzenlerken yeni kategorinin adını doğrudan yazmak. Bu adımlardan herhangi biri sizi <guilabel
+>Yeni Kategori Oluştur</guilabel
+> iletişim kutusuna yönlendirir. Bu iletişim kutusu üç sekme içerir: <guilabel
+>Genel</guilabel
+>, <guilabel
+>Hiyerarşi</guilabel
+> ve <guilabel
+>Vergi</guilabel
+>. Genel sekmesinde yeni kategori adı, türü ve para birimi (varsayılan para birimi önceden seçilidir) için düzenlenebilir alanların yanı sıra Son Çek Numarası ve Notlar seçenekleri ile maliyet merkezi atamasının gerekli olup olmadığını belirten bir onay kutusu bulunur. Hiyerarşi sekmesinde kategori için uygun üst ögeyi seçebilirsiniz. Son olarak Vergi sekmesinde, KDV desteğini etkinleştirip yapılandıracak alanlar ve bu kategoriyi vergiyle ilgili raporlara katacak bir onay kutusu vardır. </para>
+
+<screenshot>
+  <screeninfo
+>yeni kategori oluştur</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="categoryedit.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni kategori oluştur</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect1>
+
+<sect1 id="details.categories.edit"
+><title
+>Kategori Düzenleme</title>
+<para
+>Bir kategoriyi düzenlemek için Kategoriler Görünümü’nde kategori adına sağ tıklayın ve <guimenuitem
+>Kategoriyi Düzenle…</guimenuitem
+> ögesini seçin. <guilabel
+>Yeni Kategori Oluştur</guilabel
+> iletişim kutusuyla aynı üç sekmeyi (Genel, Hiyerarşi ve Vergi) içeren bir pencere görünür. Her sekme, kategorinin belirli ayrıntılarını düzenlemenizi sağlar. </para>
+
+<para
+>Genel sekmesi; kategorinin adını, kategoriyi oluştururken girdiğiniz notları ve Son çek numarasını düzenlemenizi sağlar. Tür ve Para Birimi, ilk değerlerinden değiştirilemez. </para>
+
+<para
+>Hiyerarşi sekmesi, başka bir kategoriye tıklayıp onu üst öge yaparak seçili kategorinin üst ögesini değiştirmenizi sağlar. Ayrıca bir kategoriyi sürükleyip yeni üst ögesinin altına bırakabilirsiniz. </para>
+
+<para
+>Vergi sekmesi, KDV ayrıntılarını atamanızı veya değiştirmenizi ya da otomatik KDV atamasını değiştirmenizi sağlar. Kategorinin vergiyle ilgili raporlara katılıp katılmayacağını da belirleyebilirsiniz. </para>
+</sect1>
+
+<sect1 id="details.categories.vat">
+<sect1info>
+  <author
+>&Thomas.Baumgart; &Thomas.Baumgart.mail;</author>
+</sect1info>
+<title
+>KDV Desteği</title>
+	
+<para
+>Bir gider/gelir kategorisini KDV kategorisine dönüştürebilirsiniz; bu, kategorinin devlete yapılacak KDV ödemesini oluşturan tüm bölmeleri alacağı anlamına gelir. Belirli bir yüzde oranı da girebilirsiniz. </para>
+ 
+<para
+>Kategorilere bir KDV kategorisi atanabilir; bu, &kmymoney; uygulamasının bir kategorinin işlemini biri kategori, diğeri KDV için olmak üzere iki parçaya bölmesini sağlar. Brüt/net tutar anahtarının ayarına bağlı olarak, işlem için girdiğiniz tutar brüt veya net tutardır. </para>
+ 
+<para
+>Örnek: Almanya’da üç KDV yüzdesi vardır (%​0, %​7 ve %​19). Bu nedenle “Ödenen KDV” adında bir ana kategorim ve her yüzde oranı için bir tane olmak üzere üç alt kategorim var. Bunları hem gelir hem de gider tarafında oluşturuyorum; böylece toplam altı kategorim oluyor. Satın aldığım mallar için “KDV kategorisi ataması” olarak yukarıda sözü edilen kategorilerden birini seçiyorum. </para>
+ 
+<para
+>Mal satın aldığımda bunları bir işleme giriyorum. Brüt tutar girme yöntemini seçtiğimi varsayalım; kategoriyi ve tutarı girdiğimde &kmymoney;, bir KDV ataması olduğunu algılar, KDV bölümünü hesaplar, KDV hesabı ve KDV tutarıyla ikinci bir bölme oluşturur ve kategori tutarını azaltır. </para>
+<para
+>Buna karşılık net tutar girme yöntemini seçtiyseniz girdiğiniz tutar KDV hariç sayılır. &kmymoney;, KDV bölümünü hesaplar, KDV hesabı için ayrı bir bölme oluşturur ve kategori tutarını girildiği gibi bırakır. </para>
+<para
+>Aynısı gelir kategorileri için de ancak ters yönde geçerlidir. Umarım anlaşılır olmuştur. </para>
+
+</sect1>
+
+<sect1 id="details.categories.delete"
+><title
+>Kategori Silme</title>
+<para
+>Kategori silmek, hesap silmeye benzer. Bir kategoriyi silmek için Kategoriler Görünümü’nde adına sağ tıklayın ve <guimenuitem
+>Kategoriyi Sil…</guimenuitem
+> ögesini seçin. Kategoriyle ilişkili işlem, planlı işlem veya bütçe yoksa ve kategori, herhangi bir alacaklının yeni işlemleri için varsayılan kategori olarak ayarlanmamışsa silinir. </para>
+
+<para
+>Kategoride bu ögelerden biri varsa kategori silinmeden önce tüm bu ögelerin yeniden atanabileceği başka bir kategori seçmenizi sağlayan bir açılır pencere görüntülenir. </para>
+
+<para
+>Başka kategorilerin üst ögesi olan bir kategoriyi silerseniz o kategoriyi tüm alt kategorileriyle birlikte mi yoksa yalnızca üst kategoriyi mi silmek istediğinizi seçmeniz için bir iletişim kutusu görüntülenir. Yalnızca üst kategoriyi silmeyi seçerseniz tüm alt kategorileri onun üst kategorisine taşınır. </para>
+
+<para
+>Bazı kategorilerin silinmesinin, hem verilerinin nereye yeniden atanacağını hem de alt kategorilerin silinip silinmeyeceğini sorabileceğini unutmayın. </para>
+</sect1>
+
+<sect1 id="details.categories.open_ledger"
+><title
+>Bir Kategorinin Defterini Açma</title>
+<para
+>Kategoriler için menü seçenekleri, o kategorinin defterini açma seçeneğini içerir. Bu seçenek seçildiğinde &kmymoney;, o kategoriyi Defterler Görünümü’ndeki bir sekmede görüntüler ve seçili kategorinin tüm işlemlerini gösterir. Bu, seçili kategorinin tüm işlemlerini ayrıntılı olarak tezce gözden geçirmenizi sağlar. Ardından belirli bir işlemle ilgili ek ayrıntılar almak için herhangi bir işleme sağ tıklayabilir, hatta işlemi düzenleyebilirsiniz. </para>
+</sect1>
+</chapter>
+

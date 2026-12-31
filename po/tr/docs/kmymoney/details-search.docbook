@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.search">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Darin.Strait; &Darin.Strait.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>=a</title>
+
+<para
+>Verilerinizde, belirttiğiniz ölçütlere göre işlem aramak için <guilabel
+>İşlemler Ara</guilabel
+> iletişim kutusunu kullanabilirsiniz. İletişim kutusuna <menuchoice
+><guimenu
+>Düzen</guimenu
+> <guimenuitem
+>İşlem Bul…</guimenuitem
+></menuchoice
+> menü ögesini seçerek veya <keycombo action="simul"
+>&Ctrl; &Shift;<keycap
+>F</keycap
+></keycombo
+> yazarak erişebilirsiniz. </para>
+
+<para
+>Bu iletişim kutusunda iki ana sekme vardır. <guilabel
+>Kriter</guilabel
+> sekmesi, arama ölçütlerini belirtmek için bir dizi alt sekme görüntüler. <guibutton
+>Bul</guibutton
+> düğmesine basıldığında arama başlatılır ve Kriter alt sekmelerinin herhangi birinde girilen tüm ölçütler dikkate alınır. </para>
+
+<para
+>Arama tamamlandıktan sonra sonuçlar <guilabel
+>Sonuç</guilabel
+> sekmesinde görüntülenir. &kmymoney;, sonuç listesinin altında arama ölçütlerini karşılayan işlem sayısını gösterir. Sonuç listesindeki tek bir işleme çift tıklamak, o işlem seçili olarak uygun defteri açar. </para>
+
+<para
+><guibutton
+>Sıfırla</guibutton
+> düğmesi, tüm ölçüt alt sekmelerindeki tüm alanları varsayılanlara sıfırlar. Bu, yeni arama ölçütleri belirtmenizi sağlar. </para>
+
+<para
+><guibutton
+>Kapat</guibutton
+> düğmesi, <guilabel
+>İşlemler Ara</guilabel
+> iletişim kutusunu kapatır. </para>
+
+<sect1 id="details.search.criteria"
+><title
+>Arama Ölçütleri</title>
+<para
+>Ana Kriter sekmesinin altında, her biri farklı türde bir arama ölçütü belirtmenizi sağlayan birkaç alt sekme vardır. &kmymoney;, ölçütleri belirtme alanının altında, arama için şu anda belirtilmiş farklı ölçüt türlerinin her birini listeler. </para>
+
+<sect2 id="details.search.text"
+><title
+>Metin</title>
+<screenshot>
+  <screeninfo
+>işlemler ara, kriter sekmesi, metin alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="find-text.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlemler ara, kriter sekmesi, metin alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sekme, aranacak metni belirtmenizi sağlar. Metnin aramada nasıl kullanılacağını denetleyen bir açılır liste alanı ve iki onay kutusu da vardır. </para>
+
+<para
+>Varsayılan olarak arama, basit alt dizgelerle eşleşir. Örneğin: </para>
+
+<para>
+<itemizedlist>
+  <listitem>
+    <para
+><quote
+>Best</quote
+>, <quote
+>Best Cakes, Inc.</quote
+> adını bulur</para>
+  </listitem>
+  <listitem>
+    <para
+><quote
+>est</quote
+> de <quote
+>Best Cakes, Inc.</quote
+> adını bulur </para>
+  </listitem>
+</itemizedlist>
+</para>
+
+<para
+>Metin alanının yanındaki açılır liste alanında, metni içeren işlemleri bulmak istiyorsanız <guilabel
+>İçerir</guilabel
+> veya belirtilen metni içermeyen işlemleri bulmak istiyorsanız <guilabel
+>İçermez</guilabel
+> ögesini seçin. </para>
+
+<para
+><guilabel
+>BÜYÜK/küçük harf duyarlı</guilabel
+> kutusunu işaretlerseniz arama büyük/küçük harfe duyarlı olur. Örneğin bu seçenek ayarlanmışsa <quote
+>best</quote
+>, <quote
+>Best Cakes, Inc.</quote
+> adını bulmaz. </para>
+
+<para
+><guilabel
+>Metine düzenli ifade gibi davran</guilabel
+> kutusunu işaretlerseniz metin bir düzenli ifade olarak işlenir. Düzenli ifade oluşturma ayrıntıları için &Qt; belgelerindeki <ulink url="https://doc.qt.io/qt-5/qregularexpression.html"
+>QRegularExpression sınıfına</ulink
+> bakın. </para>
+</sect2>
+
+<sect2 id="details.search.account"
+><title
+>Hesap</title>
+<screenshot>
+  <screeninfo
+>işlemler ara, kriter sekmesi, hesap alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="find-account.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlemler ara, kriter sekmesi, hesap alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sekme, aranacak hesapları belirtmenizi sağlar. </para>
+
+<para
+>Hesaplar ağaç biçiminde görüntülenir. Arama için imlenen hesaplar bir onay kutusuyla belirtilir. <guibutton
+>Tümü</guibutton
+> düğmesine tıklarsanız tüm hesaplar arama için imlenir. <guibutton
+>Hiçbiri</guibutton
+> düğmesine tıklarsanız hiçbir hesap arama için imlenmez. Tek tek hesaplar, hesap adının yanındaki kutuya &LMB; ile tıklanarak imlenebilir veya imi kaldırılabilir. Tüm bir hesap hiyerarşisi, kutuya &RMB; ile tıklanarak imlenebilir veya imi kaldırılabilir. </para>
+</sect2>
+
+<sect2 id="details.search.date"
+><title
+>Tarih</title>
+<screenshot>
+  <screeninfo
+>işlemler ara, kriter sekmesi, tarih alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="find-date.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlemler ara, kriter sekmesi, tarih alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sekme, hangi tarihlerin aranacağını belirtmenizi sağlar. Tarih, işlemin gönderim tarihini belirtir. </para>
+
+<para
+><quote
+>Erim</quote
+> açılır listesi, başlangıç ve bitiş tarihi denetimlerini ayarlamanın kullanışlı bir yolunu sağlar. Başlangıç ve bitiş denetimleri ayrı ayrı değiştirilebilir. Tarihler elle girilebilir; alanın sağındaki aşağı oka tıklamak, tarihi seçmek için tipik bir takvim araç takımı açar. Denetimler var olmayan tarihleri girmenizi önler. Tarih değerleri, imleç bir tarihin belirli bir bölümündeyken yukarı ve aşağı oklara tıklanarak da değiştirilebilir. </para>
+</sect2>
+
+
+<sect2 id="details.search.amount"
+><title
+>Tutar</title>
+<screenshot>
+  <screeninfo
+>işlemler ara, kriter sekmesi, tutar alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="find-amount.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlemler ara, kriter sekmesi, tutar alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sekme, hangi tutarların aranacağını belirtmenizi sağlar. </para>
+
+<para
+>Kesin bir tutar veya bir tutar erimi arayabilirsiniz. Hesap makinesi simgesine tıklarsanız bir değer girmenize yardımcı olacak küçük bir ekran hesap makinesi açılır. </para>
+</sect2>
+
+<sect2 id="details.search.category"
+><title
+>Kategori</title>
+<screenshot>
+  <screeninfo
+>işlemler ara, kriter sekmesi, kategori alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="find-category.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlemler ara, kriter sekmesi, kategori alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sekme, hangi kategorilerin aranacağını belirtmenizi sağlar. </para>
+
+<para
+>Kategoriler, hesaplara benzer biçimde ağaç olarak görüntülenir. Arama için imlenen kategoriler bir onay kutusuyla belirtilir. <guibutton
+>Tümü</guibutton
+> düğmesine tıklarsanız tüm kategoriler arama için imlenir. <guibutton
+>Gelir</guibutton
+> düğmesine tıklarsanız tüm gelir kategorileri imlenir, tüm gider kategorilerinin imi kaldırılır. <guibutton
+>Gider</guibutton
+> düğmesine tıklarsanız tüm gelir kategorilerinin imi kaldırılır, tüm gider kategorileri imlenir. <guibutton
+>Hiçbiri</guibutton
+> düğmesine tıklarsanız hiçbir kategori arama için imlenmez. </para>
+
+<para
+>Tek tek kategoriler, kategori adının yanındaki onay kutusuna &LMB; ile tıklanarak imlenebilir veya imi kaldırılabilir. Tüm bir kategori hiyerarşisi, kutuya &RMB; ile tıklanarak imlenebilir veya imi kaldırılabilir. </para>
+</sect2>
+
+<sect2 id="details.search.tag"
+><title
+>Künye</title>
+<screenshot>
+  <screeninfo
+>işlemler ara, kriter sekmesi, künye alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="find-tag.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlemler ara, kriter sekmesi, künye alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sekme, hangi künyelerin aranacağını belirtmenizi sağlar. </para>
+
+<para
+>Arama için imlenen künyeler işaretli bir kutuyla belirtilir. <guibutton
+>Tümünü Seç</guibutton
+> düğmesine tıklarsanız tüm künyeler arama için imlenir. <guibutton
+>Tümünün Seçimini Kaldır</guibutton
+> düğmesine tıklarsanız hiçbir künye arama için imlenmez. Tek tek künyeler, adın yanındaki onay kutusuna tıklanarak imlenebilir veya imi kaldırılabilir. </para>
+
+<para
+><guilabel
+>Künyesiz işlemleri seç</guilabel
+> kutusunu işaretlerseniz yalnızca künyesi olmayan işlemler seçilir. </para>
+</sect2>
+
+<sect2 id="details.search.payee"
+><title
+>Alacaklı</title>
+<screenshot>
+  <screeninfo
+>işlemler ara, kriter sekmesi, alacaklı alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="find-payee.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlemler ara, kriter sekmesi, alacaklı alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sekme, hangi alacaklıların aranacağını belirtmenizi sağlar. </para>
+
+<para
+>Arama için imlenen alacaklılar bir kutuyla belirtilir. <guibutton
+>Tümünü Seç</guibutton
+> düğmesine tıklarsanız tüm alacaklılar arama için imlenir. <guibutton
+>Tümünün Seçimini Kaldır</guibutton
+> düğmesine tıklarsanız hiçbir alacaklı arama için imlenmez. Tek tek alacaklılar, alacaklı adının yanındaki kutuya tıklanarak imlenebilir veya imi kaldırılabilir. </para>
+
+<para
+><guilabel
+>Alacaklısız işlemleri seç</guilabel
+> kutusunu işaretlerseniz yalnızca alacaklısı olmayan işlemler seçilir. </para>
+</sect2>
+
+<sect2 id="details.search.details"
+><title
+>Ayrıntılar</title>
+<screenshot>
+  <screeninfo
+>işlemler ara, kriter sekmesi, ayrıntılar alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="find-details.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>İşlemler Ara iletişim kutusu, Ayrıntılar sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sekme, çeşitli ek arama ölçütleri belirtmenizi sağlar. </para>
+
+<para>
+  <itemizedlist>
+    <title
+>Tür, aşağıdakilerden biri olabilir:</title>
+    <listitem
+><para
+>Tüm türler</para
+></listitem>
+    <listitem
+><para
+>Ödemeler</para
+></listitem>
+    <listitem
+><para
+>Mevduatlar</para
+></listitem>
+    <listitem
+><para
+>Havaleler</para
+></listitem>
+  </itemizedlist>
+
+  <itemizedlist>
+    <title
+>Durum, aşağıdakilerden biri olabilir:</title>
+    <listitem
+><para
+>Tüm durumlar</para
+></listitem>
+    <listitem
+><para
+>Mutabık değil</para
+></listitem>
+    <listitem
+><para
+>Temizlendi</para
+></listitem>
+    <listitem
+><para
+>Mutabık</para
+></listitem>
+  </itemizedlist>
+
+  <itemizedlist>
+    <title
+>Geçerlilik, aşağıdakilerden biri olabilir:</title>
+    <listitem
+><para
+>Herhangi bir işlem</para
+></listitem>
+    <listitem
+><para
+>Geçerli işlem</para
+></listitem>
+    <listitem
+><para
+>Geçersiz işlem</para
+></listitem>
+  </itemizedlist>
+</para>
+
+<para
+>Belirli bir işlem numarasını veya bir işlem numarası erimini arayabilirsiniz. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.search.results"
+><title
+>Arama Sonuçları</title>
+<para
+><guilabel
+>Sonuç</guilabel
+> sekmesi, girdiğiniz arama ölçütleriyle eşleşen her işlem için Giriş (giriş tarihi, isteğe bağlı), Tarih (gönderim tarihi), Hesap, Alacaklı, Ayrıntılar (not), C (mutabakat durumu), Azalış ve Artış bilgilerini görüntüler. Sonuç listesinin başlık satırına &RMB; ile tıklamak, isteğe bağlı sütunların görüntülenmesini açıp kapatmanızı sağlar. </para>
+
+<para
+>Bir işleme çift tıklamak, o işlem seçili olarak ilgili hesap defterini görüntüler. </para>
+</sect1>
+</chapter>

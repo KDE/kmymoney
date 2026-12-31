@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.aqbanking">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Ralf.Habacker; &Ralf.Habacker.mail; </author>
+  </authorgroup>
+  <date
+>2025‒07‒31</date>
+  <releaseinfo
+>5.2.70</releaseinfo>
+</chapterinfo>
+<title
+>Çevrim İçi Bankacılık</title>
+
+<para
+>Çevrim içi bankacılık, “Ayarlar → AqBanking’i Yapılandır” menü girdisi seçilerek yapılandırılır, </para>
+
+<para>
+<screenshot>
+  <screeninfo
+>KMyMoney yapılandırma menüsü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="config_menu.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>KMyMoney yapılandırma menüsü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</para>
+
+<para
+>Bu menü ögesi, ilişkili KBanking eklentisi etkinleştirildikten sonra görünür; bu, “KMyMoney Uygulamasını Yapılandır” menü ögesi aracılığıyla, sol pencere alanındaki “Eklentiler” girdisi seçildikten sonra yapılabilir. </para>
+
+<para>
+<screenshot>
+  <screeninfo
+>KMyMoney yapılandırma menüsü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="configure_plugins.png"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>KMyMoney yapılandırma menüsü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot
+>KBanking satırının önündeki onay kutusunun işaretli olduğundan emin olun. </para>
+
+<sect1>
+<title
+>AqBanking Kurulumu</title>
+<para
+>“AqBanking’i Yapılandır” menü girdisine bastıktan sonra aşağıdaki iletişim kutusunu görürsünüz: </para>
+
+<para>
+<screenshot>
+  <screeninfo
+></screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="aqbanking-wizard-page1.png"/>
+    </imageobject>
+  </mediaobject>
+</screenshot>
+</para>
+
+<para
+>Ekleme iki adımda gerçekleşir. İlk adım bir kullanıcı, ikinci adım bir hesap eklemektir. </para>
+</sect1>
+
+<sect1 id="create_user">
+  <title
+>Kullanıcı Oluşturma</title>
+  <para
+>“Kullanıcı oluştur” düğmesine bastıktan sonra aşağıda gösterilen “Yeni kullanıcı sihirbazı” iletişim kutusuna yönlendirilirsiniz: </para>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-page1.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+<sect2 id="hbci_create_user">
+  <title
+>HBCI İçin Kullanıcı Oluşturma</title>
+<sect3 id="hbci_select_online_banking_protocol">
+  <title
+>Çevrim İçi Bankacılık Protokolünü Seçme</title>
+  <para
+>“Sonraki” düğmesine bastıktan sonra kullanılabilir çevrim içi bankacılık protokollerinin bir listesini görürsünüz: </para>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-page2-hbci.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="hbci_configuring_a_account">
+  <title
+>HBCI Hesabını Yapılandırma</title>
+  <para
+>“AqHBCI kullanan HBCI arka ucu” ögesini seçip “Sonraki” düğmesine bastıktan sonra güvenlik türünü seçebileceğiniz aşağıdaki sayfayı görürsünüz: </para>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-hbci-page1.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+  <para
+>Bankaların desteklediği güvenlik türleriyle ilgili bazı ayrıntılar için bkz. <ulink url="https://www.aquamaniac.de/rdm/projects/aqbanking/wiki/AqBanking6_Bankentabelle#section-2"
+>AqBanking6 Banka Tablosu</ulink
+>. Bankanız orada listelenmemişse önce PIN/TAN’ı denemelisiniz. </para>
+</sect3>
+<sect3 id="hbci_setup_pintan">
+  <title
+>PIN/TAN Kurulumu</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-hbci-page2.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="hbci_select_bank_and_server_url">
+  <title
+>Banka ve Sunucu URL’sini Seçme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-hbci-page3.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+  <para
+><ulink url="https://www.aquamaniac.de/rdm/projects/aqbanking/wiki/AqBanking6_Bankentabelle"
+>AqBanking6 Bankentabelle</ulink
+> adresinde, çalıştığı bilinen banka sunucu URL’lerinin bir listesini bulabilirsiniz. </para>
+</sect3>
+<sect3 id="hbci_select_bank_account_and_user_name">
+  <title
+>Banka Hesabını ve Kullanıcı Adını Seçme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-hbci-page4.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="hbci_choose_extended_settings_or_continue">
+  <title
+>Genişletilmiş Ayarları Seçme veya Sürdürme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-hbci-page5.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="hbci_select_extended_settings">
+  <title
+>Genişletilmiş Ayarları Seçme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-hbci-page6.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="hbci_finish_creating_user">
+  <title
+>Kullanıcı Oluşturmayı Bitirme</title>
+  <para
+>“Sonraki” düğmesine bastıktan sonra AqBanking, sunucuyla iletişime geçer ve sunucu sertifikasını ve banka bilgilerini alır. </para>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-hbci-page7.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+  <para
+>“Kapat” düğmesine bastıktan sonra kullanıcı hesabınız oluşturulmuş olur. </para>
+</sect3>
+<sect3 id="add_account">
+  <title
+>Hesap Ekleme</title>
+  <para
+>Kullanıcı hesabı ekleme hatasız tamamlandıysa verilen bankayla ilişkili hesaplar, hesap listesinde hâlihazırda bulunmalıdır. </para>
+</sect3>
+</sect2>
+<sect2 id="paypal_create_user">
+  <title
+>PayPal</title>
+<sect3 id="paypal_select_online_banking_protocol">
+  <title
+>Çevrim İçi Bankacılık Protokolünü Seçme</title>
+  <para
+>“Sonraki” düğmesine bastıktan sonra kullanılabilir çevrim içi bankacılık protokollerinin bir listesini görürsünüz: </para>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-paypal-page1.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="paypal_info_page_1">
+  <title
+>PayPal İçin Kullanıcı Yapılandırma</title>
+  <para
+>“PayPal” seçeneğini seçip “Sonraki” düğmesine bastıktan sonra aşağıdaki bilgi sayfasını görürsünüz: </para>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-paypal-page2.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+  <para
+>Sürdürmek için “Çalıştır” düğmesine basın. </para>
+</sect3>
+<sect3 id="paypal_user_name_and_email">
+  <title
+>Kullanıcı Adını ve PayPal E-posta Adresini Girme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-paypal-page3.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="paypal_api_password_and_signature">
+  <title
+>API Ayarlarını Seçme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-paypal-page4.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="paypal_info_page_2">
+  <title
+>Kullanıcı Oluşturulmadan Önceki Özet Bilgiler</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-paypal-page5.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="paypal_setup_password">
+  <title
+>PayPal Kullanıcısı İçin Yeni Parola Girme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-paypal-page6.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="paypal_finish_creating_user">
+  <title
+>Kullanıcı Oluşturmayı Bitirme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-user-wizard-paypal-page7.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+  <para
+>“Bitir” düğmesine bastıktan sonra kullanıcı hesabı oluşturulmuş olur. </para>
+  <para
+>Kalan adım, bu kullanıcıya dayalı yeni bir hesap oluşturmaktır. </para>
+</sect3>
+<sect3 id="paypal_choose_backend">
+  <title
+>PayPal Hesabı Ekleme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-account-wizard-paypal-page1.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+<sect3 id="paypal_add_account">
+  <title
+>PayPal Hesabı Ekleme</title>
+  <screenshot>
+    <screeninfo
+></screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="aqbanking-account-wizard-paypal-page2.png"/>
+      </imageobject>
+    </mediaobject>
+  </screenshot>
+</sect3>
+</sect2>
+</sect1>
+</chapter>

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sect1 id="reference.widgets">
+<sect1info>
+  <authorgroup>
+    <author
+>&Thomas.Baumgart; &Thomas.Baumgart.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2</releaseinfo>
+</sect1info>
+
+<title
+>Araç Takımları</title>
+
+<para
+>&kmymoney;, diğer uygulamalarda bulunmayan bazı özel araç takımları içerir. Bu araç takımlarının kullanımı bu bölümde açıklanmıştır. </para>
+
+<sect2 id="reference.widgets.datepicker">
+<title
+>Tarih Girişi ve Tarih Seçicisi</title>
+
+<para
+>&kmymoney;, belirli bir tarihle ilgili bilgiye, &eg; bir işlemin gönderim tarihine veya bir hesabın açılış tarihine gereksinim duyduğunda kullanıcıya <emphasis
+>tarih giriş araç takımını</emphasis
+> sunar. Bu araç takımı; yerel ayarlarınızın belirttiği tarih ayırıcısı karakterleriyle ayrılmış, <emphasis
+>gün</emphasis
+>, <emphasis
+>ay</emphasis
+> ve <emphasis
+>yıl</emphasis
+> gösteren üç alandan oluşur. Tarihin yanındaki aşağı oka basarsanız program <emphasis
+>tarih seçici</emphasis
+> araç takımını açar. </para>
+
+<para>
+<screenshot>
+  <screeninfo
+>Tarih araç takımı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="date_widget.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Tarih araç takımı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</para>
+
+<para
+>Tarih giriş araç takımında <emphasis
+>gün</emphasis
+>, <emphasis
+>ay</emphasis
+> ve <emphasis
+>yıl</emphasis
+> alanları arasında geçiş yapmak için &Left;/&Right; imleç düğmeleri kullanılabilir. &Up;/&Down; imleç düğmeleri kullanılarak seçili alanın değeri artırılabilir/azaltılabilir. <keycap
+>+</keycap
+> veya <keycap
+>=</keycap
+> ve <keycap
+>-</keycap
+> düğmeleri, tek bir gün artırmak/azaltmak için kullanılabilir. <keycap
+>]</keycap
+> veya <keycap
+>}</keycap
+> ve <keycap
+>[</keycap
+> veya <keycap
+>{</keycap
+> düğmeleri, tek bir ay artırmak/azaltmak için kullanılabilir. <keycap
+>'</keycap
+> veya <keycap
+>"</keycap
+> ve <keycap
+>;</keycap
+> veya <keycap
+>:</keycap
+> düğmeleri, tek bir yıl artırmak/azaltmak için kullanılabilir. Ay ve yıl sınırları dikkate alınır ve gerekirse artırılır/azaltılır; örneğin 31 Ocak tarihini artırmak için <keycap
+>+</keycap
+> kullanmak onu 1 Şubat olarak değiştirir. </para>
+
+<para
+>Aşağıdaki ek kısayollar da kullanılabilir: </para>
+
+<para>
+  <itemizedlist>
+    <listitem>
+      <para
+><keycap
+>M</keycap
+>, tarihi geçerli ayın ilk gününe ayarlar</para>
+    </listitem>
+    <listitem>
+      <para
+><keycap
+>H</keycap
+>, tarihi geçerli ayın son gününe ayarlar</para>
+    </listitem>
+    <listitem>
+      <para
+><keycap
+>Y</keycap
+>, tarihi geçerli yılın ilk gününe ayarlar</para>
+    </listitem>
+    <listitem>
+      <para
+><keycap
+>R</keycap
+>, tarihi geçerli yılın son gününe ayarlar</para>
+    </listitem>
+    <listitem>
+      <para
+><keycap
+>T</keycap
+>, tarihi bugünün tarihine ayarlar</para>
+    </listitem>
+  </itemizedlist>
+</para>
+
+<para
+>Tarih fareyle de değiştirilebilir. <emphasis
+>Gün</emphasis
+>, <emphasis
+>ay</emphasis
+> veya <emphasis
+>yıl</emphasis
+> alanına tıklamak alanı seçer. Ardından değer, &Up;/&Down; imleç düğmeleri kullanılarak artırılabilir/azaltılabilir. Ayrıca &Right;/&Left; imleç düğmelerini kullanırsanız farklı bir alana geçtiğinizde alanın tümü seçilir ve o alanın yeni değerini doğrudan yazabilirsiniz. </para>
+
+<para
+>Tarih seçicisi araç takımı, seçili ayın adını ve yılı gösterir. Bunun üzerinde, görüntülenen ay ve yılın her iki yanında ikişer tane olmak üzere dört ok düğmesi vardır. En soldaki düğmeler yılı ve ayı azaltmak için, yılın sağındaki düğmeler ise ayı ve yılı artırmak için kullanılır. En sağdaki düğme tarih seçicisini kapatır. </para>
+
+<para
+>Düğmelerin altında araç takımı, seçili ay için bir takvim sayfası sunar. Takvimde bir güne tıklamak o tarihi seçer, tarih seçicisini kapatır ve seçili tarihi <emphasis
+>gün</emphasis
+>, <emphasis
+>ay</emphasis
+> ve <emphasis
+>yıl</emphasis
+> alanlarına aktarır. </para>
+
+<para
+>Tarih seçicisi araç takımının altında bir düğme, bir metin düzenleme alanı ve bir birleşik giriş kutusu vardır. Düğmeye basmak, tarih seçicisinde bugünün tarihini seçer. Metin alanı, belirli bir tarih girmek için kullanılabilir. &Enter; düğmesine basmak, o tarihi tarih seçici araç takımında gösterir. Birleşik giriş kutusu, kullanıcının belirli bir haftayı seçmesini ve oradan bir tarih seçmeyi sürdürmesini sağlar. </para>
+
+<para
+>Geçersiz bir tarih girilirse tarih seçicisi kırmızı bir çerçeve gösterir ve bir ipucu hatayla ilgili ayrıntıları gösterir. </para>
+</sect2>
+
+<sect2 id="reference.widgets.value">
+<title
+>Değer Girişi</title>
+
+<para
+>Değer giriş araç takımı, bir metin alanından (rakamları, binlik ayırıcılarını ve ondalık sembollerini kabul eder) ve sağındaki bir düğmeden oluşur. Değeri girmek için rakamları kullanın. Kesirli bölümü, yerelinizin ondalık ayırıcısını girerek ayırın. Sağdaki düğmeye tıklarsanız veya sayısal bir işlemi temsil eden bir düğmeye (&eg; <keycap
+>+</keycap
+>, <keycap
+>-</keycap
+>, <keycap
+>/</keycap
+>, <keycap
+>*</keycap
+> veya <keycap
+>%</keycap
+>) basarsanız küçük bir hesap makinesi açılır ve son değeri hesaplamanızı sağlar. </para>
+
+<para
+>Negatif değerler, değerin önüne eksi imi konularak girilebilir. Yereliniz negatif sayıları değerin çevresinde ayraçlarla görüntüleyecek biçimde ayarlanmışsa değer, değer giriş araç takımında da ayraç içine alınabilir. </para>
+
+<para>
+<screenshot>
+  <screeninfo
+>Değer araç takımı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="value_widget.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Değer araç takımı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</para>
+
+<para
+>Hesap makinesi araç takımını tıpkı olağan bir hesap makinesi gibi kullanın ve bitirdiğinizde <guibutton
+>=</guibutton
+> düğmesine tıklayarak veya klavyenizde <keycap
+>=</keycap
+> düğmesine basarak ondan ayrılın. </para>
+</sect2>
+
+<sect2 id="reference.widgets.payee">
+<title
+>Alacaklı/Ödeyen Girişi</title>
+
+<para
+>Alacaklı/ödeyen girmek için kullanılan araç takımı, tipik bir birleşik giriş kutusuna çok benzer; ancak bazı ek özellikleri vardır. </para>
+
+<para>
+<screenshot>
+  <screeninfo
+>Alacaklı araç takımı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="payee_widget.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Alacaklı araç takımı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</para>
+
+<para
+>Bir işlem için alacaklı/ödeyen girmeniz istendiğinde klavyenizdeki düğmelere basarak adı girmeye başlayabilirsiniz. &kmymoney; tarafından tutulan alacaklı/ödeyen listesinde girilen karakterlerle eşleşen girdiler olduğu sürece bunlar, metin giriş alanının altındaki veya üzerindeki bir kutuda sunulur. Fareyi veya &Up;/&Down; düğmelerini kullanarak bu listeden bir ad seçilebilir. Klavye kullanıldığında ayrıca &Enter; düğmesine basarak girdiyi seçmeniz gerekir. Giriş alanının sağındaki X’e tıklamak alanı temizler. X’in sağındaki aşağı oka tıklamak, olası alacaklıların/ödeyenlerin tam listesini görüntüler. </para>
+
+<para
+>&kmymoney; tarafından henüz bilinmeyen bir ad girilirse yeni bir alacaklı/ödeyen kaydı oluşturmak isteyip istemediğiniz sorulur. İstemezseniz alan boşaltılır. Aksi takdirde kayıt oluşturulur ve listeye eklenir. </para>
+</sect2>
+
+<sect2 id="reference.widgets.category">
+<title
+>Kategori/Hesap Girişi</title>
+
+<para
+>Kategori veya hesap girme alanı, yukarıda alacaklılar/ödeyenler için açıklanana çok benzer. </para>
+
+<para>
+<screenshot>
+  <screeninfo
+>Kategori araç takımı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="category_widget.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Kategori araç takımı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</para>
+
+<para
+>Giriş alanının sağında, temizlemek için kullanılan X ile tam listeyi görüntüleyen aşağı ok arasında, <link linkend="details.ledgers.split"
+>Bölme Düzenleyicisi</link
+>’ni açan bir böl simgesi vardır. </para>
+
+</sect2>
+</sect1>

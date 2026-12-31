@@ -1,0 +1,1053 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.accounts">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Michael.T.Edwardes; &Michael.T.Edwardes.mail; </author>
+    <author
+>&Roger.Lum; &Roger.Lum.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+
+<title
+>Hesaplar</title>
+
+<para
+>&kmymoney; dosyanız bir veya daha çok hesap içerir. Tüm paranız bu hesaplardan birindedir. Birkaç farklı hesap türü vardır. Tipik <quote
+>Varlık</quote
+> hesapları banka hesaplarını, nakdi ve yatırımları içerir. Tipik <quote
+>Yükümlülük</quote
+> hesapları ise kredi kartlarını ve kredileri içerir. </para>
+
+<para
+>İki hesap türü daha vardır: <quote
+>Gelir</quote
+> ve <quote
+>Gider</quote
+>. Bu hesaplar <quote
+>Kategoriler</quote
+>dir ve işlemlerinizi düzenlemenin bir yoludur. &kmymoney; içinde hesap olarak işlenirler ve <link linkend="details.categories"
+>Kategoriler</link
+> bölümünde daha ayrıntılı açıklanırlar. Gelir ve gider hesapları her zaman Kategoriler Görünümü’nde görüntülenir; ancak &kmymoney; uygulamasını, bunları Hesaplar Görünümü’nde de gösterecek biçimde <link linkend="details.settings"
+>yapılandırabilirsiniz</link
+>. </para>
+
+<para
+>Hesap türü olarak <quote
+>Özkaynak</quote
+> da görebilirsiniz. Bu türdeki hesaplar, &kmymoney; içinde diğer hesapların açılış bakiyesi işlemlerini tutmak için kullanılan özel hesaplardır. </para>
+
+<para
+>Listede ilk sırada görüntülense de son tür <quote
+>Sık Kullanılan</quote
+>’dır. Bunlar, hesabı oluştururken veya düzenlerken ayrıntılarında <quote
+>sık kullanılan</quote
+> hesap olarak belirttiğiniz, başka herhangi bir türdeki hesaplardır. </para>
+
+<sect1 id="details.accounts.view"
+><title
+>Hesaplar Görünümü</title>
+<screenshot>
+  <screeninfo
+>hesaplar görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="account_view.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>hesaplar görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Hesaplar Görünümü, tüm hesapların bir özetini sunar. Kurumlar Görünümü’ne benzer; ancak hesaplar, hesap türüne göre gruplandırılır. Herhangi bir hesap türünün altındaki (veya alt hesaplar için üst hesabın altındaki) hesap listesi, türün veya adın solundaki oka tıklanarak genişletilebilir veya daraltılabilir. </para>
+
+<para
+>Kurumlar Görünümü’ne benzer biçimde Hesaplar Görünümü de her hesapla ilgili açıklayıcı ve özet bilgiler içeren birkaç sütun görüntüler. Kurumlar Görünümü’nde olduğu gibi, herhangi bir sütun başlığına sağ tıklayıp sütun adının yanındaki onay kutusunu seçerek veya seçimini kaldırarak hangi sütunların gösterileceğini seçebilirsiniz. </para>
+
+<para
+>Bu bölümün kalanı, Varlık ve Yükümlülük hesaplarının işlevlerine odaklanır. Gelir ve gider hesapları, &ie; Kategoriler, <link linkend="details.categories"
+>Kategoriler</link
+> bölümünde açıklanmıştır. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Ad</term>
+    <listitem>
+      <para
+>Hesabın adı. Bu sütun her zaman görüntülenir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Tür</term>
+    <listitem>
+      <para
+>Hesabın türü, &eg; Tasarruf, Carî, Kredi Kartı, Hisse Senedi &etc; </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Çevrim İçi</term>
+    <listitem>
+      <para
+>Bu hesabın çevrim içi erişim için yapılandırılıp yapılandırılmadığını belirtir. Hesapları çevrim içi erişim için yapılandırma süreci <link linkend="details.impexp"
+>İçe ve Dışa Aktarma bölümünde</link
+> açıklanmıştır; ancak kullanılabilir ayarların ayrıntıları aşağıda, <link linkend="details.accounts.edit"
+>Hesap Bilgilerini Düzenleme</link
+> bölümündedir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Vergi</term>
+    <listitem>
+      <para
+>Bu hesabın vergi açısından önemli olarak yapılandırılıp yapılandırılmadığını belirtir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>KDV</term>
+    <listitem>
+      <para
+>Bu hesabın işlemlere KDV uygulayacak biçimde yapılandırılıp yapılandırılmadığını belirtir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Bakiye</term>
+    <listitem>
+      <para
+>Hesabın, hesap oluşturulurken seçilen para birimiyle gösterilen geçerli bakiyesi. </para>
+    </listitem>
+  </varlistentry>
+  
+  <varlistentry>
+    <term
+>Toplam Değer</term>
+    <listitem>
+      <para
+>Bu, bakiyeyle aynı değerdir; ancak her zaman veri dosyası oluşturulurken seçilen temel para birimiyle gösterilir. Bu değerler, genel hesap türü satırı için toplanır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Numara</term>
+    <listitem>
+      <para
+>Girildiyse hesap numarası. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>IBAN</term>
+    <listitem>
+      <para
+>Hesap bilgileri iletişim kutusundaki ilgili alana bir değer girilmişse <acronym
+><ulink url="https://en.wikipedia.org/wiki/International_Bank_Account_Number"
+>IBAN</ulink
+></acronym
+> (Uluslararası Banka Hesap Numarası) gösterilir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="details.accounts.create"
+><title
+>Hesap Oluşturma</title>
+<note
+><para
+>Yeni bir hesap oluşturabilmek için önce açık bir dosyanız olmalıdır. Var olan bir dosyanız yoksa <link linkend="firsttime.newfile"
+>bir tane oluşturmanız</link
+> gerekir. </para
+></note>
+
+<para
+>Yeni bir hesap oluşturmak için <menuchoice
+> <guimenu
+>Hesap</guimenu
+><guimenuitem
+>Yeni Hesap…</guimenuitem
+></menuchoice
+> menü ögesini seçebilir veya araç çubuğundaki <guiicon
+><inlinemediaobject
+><imageobject
+><imagedata fileref="newacct.png" format="PNG"/></imageobject
+></inlinemediaobject
+> </guiicon
+> yeni hesap simgesini kullanabilirsiniz. Hesaplar Görünümü’nden de hesap oluşturabilirsiniz; Görünüm Seçicisi’nde Hesaplar simgesine tıklayın, ardından Varlık veya Yükümlülük ağaç simgesine sağ tıklayıp açılır menüden <guimenuitem
+>Yeni Hesap…</guimenuitem
+> ögesini seçin. </para>
+
+<sect2 id="details.accounts.create.institution"
+><title
+>Kurum (Banka) Adı</title>
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — kurum</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz1.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — kurum</phrase>
+      </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>İlk adım, hesap için bir kurum seçmektir. Bu hesap daha önce oluşturduğunuz bir kuruma aitse kurumu açılır listeden seçebilirsiniz. Yeni bir kurum oluşturmak istiyorsanız <guibutton
+>Yeni Kurum</guibutton
+> düğmesine tıklayın. Bu, önceki bölümde açıklanan Yeni Kurum iletişim kutusunu açar. Bu bir banka hesabı değilse veya çevrim içi bankacılık kullanmak istemiyorsanız kurum belirtmeniz gerekmez. </para>
+
+<para
+>Hesap numarası ve <ulink url="https://en.wikipedia.org/wiki/International_Bank_Account_Number"
+> <acronym
+>IBAN</acronym
+> (Uluslararası Banka Hesap Numarası)</ulink
+>, &kmymoney; için zorunlu değildir. Bu alanlar boş bırakılabilir ve sonradan doldurulabilir. Hesap numarası, <link linkend="details.impexp.ofxdirectconnect"
+>çevrim içi bankacılık</link
+> için ve veri içe aktarmalarının doğru hesabı kullanmasını sağlamak için kullanılabilir. <acronym
+>IBAN</acronym
+>, KBanking eklentisi tarafından kullanılabilir. </para>
+
+<para
+>Sonraki adıma geçmek için <guibutton
+>Sonraki</guibutton
+> düğmesine tıklayın. </para>
+</sect2>
+
+<sect2 id="details.accounts.create.account"
+><title
+>Hesap</title>
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — hesap ayrıntıları</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz2.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — hesap ayrıntıları</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Önce hesap için bir ad girin. Bu ad, hesabı tanımlamak için kullanılır. </para>
+
+<para
+>Ardından açılır listedeki türlerden hesabın türünü seçin. Farklı hesap türleri &kmymoney; içinde farklı biçimde işlendiğinden hesabı oluştururken doğru türü seçmek önemlidir. Ayrıca farklı hesap türleri farklı kurulum bilgileri gerektirir ve yeni hesap kurulum sihirbazında bu bilgileri toplamak için farklı sayfalar görüntülenebilir. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Carî</term>
+    <listitem>
+      <para
+>Herhangi bir banka veya kredi birliğinden alabileceğiniz olağan bir carî hesap. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Tasarruf</term>
+    <listitem>
+      <para
+>Herhangi bir banka veya kredi birliğinden alabileceğiniz olağan bir tasarruf hesabı. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Kredi Kartı</term>
+    <listitem>
+      <para
+>Kredi kartınızı temsil eden bir hesap. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Nakit</term>
+    <listitem>
+      <para
+>Genellikle cüzdanınızdaki nakit gibi bankada tutulmayan hesaplar için kullanılan genel amaçlı bir hesap. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Kredi</term>
+    <listitem>
+      <para
+>Borç alınan veya verilen bir krediyi yönetmek için kullanılan hesap. Kredi hesabında &kmymoney;, kredinin kalan anaparasını izlemenize yardımcı olmak için faiz ödemelerini kendiliğinden hesaplar. Faizsiz krediler, paranın borç verilmesine veya alınmasına göre aşağıdaki düz Varlık veya Yükümlülük türünü kullanmalıdır. Süregelen ödemeleri yönetmek için bir <link linkend="details.schedules"
+>planlı işlem</link
+> oluşturulabilir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Yatırım</term>
+    <listitem>
+      <para
+>Hisse senedi, tahvil veya yatırım fonu gibi bir yatırımı yönetmek için kullanılan hesap. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Varlık</term>
+    <listitem>
+      <para
+>Yukarıdaki türlerden birine uymayan bir varlığı yönetmek için kullanılan hesap. Örneğin bir aracın değerini izlemek için kullanılabilir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Yükümlülük</term>
+    <listitem>
+      <para
+>Yukarıdaki türlerden birine uymayan bir borcu veya gelecekteki bir gideri yönetmek için kullanılan hesap. En çok faizsiz krediler için kullanılır. Faiz hesaplanması gerekiyorsa yukarıdaki Kredi türünü kullanmalısınız. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Özkaynak</term>
+    <listitem>
+      <para
+>Bu türdeki hesaplar, diğer hesaplardaki açılış bakiyesi işlemleri için kullanılır. &kmymoney; bu türde bir hesabı kendiliğinden oluşturur ve bir başkasını oluşturmak nadiren gerekir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>Açılır listeden hesap için kullanılacak para birimini seçin. Varsayılan, veri dosyası oluşturulurken seçilen para birimidir. </para>
+
+<para
+>Hesabın açıldığı tarihi girin veya sağdaki simgeyi kullanarak takvimden seçin. Hesap açılış tarihinden önceki bir tarihle işlem giremezsiniz; ancak gerekirse bu tarihi sonradan değiştirebilirsiniz. </para>
+
+<para
+>Hesabın açılış bakiyesini girin. Bu var olan bir banka hesabıysa bu bilgi hesap özetinizde bulunur. Yeni bir hesapsa açılış bakiyesi sıfır olarak bırakılabilir. </para>
+
+<para
+><emphasis
+>Sık Kullanılan Hesap</emphasis
+> onay kutusunu seçmek, bazı &kmymoney; iletişim kutularında ve görünümlerinde daha kolay erişim sağlar. Bazı yerlerde buna <emphasis
+>Yeğlenen</emphasis
+> hesap da denmiştir. </para>
+
+<para
+>Sonraki adıma geçmek için <guibutton
+>Sonraki</guibutton
+> düğmesine tıklayın. </para>
+</sect2>
+
+<sect2
+><title
+>Kredi Kartı Hesapları</title>
+<para
+>Kredi Kartı hesabı oluştururken, temel bilgileri girip <guibutton
+>Sonraki</guibutton
+> düğmesine tıkladıktan sonra isterseniz &kmymoney; uygulamasının sizin için bir <link linkend="details.schedules"
+>Planlı İşlem</link
+> oluşturmasını sağlayabilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — planlı işlemli kredi kartı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz6.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — planlı işlemli kredi kartı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Böyle bir işlemin oluşturulmasını istiyorsanız onay kutusunun seçili olduğundan emin olun ve gerekli bilgileri girin. </para>
+
+<para
+>Sürdürmek için <guibutton
+>Sonraki</guibutton
+> düğmesine tıklayın. </para>
+</sect2>
+
+<sect2
+><title
+>Yatırım Hesapları</title>
+<para
+>&kmymoney; içinde yatırım hesapları yalnızca menkul kıymetler (hisse senetleri, tahviller &etc;) içerir, nakit içermez. (Yatırım hesabı için açılış bakiyesi belirtememenizin nedeni budur.) Yatırım hesabındaki bir işlem nakit gerektirir veya üretirse (hisse senedi alımı veya satımı gibi) nakit için bir aracı kurum hesabı kullanılır. Aracı kurum hesapları, <link linkend="details.investments"
+>Yatırımlar</link
+> bölümünde ayrıntılı açıklanmıştır. Yeni bir yatırım hesabı oluşturduğunuzda, temel bilgileri girip <guibutton
+>Sonraki</guibutton
+> düğmesine tıkladıktan sonra ilişkili bir aracı kurum hesabı oluşturma seçeneğiniz olur. </para>
+
+<para
+>Yatırım hesaplarının nakit de tutabilmesi için birçok istek gelmiştir ve bu, şu anda olanaklı olmayan başka şeylerle birlikte büyük olasılıkla gelecekteki bir &kmymoney; sürümünde olanaklı olacaktır. Ancak bu, önemli bir çaba gerektirir ve yakın gelecekte beklenmemektedir. </para>
+
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — yatırım</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz7.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — yatırım</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Aracı kurum hesabını burada oluşturmak genellikle en iyisidir; hesaba, sonuna “(Aracı Kurum)” eklenmiş olarak yatırım hesabıyla aynı ad verilir. Şu anda bu noktada aracı kurum hesabı için açılış tarihi veya bakiyesi belirtmek olanaklı değildir; bunu, hesap oluşturulduktan sonra hesap ayrıntılarını düzenleyerek yapabilirsiniz. </para>
+</sect2>
+
+<sect2
+><title
+>Kredi Hesapları</title>
+<para
+>Kredi hesapları, faizli ve planlı geri ödemeli kredileri yönetmenize yardımcı olacak özel özellikler içerir. &kmymoney; uygulamasına krediyle ilgili bilgileri verirseniz &kmymoney;, faiz ödemelerini ve kredinin kalan anaparasını izlemenize yardımcı olabilir. </para>
+
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — kredi ayrıntıları</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz8_1.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — kredi ayrıntıları</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Ayrıntılar sayfasında krediyle ilgili genel bilgileri girersiniz. </para>
+
+<para
+>Önce borç mu aldığınızı yoksa borç mu verdiğinizi seçin. Borç alıyorsanız kredi bir Yükümlülük hesabı, borç veriyorsanız bir Varlık hesabı olur. </para>
+
+<para
+>Ardından kredinin alacaklısını veya ödeyenini seçin. Her zaman olduğu gibi, ad henüz Alacaklılar listesinde yoksa buraya girin; &kmymoney; onu sizin için oluşturur. </para>
+
+<para
+>Sonraki üç öge, hâlihazırda ödemesi yapılmış kredileri işlemek içindir. <guilabel
+>Henüz herhangi bir ödeme yaptınız/aldınız mı?</guilabel
+> açılır listesinde <guibutton
+>Evet</guibutton
+> seçerseniz tüm ödemeleri mi yoksa yalnızca geçerli yılın başından itibaren olanları mı kaydetmek istediğinizi seçebilirsiniz. Geçerli yılın başından itibaren kaydetmek isterseniz bu yılın başındaki bakiyeyi girmeniz istenir. </para>
+
+<para
+>Ardından ödemelerin ne sıklıkla yapılacağını ve faizin ne sıklıkla bileşik hesaplanacağını seçin. Bileşik hesaplama, faizin kredi borcuna eklenmesi, böylece faiz bir daha hesaplandığında faiz üzerinden daha çok faiz ödenmesidir. Faizin, ödemelerle aynı sıklıkta bileşik hesaplanması yaygındır. </para>
+
+<para
+>Ardından kaydedilecek ilk ödemenin tarihini girin. </para>
+
+<para
+>Son olarak faiz oranının nasıl değiştiğiyle ilgili bilgileri girin. Kredi sabit oranlıysa yapacak bir şey yoktur. Oran değişiyorsa <guilabel
+>Faiz oranının türü</guilabel
+> içinde Değişken seçeneğini seçin, ardından faiz oranı değişiklikleri arasındaki aralığı ve ilk faiz oranı değişikliğinin tarihini girin: &kmymoney;, o tarih geldiğinde faiz oranını güncellemenizi ister. Sürdürmek için <guibutton
+>Sonraki</guibutton
+> düğmesine tıklayın. </para>
+
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — kredi ödemeleri</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz8_2.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — kredi ödemeleri</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Ödemeler sayfasında kredinin ödeme ve faiz değerlerini girersiniz. </para>
+
+<para
+>Önce faiz oranının ödeme alındığında mı yoksa vadesi geldiğinde mi hesaplanacağını seçin. Bilmiyorsanız varsayılan değerde bırakın. </para>
+
+<para
+>Ardından aşağıdaki değerleri girin: </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Kredi tutarı</term>
+    <listitem>
+      <para
+>Kredinin tutarı.</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Faiz oranı</term>
+    <listitem>
+      <para
+>Kredinin yıllık yüzde faiz oranı. Bu pozitif bir sayı olmalıdır. Faiz yoksa kredi, Varlık veya Yükümlülük hesabı olarak oluşturulmalıdır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Dönem</term>
+    <listitem>
+      <para
+>Kredinin süresi. Bir sayı girin ve Ay veya Yıl seçin. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Ödeme (anapara ve faiz)</term>
+    <listitem>
+      <para
+>Her kredi ödemesinin tutarı. Bu, her ödemede ödenen anapara ve faizin toplamıdır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Balon ödeme</term>
+    <listitem>
+      <para
+>Kredinin kalan anaparasını kapatmak için dönemin sonunda yapılan ek son ödeme. Geri ödemeli bir kredi için bu çoğunlukla sıfırdır. Yalnızca faiz ödenen bir kredi içinse kredi tutarıyla aynıdır. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>Son olarak, girdiğiniz değerleri denetlemek için <guibutton
+>Hesapla</guibutton
+> düğmesini kullanın. Yukarıda listelenen değerlerin ya tümünü ya da biri dışında tümünü girmiş olmalısınız. İki veya daha çok değeri atlarsanız girilen değerlerin tutarlı olup olmadığı denetlenemeyeceğinden düğme devre dışı kalır: Bu durumda &kmymoney; içindeki kredi hesabı olanağını kullanamazsınız ve krediyi elle izlemek için bunun yerine bir Yükümlülük veya Varlık hesabı kullanmanız gerekir. </para>
+
+<para
+>Bir değeri atlarsanız &kmymoney; onu sizin için hesaplamaya çalışır. Tüm değerleri girdiyseniz &kmymoney;, değerlerin tutarlı olup olmadığını denetler. &kmymoney;, yuvarlamayı karşılamak için hafifçe ayarlayabileceği “Balon ödeme” dışında, girilen değerleri ayarlamaz. Değerler tutarsızsa veya &kmymoney; atlanan değeri hesaplayamıyorsa &kmymoney;, hataları düzeltip hesaplamayı yineleyebilmeniz için sizi bilgilendirir. </para>
+
+<para
+>Değerler tutarlı olduğunda <guibutton
+>Sonraki</guibutton
+> düğmesi etkinleşir ve sonraki sayfaya ilerleyebilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — kredi ücretleri</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz8_3.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — kredi ücretleri</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Ücretler sayfasında, kredi ödemelerine eklenen ücretleri girebilirsiniz. </para>
+
+<para
+>Ücret varsa <guibutton
+>Ek Ücretler</guibutton
+> düğmesine basın. Ücretlerin girilmesi için işlem Bölme Düzenleyicisi görüntülenir. Burada eklenen satırlar, kredinin planlı ödemesine katılır. Bölmeleri kaydettiğinizde Ücretler sayfası; anapara ve faiz ödemesini, toplam ek ücretleri ve toplam dönemsel ödemeyi görüntüler. </para>
+
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — kredi planı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz8_4.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — kredi planı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>&kmymoney;, krediniz için bir <link linkend="details.schedules"
+>Planlı İşlem</link
+> oluşturur. Planlı işlemi oluşturmak için gereken kalan ayrıntıları Zamanlama sayfasında girersiniz. </para>
+
+<para
+>Önce kredi faizinin atanacağı kategoriyi girin. Ardından kredi ödemesinin hangi hesaptan veya hangi hesaba yapılacağını girin. </para>
+
+<para
+>Sayfa, planlı işlemin oluşturulacağı ilk ödeme tarihini de görüntüler. </para>
+
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — kredi ödemesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz8_5.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — kredi ödemesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>&kmymoney;, isteğe bağlı olarak kredi oluşturulduğunda alınan veya ödenen tutarı temsil eden bir işlem oluşturabilir. </para>
+
+<para
+>Nakit borç aldıysanız veya verdiyseniz kredi tutarının ödendiği veya yatırıldığı hesabı seçin. </para>
+
+<para
+>Bir otomobil satın almak için borç aldıysanız yeni otomobilin değerini izlemenize yardımcı olacak bir Varlık hesabı seçebilir veya oluşturabilirsiniz. </para>
+
+<para
+>Var olan bir krediyi yeniden finanse ettiyseniz <guilabel
+>Var olan krediyi yeniden taksitlendir</guilabel
+> onay kutusunu işaretleyin ve kredi hesabını seçin; &kmymoney;, var olan krediyi kapatan bir havale işlemi oluşturur. </para>
+
+<para
+>Ödeme işlemini oluşturmak istemiyorsanız <guilabel
+>Ödeme işlemi oluşturma</guilabel
+> onay kutusunu işaretleyin. </para>
+</sect2>
+
+<sect2 id="details.accounts.create.parent"
+><title
+>Üst Hesap</title>
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — üst hesap</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz10.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — üst hesap</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu, kredi dışında herhangi bir yeni hesap oluşturmanın sondan bir önceki adımıdır. Oluşturulan hesabın türüne bağlı olarak Varlık veya Yükümlülük hesaplarınızın bir ağacı görüntülenir. Çoğu hesap, Varlık veya Yükümlülük hesap türünün doğrudan altındadır. Ancak çoğu hesap, başka bir hesabı üst hesap olarak kullanarak alt hesap olarak da oluşturulabilir. Bir hesabı alt hesap yapmanın malî bir etkisi yoktur; bu yalnızca Kurumlar Görünümü’nde veya Hesaplar Görünümü’nde hesapların hiyerarşik görüntülenmesini düzenlemek için kullanılır. </para>
+
+<para
+>Krediler alt hesap olarak oluşturulamadığından Üst Hesap sayfası şu anda krediler için gösterilmez. Yatırım hesapları da başka hesaplar içeremediğinden ağaçta gösterilmez. </para>
+
+<para
+>Yeni hesabı içermesini istediğiniz hesabı seçin. Bir üst hesap seçmezseniz yeni hesap en üst düzeyde oluşturulur. </para>
+
+</sect2>
+
+<sect2
+><title
+>Hesap Ayrıntılarını Gözden Geçirme ve Kaydetme</title>
+<screenshot>
+  <screeninfo
+>yeni hesap sihirbazı — gözden geçir ve bitir</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="accwiz9.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni hesap sihirbazı — gözden geçir ve bitir</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu, yeni bir hesap oluşturmanın son adımıdır. Girilen bilgilerin bir özeti görüntülenir. Özeti gözden geçirin ve her şey yolundaysa <guibutton
+>Bitir</guibutton
+> düğmesine basın. Aksi takdirde düzeltme yapmak için <guibutton
+>Geri</guibutton
+> düğmesine veya yeni hesap oluşturmaktan vazgeçmek için <guibutton
+>İptal</guibutton
+> düğmesine basın. </para>
+
+<note>
+  <para
+>Hesap oluşturulduktan sonra para birimi değiştirilemez. Hesap türü değiştirilebilir; ancak yalnızca yeterince benzer türlerden oluşan sınırlı bir küme içinde. </para>
+</note>
+</sect2>
+</sect1>
+
+<sect1 id="details.accounts.viewing"
+><title
+>Hesapları Açma/Görüntüleme</title>
+<para
+>Bir hesabı <link linkend="details.ledgers.view"
+>Defterler Görünümü</link
+>’nde görüntülemek için Ana Sayfa Görünümü’ndeki hesabın bağlantısına veya Görünüm Seçicisi’ndeki <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="ledgers_view.png" format="PNG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> defterler simgesine tıklayabilirsiniz. Hesap orada hâlihazırda görüntülenmiyorsa en sağdaki sekmede <quote
+>+</quote
+> düğmesine tıklayın ve görünen açılır listeden hesabı seçin. Alternatif olarak, Hesaplar Görünümü’nde veya Kurumlar Görünümü’nde hesap adına çift tıklayın veya sağ tıklayıp <guimenuitem
+>Defter Aç</guimenuitem
+> ögesini seçin. </para>
+</sect1>
+
+<sect1 id="details.accounts.edit"
+><title
+>Hesap Bilgilerini Düzenleme</title>
+<para
+>Belirli bir hesabı düzenlemek için Hesaplar Görünümü’nde veya Kurumlar Görünümü’nde hesap adına sağ tıklayıp <guimenuitem
+>Hesabı Düzenle…</guimenuitem
+> ögesini seçin veya o hesap defterde açıkken <guimenu
+>Hesap</guimenu
+> <guimenuitem
+>Hesabı Düzenle…</guimenuitem
+> ögesini seçin. Her biri hesapla ilgili belirli bilgileri görüntülemenizi ve değiştirmenizi sağlayan birkaç sekmeli bir pencere açılır. Bu ayrıntılarla ilgili daha çok bilgi için <link linkend="details.accounts.create"
+>yeni bir hesap oluşturma</link
+> bölümüne bakın. Hesap türüne bağlı olarak bu alanların bazılarının devre dışı olabileceğini unutmayın. Örneğin <guilabel
+>Para Birimi</guilabel
+>, hesap oluşturulurken ayarlanabildiği ancak sonradan değiştirilemediği için her zaman devre dışıdır. <guilabel
+>Fiyat girişi</guilabel
+> yalnızca yatırım hesapları için etkindir. </para>
+
+<screenshot>
+  <screeninfo
+>hesap bilgilerini düzenle</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="account_edit.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>hesap bilgilerini düzenle</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu iletişim kutusunda, bir hesabın farklı yönlerini yapılandırmak için birkaç sekme vardır. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Genel</term>
+    <listitem>
+      <para
+>Hesapla ilgili genel bilgileri görüntüleyin ve adı, başlangıç veya açılış tarihini ve hesabın diğer bazı temel ayarlarını değiştirin. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Kurum</term>
+    <listitem>
+      <para
+>İlişkili banka kurumunu ve hesap numaralarını görüntüleyin ve değiştirin. Burada yeni bir kurum da oluşturabilirsiniz. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Hiyerarşi</term>
+    <listitem>
+      <para
+>Bu, hesabın genel hesap hiyerarşisinde nerede olduğunu gösterir. Hesap hiyerarşisinin bu görünümünde, Hesaplar Görünümü’nde veya Kurumlar Görünümü’nde hesabı sürükleyip farklı bir üst hesabın üzerine bırakarak üst hesabı değiştirebilirsiniz. Üst hesabı burada, yeni üst hesaba ve ardından <guibutton
+>Tamam</guibutton
+> düğmesine tıklayarak da değiştirebilirsiniz. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Sınırlar</term>
+    <listitem>
+      <para
+>Bu sekme yalnızca varlık ve yükümlülük hesaplarında bulunur. Kullanılabilir alanlara tutar girerseniz &kmymoney;, hesap bakiyesi bu değerlere ulaştığında veya onları aştığında sizi uyarır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Vergi</term>
+    <listitem>
+      <para
+>Burada bunun bir KDV hesabı olup olmadığını işaretleyebilir ve KDV yüzdesini belirtebilirsiniz. Ayrıca bu hesabın vergi raporlarına katılıp katılmayacağını işaretleyebilirsiniz. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Çevrim İçi Ayarlar</term>
+    <listitem>
+      <para
+>Bu sekme yalnızca hesap bir <link linkend="details.impexp.ofxdirectconnect"
+>çevrim içi hesapla</link
+> eşleştirilmişse bulunur. Üç alt sekmesi vardır. </para>
+
+      <variablelist>
+        <varlistentry>
+          <term
+>Hesap Ayrıntıları</term>
+          <listitem>
+            <para
+>Bu; çevrim içi bağlantının durumunu, bankayı/aracı kurumu ve hesap numarasını gösterir. Çevrim içi hesabın parolasını depolamanızı veya değiştirmenizi de sağlar. Parolanın gerçekte nerede ve nasıl depolandığı size özel kurulumunuza bağlıdır; ancak çoğunlukla <ulink url="https://apps.kde.org/kwalletmanager5/"
+>K Cüzdan Yöneticisi</ulink
+> tarafından depolanır. </para>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term
+>OFX Ayrıntıları</term>
+          <listitem>
+            <para
+>Burada, &kmymoney; uygulamasının kurumla OFX bağlantısı kurarken kullandığı belirli ayrıntıları ayarlayabilirsiniz. Bu, yalnızca çevrim içi hesabı ilk ayarladığınızda belirli hatalar alırsanız veya kurumunuz OFX sunucu yazılımını değiştirirse gerekli olmalıdır. </para>
+          </listitem>
+        </varlistentry>
+        
+        <varlistentry>
+          <term
+>Ayrıntılar İçe Aktar</term>
+          <listitem>
+            <para
+>Üst kutuda, içe aktarma için başlangıç tarihi olarak &kmymoney; uygulamasının neyi kullanacağını belirtebilirsiniz. Alt kutuda, &kmymoney; uygulamasının indirilen verilerden işlem oluştururken kullandığı birkaç öge vardır. </para>
+
+            <itemizedlist>
+              <listitem>
+                <para
+>Alacaklı adının, içe aktarılan işlemin PAYEEID, NAME veya MEMO alanlarından hangisine dayanacağını seçebilirsiniz. Farklı kurumlar farklı standartlar kullanır; bu nedenle içe aktarılan işlemlerinizde alacaklı sürekli yanlış görünüyorsa burada farklı bir değer denemeniz gerekebilir. Ne yazık ki bu yalnızca Direct Connect için geçerlidir; umarız bir noktada OFX dosyası içe aktarımına da uygulanır. </para>
+              </listitem>
+
+              <listitem>
+                <para
+>Bazı bankalar, yinelenebilir ve benzersiz bir FITID (Malî Kurum İşlem Kimliği) sağlamayı ön gören OFX standardına uymaz; bu da yinelenen indirmelerde yinelenmiş işlemlere neden olabilir. Böyle olursa &kmymoney; uygulamasının yinelenenleri algılamak için kullandığı yöntemi <guilabel
+>OFX FITID</guilabel
+> yerine içeride hesaplanan <guilabel
+>KMyMoney Kimliği</guilabel
+> olarak değiştirebilirsiniz. Bu sık sık gerekmez. </para>
+              </listitem>
+
+              <listitem>
+                <para
+>Farklı bir zaman dilimindeki kurumdan işlemleri içe aktarmak, bazen içe aktarılan bir işlemde yanlış tarihe yol açabilir. Böyle olursa farkı gidermek için bir <guilabel
+>Zaman dilimi ofseti</guilabel
+> ayarlayabilirsiniz. </para>
+              </listitem>
+
+              <listitem>
+                <para
+>Çok seyrek olarak bir kurum, işlem tutarının işareti ters olan OFX indirmeleri oluşturur. Bu sorunu düzeltmek için bu onay kutusuna tıklayabilirsiniz. </para>
+              </listitem>
+
+              <listitem>
+                <para
+>Benzer bir sorun bazen yalnızca hisse senedi alım ve satımı gibi yatırım işlemlerindeki değerler için ortaya çıkar. Bu onay kutusuna tıklamak bunu düzeltir. </para>
+              </listitem>
+            </itemizedlist>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="details.accounts.delete"
+><title
+>Hesapları Silme ve Kapatma</title>
+<para
+>Bir hesap yalnızca içinde işlem yoksa ve veri dosyasındaki başka bir öge ona başvurmuyorsa silinebilir. Genel olarak bu, önce defterde o hesabın tüm işlemlerini kaldırmanız gerektiği anlamına gelir. Ardından <menuchoice
+><guimenu
+>Hesap</guimenu
+><guimenuitem
+>Hesabı Sil…</guimenuitem
+></menuchoice
+> ögesini seçebilir veya Hesaplar Görünümü’nde ada sağ tıklayıp açılır menüden <guimenuitem
+>Hesabı Sil…</guimenuitem
+> ögesini seçebilirsiniz. </para>
+
+<para
+>İçinde işlem yokmuş gibi görünen bir hesabı silemiyorsanız süzgeç ayarı nedeniyle defterde görüntülenmeyen işlemler olabilir. Bkz. <menuchoice
+> <guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>&kmymoney; Uygulamasını Yapılandır…</guimenuitem
+> <guimenuitem
+>Genel</guimenuitem
+> <guimenuitem
+>Süzgeç</guimenuitem
+> </menuchoice
+>. Tüm süzgeçleri temizleyin ve başlangıç tarihini 1.1.1900 gibi bir değere ayarlayın. </para>
+
+<para
+>Defterinizde gösterilmeyen işlemler de olabilir; örneğin bir girdi yaparken yanlışlıkla yanlış yıl yazdıysanız girdi, &kmymoney; açılış tarihinin dışında kalır. Bu, defter sayfasının altında kalan fonlar olarak görünür. </para>
+
+<para
+>Bazı durumlarda <guimenuitem
+>Hesabı Sil…</guimenuitem
+> ögesini seçebilir ancak &kmymoney; uygulamasının hesabı neden silemediğini belirten bir açılır pencere alırsınız. </para>
+
+<para
+>Bir hesabı silmek, o hesapla ilgili tüm verileri veri dosyanızdan tümüyle kaldırır. Ancak bankadaki bir hesabı kapatmış ve onu günlük &kmymoney; kullanımınızda görmek istemiyor, yine de geçmişe yönelik raporlarda kullanmak üzere verileri saklamak istiyor olabilirsiniz. Bu durumda <guimenu
+>Hesap</guimenu
+><guimenuitem
+>Hesabı Kapat</guimenuitem
+> ögesini seçebilir veya Hesaplar Görünümü’nde ada sağ tıklayıp açılır menüden <guimenuitem
+>Hesabı Kapat…</guimenuitem
+> ögesini seçebilirsiniz. Bu, hesabı kapalı olarak imler ve görünürlüğü <link linkend="reference.menus.view"
+>Tüm hesapları göster</link
+> ayarına bağlı olur. Bir hesabı kapatmak için bakiyesinin sıfır olması gerektiğini; ancak hesabın yine de işlem içerebileceğini unutmayın. </para>
+
+<para
+>Kapalı bir hesabı yeniden açmak da olanaklıdır. Bu, çoğunlukla hesabı kapattığınız ancak bunu son faiz ödemesi veya bir yatırım hesabının temettüsü gibi tüm işlemleri girmeden önce yaptığınızı fark ettiğinizde gereklidir. Bu durumda <guimenu
+>Hesap</guimenu
+> <guimenuitem
+>Hesabı Yeniden Aç</guimenuitem
+> ögesini seçebilir veya Hesaplar Görünümü’nde ada sağ tıklayıp açılır menüden <guimenuitem
+>Hesabı Yeniden Aç</guimenuitem
+> ögesini seçebilirsiniz. </para>
+</sect1>
+
+<sect1 id="details.accounts.options"
+><title
+>Hesap Seçenekleri</title>
+<para
+>Kurumlar Görünümü’nde veya Hesaplar Görünümü’nde bir hesaba sağ tıklamak Hesap Seçenekleri’ni açar. <guimenu
+>Hesap</guimenu
+> menüsünü de seçebilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>hesap seçenekleri alt menüsü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="account_options.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>hesap seçenekleri alt menüsü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Listelenen menü seçeneklerinin her birinin, seçili hesaba bağlı olarak etkin veya devre dışı olabileceğini unutmayın. </para>
+
+<para
+><guimenuitem
+>Yeni Hesap…</guimenuitem
+> ögesini seçmek, <link linkend="details.accounts.create"
+>Hesap oluşturma sürecinde</link
+> size adım adım yol gösterir. </para>
+
+<para
+><guimenuitem
+>Yeni Kategori…</guimenuitem
+> ögesini seçmek, <link linkend="details.categories.create"
+>Kategori oluşturma sürecinde</link
+> size adım adım yol gösterir. </para>
+
+<para
+><guimenuitem
+>Defter Aç</guimenuitem
+> ögesini seçmek, hesap türüne bağlı olarak sizi doğrudan <link linkend="details.ledgers.view"
+>Defterler Görünümü</link
+>’ne veya <link linkend="details.investments.view"
+>Yatırımlar Görünümü</link
+>’ne götürür. </para>
+
+<para
+><guimenuitem
+>Hesabı Düzenle…</guimenuitem
+> ögesini seçmek, <link linkend="details.accounts.edit"
+>hesabın çeşitli yönlerini düzenlemenizi</link
+> sağlayan bir pencere açar. </para>
+
+<para
+><guimenuitem
+> Hesabı Sil…</guimenuitem
+> ögesini seçmek, seçili hesabı siler; ancak yalnızca <link linkend="details.accounts.delete"
+>burada</link
+> açıklanan belirli ölçütler karşılanıyorsa. Aksi takdirde bu öge devre dışıdır. </para>
+
+<para
+><guimenuitem
+>Mutabakat Yap…</guimenuitem
+> ögesini seçmek <link linkend="details.reconcile.wizard"
+>Mutabakat Sihirbazı</link
+>’nı açar. <guimenuitem
+>Ertele</guimenuitem
+> ve <guimenuitem
+>Bitir</guimenuitem
+> de aynı bölümde açıklanmıştır. </para>
+
+<para
+><guimenuitem
+>İşlem Raporu</guimenuitem
+> ögesi yalnızca sınırlı sayıda hesap için etkindir; bu durumda seçili hesap için yıl başından bugüne kadarki işlemleri gösteren bir <link linkend="details.reports.transaction"
+>İşlem Raporu</link
+> açar. </para>
+
+<para
+><guimenuitem
+>Hesabı Kapat</guimenuitem
+> ögesini seçmek, <link linkend="details.accounts.delete"
+>burada</link
+> açıklanan belirli ölçütler karşılandığı sürece seçili hesabı kapatır. <guimenuitem
+>Hesabı Yeniden Aç</guimenuitem
+> de aynı bölümde açıklanmıştır. </para>
+
+<para
+><guimenuitem
+>Hesabı Eşlemle…</guimenuitem
+> ve <guimenuitem
+>Hesap Eşlemesini Kaldır…</guimenuitem
+> ögelerini seçmek, bir hesabı çevrim içi bir hesapla ilişkilendirmenizi ve ilişkiyi kaldırmanızı sağlar. <guimenuitem
+>Hesabı Güncelle…</guimenuitem
+> ögesini seçmek, hâlihazırda eşleştirilmiş bir hesabın işlem verilerini çevrim içi kaynaktan alır. Ayrıca, yalnızca ana <guimenu
+>Hesap</guimenu
+> menüsünde görünen <guimenuitem
+>Tüm Hesapları Güncelle…</guimenuitem
+> ögesini seçmek, eşleştirilmiş tüm hesapları günceller. Bunların tümü <link linkend="details.impexp"
+>İçe ve Dışa Aktarma bölümünde</link
+> açıklanmıştır. </para>
+
+<para
+>Yalnızca Yatırımlar Görünümü’nde veya Hesaplar Görünümü’nde bir hesaba sağ tıkladığınızda bağlam menüsünde görünen <guimenuitem
+>Yeni Yatırım…</guimenuitem
+> ögesini seçmek <link linkend="details.investments.newinvestmentwizard"
+>Yeni Yatırım Sihirbazı</link
+>’nı açar. </para>
+</sect1>
+</chapter>

@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.forecast">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Colin.Wright; &Colin.Wright.mail; </author
+> 
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Ön Görü</title>
+
+<sect1 id="details.forecast.define"
+><title
+>Ön Görü Nedir?</title>
+<para
+>&kmymoney; içinde ön görü, hesapların gelecekte belirtilen bir dönemdeki bakiyelerinin tahminidir. </para>
+
+<para
+>Ön görüler iki yöntemden biri kullanılarak yapılabilir. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Planlı ve gelecekteki işlemler</term>
+    <listitem>
+      <para
+>&kmymoney;, defterlere hâlihazırda girilmiş gelecekteki işlemlerin ve planlı işlem girdilerinin bir birleşimini kullanır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Geçmiş temelli</term>
+    <listitem>
+      <para
+>&kmymoney;, geçmiş işlemlerin değerlerini kullanır. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+><guilabel
+>Ön Görü Görünümü</guilabel
+>, hesap döngüsü tarihlerindeki tahminî bakiyeleri ve başlangıç ile bitiş bakiyeleri arasında beklenen farkı gösterir. Özet, ön görü dönemi boyunca hesaplarda tahmin edilen önemli değişikliklerle ilgili iletileri de görüntüler. Özete ek olarak günlük bakiyeleri ve her ön görü hesap döngüsü için en düşük ve en yüksek bakiyeleri de görüntüleyebilirsiniz. </para>
+
+<para
+>Sonraki kısım, ön görü yöntemini ve ön görüyü hesaplamak için kullanılan diğer parametreleri nasıl yapılandırabileceğinizi açıklar. Onu, Ön Görü Görünümü hakkında daha çok ayrıntı içeren bir kısım izler. </para>
+</sect1>
+
+<sect1 id="details.forecast.configure"
+><title
+>Ön Görüyü Yapılandırma</title>
+
+<para
+>Ön görü yöntemi dâhil, ön görüyü hesaplamak için kullanılan parametreler <link linkend="details.settings.plugins.forecast"
+> <guilabel
+>Ön Görü Görünümü</guilabel
+> </link
+> yapılandırma iletişim kutusunda ayarlanabilir. Ön görü işlevi bir <link linkend="makingmostof.plugins"
+>&kmymoney; eklentisi</link
+> olarak gerçekleştirildiğinden bu iletişim kutusuna <menuchoice
+> <guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>&kmymoney; Uygulamasını Yapılandır…</guimenuitem
+> </menuchoice
+> menü ögesini çağırıp sol bölmede <guilabel
+>Eklentiler</guilabel
+> ögesini seçerek ve <guilabel
+>Ön Görü Görünümü</guilabel
+> yanındaki <guilabel
+>Yapılandır</guilabel
+> simgesine tıklayarak ulaşabilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>ön görü yapılandırması</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="plugin_config_forecast.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>ön görü yapılandırması</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Ön görülecek gün sayısı</term>
+    <listitem>
+      <para
+>Ön görü, gelecekte bu kadar gün sonrasına kadar hesaplanır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Hesap döngüsü gün sayısı</term>
+    <listitem>
+      <para
+>Ön görü, gerçek aylara değil, bu alanda ayarlanan gün sayısı kadar yinelenen dönemlere dayanır. En sık kullanılan değerler 30 veya 31’dir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Ön görünün başlatılacağı ayın günü</term>
+    <listitem>
+      <para
+>Bu, hem döngülerin hem de ön görülecek gün sayısının sayılmaya başlanacağı nokta olarak kullanılan geçerli ayın gününü ayarlar. 0 değeri, geçerli günün kullanılacağı anlamına gelir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Ön Görü Yöntemi</term>
+    <listitem>
+      <para
+>Önceki kısımda belirtildiği gibi, &kmymoney; uygulamasının ön görüyü hesaplamak için planlı ve gelecekteki işlemleri mi yoksa geçmiş işlemleri mi kullanacağını seçebilirsiniz. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Geçmiş Temelli Ayarlar</term>
+    <listitem>
+      <para
+>İletişim kutusunun bu bölümündeki ayarlar yalnızca Ön Görü Yöntemi <quote
+>Geçmiş temelli</quote
+> olarak ayarlanmışsa geçerlidir. </para>
+
+      <variablelist>
+        <varlistentry>
+          <term
+>Ön görüde kullanılacak döngülerin sayısı</term>
+          <listitem>
+            <para
+>Bu, gelecekteki değerleri tahmin etmek için kullanılacak geçmiş veri döngüsü sayısını ayarlar. </para>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term
+>Geçmiş Ön Görü Yöntemi</term>
+          <listitem>
+            <para
+><guilabel
+>Basit hareketli ortalama</guilabel
+>, <guilabel
+>Ağırlıklı hareketli ortalama</guilabel
+> (varsayılan ayar budur) ve <guilabel
+>Doğrusal Bağlanım</guilabel
+> radyo düğmelerinden birini seçmek, &kmymoney; uygulamasının geçmiş temelli ön görü için kullanacağı matematiksel formülü ayarlar. </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>Burada ayarlanan ön Görü yöntemi, tüm ön görüler için geçerlidir. Diğer ayarlar, Ön Görü Görünümü’nde ön görü hesaplanırken ve görüntülenirken değiştirilebilen varsayılanlar olur. </para>
+
+<para
+>İletişim kutusunun altındaki <guibutton
+>Varsayılanlar</guibutton
+> düğmesi, tüm değerleri varsayılanlarına sıfırlar. <guibutton
+>Tamam</guibutton
+> ve <guibutton
+>İptal</guibutton
+> düğmelerinin anlamları her zamanki gibidir. </para>
+</sect1>
+
+<sect1 id="details.forecast.view"
+><title
+>Ön Görüleri Görüntüleme</title>
+<para
+>Ön Görü Görünümü’nü, &kmymoney; penceresinin sol tarafındaki dolaşım bölmesinde ilgili simgeye tıklayarak görüntüleyebilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>ön görü görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="forecast_view.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>ön görü görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Ön Görü Görünümü’nün üst alanı <guilabel
+>Ön Görü Ayarları</guilabel
+> bölümüdür. Solda, ön görü hesaplamalarını denetleyen birkaç alan vardır. Bu değerlerin varsayılanları, önceki kısımda açıklandığı gibi Ön Görü Görünümü yapılandırma iletişim kutusunda ayarlanır. Değerler (farklıysa yapılandırma iletişim kutusunda kullanılan ad ayraç içinde gösterilmiştir) şunlardır: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Ön görülecek gün (Ön görülecek gün sayısı)</para>
+  </listitem>
+
+  <listitem>
+    <para
+>Hesap döngüsü günü (Hesap döngüsü gün sayısı)</para>
+  </listitem>
+
+  <listitem>
+        <para
+>Ön görünün başlatılacağı ayın günü</para>
+  </listitem>
+    
+  <listitem>
+        <para
+>Geçmiş döngüler (Ön görüde kullanılacak döngülerin sayısı)</para>
+  </listitem>
+    
+  <listitem>
+    <para
+>Grafik ayrıntısı: Bu öge, yapılandırma iletişim kutusunda ayarlanmaz. <guilabel
+>Grafik</guilabel
+> sekmesinde görüntülenen sonuçları denetlemek için aşağıdaki değerlerden birini seçin. <itemizedlist>
+        <listitem>
+          <para
+>Tümü</para>
+        </listitem>
+        <listitem>
+          <para
+>Üst Düzey</para>
+        </listitem>
+        <listitem>
+          <para
+>Gruplar</para>
+        </listitem>
+        <listitem>
+          <para
+>Toplam</para>
+        </listitem>
+      </itemizedlist>
+    </para>
+  </listitem>
+</itemizedlist>
+    
+<para
+>&kmymoney;, bu ögelerin sağında <guilabel
+>Geçerli ön görü yöntemi</guilabel
+> bilgisini gösterir. Bunun sağında bir <guibutton
+>Ön Görü</guibutton
+> düğmesi vardır. Bu düğmeye tıkladığınızda &kmymoney;, soldaki ayarlara göre ön görüyü hesaplar ve sonuçları pencerenin alt bölümünde görüntüler. Bunların hemen altında <guilabel
+>Geçmiş Ön Görü Yöntemi</guilabel
+> bulunur; bu yalnızca geçerli ön görü yöntemi <quote
+>Geçmiş</quote
+> olarak ayarlanmışsa etkindir. </para>
+
+<para
+>Ön Görü Görünümü’nün alt alanında beş sekme vardır. </para>
+
+<sect2 id="details.forecast.summary"
+><title
+>Özet Sekmesi</title>
+<para
+>Özet sekmesinde iki bölüm vardır. </para>
+
+<sect3
+><title
+>Hesap Özeti</title>
+<para
+>Solda, her varlık ve yükümlülük için aşağıda gösterilen sütunlarla bir satır bilgi görüntüleyen Hesap Özeti bulunur. Ön görü, planlı ve gelecekteki işlemlere dayanıyorsa yalnızca bu tür işlemlerde başvurulan hesaplar için satır olacağını unutmayın. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Hesap</term>
+    <listitem>
+      <para
+>Varlık veya yükümlülük hesabının adı</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Geçerli</term>
+    <listitem>
+      <para
+>Hesabın geçerli bakiyesi</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Hesap Döngüsü Bakiyesi</term>
+    <listitem>
+      <para
+>Ön görü dönemi, hesap döngülerine bölünür. Varsayılan hesap döngüsü uzunluğu 30 gündür; ancak kullanıcı tarafından ayarlanabilir. </para>
+
+      <para
+>İlk hesap döngüsü tarihi, ilk ön görü tarihidir. Varsayılan olarak bu, geçerli tarih artı bir hesap döngüsüdür; ancak “Ön görünün başlatılacağı ayın günü” ayarına bağlı olarak değişebilir. </para>
+
+      <para
+>Kalan hesap döngüsü tarihleri, önceki hesap döngüsü tarihine hesap döngüsü uzunluğu eklenerek belirlenir. Bu, hesaplanan hesap döngüsü tarihi ön görü dönemini, yani ön görülecek gün sayısını aşana kadar sürdürülür.</para>
+
+      <para
+>Her hesap döngüsü tarihi için tahminî bakiye görüntülenir.</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Toplam Değişim</term>
+    <listitem>
+      <para
+>En sağdaki sütun, ön görünün başlangıcındaki ve sonundaki bakiyeler arasında tahmin edilen değer farkını görüntüler. Hesabın tahminî bitiş değeri (net değer açısından) başlangıç değerinden azsa satırın tümü kırmızıyla vurgulanır. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect3>
+
+<sect3
+><title
+>Temel Özet Bilgileri</title>
+<para
+>Özet sekmesinin sağ bölümü, hesaplarla ilgili dikkate değer bilgileri görüntüler. Bunlar arasında şunlar bulunur: </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Sıfırın altındaki varlıklar</term>
+    <listitem>
+      <para
+>Değeri, ön görü dönemi boyunca sıfırın altında başlayan veya sıfırın altına düşecek her varlık hesabı için (kırmızı) bir ileti görüntülenir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Sıfırın üzerindeki yükümlülükler</term>
+    <listitem>
+      <para
+>Değeri, ön görü dönemi boyunca sıfırın üzerinde başlayan veya sıfırın üzerine çıkacak her yükümlülük hesabı için bir ileti görüntülenir. Pozitif bakiye borçlu olunan parayı belirttiğinden bir yükümlülüğün değerinin, defter bakiyesinin negatifi olduğunu unutmayın. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect3>
+</sect2>
+
+<sect2
+><title
+>Ayrıntılar Sekmesi</title>
+<para
+>Ayrıntılar sekmesi de her varlık ve yükümlülük hesabı için bir satır görüntüler; ancak görüntülenen sütunlar Özet sekmesinden farklıdır. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Hesap</term>
+    <listitem>
+      <para
+>Varlık veya yükümlülük hesabının adı</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Tarihler</term>
+    <listitem>
+      <para
+>Ön görü dönemindeki her tarih için bir sütun, hesabın o tarihteki tahminî bakiyesini görüntüler. Tarih sütunları soldan sağa artan sıradadır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Toplam Değişim</term>
+    <listitem>
+      <para
+>En sağdaki sütun, ön görünün başlangıcındaki ve sonundaki bakiyeler arasında tahmin edilen değer farkını görüntüler. Hesabın tahminî bitiş değeri (net değer açısından) başlangıç değerinden azsa satırın tümü kırmızıyla vurgulanır. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2
+><title
+>Gelişmiş Sekmesi</title>
+<para
+>Gelişmiş sekmesi de her varlık ve yükümlülük hesabı için bir satır bilgi görüntüler. Bilgiler aşağıdaki gibi sütunlara bölünmüştür: </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Hesap</term>
+    <listitem>
+      <para
+>Varlık veya yükümlülük hesabının adı</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>En Düşük Hesap Döngüsü Bakiyesi Bilgileri</term>
+    <listitem>
+      <para
+>Ön görü dönemindeki her &lt;n&gt; numaralı hesap döngüsü için aşağıdaki sütunlar görüntülenir: </para>
+
+      <variablelist>
+	<varlistentry>
+	  <term
+>En Düşük Bakiye &lt;n&gt;</term>
+	  <listitem>
+	    <para
+>Hesap döngüsü boyunca tahmin edilen en düşük bakiye</para>
+	  </listitem>
+	</varlistentry>
+
+	<varlistentry>
+	  <term
+>En Düşük Tarih &lt;n&gt;</term>
+	  <listitem>
+	    <para
+>Bakiyenin tahmin edilen en düşük değerine ulaştığı tarih.</para>
+	  </listitem>
+	</varlistentry>
+
+	<varlistentry>
+	  <term
+>En Yüksek Bakiye &lt;n&gt;</term>
+	  <listitem>
+	    <para
+>Hesap döngüsü boyunca tahmin edilen en yüksek bakiye</para>
+	  </listitem>
+	</varlistentry>
+
+	<varlistentry>
+	  <term
+>En Yüksek Tarih &lt;n&gt;</term>
+	  <listitem>
+	    <para
+>Bakiyenin tahmin edilen en yüksek değerine ulaştığı tarih.</para>
+	  </listitem>
+	</varlistentry>
+      </variablelist>
+      <para
+>Tüm en düşük bakiyelerin ve tarihlerin, tüm en yüksek bakiyelerden ve tarihlerden önce gösterildiğini unutmayın. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Ortalama</term>
+    <listitem>
+      <para
+>Hesabın ön görü dönemi boyunca ortalama bakiyesi</para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2
+><title
+>Bütçe Ön Görüsü Sekmesi</title>
+<para
+>Bütçe sekmesi, tüm gelir ve gider kategorileri için bir ön görü hesaplaması görüntüler. Özet sekmesinin aksine, geçerli yılın ocak ayıyla başlayıp ön görü döneminin sonunu içeren ayla biten, ay başına bir sütun vardır. Son sütun, tahmin edilen veya tahmine dayanarak hesaplanan bir değer değil, bir toplamdır. </para>
+</sect2>
+
+<sect2
+><title
+>Grafik Sekmesi</title>
+<para
+>Bu, ön görüyü çizelge veya grafik biçiminde görüntüler. Ayrıntı düzeyi, yukarıdaki seçenekte seçilen ayrıntı düzeyine bağlı olarak değişir. </para>
+</sect2>
+</sect1>
+</chapter>

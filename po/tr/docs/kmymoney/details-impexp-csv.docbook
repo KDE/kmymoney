@@ -1,0 +1,815 @@
+<sect1 id="details.impexp.csv">
+<sect1info>
+  <author
+>&Allan.Anderson;</author>
+  <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail;</author>
+</sect1info>
+<title
+>CSV İçe Aktarıcısı Eklentisi</title>
+
+<sect2
+><title
+>CSV Dosyalarını İçe Aktarma Nedenleri</title>
+<para
+>Genel olarak OFX içe aktarmak yeğlenir. Ancak tüm kurumlar verileri bu biçimde sağlamaz. Bazen Excel veya hesap tablosu dosyaları olarak adlandırılan CSV (virgülle ayrılmış değerler) dosyaları ise neredeyse her zaman bulunur. Ayrıca içe aktarmak istediğiniz veriler, örneğin bir metin dosyasına alınıp elle düzenlenerek çoğu zaman oldukça kolay oluşturulabilirler. </para>
+
+<para
+>CSV İçe Aktarıcısı başlangıçta banka hesap özetlerindeki verileri işlemeye odaklanmıştı; ancak bazı yatırım hesap özetlerini de içe aktarma yeteneği eklendi. Ayrıca hem para birimi hem de hisse senedi fiyatlarını içe aktaracak biçimde daha da geliştirildi. Bunun özgün kodu, CSV içe aktarıcısı olmadan önce, CSV dosyalarından daha sonra içe aktarılabilecek QIF dosyaları üretmek için oluşturulmuştu. Bu yetenek hâlâ vardır; ancak odak artık CSV dosyalarını doğrudan içe aktarmak olduğundan büyük olasılıkla kaldırılacaktır. Ayrıca &kmymoney; uygulamasının kendisi <link linkend="details.impexp.qifexp"
+>QIF dosyalarını dışa aktarabildiğinden</link
+> bir CSV dosyasından QIF dosyası üretmek için artık gerçek bir neden yoktur. </para>
+</sect2>
+
+<sect2
+><title
+>Eklentiyi Edinme</title>
+<para
+>CSV içe aktarıcısı, &kmymoney; uygulamasına eklenti biçiminde eklenen daha yeni özelliklerden biridir. Ancak diğer eklentiler gibi CSV İçe Aktarıcısı da çekirdek &kmymoney; kaynak koduyla birlikte gelir; bu nedenle tüm &Linux; dağıtımı sürümlerinde ve &kmymoney; web sitesi üzerinden diğer platformlar için sunulan sürümlerde kullanılabilir olmalıdır. CSV dosyalarını içe aktarma menü seçeneği <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guisubmenu
+>İçe Aktar</guisubmenu
+> </menuchoice
+> alt menüsünde kendiliğinden görünmelidir. </para>
+
+<para
+>&kmymoney; içinde etkin olduğundan emin olmak için <menuchoice
+> <guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>&kmymoney; Uygulamasını Yapılandır…</guimenuitem
+> </menuchoice
+> menü ögesini açın, sol bölmede <guilabel
+>Eklentiler</guilabel
+> ögesini seçin ve görüntülenen eklenti listesinde <guilabel
+>CSV İçe Aktarıcısı</guilabel
+> ögesini arayın. CSV içe aktarıcısı sürümünüzde kurulu görünmüyorsa bakılacak ilk yer, temel &kmymoney; paketinizi aldığınız yerdir. Daha yeni bir sürüm olup olmadığına veya içe aktarıcının ayrı bir paket olarak sunulup sunulmadığına bakın. </para>
+
+<para
+>Kaynaktan yaptıysanız ek gereksinim olmamalıdır. &kmymoney; yapım süreci, eklentinin kaynağını algılamalı ve eklentiyi derlemelidir. Bu veya diğer eklentileri yapımın dışında bırakmak için kullanılabilen yapılandırma ayarları vardır; ancak bunlara nadiren gerek duyulmalıdır. </para>
+</sect2>
+
+<sect2
+><title
+>CSV Dosyasını İçe Aktarma</title>
+<para
+>Bir CSV dosyasını içe aktarmak için ana menüden içe aktarıcıyı seçin: <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guisubmenu
+>İçe Aktar</guisubmenu
+> <guimenuitem
+>CSV…</guimenuitem
+> </menuchoice
+>. CSV, İçe Aktar altında görünmüyorsa CSV İçe Aktarıcısı eklentisi doğru kurulmamıştır veya etkin değildir. Lütfen önceki kısma bakın. </para>
+
+<para
+>CSV İçe Aktarıcısı, sürecin her adımı için ayrı bir sayfası olan bir sihirbaz biçiminde sunulur. </para>
+
+<sect3
+><title
+>CSV İçe Aktarma Sihirbazı: Başlangıç</title>
+<para
+>CSV İçe Aktarıcısı başlatıldığında <guilabel
+>Başlangıç</guilabel
+> veya <guilabel
+>Dosya</guilabel
+> sayfasını görüntüler. Solda, içe aktarma sürecinin adımlarının bir listesi bulunur ve geçerli adım vurgulanır. İçe aktarılacak veriler sağ üst alanda görüntülenir; ondan önce burada, sihirbazın geçerli aşamasıyla ilgili bazı kısa yönergeler gösterilir. Bunun altında, içe aktarılacak veri türünü seçmek için bir dizi radyo düğmesi vardır. Bu liste şu anda <guilabel
+>Bankacılık</guilabel
+>, <guilabel
+>Yatırım</guilabel
+>, <guilabel
+>Para birimi fiyatları</guilabel
+> ve <guilabel
+>Hisse Senedi Fiyatları</guilabel
+> seçeneklerini içerir. Ardından, içe aktarma dosyası türlerinden birinin radyo düğmesi seçildiğinde etkinleşen bir profil seçici açılır listesi gelir. </para>
+
+<screenshot>
+  <screeninfo
+>CSV içe aktarma sihirbazı: Başlangıç</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="csvImporter_1.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>CSV içe aktarma sihirbazı: Başlangıç</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect3>
+
+<sect3
+><title
+>CSV İçe Aktarma Profilleri</title>
+<para
+>İçe aktarılacak her CSV dosyası türü, aşağıdaki kısımlarda açıklandığı gibi, verilerin beklenen biçimiyle ilgili birkaç ayrıntının belirtilmesini gerektirir. Ayrıntılar yalnızca içe aktarılan farklı veri dosyası türlerine göre değişmez; farklı kaynaklardan gelen aynı türdeki veriler için de farklı yapılandırmalar gerekebilir. Bir dosyayı her içe aktardığınızda tüm bu ayrıntıları girmeniz gerekmesin diye CSV İçe Aktarıcısı, ayrıntıları bir kez belirtmenize ve onları adlandırılmış bir profile kaydetmenize izin verir. </para>
+
+<para
+>CSV içe aktarma profilinin adı tümüyle isteğe bağlıdır; ancak hem içe aktarılan veri türünü (banka, kredi kartı, yatırım…) hem de verilerin kaynağını yansıtırsa anımsaması daha kolay olur. Verilerin aktarılacağı hesaba değinmek gerekmez ve aynı bankadaki iki carî hesap gibi birden çok hesaba içe aktarmak için aynı profil kullanılabilir. </para>
+
+<para
+>Profil seçicisi açılır listesi, daha önce oluşturduğunuz tüm CSV İçe Aktarıcısı profillerinin adlarını içerir ve yeni bir profilin adını yazmanızı da sağlar. Profil seçicisi açılır listesinin altında üç düğme vardır. Her zaman etkin olan <guilabel
+>Ekle</guilabel
+> düğmesine tıkladığınızda, açılır listeye girilen adla yeni bir profil oluşturulur. Bu alan boşsa veya var olan bir profilin adını görüntülüyorsa bir şey olmaz. CSV içe aktarma sihirbazının kalanında ilerlerken girdiğiniz veya değiştirdiğiniz çeşitli yapılandırma ayarları seçili profile kaydedilir. </para>
+
+<para
+>Daha önce bir veya daha çok profil oluşturduysanız diğer iki düğme etkinleşir. <guilabel
+>Kaldır</guilabel
+> düğmesine tıklarsanız açılır listede adı görünen profil silinir. <guilabel
+>Yeniden Adlandır</guilabel
+> düğmesine tıklayıp açılır listede görüntülenen adı değiştirir ve yeniden <guilabel
+>Yeniden Adlandır</guilabel
+> düğmesine tıklarsanız profil buna göre yeniden adlandırılır. </para>
+
+<para
+>Profil seçicinin yanında bir <guilabel
+>Kurulumu atla</guilabel
+> onay kutusu vardır. Başlangıçta bu onay kutusunu seçmemelisiniz. Bir profil ayarlayıp sihirbazı bitirdikten sonra girdiğiniz tüm yapılandırma parametreleri, profil adı altında kaynak dosyasına kaydedilir. Aynı profili bir daha kullandığınızda parametreler kullanıcı arayüzüne yüklenir. Sihirbaz da bunun ardından değiştirmeniz gerekmeyen parametrelerin bulunduğu izleyen sayfalardan ağır ağır geçer. Bu nedenle bir profilden memnun kaldığınızda bu kutuyu işaretlemek yararlı olabilir. Sihirbaz böylece doğrudan son sayfaya geçer ve sorun bulunmadığı varsayılırsa yalnızca <guilabel
+>İçe Aktar</guilabel
+> düğmesine tıklamanız yeterli olur. </para>
+
+<para
+>Altta bir <guilabel
+>Dosya Seç</guilabel
+> düğmesi vardır. Buna tıklamak, içe aktarılacak dosyayı seçmenizi sağlayan bir dosya seçici iletişim kutusu açar. Sihirbazın kalan sayfalarının altında, sihirbazın önceki adımına gitmek için <guibutton
+>&lt; Geri</guibutton
+>, sonraki adıma geçmek için <guilabel
+>Sonraki &gt;</guilabel
+> ve içe aktarmayı iptal etmek için <guibutton
+>İptal</guibutton
+> düğmeleri bulunur. </para>
+
+<para
+>Özetle, sihirbazın Başlangıç sayfasında önce içe aktardığınız veri türünün onay kutusunu seçin. Profil seçici açılır listesinde daha önce oluşturulmuş bir CSV İçe Aktarıcısı profilinin adını seçebilir veya belki de içe aktarmak istediğiniz hesabın adı olan yeni bir ad girip <guilabel
+>Ekle</guilabel
+> düğmesine tıklayabilirsiniz. Son olarak <guilabel
+>Dosya Seç</guilabel
+> düğmesine tıklayın; içe aktarmak istediğiniz CSV dosyasını seçeceğiniz bir dosya seçici iletişim kutusu açılır. </para>
+</sect3>
+
+<sect3
+><title
+>CSV İçe Aktarma Sihirbazı: Ayırıcılar</title>
+<para
+>Seçili veri dosyanızı açtıktan sonra sihirbaz <guilabel
+>Ayırıcılar</guilabel
+> sayfasına ilerler; artık verilerinizi görmelisiniz. </para>
+
+<screenshot>
+  <screeninfo
+>CSV içe aktarma sihirbazı: Ayırıcılar</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="csvImporter_2.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>CSV içe aktarma sihirbazı: Ayırıcılar</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<warning>
+  <para
+>Eklenti penceresinin üst bölümünde görüntülenen veriler düzenlenebilirmiş gibi görünebilir ve aslında düzenlenebilir de; ancak düzenlemeler saklanmaz. Tablo düzenleme için değil, yalnızca görüntüleme içindir. Girdi dosyası, CSV İçe Aktarıcısı tarafından hiçbir zaman değiştirilmez ve gerçekte içe aktarılan veriler görüntüden değil girdi dosyasından gelir. Bunun tek istisnası, aşağıda <link linkend="details.impexp.csv.secsym"
+>Menkul Kıymetler ve Semboller</link
+> bölümünde ele alınmıştır. </para
+> 
+</warning>
+
+<para
+>CSV İçe Aktarıcısı uygun <guilabel
+>Kodlama</guilabel
+>, <guilabel
+>Alan ayırıcısı</guilabel
+> ve <guilabel
+>Metin sınırlandırıcısı</guilabel
+> değerlerini algılamış olmalıdır. Program doğru seçmediyse kodlamayı değiştirebilirsiniz. Alan ayırıcısını değiştirmeniz gerekiyorsa, örneğin verileriniz virgülle değil aslında sekmeyle ayrılmışsa bunu yapmanın, hâlihazırda yapmış olabileceğiniz alan seçimlerini sıfırlayacağını unutmayın. Genellikle doğru metin sınırlandırıcısı tırnak imidir (&quot;); ancak gerektiğinde değiştirebilirsiniz. İlerlemek için <guibutton
+>Sonraki</guibutton
+> düğmesine tıklayın. </para>
+</sect3>
+
+<sect3
+><title
+>CSV İçe Aktarma Sihirbazı: Satırlar</title>
+<para
+>Artık <guilabel
+>Satırlar</guilabel
+> veya <guilabel
+>Satır</guilabel
+> sayfasındasınız. Burada, dosyanın başında veya sonunda yok sayılması gereken satırlar olup olmadığını belirtirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>CSV içe aktarma sihirbazı: Satırlar</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="csvImporter_5.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>CSV içe aktarma sihirbazı: Satırlar</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu sayfa, içe aktarmayı dosyanın başındaki veya sonundaki, gerçekte içe aktarılacak veri içermeyen üst bilgi ve alt bilgi satırlarını yok sayacak biçimde ayarlamanızı sağlar. </para>
+
+<formalpara
+><title
+>Başlangıç satırı</title>
+<para
+>Bunu, içe aktarıcının dosyadaki üst bilgi satırlarını atlaması için ayarlayın. Seçiminiz gelecekte kullanılmak üzere bu profile kaydedilir. Başlangıç ve bitiş satırları birbirini etkiler; başlangıç satırı, bitiş satırından da dosyadaki gerçek satır sayısından da büyük olamaz. <guilabel
+>Başlangıç satırı</guilabel
+> seçicisi yanıt vermiyorsa bitiş satırı ayarını denetleyin. </para>
+</formalpara>
+
+<formalpara
+><title
+>Bitiş satırı</title>
+<para
+>İçe aktarıcı bunu kendiliğinden dosyadaki son satıra veya son kaydedilen ayara getirir. Bunu yalnızca dosyada içe aktarıcının yok sayması gereken alt bilgi satırları varsa ayarlamanız gerekir. Aksi takdirde eklenti, yanlış verileri ayrıştırmaya çalıştığında büyük olasılıkla bir veri hatası uyarısı alırsınız. <guilabel
+>Bitiş satırı</guilabel
+> seçicisi yanıt vermiyorsa yine <guilabel
+>Başlangıç satırı</guilabel
+> ayarını denetleyin. </para>
+</formalpara>
+
+<para
+>Bu iki alanın üzerinde bir <guilabel
+>Ad veya numara içeren üst bilgi</guilabel
+> onay kutusu vardır. İşaretlenirse içe aktarıcı, içe aktarma için kullanılacak hesabın adını veya numarasını başlangıç satırının üzerindeki satırlarda arar. Aksi takdirde bu bilgi size sorulur. </para>
+
+<para
+>Hazır olduğunuzda sonraki adıma geçmek için <guilabel
+>Sonraki</guilabel
+> düğmesine tıklayın. </para>
+</sect3>
+
+<sect3
+><title
+>CSV İçe Aktarma Sihirbazı: Sütunlar</title>
+<para
+>Artık <guilabel
+>Sütunlar</guilabel
+> sayfasında olmalısınız. Burada, içe aktarılan veri türüne bağlı olarak anlamlı bir kayıt veya işlem oluşturmak için gereken belirli alanlarla eşleşen verileri dosyadaki hangi sütunların içerdiğini belirtirsiniz. Her veri türü farklı bir öge birleşimi gerektirdiğinden bu sayfanın her veri türü için farklı bir sürümü vardır. </para>
+
+<sect4
+><title
+>CSV İçe Aktarma Sihirbazı: Bankacılık</title>
+<screenshot>
+  <screeninfo
+>CSV içe aktarma sihirbazı: Bankacılık</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="csvImporter_3.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>CSV içe aktarma sihirbazı: Bankacılık</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+  
+<para
+>Çoğu alan için açılır listeyi kullanarak uygun sütunu seçmeniz yeterlidir. Birçok alanın sağında bir <quote
+>x</quote
+> düğmesi olduğunu unutmayın. Buna tıklamak, soldaki alanda girilmiş veya seçilmiş değeri temizler. Ayrıca dikkate alınacak bazı özel noktalar vardır. </para>
+
+<itemizedlist>
+<listitem>
+  <para
+>Sağda iki sekmeli bir alan vardır. Dosyanızda tüm değerler için tek bir sütun varsa <guilabel
+>Tutar</guilabel
+> sekmesini seçin. Ancak borçlar ve krediler için ayrı sütunlar varsa <guilabel
+>Borç/Kredi</guilabel
+> sekmesini seçin. </para>
+
+  <para
+>Tutar sekmesinde, işlem tutarını içeren sütunu seçerek başlayın. Tutarın hangisi olduğunu belirtmek için <quote
+>Credit</quote
+> veya <quote
+>Debit</quote
+> içeren bir sütun varsa o sütunu <guilabel
+>Borç/Kredi göstergesi</guilabel
+> olarak seçin. Bundan ayrı olarak, tutar alanında tutarın kredi mi borç mu olduğunu belirten bir dizge varsa o dizgeyi uygun <guilabel
+>Gösterge</guilabel
+> alanına girin. Son olarak, yukarıdaki tüm değerleri doğru ayarlamanıza karşın içe aktarılan tutar olması gerekenin tersiyse <guilabel
+>Ters işaretler</guilabel
+> onay kutusunu işaretleyin. </para>
+
+  <para
+>Borç/Kredi sekmesinde, bu değerleri içeren sütunların numaralarını uygun alanlara girmeniz yeterlidir. </para>
+</listitem>
+
+<listitem>
+<para
+>Art arda seçim yaparak Not alanı için birden çok sütun seçmek olanaklıdır. Hâlihazırda seçilmiş not sütunları <guilabel
+>Not sütunları:</guilabel
+> alanında belirtilir. Bu yolla birden çok sütun seçerseniz içerikleri Not alanında birleştirilir. </para>
+</listitem>
+
+<listitem>
+<para
+>İki alan için aynı sütun numarasını seçmeye çalışırsanız içe aktarıcı sizi uyarır ve her iki seçimi de temizler. Ancak istenirse hem <guilabel
+>Alacaklı/Açıklama</guilabel
+> hem de <guilabel
+>Not</guilabel
+> alanında aynı sütunu kullanmak olanaklıdır. <guilabel
+>Alacaklı/Açıklama</guilabel
+> alanı için bir sütun seçip ardından <guilabel
+>Not</guilabel
+> alanı için aynı sütunu seçerseniz yinelenen sütunlar seçildiğine ilişkin bir uyarı alırsınız; ancak sürdürmek isteyip istemediğiniz de sorulur. İstiyorsanız <guibutton
+>Evet</guibutton
+> düğmesine tıklayın; sütun her iki alan için de kullanılır. </para>
+</listitem>
+
+<listitem>
+<para
+>Alacaklı/Açıklama alanını Not alanına da almanın özel bir nedeni, gelen Alacaklı/Açıklama alanının içe aktarma sırasında &kmymoney; işlem eşleştirmesi yaparken tümüyle değişebilmesidir. O alanı Not olarak da seçmek, aksi takdirde yitecek olan bu verileri korur. </para>
+</listitem>
+</itemizedlist>
+
+<para
+>Yanlış bir seçim yaptığınızı fark ederseniz yalnızca o seçimi değiştirin. Birkaç değişiklik yapılması gerekiyorsa <guilabel
+>Tümünü Temizle</guilabel
+> düğmesine tıklayıp baştan başlayabilirsiniz. </para>
+
+<para
+>Gerekli tüm alanlar için sütunlar seçildikten sonra <guilabel
+>Sonraki</guilabel
+> düğmesi etkinleşir ve ona tıklamak sihirbazı ilerletir. </para>
+</sect4>
+
+<sect4
+><title
+>CSV İçe Aktarma Sihirbazı: Biçim</title>
+<para
+>Sihirbazın sonraki sayfası, içe aktarılacak verileri üstte göstermeyi sürdürür; ancak alt bölümde üç açılır liste bulunur. İlk değerler, gerçek verilerin incelenmesine dayanarak &kmymoney; tarafından ayarlanır. </para>
+
+<screenshot>
+  <screeninfo
+>CSV içe aktarma sihirbazı: Yatırım</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="csvImporter_4.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>CSV içe aktarma sihirbazı: Yatırım</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+><guilabel
+>Ondalık sembolü</guilabel
+> için varsayılan <quote
+>otomatik</quote
+>’tir ve genellikle doğru sonuçlar üretir. Üretmezse açıkça <quote
+>nokta</quote
+> veya <quote
+>virgül</quote
+> belirtebilirsiniz. </para>
+
+<para
+><guilabel
+>Binler Basamağı Sembolü</guilabel
+> kendiliğinden ayarlanır ve sonuçları etkilemeyecekse alan devre dışı bırakılabilir. </para>
+
+<para
+>Bunun, dosyadaki tarihlerin yıl, ay ve gün sırasına göre ayarlanması gerekir. Eklenti bu ayarla uyumsuz veri bulursa içe aktarmaya çalıştığınızda yakınır. Ancak ayar yanlışsa ama algılanamayan geçersiz sonuçlar üretiyorsa (örneğin 12’den büyük gün içermeyen, dolayısıyla ay ile günün yer değiştirebileceği veriler), eklenti hata yaptığınızı bilemeyeceğinden yalnızca yanlış veri alırsınız. Bu durumda hata, içe aktarmadan sonra defterde açıkça görülür. </para>
+
+<para
+><guilabel
+>Tarih biçimi</guilabel
+>; gün, ay ve yıl sırasını belirtir ve o da kendiliğinden ayarlanır. Ancak 12’den büyük gün içermeyen veriler gibi bazı durumlarda sorunu içe aktarmadan sonra fark edersiniz. Böyle durumlarda içe aktarmayı yinelemeniz ve tarih bileşenlerinin gerçek sırasını seçmeniz gerekir. </para>
+</sect4>
+
+<sect4
+><title
+>CSV İçe Aktarma Sihirbazı: Yatırım</title>
+<para
+>Bu sayfa, biraz daha karmaşık olsa da <guilabel
+>Bankacılık</guilabel
+> sayfasına benzer. Seçimlerin çoğu oldukça açıktır; ancak süreci bir iki kez tamamlayana kadar kafa karıştırıcı görünebilecek bazı ögeler vardır. </para>
+
+<screenshot>
+  <screeninfo
+>CSV içe aktarma sihirbazı: Yatırım</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="csvImporter_4.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>CSV içe aktarma sihirbazı: Yatırım</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para>
+<itemizedlist>
+<listitem>
+<para
+><guilabel
+>Bankacılık</guilabel
+> sayfasında olduğu gibi Not alanı için birden çok sütun seçebilirsiniz. </para>
+</listitem>
+
+<listitem>
+<para
+><guilabel
+>Tür/Eylem</guilabel
+> seçicisi, Al, Sat, Temettü &etc; gibi eylem türünü içeren sütunu belirlemek içindir. </para>
+</listitem>
+
+<listitem>
+<para
+><guilabel
+>Fiyat Kesri</guilabel
+> seçicisi, içe aktarılan ve depolanan fiyatlar arasındaki uyum için kesri/çarpanı belirtmek içindir. Örneğin içe aktarılan dosyadaki fiyat sent cinsindense ancak &kmymoney; hesabınız dolar cinsinden fiyatlandırılıyorsa 0,01 seçin. &kmymoney; veri dosyanızdaki fiyatlandırma da içe aktarılan CSV dosyası da dolar cinsindense <guilabel
+>Fiyat Kesri</guilabel
+> değerini 1,0 olarak ayarlayın. </para>
+</listitem>
+
+<listitem>
+<para
+>İşlemler için ücret belirtmenin iki yolu vardır. Dosyanızda ücretler için ayrı bir sütun varsa <guilabel
+>Ücret Sütunu</guilabel
+> seçicisini kullanın. Bu sayfada etiketinde açıkça “sütun” sözcüğü geçen tek alanın bu olduğunu unutmayın; bu, alanın gerçek bir ücret için değil ücret sütunu için olduğunu vurgular. Yine de ücretin fiyata zaten yansıtılmış olabileceğine dikkat edin. </para>
+
+<para
+>Bir ücret varsa ancak belirtilmiş bir değer değil de yüzdeyse <guilabel
+>Ücret Yüzdedir</guilabel
+> onay kutusuna tıklayın ve yüzde oranını <guilabel
+>Ücret oranı</guilabel
+> alanına girin. Ayrıca bir en düşük ücret varsa onu, ücret oranını (ondalık ayırıcısıyla) girdiğinizde etkinleşen <guilabel
+>En düşük ücret</guilabel
+> alanında belirtin. Bu noktada <guibutton
+>Ücretleri Hesapla</guibutton
+> düğmesine tıklamak, yukarıdaki tablonun sağına bir sütun ekler ve her işlem için hesaplanan ücreti belirtir. </para>
+
+<para
+>Ücret bilgisini girerken hata yaptıysanız <guibutton
+>Ücreti Temizle</guibutton
+> düğmesine tıklamak ücretle ilgili tüm alanları ilk değerlerine sıfırlar. </para>
+</listitem>
+
+<listitem>
+<para
+>Sütun seçicilerin altında menkul kıymet kimliği için iki alan vardır. Aracı kurumunuza veya malî kurumunuza bağlı olarak dosyanız yalnızca bir veya birkaç menkul kıymet için girdi içerebilir. <itemizedlist>
+    <listitem>
+      <para
+>Dosya, adı belki de bir üst bilgi satırında bulunan yalnızca tek bir menkul kıymetin işlemlerini içeriyorsa ad <guilabel
+>Menkul Kıymet Adı</guilabel
+> kutusuna girilmelidir. Girdiğiniz ad, gelecekte kullanılmak üzere açılır listeye eklenir. Sonradan bu adı listeden kaldırmak isteyebilirsiniz. Bu durumda onu seçin ve ardından <guilabel
+>Menkul kıymeti gizle</guilabel
+> düğmesine tıklayın. Bu, onu yalnızca bu listeden kaldırır; ana &kmymoney; dosyanıza etkisi yoktur. </para>
+    </listitem>
+
+    <listitem>
+      <para
+>Dosya birkaç menkul kıymetin işlemlerini içeriyorsa her biri bir sütunda borsa sembolüyle, başka bir sütunda ise daha çok ayrıntıyla tanımlanır. Bu sütunları <guilabel
+>Sembol</guilabel
+> ve <guilabel
+>Ayrıntı</guilabel
+> seçicilerinde seçin. Bir menkul kıymetin resmî sembolü olmayabilir; bu durumda bir sözde sembol uydurulabilir. İçe aktarma dosyasında o menkul kıymeti benzersiz olarak tanımladığı sürece bu bir sorun değildir. Bazen gerçek etkinlik türü, belki de önünde standart bir metinle ayrıntı sütununa gömülüdür. Örneğin alan <quote
+>type: dividend</quote
+> içeriyorsa <guilabel
+>Süzgeç</guilabel
+> metin kutusuna gidip sondaki boşluk dâhil <quote
+>type: </quote
+> girin. </para>
+    </listitem>
+  </itemizedlist>
+</para>
+</listitem>
+</itemizedlist>
+</para>
+
+<para
+>Gerekli tüm alanlar seçildiğinde <guilabel
+>Sonraki</guilabel
+> düğmesi etkinleşir ve ona tıklamak sihirbazı ilerletir. </para>
+</sect4>
+
+<sect4 id="details.impexp.csv.secsym"
+><title
+>CSV İçe Aktarma Sihirbazı: Menkul Kıymetler ve Semboller</title>
+<para
+>Bir yatırım dosyası için <guilabel
+>Sütunlar</guilabel
+> sayfası kabul edildikten sonra içe aktarmanın ilerleyebilmesi için dosyadaki her menkul kıymetin &kmymoney; dosyanızdaki doğru menkul kıymetle eşleştiğinden emin olmanız gerekir. Bu noktada, içe aktarma dosyasındaki menkul kıymetleri ve sembolleri gösteren başka bir pencere açılır. Ana sihirbaz pencerelerindeki veri görüntüsünün aksine, bu sayfada yaptığınız değişikliklerin içe <emphasis
+>aktarıldığını</emphasis
+> unutmayın. </para>
+
+<para
+>Şu noktaları göz önünde bulundurursanız bu sayfayı tamamlamak kolaydır: <itemizedlist>
+    <listitem>
+      <para
+>Her satır bir işlemi temsil eder; bu nedenle yinelenen satırlar varmış gibi görünebilir. Bu sorun değildir. </para>
+    </listitem>
+
+    <listitem>
+    <para
+>Her menkul kıymet adı, &kmymoney; içinde belirtilen var olan menkul kıymetle tam olarak eşleşmelidir. Eşleşmezse yeni bir menkul kıymet olarak oluşturulur; yeni bir menkul kıymet alımını temsil etmiyorsa bunu büyük olasılıkla istemezsiniz. </para>
+    </listitem>
+
+    <listitem>
+    <para
+>Her menkul kıymet için bir sembol gösterilmelidir. </para>
+    </listitem>
+
+    <listitem>
+    <para
+>Bu sayfadaki <emphasis
+>tek</emphasis
+> bilgi, menkul kıymet sembolü ve adı olmalıdır. Başlangıçta gösterilen diğer bilgiler (tarih veya etkinlik türü gibi) gerçek içe aktarma dosyasında hâlâ bulunur; ancak burada gösterilmemelidir. </para>
+    </listitem>
+  </itemizedlist>
+</para>
+
+<para
+>Bir sembolü veya menkul kıymet adını, hücreye çift tıklayarak düzenleyebilirsiniz. Gerekirse her menkul kıymet için satırlarından birindeki adı düzenleyin. İçe aktarılan dosyada doğru menkul kıymet adı görünüyorsa seçmek için ona çift tıklayın, ardından kopyalayıp yapıştırın/düzenleyin; &kmymoney; içinde adın bir değişkesini veya kısaltmasını kullandıysanız buna dikkat edin. Bir menkul kıymet adını düzenlerseniz bu düzenleme, aynı sembole sahip tüm satırlara uygulanır. </para>
+
+<para
+>Sembolü olmayan her satır, aracı kurum türünde bir carî hesap ögesi olarak işlenir. Bir işlem başka bir hesabı, &eg; alınan temettü veya yapılan bir ödeme için bir carî hesabı veya aracı kurum hesabını içeriyorsa havale için girilecek hesap adını soran bir ileti kutusu açılır. Bu genellikle yatırım hesabını oluştururken seçtiğiniz veya oluşturduğunuz aracı kurum hesabıdır. Benzer biçimde, istenirse alacaklıyı içeren sütunun numarasını girin. Hesap adı girilirken hata yapılırsa içe aktarma sürer; ancak &kmymoney; adı tanımaz ve o işlemleri kategori ataması eksik olarak imler. Gereken hesap adı oldukça uzunsa yalnızca birkaç karakter girin. İçe aktarma ilerler; ancak işlemler &kmymoney; tarafından kategori ataması eksik olarak imlenir ve içe aktarmadan sonra doğru havale hesabını seçmeniz gerekir. Bitirdiğinizde <guibutton
+>Tamam</guibutton
+> düğmesine tıklayın. Ardından içe aktarma süreci &kmymoney; uygulamasına devredilir. </para>
+
+<para
+>Aynı menkul kıymete başvuran birden çok işleminiz varsa çoklu seçim kullanarak hepsini bir kerede düzenleyebilirsiniz. Örneğin birkaç satıra sembol eklemek için &Ctrl; düğmesini basılı tutun ve sembol sütununda her işlemi seçin. &Ctrl; düğmesini hâlâ basılı tutarken tüm bu sembol hücreleri seçili kalmalıdır; birine tıklayıp sembolü girin. Pencerenin içinde ancak o sütunun dışında bir yere tıklayın veya &Enter; düğmesine basın (<guibutton
+>Tamam</guibutton
+> düğmesine değil). Artık bu işlemlerin tümü aynı sembole sahip olduğundan bir ayrıntı girdisine çift tıklayın ve menkul kıymet adını istediğiniz gibi düzenleyin. Düzenlemeyi kabul etmek için pencerenin başka bir yerine tıklayın (veya &Enter; düğmesine basın); bu, tüm o girdileri değiştirir. Kalan girdiler, içe aktarma dosyasındaki işlemlerden alınan sembolleri gösterir. </para>
+
+<para
+>Şimdi <guibutton
+>Tamam</guibutton
+>, ardından <guibutton
+>İçe Aktar</guibutton
+> düğmesine tıklayın. <guilabel
+>Hesap Girin</guilabel
+> kutusuna, fonlar için bir aracı kurum hesabının/carî hesabın adını girin. Geçerli bir ad girerseniz o hesap kullanılır. Doğru ama uzun bir adı girmeye üşeniyorsanız birkaç karakter girin. İçe aktarma bunu kabul eder; ancak içe aktarmadan sonra defterdeki işlemler için uygun bir hesap seçilmesi gerekir. <guilabel
+>Komisyon</guilabel
+> kutusuna, o ayrıntıyı içeren sütunun numarasını girin. Etkinlik türü; miktar, fiyat ve tutar birleşimiyle eşleşmediğinden <guilabel
+>Geçersiz işlem</guilabel
+> kutusunda birkaç girdi alabilirsiniz. Her iletide <guilabel
+>İşlem türü seç</guilabel
+> düğmesine tıklayın; o değer birleşimi için geçerli etkinlik türlerini belirten bir açılır liste görünür. </para>
+
+<para
+>Artık içe aktarma gerçekleşmiştir ve kullanılacak yatırım hesabını seçmek için &kmymoney; içindesinizdir. Aracı kurum türünde işlemler varsa ardından carî hesabı seçersiniz. </para>
+</sect4>
+
+<sect4
+><title
+>CSV İçe Aktarma Sihirbazı: Para Birimi Fiyatları</title>
+<para
+>para birimi fiyatlarını içe aktarmayla ilgili bir şeyler </para>
+</sect4>
+
+<sect4
+><title
+>CSV İçe Aktarma Sihirbazı: Hisse Senedi Fiyatları</title>
+<para
+>Hisse senedi fiyatlarını içe aktarmayla ilgili bir şeyler </para>
+</sect4>
+</sect3>
+
+<sect3
+><title
+>CSV İçe Aktarma Sihirbazı: Bitiş</title>
+<para
+>Son sayfaya ulaşıldığında eklenti, değerleri kendiliğinden doğrular. Sayısal değer sütunları yeşille vurgulanıyorsa doğrulama başarılıdır; yapılması gereken tek şey <guibutton
+>CSV İçe Aktar</guibutton
+> düğmesine tıklamaktır ve denetim ana &kmymoney; programına geçer. Ancak başlangıç ve/veya bitiş satırları yanlış ayarlanmışsa veya yanlış sütunlar seçilmişse vurgu kırmızı olur ve hatanın nerede olduğunu belirten bir hata iletisi görünür. Bu durumda kullanıcının, hatayı düzeltmek için ilgili sayfaya gitmek üzere <guibutton
+>Geri</guibutton
+> düğmesine tıklaması gerekir. </para>
+
+<para
+>Borç ve kredi sütunları kullanılıyorsa bu sütunlardan birinin haklı olarak hiç girdi içermemesi de olanaklıdır. Bu, o sütunda ondalık sembolü bulunmadığı anlamına gelir ve bir uyarıya yol açar. Durumun bu olduğunu görürseniz kabul etmek için düğmelerden birine (<guibutton
+>Bunu Kabul Et</guibutton
+> veya <guibutton
+>Tümünü Kabul Et</guibutton
+>) tıklayabilirsiniz. </para>
+ 
+<formalpara
+><title
+>Ondalık Sembolü</title>
+<para
+>Olası başka bir sorun, seçili ondalık sembolünün yanlış olmasıdır. Verilerle eşleşen sembolü seçmek bu hatayı gidermelidir. Normalde bu seçimi değiştirmeniz gerekmez. <guilabel
+>Ondalık sembolü</guilabel
+> değerinin yerelinizle değil dosyanızla eşleşecek biçimde ayarlanması gerektiğini unutmayın. Yerel ayarınızda farklı bir değer varsa dönüştürme yapıldığı görülür. Pencerenin üst bölümündeki dosya görüntüsü, geçerli ayar geçerli sonuçlar üretiyorsa sayısal alanları yeşil, aksi takdirde kırmızı vurgular. Vurgulama, <guilabel
+>Başlangıç satırı</guilabel
+> ve <guilabel
+>Bitiş satırı</guilabel
+> ayarlarını da yansıtır. Seçili hücrelerden herhangi biri seçili sembolü içermiyor görünüyorsa uyarılar çıkabilir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Binler Basamağı Sembolü</title>
+<para
+><guilabel
+>Ondalık Sembolü</guilabel
+> temel alınarak kendiliğinden ayarlandığından bunun seçilmesi gerekmez. Yalnızca yol gösterme amacıyla sağlanmıştır. Ayrıca içe aktarılacak değerlerin hiçbiri 1.000’den büyük veya ona eşit değilse seçici etkin olmaz. </para>
+</formalpara>
+
+<formalpara
+><title
+>CSV İçe Aktar</title>
+<para
+>Bu düğmeye tıklamak, eklentiye yukarıda yaptığınız seçimlere göre verileri dosyadan gerçekten içe aktarmasını söyler. &kmymoney;, verilerin aktarılacağı doğru hesabı size sorar. </para>
+</formalpara>
+</sect3>
+
+<sect3
+><title
+>QIF Dosyası Yap</title>
+<para
+>Bu düğme, içe aktarma tamamlandıktan sonra herhangi bir nedenle gerekirse CSV dosyasındaki verileri QIF dosyası olarak kaydetmenizi sağlar. Bu eklentinin oluşturulmasına yol açan özgün işlev aslında buydu. Ancak &kmymoney; uygulamasının kendisi artık QIF dosyası dışa aktarabildiğinden bu yeteneğin büyük olasılıkla pek yararı kalmamıştır ve sonunda kaldırılması olasıdır. </para>
+</sect3>
+
+<sect3
+><title
+>Bitirme</title>
+<para
+><guilabel
+>Bankacılık</guilabel
+> içe aktarımı için eklentinin işi bitmiştir ve &kmymoney;, yukarıda belirtildiği gibi verilerin aktarılacağı doğru hesabı size sorar. <guilabel
+>Yatırım</guilabel
+> içe aktarımı içinse biraz daha fazlası gerekebilir. Bir işlem içe aktarılırken eklenti geçerli bir işlem türü bulamazsa sorunlu işlemi görüntüler ve kullanıcı; miktar, fiyat ve tutar değerlerinin birleşimine bağlı olarak onun yerine geçecek geçerli bir tür seçebilir. Eklenti, her işlem için sütun içeriğinin eylem türüyle eşleştiğinden emin olmak üzere onu doğrular. Örneğin bir miktar varsa ancak fiyat veya tutar yoksa işlemin yalnızca hisse ekleme veya kaldırma olabileceği varsayılır. Tutar varsa ancak miktar veya fiyat yoksa temettü varsayılır &etc; </para>
+
+<para
+>Ayarlarınızı kaydetmek istiyorsanız <guibutton
+>Bitir</guibutton
+> düğmesine tıklamayı unutmayın; ardından eklenti kapanır. </para>
+</sect3>
+
+<sect3
+><title
+>Yatırım Etkinliği Türleri Ekleme</title>
+<para
+>Yatırım hesap özetlerinizin sürekli tanınmayan etkinlik türleri içerdiğini görürseniz bunları kaynak dosyasındaki bölüme eklemeniz yeterlidir. (Bu dosyayla ilgili daha çok ayrıntı için bkz. <link linkend="details.impexp.csv.config"
+>aşağısı</link
+>.) Örneğin dosyanın <literal
+>[InvestmentSettings]</literal
+> bölümündeki <literal
+>BuyParam</literal
+> alanı; <literal
+>Purchase</literal
+>, <literal
+>Buy</literal
+>, <literal
+>New Inv</literal
+> ve <literal
+>Switch In</literal
+> girdilerini içerir. Farklı bir tane bulursanız onu doğru listeye ekleyin ve eklentiyi yeniden başlatın. Farklı alanlardaki girdilerde benzerlikler olduğunu ve yanlış etkinlik türünün seçildiğini görebilirsiniz. Eklenti bu listeleri şu sırayla denetler: <literal
+>Shrsin</literal
+>, <literal
+>DivX</literal
+>, <literal
+>Reinvdiv</literal
+>, <literal
+>Brokerage</literal
+>, <literal
+>Buy</literal
+>, <literal
+>Sell</literal
+> ve <literal
+>Remove</literal
+>. Kaynak dosyasındaki girdiler alfabetik olarak sıralandığından listeleri buna uyacak biçimde yeniden sıralamak beklendiği gibi çalışmaz. Sorunlu parametre size gerekmiyorsa onu dosyadan silmeniz yeterlidir. Bu olanaklı değilse girdiden önce dosyanızı düzenlemeniz gerekebilir. </para>
+</sect3>
+
+<sect3 id="details.impexp.csv.config"
+><title
+>CSV İçe Aktarıcısı Eklentisini Yapılandırma</title>
+<para
+>QIF biçiminin iyi bilinen bir kusuru, oldukça gevşek bir biçim olmasıdır. CSV dosyalarında da aynı sorun, üzerinde anlaşılmış hiçbir standart olmadığından daha da çok vardır. Özellikle yatırım dosyalarında, verilerde temsil edilen farklı etkinlik türlerinin belirtilme biçimi çok daha değişken olabilir. Eklenti bunu, bu etkinlik türlerini <filename
+>csvimporterrc</filename
+> adlı bir kaynak dosyasında listeleyerek ele alır. Bu dosyanın konumu işletim sisteminize veya dağıtımınıza bağlıdır. &Linux; sisteminde bu <filename class="directory"
+>$KDEHOME/share/config</filename
+> olur; burada <envar
+>$KDEHOME</envar
+> genellikle ev klasörünüzdeki <filename class="directory"
+>.config</filename
+> klasörüdür. 5.0’dan önceki bir &kmymoney; sürümünden geçiyorsanız <envar
+>$KDEHOME</envar
+> için eski konum, yine ev klasörünüzdeki <filename class="directory"
+>.kde4</filename
+> klasörüydü. Bu kaynak dosyasının kullanılması, geliştiricinin karşılaşmadığı bir etkinlik türünü kullanıcının eklemesini sağlar. İçe aktarıcı ilk çalıştığında dosya yoksa daha belirgin açıklamalardan birkaçını içeren varsayılan bir sürüm oluşturur. </para>
+
+<para
+>Yardımcı olması umuduyla (kaynak ağacındaki <filename class="directory"
+> kmymoney/contrib/csvimporter/</filename
+> klasöründe) bir dizi örnek CSV dosyası sağlanmıştır. Örneğin yatırım örneğinde bir etkinlik türü “<literal
+>ReInvestorContract Buy : ReInvested Units</literal
+>” biçimindedir. Doğrulama sürecinde ilk başarılı eşleşme <literal
+>ReInvestorContract Buy</literal
+> içindeki <literal
+>ReInv</literal
+> üzerindedir; bu nedenle <literal
+>Buy</literal
+> da geçmesine karşın işlem <literal
+>Reinvdiv</literal
+> olarak sınıflandırılır. Gözlemlenen başka bir örnek, işlem fiyat veya tutar değil yalnızca miktar içermesine karşın etkinlik türünün <literal
+>Reinvest</literal
+> olmasıdır; bu nedenle <literal
+>Add Shares</literal
+> veya <literal
+>Shrsin</literal
+> olarak işlenmesi gerekmiştir. </para>
+
+<para
+>Bu eklenti oluşturulduğunda örnek olarak yalnızca birkaç yatırım biçimi görülmüştü; doğru işlenemeyen bir tanesiyle karşılaşmanız pekâlâ olanaklıdır. Böyle bir dosya bulursanız lütfen uygun bir örneği (kişisel bilgileri kaldıracak veya değiştirecek biçimde düzenlenmiş olarak) &kmymoney; kullanıcı listesine (&userlist;) veya geliştirici listesine (&devlist;) gönderin; geliştirici, eklentiyi onu işleyecek biçimde değiştirmek için elinden geleni yapacaktır. </para>
+
+<sect4
+><title
+>CSV İçe Aktarıcısı Yapılandırma İletişim Kutusu</title>
+<para
+>Son olarak, ana KMyMoney yapılandırma iletişim kutusunun Eklentiler sayfasından çağrılabilen <link linkend="details.settings.plugins.csvimporter"
+>CSV İçe Aktarıcısı yapılandırma iletişim kutusu</link
+> aracılığıyla yapılandırılabilecek birkaç öge daha vardır. Bunlar arasında içe aktarıcının hangi ögeleri kendiliğinden algılayacağı ve yukarıda belirtildiği gibi içe aktarıcıya bir QIF dosyası dışa aktartırsanız hangi profilin kullanılacağı bulunur. </para>
+</sect4>
+</sect3>
+</sect2>
+
+<sect2 id="details.impexp.csvexp">
+<sect2info>
+  <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail;</author>
+</sect2info>
+<title
+>CSV Dışa Aktarıcısı</title>
+
+<para
+>Verileri bir CSV dosyasına aktarmak için <menuchoice
+><guimenu
+>Dosya</guimenu
+> <guisubmenu
+>Dışa Aktar</guisubmenu
+> <guimenuitem
+>CSV…</guimenuitem
+> </menuchoice
+> menü ögesini seçin. Görünen iletişim kutusu, dışa aktarılacak verileri denetleyen bir dizi seçenek sunar. </para>
+
+<screenshot>
+  <screeninfo
+>CSV Dışa Aktarıcısı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="csvexport.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>CSV Dışa Aktarıcısı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Dışa aktarılan bir CSV dosyasının yalnızca bir hesabın verilerini içerebileceğini lütfen unutmayın. </para>
+
+<para
+>Dışa aktarılan CSV dosyasının adını, <guilabel
+>Dışa aktarılacak dosya</guilabel
+> alanına tam yolu girerek veya <guilabel
+>Göz At</guilabel
+> düğmesine tıklayıp Dosya Kaydet iletişim kutusunda ona giderek belirtin. Dışa aktarılacak hesabı <guilabel
+>Dışa aktarılacak hesap</guilabel
+> açılır listesinden seçin. </para>
+
+<para
+>Dışa aktarılan verilerin zaman dönemi, <guilabel
+>Tarih Erimi</guilabel
+> <guilabel
+>Başla</guilabel
+> ve <guilabel
+>Bitir</guilabel
+> tarih alanlarıyla denetlenir. Varsayılan değerler, veri dosyanızın tamamının tüm tarih erimini temsil eder ve dışa aktarılacak bir hesap seçtiğinizde ayarlanır. </para>
+
+<para
+><guilabel
+>Alan Ayırıcı</guilabel
+> varsayılan olarak virgüldür; ancak sekme veya noktalı virgül kullanmayı da seçebilirsiniz. </para>
+
+<para
+><guilabel
+>Dışa Aktarılacak İçerik</guilabel
+> <guilabel
+>Hesap</guilabel
+> radyo düğmesini işaretlerseniz dışa aktarılan veriler, belirtilen hesap ve tarih erimindeki işlemler olur. <guilabel
+>Kategoriler</guilabel
+> radyo düğmesini seçerseniz dışa aktarılan dosya, tanımlanmış her kategori için bir satır içerir. En üst düzeydeki kategoriler için kategori adı gösterilir ve kategorinin gelir mi yoksa gider mi olduğunu belirtmek için <quote
+>I</quote
+> veya <quote
+>E</quote
+> gösterilir. En üst düzeyde olmayan kategoriler için üst kategori de gösterilir. </para>
+
+<para
+>Dışa aktarıcı, dışa aktarılan hesap türüne uygun bir sütun kümesi üretir. </para>
+</sect2>
+</sect1>

@@ -1,0 +1,69 @@
+<sect1 id="details.impexp.woob">
+<sect1info>
+  <author
+>&Dawid.Wrobel; &Dawid.Wrobel.mail;</author>
+</sect1info>
+<title
+>Woob İçe Aktarıcısı</title>
+
+<sect2
+><title
+>Woob Nedir?</title>
+<para
+><acronym
+><ulink url="https://woob.tech/"
+>Woob</ulink
+></acronym
+> veya <quote
+>Web outside of browsers</quote
+> (tarayıcıların dışında web), <quote
+>kullanıcının bir tarayıcıda açmasını gerektirmeden web siteleriyle etkileşebilen bir uygulama koleksiyonudur</quote
+>. <ulink url="https://woob.tech/applications/"
+>Bu uygulamalardan</ulink
+> biri, özellikle <ulink url="https://woob.tech/applications/bank"
+>malî kurumlarla</ulink
+> etkileşmeyi sağlar. &kmymoney;, onu doğrudan kullanan bir eklenti sağlar; böylece &kmymoney; tarafından işlenen başka hiçbir malî protokolü desteklemeyen bankalardan ve kurumlardan işlem içe aktarmak olanaklı olur. </para>
+</sect2>
+  
+<sect2
+><title
+>Woob Kurulumu</title>
+<note>
+  <para
+>&kmymoney; şu anda Woob’u bağımsız olarak kurmanızı gerektirir. Ayrıntılar için aşağıya bakın. </para>
+</note>
+
+<para
+>Bazı &Linux; dağıtımları Woob’u paketler ve varsa yeğlenen kurulum yöntemi budur. Yoksa sürdürmeden önce Python 3’ün yeni bir sürümünü kurmanız gerekir. Tüm büyük &Linux; dağıtımları Python’ı paketler ve olanaklıysa o sürümü kullanmalısınız. Aksi takdirde sisteminize uygun bir paketi <ulink url="https://www.python.org/downloads/"
+>resmî Python web sitesinden</ulink
+> indirebilirsiniz. Woob için gereken en düşük Python sürümü tam olarak <ulink url="https://woob.tech/install/"
+>Woob web sitesinde</ulink
+> bulunabilir. </para>
+
+<para
+>Python 3 kurulduktan sonra gerekli Woob modüllerini kolayca indirip kurabilmelisiniz. Lütfen Woob web sitesindeki yönergelere başvurun. &kmymoney; çalıştığında Woob’un varlığını denetler ve bulunursa eklentiyi yükler. Woob eklentisinin yüklendiğini doğrulamayla ilgili daha çok bilgi için <link linkend="details.settings"
+>Ayarlar</link
+> bölümündeki <link linkend="details.settings.plugins"
+>Eklentiler</link
+> kısmına bakın. </para>
+</sect2>
+
+<sect2
+><title
+>Woob Kullanımı</title>
+<para
+>Woob kuruluysa ve &kmymoney; Woob eklentisi yüklenmişse <menuchoice
+> <guimenu
+>Hesap</guimenu
+> <guimenuitem
+>Çevrim İçi Hesapla Eşleştir…</guimenuitem
+> </menuchoice
+> menü ögesini çağırarak onu bir hesapla kullanılacak biçimde ayarlayabilmelisiniz. Bu yapıldıktan sonra <menuchoice
+> <guimenu
+>Hesap</guimenu
+> <guimenuitem
+>Hesabı Güncelle…</guimenuitem
+> </menuchoice
+> menü ögesi, Woob’u kullanarak o hesabın işlemlerini indirir. </para>
+</sect2>
+</sect1>

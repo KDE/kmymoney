@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="introduction">
+<chapterinfo>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Giriş</title>
+
+<sect1 id="what-is-kmymoney"
+><title
+>&kmymoney; nedir?</title>
+<para
+>&kmymoney;, &kde; tarafından geliştirilen bir kişisel finans yöneticisidir. Geniş bir malî özellik ve araç yelpazesi sağlayarak kullanıcıların kişisel malî durumlarını dikkatle izlemesine olanak verir. </para>
+
+<para
+>Projenin başlıca amaçları şunlardır: </para>
+
+<itemizedlist>
+  <listitem>
+    <formalpara
+><title
+>Özellik Eşitliği</title>
+      <para
+>&kmymoney;, ticarî olarak sunulan kişisel finans yöneticilerinde bulunan tüm önemli özellikleri sağlamayı amaçlar. Her &kmymoney; sürümü bu amaca giderek daha çok yaklaşsa da yapılacak iş hâlâ vardır. </para>
+    </formalpara>
+  </listitem>
+
+  <listitem>
+    <formalpara
+><title
+>Kullanım Kolaylığı</title>
+      <para
+>&kmymoney;, özellikle teknik olmayan kullanıcılar için kullanımı en kolay açık kaynaklı kişisel finans yöneticisi olmaya çalışır. </para>
+    </formalpara>
+  </listitem>
+
+  <listitem>
+    <formalpara
+><title
+>Doğruluk</title>
+      <para
+>Denenmiş ve sınanmış çift girişli muhasebe ilkelerine dayanan &kmymoney;, malî durumunuzun doğru düzende tutulmasını sağlar. </para>
+    </formalpara>
+  </listitem>
+</itemizedlist>
+
+</sect1>
+
+<sect1 id="what-kmymoney-is-not"
+><title
+>&kmymoney; Ne Değildir?</title>
+<para
+>Bir kişisel finans yöneticisi olarak &kmymoney;, bir işletmenin gereksinimlerini desteklemek için tasarlanmamıştır. Küçük bir işletme &kmymoney; kullanmak için yeterli işlev bulabilir; ancak alacak ve borç hesapları gibi özellikler doğrudan desteklenmez. İşletme büyüdükçe &kmymoney; uygulamasının malî yönetim gereksinimlerini karşılama olasılığı azalır. Küçük bir işletme için gereken verilerin, örneğin denetim ve vergilendirme raporlarının verilerinin, tümü değilse de çoğu vardır; ancak bunların çeşitli raporlar kullanılarak çıkarılması, ardından işlenip gerekli biçimlerde bir araya getirilmesi gerekebilir. Ayrıca eklentiler aracılığıyla müşteri, tedarikçi, belge veya başka özellikler oluşturmak olanaklıdır. </para>
+
+<para
+>&kmymoney;, ticarî olarak sunulan kişisel finans programlarından herhangi birinin basit bir kopyası değildir. &kmymoney; içindeki özelliklerin birçoğu benzer uygulamalarda bulunabilse de &kmymoney;, malî durumunuzun kendine özgü bir görünümünü sunmaya çalışır. </para>
+
+</sect1>
+</chapter>

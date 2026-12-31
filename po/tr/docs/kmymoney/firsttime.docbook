@@ -1,0 +1,941 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="firsttime">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Michael.T.Edwardes; &Michael.T.Edwardes.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>&kmymoney; Uygulamasını İlk Kez Kullanma</title>
+
+<sect1 id="firstime"
+><title
+>&kmymoney; Uygulamasını İlk Kez Çalıştırma</title>
+<note
+><title
+>Ekran görüntüleri farklı olabilir</title>
+  <para
+>&kmymoney; uygulamasını çalıştırdığınızda bu kılavuzdaki ekran görüntüleri gibi görünmeyebilir. Yazı tipleri, renkler ve simgeler gibi birçok ayrıntı, işletim sisteminize veya dağıtımınıza bağlı olarak <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>&kmymoney; Uygulamasını Yapılandır…</guimenuitem
+></menuchoice
+> menü ögesi veya &kde; &systemsettings; uygulaması kullanılarak özelleştirilebilir. </para>
+</note>
+
+<sect2 id="firsttime.mainwindow"
+><title
+>Ana pencere</title>
+<screenshot>
+  <screeninfo
+>Ana Pencere</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="mainwindow_numbered.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Ana Pencere</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>&kmymoney; ana penceresi dört ana bölümden oluşur </para>
+
+<itemizedlist>
+  <listitem
+><para
+>A. Menü çubuğu</para
+></listitem>
+  <listitem
+><para
+>B. Araç çubuğu</para
+></listitem>
+  <listitem
+><para
+>C. Görünüm seçicisi</para
+></listitem>
+  <listitem
+><para
+>D. Görünüm</para
+></listitem>
+</itemizedlist>
+
+<para
+>Menü ve araç çubuğu, &kmymoney; özelliklerine erişim sağlar; <link linkend="firsttime.newfile"
+>yeni bir veri dosyası oluşturmanızı,</link
+> var olan bir veri dosyasını açmanızı veya &kmymoney; uygulamasının nasıl çalışacağını yapılandırmanızı sağlar. Araç çubuğu, en sık kullandığınız işlemlerin simgelerini gösterecek biçimde yapılandırılabilir. </para>
+
+<para
+>Ana pencerenin sol tarafındaki Görünüm Seçicisi, isteğe bağlı etiketleri olan en az on bir simgeden oluşur; bazı özellikler program derlenirken katılabildiğinden veya dışarıda bırakılabildiğinden bu, sisteminizin sağladığı yazılıma bağlıdır. Çeşitli eklentiler daha çok simge ekleyebilir. Simgelerden birine tıklandığında sağ taraftaki görünüm penceresine malî verilerinizin ilgili görünümü yüklenir. Her görünüm, malî durumunuzun kendine özgü bir temsilini sunar ve gösterilen bilgileri görüntülemenizi veya düzenlemenizi sağlar. </para>
+
+<para
+>Görünüm Seçicisi aşağıdaki simgeleri içerebilir </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="home_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Ana Sayfa Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Ana Sayfa: geçerli malî durumunuzun yapılandırılabilir bir genel görünümü (veya açık veri dosyası yokken bir giriş sayfası). </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="institutions_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Kurumlar Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Kurumlar: bir hiyerarşi içinde görüntülenen kurumlarınız ve hesaplarınız. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="accounts_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Hesaplar Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Hesaplar: bir hiyerarşi içinde görüntülenen hesaplarınız. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="schedule_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Planlar Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Planlı İşlemler: yinelenen ödemeleriniz, gelirleriniz ve havaleleriniz. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="categories_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Kategoriler Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Kategoriler: ilişkili işlemleri gruplandırmanızı sağlayan özel hesaplar. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="mail-tagged.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Künyeler Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Künyeler: ilişkili işlemleri gruplandırmanız için kategorilere benzer ek bir yol sağlayan özel hesaplar. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="payees_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Alacaklılar Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Alacaklılar: alacaklılarınız – para ödediğiniz veya para aldığınız kişiler ve kuruluşlar. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="ledgers_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Defterler Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Defterler: her hesaptaki işlemleriniz. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="investments_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Yatırımlar Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Yatırımlar: portföyünüzün özeti </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="reports_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Raporlar Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Raporlar: Malî verilerinizin çeşitli, özelleştirilebilir görüntülerinden oluşan bir koleksiyon. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="budgets_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Bütçeler Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Bütçeler: bütçeleriniz. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="forecast_view_icon.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Ön Görü Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Ön Görü: Hesaplarınızın ve kategorilerinizin bakiyelerinin ön görüsü. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="outbox_view.png" format="PNG"/> </imageobject
+> <textobject
+> <phrase
+>Giden Kutusu Görünümü</phrase
+> </textobject
+> </inlinemediaobject
+> </guiicon
+> Giden Kutusu: çalışan süreçler hakkında geri bildirim sağlamak için KBanking eklentisi tarafından sağlanan bir görüntü. </para>
+  </listitem>
+</itemizedlist>
+<para
+>Bunlardan bazılarının sisteminizde bulunmayabileceğini unutmayın; bu, &kmymoney; kopyanızın nasıl yapılandırıldığına ve yapıldığına bağlıdır. </para>
+</sect2>
+</sect1>
+
+<sect1 id="firsttime.newfile"
+><title
+>Yeni Bir Dosya Oluşturma</title>
+<para
+>&kmymoney;, malî durumunuzla ilgili tüm verileri bir dosyada tutar. <link linkend="makingmostof.basicaccounting.personalaccounts"
+>Hesapları tanımlama (kişisel kayıtlar)</link
+> bölümünde belirtildiği gibi, birden çok hesap kümesi tutabilirsiniz; ancak her birinin verileri ayrı bir dosyada tutulur ve &kmymoney; aynı anda yalnızca bir dosyayı açık tutabilir. &kmymoney; veri dosyaları hakkında daha çok ayrıntı için <link linkend="details.formats"
+>Dosya Biçimleri</link
+> bölümüne bakın. </para>
+
+<para
+>&kmymoney;, o hesap kümesinin tüm malî verilerini içeren bu veri dosyasına ek olarak yapılandırma ayarları ve görüntüleme tercihleriyle ilgili verileri depolamak için ek dosyalar kullanır. Bu dosyaların tam konumu, işletim sisteminize veya dağıtımınıza bağlıdır. </para>
+
+<para
+>Yeni bir dosya oluşturmak için <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Yeni</guimenuitem
+></menuchoice
+> menü ögesini seçebilir veya araç çubuğundan <guiicon
+><inlinemediaobject
+><imageobject
+><imagedata fileref="new.png" format="PNG"/></imageobject
+></inlinemediaobject
+></guiicon
+> <guilabel
+>Yeni</guilabel
+> simgesini seçebilirsiniz. Ayrıca ana karşılama sayfası görüntüleniyorsa ilk bağlantıyı da seçebilirsiniz: <quote
+>Başlayın ve hesapları kurun.</quote
+> </para>
+
+<para
+>&kmymoney; ardından dosyayı oluşturma sürecinde size yol gösterecek <quote
+>Yeni Dosya Kurulumu Sihirbazı</quote
+>’nı açar. </para>
+
+<screenshot>
+  <screeninfo
+>Kişisel Veri Sayfası</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="newfile-1.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Kişisel Veri Sayfası</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Buradaki <guilabel
+>Kişisel Veri</guilabel
+> sayfasına girilen bilgiler yalnızca dosyanızı kişiselleştirmek için kullanılır. Bu alanların tümü isteğe bağlıdır; bu nedenle şimdi hiçbir bilgi girmeden &kmymoney; kullanabilirsiniz. Gelecekte bu bilgiler bazı raporlarda ve çevrim içi bankacılık için kullanılabilir. &kmymoney;, gelecek sürümlerde kişisel bilgi gerektirir ve bulamazsa ilgili verileri o zaman girmeniz istenir. </para>
+
+<para
+>&kaddressbook; içinde kendiniz için depolanmış bir adresiniz varsa <guibutton
+>Adres Defterinden Yükle</guibutton
+> düğmesi etkinleşir ve ona basmak, tüm bilgileri &kmymoney; içine aktarır. </para>
+
+<para
+>Verileri girmeyi tamamladığınızda <guibutton
+>Sonraki</guibutton
+> düğmesine basın. </para>
+
+<para
+>Gelecekte bu bilgilerden herhangi birini değiştirmeniz gerekirse bu forma <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Kişisel Veri…</guimenuitem
+></menuchoice
+> menü ögesiyle erişebilirsiniz. </para>
+
+<para
+>&kmymoney; birden çok para birimini destekler. Temel para biriminizi (günlük kullandığınız ve raporlarınız için kullanılacak para birimi) ayarlamak için sunulan listeden uygun girdiyi seçin ve <guibutton
+>Sonraki</guibutton
+> düğmesine basın. Yerel ayarlarınıza göre bir varsayılan seçilir; ancak durumunuza uygunsa farklı bir para birimini kolayca seçebilirsiniz. </para>
+
+<screenshot>
+  <screeninfo
+>Temel para birimi seçim sayfası</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="newfile-2.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Temel para birimi seçim sayfası</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu örnekte temel para birimi olarak ABD doları seçilmiştir. </para>
+
+<para
+><guibutton
+>Sonraki</guibutton
+> düğmesine tıkladıktan sonra aşağıdaki sayfa bir başlangıç hesabı oluşturmanızı sağlar. Tipik &kmymoney; kullanıcısı için bu bir carî hesaptır. </para>
+
+<screenshot>
+  <screeninfo
+>Carî hesap oluşturma sayfası</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="newfile-3.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Carî hesap oluşturma sayfası</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Hesabın adını ve hesabı yöneten kurumun atadığı olası bir hesap veya başvuru numarasını girin. Ad isteğe bağlıdır; hesaba &kmymoney; tarafından nasıl başvurulacağını ve nasıl görüntüleneceğini belirler. Hesabın açılış tarihini ve açılış bakiyesini girin. Örneğin tüm malî durumunuzu 2008‒01‒01 tarihinden itibaren yönetmek için &kmymoney; kullanmak istiyorsanız hesabın bu tarihin başındaki bakiyesini girin. Numara olasılıkla kâğıt bir hesap özetinden alınabilir. Kurumun adını ve banka kodunu da girebilirsiniz. ABD’de routing number, Birleşik Krallık’ta sort code olarak bilinen banka kodu isteğe bağlıdır ve yalnızca çevrim içi bankacılık için gereklidir; ancak desteklenen bazı biçimlerdeki (OFX, QFX) banka hesap özetlerini içe aktarırken de yararlı olabilir. </para>
+
+<para
+>Bir başlangıç hesabı ayarlamak istemiyorsanız veya carî hesabınız yoksa onay kutusunun işaretini kaldırmanız yeterlidir. </para>
+
+<para
+>Bitirdiğinizde ilerlemek için <guibutton
+>Sonraki</guibutton
+> düğmesine basın. </para>
+
+<screenshot>
+  <screeninfo
+>Hesap şablonu seçim sayfası</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="newfile-4.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Hesap şablonu seçim sayfası</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Uygun ülkeyi ve hesap şablonlarını seçin. Her şablon, malî durumunuzu düzenlemek için farklı bir kategori kümesi sağlar. &LMB; ile birlikte &Ctrl; ve &Shift; birleşimi kullanılarak farklı ülkelerden bile birden çok şablon seçilebilir. Ayarlanacak hesap hiyerarşisi, sihirbazın ön izleme bölümünde gösterilir. Gereksinimlerinize uygun bir şablon bulamazsanız şimdilik şablon seçmeyin; kategorileri sonradan elle ayarlayabilirsiniz. </para>
+
+<para
+>Şablon seçimini bitirdiğinizde ilerlemek için <guibutton
+>Sonraki</guibutton
+> düğmesine basın. </para>
+
+<para
+>Bu, sihirbazın son sayfasıdır. <quote
+>Sihirbazı tamamladıktan sonra tercihleri yapılandır</quote
+> onay kutusunu seçerseniz hesap kurulum sihirbazını tamamladıktan sonra uygulama ayarları iletişim kutusu görüntülenir. </para>
+
+<screenshot>
+  <screeninfo
+>Dosya adı seçim sayfası</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="newfile-5.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>Dosya adı seçim sayfası</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu noktada <quote
+>Bitir</quote
+> düğmesine tıklamak, depolama türünü (olasılıkla şifrelemeli XML veya SQL) seçtiğiniz ve dosya adı ile konumu veya SQL veri tabanı ayrıntıları gibi o depolama yönteminin ayrıntılarını belirttiğiniz <quote
+>Depoyu farklı kaydet…</quote
+> iletişim kutusunu başlatır. Her depolama türü hakkında daha çok bilgi için <link linkend="details.formats"
+>Dosya Biçimleri</link
+> ve <link linkend="details.database"
+>Dosya Biçimleri</link
+> bölümlerine bakın. </para>
+
+</sect1>
+
+<sect1 id="firsttime.4"
+><title
+>Hesap Oluşturma</title>
+<para
+>Hesap oluşturmanın birden çok yolu vardır: </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Menüyü kullanma</term>
+    <listitem>
+      <para
+>Menüyü kullanarak hesap oluşturmak için <menuchoice
+><guimenu
+>Hesaplar</guimenu
+><guimenuitem
+>Yeni Hesap</guimenuitem
+></menuchoice
+> menü ögesini seçin. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Hesaplar Görünümü’nü kullanma</term>
+    <listitem>
+      <para
+>Hesaplar Görünümü’nü kullanarak hesap oluşturmak için Görünüm Seçicisi’nde <guiicon
+> <inlinemediaobject
+><imageobject
+><imagedata fileref="accounts_view.png" format="PNG"/></imageobject
+></inlinemediaobject
+></guiicon
+> hesaplar simgesine tıklayıp Hesaplar Görünümü’nü görüntüleyin. Görüntüdeki Varlık veya Yükümlülük ağaç simgesine sağ tıklayın ve açılır menüden <guimenuitem
+>Yeni Hesap</guimenuitem
+> ögesini seçin. Varlık ağacı, tasarruf ve yatırım gibi varlık olan tüm hesaplarınızı tutar. Yükümlülük ağacı ise krediler ve kredi kartları gibi borçlu olduğunuz parayı temsil eden tüm hesaplarınızı tutar. Bunlar ve diğer tüm hesap türleri <link linkend="details.accounts"
+>Hesaplar bölümünde</link
+> daha ayrıntılı ele alınmıştır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Araç çubuğunu kullanma</term>
+    <listitem>
+      <para
+>Araç çubuğunda <guibutton
+>Yeni Hesap…</guibutton
+> düğmesi görüntüleniyorsa hesap oluşturmak için ona tıklayabilirsiniz. </para>
+    </listitem>
+  </varlistentry>
+
+</variablelist>
+
+<tip>
+  <para
+>&kmymoney; uygulamasının her yerinde bağlam menüleri kullandığını unutmayın. Bir şeyi nasıl yapacağınızı bulmaya çalışırken takılırsanız özelliği görmeyi beklediğiniz yere &RMB; ile tıklamayı deneyin. </para>
+</tip>
+
+<para
+>Yukarıdaki yöntemlerden herhangi biriyle yeni bir hesap oluşturmak <emphasis
+>Yeni Hesap Sihirbazı</emphasis
+>’nı açar. Bu sihirbaz, her adımda gerekli bilgileri toplayarak hesap oluşturma sürecinde size adım adım yol gösterir. Sayfalarda dolaşmak için <guibutton
+>Sonraki</guibutton
+> ve <guibutton
+>Geri</guibutton
+> düğmelerine tıklayın. Hesap oluşturmanın tam açıklaması <link linkend="details.accounts"
+>Hesaplar</link
+> bölümünde bulunabilir. </para>
+
+<para
+>Artık &kmymoney; içinde bir veya daha çok hesap bulunduğundan hesap özetiniz Ana Sayfa Görünümü’nde gösterilir. <link linkend="details.ledgers"
+>Defterler</link
+> görünümünde elle işlem oluşturabilir veya <link linkend="details.schedules"
+>Planlar</link
+> görünümü aracılığıyla otomatik işlemler ayarlayabilirsiniz. </para>
+</sect1>
+
+<sect1 id="firsttime.schedules"
+><title
+>Planlı İşlemler</title>
+<para
+>Bazen plan veya yinelenen işlem de denen <link linkend="details.schedules"
+>planlı işlem</link
+>, belirli bir dönem boyunca belirtilen aralıkla bir veya daha çok kez gerçekleşen bir işlemdir. Tipik bir örnek, her hafta veya ay aldığınız maaş veya her ay ödediğiniz bir faturadır. Her ödeme aldığınızda işlem ayrıntılarını girmek zorunda kalmak yerine &kmymoney; uygulamasına, ödeme aldığınızda sizin için bir işlem girecek bir plan oluşturmasını söyleyebilirsiniz. </para>
+
+<para
+><link linkend="details.schedules"
+>Planlarınızı</link
+> yönetmek için Görünüm Seçicisi’nde <guiicon
+><inlinemediaobject
+><imageobject
+><imagedata fileref="schedule_view.png" format="PNG"/></imageobject
+></inlinemediaobject
+></guiicon
+> Planlı İşlemler simgesine tıklayın. </para>
+</sect1>
+
+<sect1 id="firsttime.categories"
+><title
+>Kategoriler</title>
+<para
+><link linkend="details.categories"
+>Kategorilerinizi</link
+> yönetmek için Görünüm Seçicisi’nde <guiicon
+><inlinemediaobject
+><imageobject
+><imagedata fileref="categories_view.png" format="PNG"/></imageobject
+></inlinemediaobject
+></guiicon
+> Kategoriler simgesine tıklayın. </para>
+
+<para
+>Bu konunun tam açıklaması <link linkend="details.categories"
+>Kategoriler</link
+> bölümünde bulunabilir. </para>
+</sect1>
+
+<sect1 id="firsttime.tags"
+><title
+>Künyeler</title>
+<para
+><link linkend="details.tags"
+>Künyelerinizi</link
+> yönetmek için Görünüm Seçicisi’nde <guiicon
+> <inlinemediaobject
+><imageobject
+><imagedata fileref="mail-tagged.png" format="PNG"/> </imageobject
+></inlinemediaobject
+></guiicon
+> Künyeler simgesine tıklayın. </para>
+
+<para
+>Bu konunun daha ayrıntılı bir açıklaması <link linkend="details.tags"
+>Künyeler</link
+> bölümünde bulunabilir. </para>
+</sect1>
+
+<sect1 id="firsttime.payees"
+><title
+>Alacaklılar</title>
+<para
+><link linkend="details.payees"
+>Alacaklılarınızı</link
+> yönetmek için Görünüm Seçicisi’nde <guiicon
+><inlinemediaobject
+> <imageobject
+><imagedata fileref="payees_view.png" format="PNG"/></imageobject
+> </inlinemediaobject
+></guiicon
+> Alacaklılar simgesine tıklayın. </para>
+
+<para
+>Bu konunun daha ayrıntılı bir açıklaması <link linkend="details.payees"
+>Alacaklılar</link
+> bölümünde bulunabilir. </para>
+</sect1>
+
+<sect1 id="firsttime.import"
+><title
+>Diğer Uygulamalardan Malî Verileri İçe Aktarma</title>
+<para
+>Şu anda başka bir finans yöneticisi uygulaması kullanıyorsanız &kmymoney; uygulamasının anladığı bir biçimde dışa aktarılabildiği veya kaydedilebildiği sürece o programdaki verilerin çoğunu veya tümünü &kmymoney; içine aktarabilmeniz çok olasıdır. Bunların en yaygını Quicken Interchange Format (QIF) biçimidir. Çoğu finans programı bu biçimi dışa aktarabilir; ancak farklı uygulamaların QIF dışa aktarma yöntemleri kısalık için burada ele alınmamıştır. </para>
+
+<para
+>Bu biçimdeki verileri içe aktarmanın tam açıklaması <link linkend="details.impexp.qifimp"
+>QIF İçe Aktarma</link
+> bölümünde bulunabilir. </para>
+
+<para
+>&kmymoney;, QIF biçimindeki dosyaları içe aktarmanın yanı sıra <link linkend="details.impexp.gnucash"
+>&gnucash;</link
+> tarafından kullanılan veri dosyalarını doğrudan açabilir. </para>
+</sect1>
+
+<sect1 id="firsttime.find"
+><title
+>İşlem Arama</title>
+<para
+>&kmymoney;, arama iletişim kutusu biçiminde yararlı ve güçlü bir işlem arama olanağı sağlar. </para>
+
+<para
+>Arama iletişim kutusu, araç çubuğundaki <guiicon
+> <inlinemediaobject
+><imageobject
+><imagedata fileref="transaction_find.png" format="PNG"/></imageobject
+></inlinemediaobject
+></guiicon
+> bul simgesi kullanılarak veya <menuchoice
+><guimenu
+>Düzen</guimenu
+> <guimenuitem
+>İşlem Bul</guimenuitem
+></menuchoice
+> menü ögesi seçilerek açılabilir. </para>
+
+<para
+>Bu konunun tam açıklaması <link linkend="details.search"
+>Arama</link
+> bölümünde bulunabilir. </para>
+</sect1>
+
+<sect1 id="firsttime.reconcile"
+><title
+>Mutabakat</title>
+<para
+>Bir noktada, eşleştiklerinden emin olmak için bir hesaba ilişkin kayıtlarınızın ve ayrıntılarınızın gerçek hesapla mutabakatını yapmak isteyeceksiniz. Bu genellikle &kmymoney; içindeki hesap; banka, kredi kartı, kredi veya başka bir kurum tarafından verilen basılı veya elektronik hesap özetiyle karşılaştırılarak yapılır. Mutabakat, girdiklerinizi, özellikle önceki mutabakattan bu yana yapılan işlemleri, hesap özetinde listelenenlerle eşleştirmeyi içerir. Tutarsızlık bulunursa ya siz ya da hesap özetini oluşturan kişi hata yapmıştır. </para>
+
+<para
+>Bir hesabın mutabakatını yapmak için önce <guiicon
+>Hesaplar</guiicon
+> veya <guiicon
+>Defterler</guiicon
+> görünümünde hesabı seçin. Ardından görünüyorsa araç çubuğundaki <guiicon
+>Mutabakat Yap</guiicon
+> simgesine tıklayın veya <menuchoice
+><guimenu
+>Hesap</guimenu
+> <guimenuitem
+>Mutabakat Yap</guimenuitem
+></menuchoice
+> menü ögesini seçin. </para>
+
+<para
+>Bu konunun daha ayrıntılı bir açıklaması <link linkend="details.reconcile"
+>Mutabakat</link
+> bölümünde bulunabilir. </para>
+</sect1>
+
+<sect1 id="firsttime.backup"
+><title
+>Yedekleme</title>
+<para
+>Artık bazı hesaplar oluşturup işlemler girdiğinize göre yedek almak iyi bir fikirdir. &kmymoney; tarafından kullanılan dosya standart bir &Linux; dosyası (veya işletim sisteminize bağlı olarak &macOS; veya &Windows; dosyası) olduğundan yedeklemek için dosyayı başka bir konuma kopyalayabilir veya &kmymoney; tarafından sağlanan iletişim kutusunu kullanabilirsiniz. İletişim kutusunu kullanmak yeğlenen yöntemdir; çünkü &kmymoney; bir gün SQL gibi başka dosya biçimleri kullanmaya başlarsa dosyayı elle kopyalamak çok daha zor olur. </para>
+
+<para
+>Dosyanızı &kmymoney; aracılığıyla yedeklemek için <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Yedekle</guimenuitem
+></menuchoice
+> menü ögesini seçin ve dosyanın kaydedilmesini istediğiniz klasörü girin. Klasörün önce bağlanması gerekiyorsa ve yeterli ayrıcalığınız varsa <guilabel
+>Yedeklemeden önce bu klasörü bağla</guilabel
+> etiketli kutuyu işaretleyin ve <guibutton
+>Tamam</guibutton
+> düğmesine tıklayın. </para>
+
+<para
+>Dosya, belirtilen klasöre dosya adına geçerli tarih eklenmiş olarak kaydedilir; böylece dosyanın yedeklendiği tarihi görmek kolaydır. </para>
+
+<para
+>Veri dosyasının gerçek biçimi ve yedekleme süreci hakkında daha çok ayrıntı için <link linkend="details.formats"
+>Dosya Biçimleri</link
+> bölümüne bakın. </para>
+</sect1>
+
+<sect1 id="firsttime.launch"
+><title
+>&kmymoney; Uygulamasını Başlatma</title>
+<para
+>&kmymoney; uygulamasını çoğunlukla bir simgeden veya pencere yöneticinizin ya da masaüstü ortamınızın başlat menüsünden başlatırsınız. Bu durumda varsayılan davranış, &kmymoney; uygulamasının son açtığınız dosyayı açmasıdır. Ancak bazı durumlarda &kmymoney; uygulamasını komut satırından başlatmak isteyebilir veya bunu yapmanız gerekebilir. </para>
+
+<para
+>Kullanılabilir tüm komut satırı seçeneklerinin tam açıklaması için &kmymoney; kılavuz sayfasına bakın. Ancak burada açıkladığımız iki özel durum vardır. </para>
+
+<formalpara
+><title
+><command
+>kmymoney -n</command
+></title>
+<para
+>-n seçeneği, &kmymoney; uygulamasına son açık olan dosyayı açmamasını söyler. Program başlangıçta çöküyorsa bu yararlı olabilir. </para>
+</formalpara>
+
+<formalpara
+><title
+><command
+>kmymoney &lt;dosyaya olan yol&gt;</command
+></title>
+<para
+>&kmymoney; uygulamasına komut satırında bir dosya adı vermek, son açık olan dosya yerine o dosyayı açmasını söyler. <link linkend="details.formats"
+>Dosya biçimleri</link
+> bölümünde açıklandığı gibi herhangi bir geçerli &kmymoney; dosyasının adını kullanabilirsiniz. Ayrıca bu, bir <link linkend="details.impexp.gnucash"
+>&gnucash;</link
+> dosyasını içe aktarmak için kullanılabilir. </para>
+</formalpara>
+</sect1>
+
+<sect1 id="firsttime.newpc"
+><title
+>&kmymoney; Yeni Bir Bilgisayara Nasıl Taşınır?</title>
+
+<sect2 id="firsttime.newpc.data"
+><title
+>Verilerinizi Taşıma</title>
+<para
+>Yeni bir bilgisayar alırsanız verilerinizi taşımak çok kolaydır. Aslında yapmanız gereken tek şey &kmymoney; veri dosyanızı kopyalamaktır. Dosyanın adı, &kmymoney; çalışırken başlık çubuğunda gösterilir; genellikle <filename class="extension"
+>.kmy</filename
+> ile biter. Uygulamayı yeni bilgisayarda ilk çalıştırdığınızda, komut satırından çalıştırarak veya <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Aç…</guimenuitem
+></menuchoice
+> menü ögesiyle, veri dosyasını nereye koyduğunuzu belirtmeniz gerekir. &Windows;, &MacOS; ve &Linux; sistemleri arasında bile taşıyabilmelisiniz. </para>
+
+<para
+>Veri dosyanızı şifrelediyseniz uygun yazılımın ve anahtarların yeni bilgisayarda da ayarlandığından emin olun. </para>
+
+<para
+>Verileriniz bir SQL veri tabanındaysa verilerinizi taşımayla ilgili yönlendirme için veri tabanı yazılımınızın belgelerine başvurun. </para>
+
+<para
+>Bunun, yeni bilgisayara eski bilgisayarda çalıştırdığınız &kmymoney; sürümünün aynısını kurduğunuzu varsaydığını unutmayın. Daha yeni bir sürüm kurmak da güvenli olmalıdır; ancak o yükseltmeyle ilgili sorunların ayırdında olmanız gerekir. Böyle sorunlar, yeni sürümün sürüm notlarında belirtilmiş olmalıdır. </para>
+</sect2>
+
+<sect2 id="firsttime.newpc.settings"
+><title
+>Ayarlarınızı Taşıma</title>
+<!-- FIXME: confirm we don't need to consider/mention that there might also be KMM related files under .local/share or
+     even elsewhere.  Also, do we want/need a section on OS specific issues beyond what is mentioned here? -->
+<para
+>Önceki kısımda açıklandığı gibi yeni makineye yalnızca veri dosyanızı taşırsanız &kmymoney; doğru çalışır; ancak eski makinenizde varsayılandan değiştirdiğiniz yapılandırma ayarlarını yitirmiş olursunuz. Bu ayarları korumak için yapılandırma dosyanızı da kopyalamanız gerekir. Bu dosyanın adı <filename
+>kmymoneyrc</filename
+> dosyasıdır. Dosyanın konumu işletim sisteminize ve dağıtımınıza bağlıdır. Bir &Linux; sisteminde büyük olasılıkla ev klasörünüzdeki <filename class="directory"
+>.config</filename
+> klasöründe olur. 5.0’dan önceki bir &kmymoney; sürümünden geçiyorsanız eski konum <filename class="directory"
+>.kde4</filename
+> klasörüydü. </para>
+
+<sect3 id="firsttime.newpc.settings.plugins"
+><title
+>Eklenti Ayarlarını Taşıma</title>
+<para
+>CSV içe aktarıcısı veya dışa aktarıcısı gibi herhangi bir &kmymoney; eklentisini çalıştırdıysanız bu eklenti de aynı klasörde <filename
+>csvimporterrc</filename
+> veya <filename
+>csvexporterrc</filename
+> gibi bir yapılandırma dosyası oluşturmuş olabilir. Bu dosyalar da yeni bilgisayara kopyalanmalıdır. </para>
+
+<para
+>Ana veri dosyasında olduğu gibi, bu da her iki bilgisayarda eklentinin aynı sürümünün bulunduğunu varsayar. Yükseltmeler genellikle güvenlidir; ancak eklentinin işlevleri büyük ölçüde değiştiyse eklentinin beklediğiniz gibi davrandığından emin olmak için eski yapılandırma dosyasını kullanarak dikkatle sınama yapmanız önerilir. Elbette bu, tek bir bilgisayarda &kmymoney; sürümünü yükseltirken bile geçerlidir. </para>
+
+<para
+>Önceki bir sürümden 5.0 veya üzeri bir sürüme yükseltirken çek yazdırma eklentisinin kullandığı şablon dosyalarının konumunun değiştiğini unutmayın. Daha çok ayrıntı için lütfen sürüm notlarına veya proje <ulink url="https://www.kmymoney.org/faq.php"
+>web sitesine</ulink
+> başvurun. </para>
+
+<note>
+<para
+>Bu yönergeler yalnızca &kmymoney; verilerinizi ve ayarlarınızı taşımak içindir. Ancak anahtar zincirinde depolanan parolalar gibi &kmymoney; tarafından değil &kde; tarafından depolanan önemli ögeler olabilir. &kde; kurulumunuzun diğer bölümlerini taşımak bu kılavuzun kapsamı dışındadır; ancak ilgili dosyaların birçoğu da <envar
+>$KDEHOME</envar
+> altında depolanır. </para>
+</note>
+</sect3>
+</sect2>
+</sect1>
+
+<sect1 id="firsttime.contact"
+><title
+>Yardım Alma/Geliştiricilerle İletişim/Hata Bildirme</title>
+<para
+>Destek kanalları zamanla değiştiğinden &kmymoney; ile ilgili nereden yardım alacağınız konusunda en güncel bilgi için <ulink url="https://kmymoney.org/"
+>&kmymoney; web sitesindeki</ulink
+> <ulink url="https://kmymoney.org/support.html"
+>destek sayfasına</ulink
+> bakabilirsiniz. </para>
+
+<para
+>&kmymoney; kullanımıyla ilgili sorularınız varsa, uygulamanın nasıl çalıştığını doğru anladığınızı doğrulamak istiyorsanız veya belirli bir malî durumu ele almanın en iyi yolunu bulmak için yardıma gereksiniminiz varsa lütfen yukarıdaki bağlantıda listelenen bilgi kaynaklarından, forumlardan, posta listelerinden veya sohbet kanallarından birini kullanmayı düşünün. </para>
+
+<sect2
+><title
+>Geliştiricilerle İletişim</title>
+<para
+>&kmymoney; hakkında genel sorular veya yorumlar için &userlist; kullanıcı posta listesi vardır; daha çok ayrıntı <ulink url="https://mail.kde.org/mailman/listinfo/kmymoney"
+>burada</ulink
+> bulunabilir. Bu liste genel sorular ve tartışmalar için uygundur. Ayrıca &devlist; geliştirici posta listesi vardır; daha çok ayrıntı <ulink url="https://mail.kde.org/mailman/listinfo/kmymoney-devel"
+>burada</ulink
+> bulunabilir. Bu liste daha teknik tartışmalar içindir. Yanıtlar çoğu zaman yalnızca listeye gönderildiğinden, gönderdiğiniz listeye abone olmazsanız yanıt almayabilirsiniz. </para>
+
+<para
+>Geliştiricilerin genellikle yukarıda sözü edilen çeşitli iletişim kanallarını izlediğini, bu nedenle doğrudan e-postayla iletişime nadiren gerek olduğunu unutmayın. Yine de &kmymoney; kullanımıyla ilgili deneyimlerinizi yeğlediğiniz herhangi bir kanal üzerinden duymaktan mutluluk duyarız. </para>
+</sect2>
+
+<sect2
+><title
+>Hata Bildirme</title>
+<para
+>Bir hatayı bildirmek için lütfen <menuchoice
+><guimenu
+>Yardım</guimenu
+><guimenuitem
+>Hata Bildir</guimenuitem
+></menuchoice
+> menü ögesini seçip gerekli bilgileri doldurarak &kmymoney; tarafından sağlanan arayüzü kullanın. Ancak bu yöntemle zorluk yaşarsanız doğrudan <ulink url="https://bugs.kde.org"
+>&kde; hata bildirme web sitesinde</ulink
+> hata bildirebilir (veya bir dilek listesi ya da iyileştirme isteği açabilirsiniz). Bildirimler <quote
+>kmymoney</quote
+> ürünü için açılmalıdır. </para>
+
+<para
+>Her durumda, bir hatayı bildirmeden önce lütfen aşağıdaki yönergeleri okuyun. Bunlara uymak, geliştiricilerin sizden daha çok bilgi istemek zorunda kalmadan sorunu tezce saptayabilme olasılığını artırır. Ayrıca bildirdiğiniz şeyin gerçekten bir hata (veya dilek listesi/iyileştirme isteği) olduğundan emin olmaya çalışın. Bir şeyler yalnızca beklediğiniz gibi çalışmıyorsa veya bir &kmymoney; özelliğini kullanmak için yardıma gereksiniminiz varsa lütfen yukarıda listelenen alternatif destek kanallarından birini kullanın. </para>
+
+<sect3 id="firsttime.bugs.quality"
+><title
+>Yüksek Nitelikli Hata Raporları Yazma</title>
+<para
+>Kullanıcıları, hata raporu gönderirken yüksek nitelikli raporlar yazmak için ek zaman ayırmaya özendiriyoruz. Bu, bilgiler gerçekten yerine oturana kadar bildiren kişi ile hatayı düzeltecek geliştirici arasında gidip gelen e-postaları, dolayısıyla tüm taraflardaki boşa harcanan çabayı azaltır. </para>
+
+<para
+>Eli Goldberg, <ulink url="https://issues.apache.org/bugwritinghelp.html"
+>https://issues.apache.org/bugwritinghelp.html</ulink
+> adresinde bulunan ve bu konuda temel başvuru sayılan hata yazma yönergesini yazmıştır. Genel olarak o sayfadaki yönergelere ve önerilere uymak işinize yarayacaktır. Bu noktaların bazıları aşağıda yinelenmiştir: </para>
+
+<formalpara
+><title
+>Sistem Bilgilerinizi Ekleyin</title>
+<para
+><menuchoice
+><guimenu
+>Yardım</guimenu
+><guimenuitem
+>Hata Bildir</guimenuitem
+></menuchoice
+> menü ögesi bunu kendiliğinden doldurur; ancak bu arayüzü kullanmamayı yeğlerseniz rapora eklemeniz gereken birkaç öge vardır. Hangi işletim sistemini kullandığınızı (&Linux;, &MacOS; veya &Windows;), &kde; sürümünü, çalıştırdığınız &kmymoney; sürümünü ve &MacOS; veya &Windows; sürümünü ya da &Linux; dağıtımınızın adını, sürümünü ve çekirdek sürümünü bilmemiz gerekir. Birçok hata (ve yanlışlıkla hata sanılan davranış) işletim sistemine bağlı olduğundan bu bilgiler son derece önemlidir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Çökmeler İçin Geri İz Ekleyin</title>
+<para
+>Geri iz, çökmeleri çözmede çoğu zaman en yararlı tek bilgidir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Hatayı Yeniden Oluşturmaya Çalışın</title>
+<para
+>Bunu yapıp yapamadığınızı bize bildirin. Hatanın yalnızca bir kez olup yeniden oluşturamadığınızı mı, her seferinde mi yoksa bazen olup bazen olmadığını mı bilmek yararlıdır. </para>
+</formalpara>
+
+<formalpara
+><title
+>Belirli Adımları Ekleyin</title>
+<para
+>Bu kötü bir hata raporudur: <quote
+>Bir işlem girdim ve &kmymoney; çöktü.</quote
+> Çok daha iyi bir hata raporu şudur: <quote
+>İşlem formunu kullanarak kredi kartı hesabıma yeni bir işlem girdim. Havale sekmesini seçtim, bir tutar girdim, ardından Mevduat sekmesine ve yeniden Havale sekmesine geçtim. Havale sekmesine döndüğümde &kmymoney; çöktü. Bu hatayı her seferinde yeniden oluşturabiliyorum.</quote
+> </para>
+</formalpara>
+
+<formalpara
+><title
+>Ne Olmasını Beklediğinizi Bize Söyleyin</title>
+<para
+>Bazı durumlarda bu bellidir; ancak daha ince hatalarda bazen bildiren kişinin ne olmasını beklediğinin belli olmadığı bir hata raporu görürsünüz. Bize her zaman ne olduğunun yanı sıra ne olması gerektiğini düşündüğünüzü de söyleyin. </para>
+</formalpara>
+
+<formalpara
+><title
+>Hata Ayıklama Etkin Olarak Çalıştırmayı Düşünün</title>
+<para
+>--enable-debug=full ile yapılandırılmış bir sürüm derleyerek olabilecek en iyi geri izlerin üretilmesini sağlayabilirsiniz. Bir çökmeyle karşılaşırsanız &kmymoney; uygulamasını gdb içinden yeniden çalıştırın ve çökmeyi yeniden oluşturun. Çöktüğünde geri iz üretmek için <quote
+>bt</quote
+> yazın. </para>
+</formalpara>
+
+<para
+>Bu yolla çalıştırmak biraz daha zordur; bu nedenle tüm kullanıcıların bunu yapmasını beklemiyoruz. Ancak &kmymoney; uygulamasının olabildiğince kararlı olmasına yardımcı olmak istiyorsanız hatayı kodda bulup bir yama göndermek dışında bunu yapmanın en iyi yolu budur. </para>
+</sect3>
+</sect2>
+</sect1>
+</chapter>

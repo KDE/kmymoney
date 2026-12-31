@@ -1,0 +1,815 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.ledgers">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Michael.T.Edwardes; &Michael.T.Edwardes.mail; </author>
+    <author
+>&Roger.Lum; &Roger.Lum.mail; </author>
+    <author
+>&Michael.Carpino; &Michael.Carpino.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Defterler</title>
+
+<sect1 id="details.ledgers.view"
+><title
+>Defterler Görünümü</title>
+<para
+>Defterler Görünümü, işlevsel olarak &kmymoney; uygulamasının veri bütünleştirme merkezidir. Bu görünüm, tanımlı hesaplarınızdaki işlemleri girmek, incelemek, düzenlemek ve silmek içindir. &kmymoney; 5.1 dizisi sürümlerinden bu yana bu görünüm büyük ölçüde elden geçirilmiştir. Temel fark, artık sekmeli bir görüntü olmasıdır; böylece aynı anda birden çok hesabı açık tutabilirsiniz. Aslında aynı anda yalnızca birini görebilirsiniz; ancak farklı bir sekmeye tıklayarak geçiş yapmak, diğer hesabı bir açılır listeden seçmek zorunda kalmaktan çok daha kullanışlıdır. </para>
+  
+<para
+>Ana görüntüleme alanı, her biri bir hesabın defter görüntüsü olan sıfır veya daha çok sekme gösterir. En sağdaki sekmede her zaman bir <guilabel
+>+</guilabel
+> bulunur. Buna tıklamak, görüntülenecek hesabı seçebileceğiniz bir açılır liste görüntüler ve o hesap için yeni bir sekme oluşturulur. Bu bölümün kalanı, defterin tek bir hesap için kullanımını açıklar. </para>
+
+<para
+>Defterler Görünümü, birkaç temel eyleme olanak verir: işlemleri arama ve görüntüleme, yeni işlem girme ve var olan işlemleri düzenleme, çoğaltma, silme ve planlama. Bunun yanı sıra işlemleri taşıma, imleme ve ek ayrıntılarını gösterme olanağı da sağlar. Defterler Görünümü’ndeki diğer işlevler arasında hesabı değiştirme ve mutabakatını yapma bulunur. </para>
+  
+<screenshot>
+  <screeninfo
+>defterler görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="ledgerview-numbered.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>defterler görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Görünümün üç ögesi vardır: </para>
+
+<itemizedlist>
+  <listitem
+><para
+>İşlem listesi</para
+></listitem>
+  <listitem>
+    <para
+>Görüntülenebilen veya görüntülenemeyen süzgeç alanı</para>
+  </listitem>
+  <listitem>
+    <para
+>&kmymoney; Uygulamasını Yapılandır iletişim kutusunun Defter bölümünde seçilen yapılandırma ayarlarınıza bağlı olarak görüntülenebilen veya görüntülenemeyen işlem formu. </para>
+  </listitem>
+</itemizedlist>
+
+<para
+>Önceki &kmymoney; sürümlerinde, defterde görüntülenecek hesabı seçebileceğiniz bir açılır liste vardı. Başka bir hesabı görüntülemek için yalnızca yeni bir sekme açtığınızdan bu artık gerekli değildir. </para>
+
+<sect2
+><title
+>İşlem listesi</title>
+<screenshot>
+  <screeninfo
+>defterler görünümü işlem listesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="translist.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>defterler görünümü işlem listesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+	
+<para
+>İşlem listesi, hesaptaki tüm (olasılıkla süzülmüş) işlemleri görüntüler. Aşağıdaki sütunlar her zaman görüntülenir: </para>
+
+<formalpara
+><title
+>Tarih</title>
+<para
+>gönderim tarihi veya işlemin gerçekleştiği gerçek tarih </para>
+</formalpara>
+
+<formalpara
+><title
+>Ayrıntı</title>
+<para
+>işlemin kategorisi/kategorileri, diğer hesap (havaleler için) ve not </para>
+</formalpara>
+
+<formalpara
+><title
+>Ödeme ve Mevduat</title>
+<para
+>bu işlemde hesaptan çıkan veya hesaba giren para tutarı. Duruma göre sütunlardan birinde veya diğerinde bir değer görünür. </para>
+</formalpara>
+
+<formalpara
+><title
+>Bakiye</title>
+<para
+>Bu, görüntülenmekte olan sıralama düzenine bağlıdır ve görüntü, yukarıda açıklandığı gibi süzgeç kutusu veya işlem durumu açılır listesi kullanılarak süzülmüşse hesaplanmaz. </para>
+</formalpara>
+
+<para
+>Aşağıdaki sütunlar isteğe bağlıdır ve herhangi bir sütun başlığına sağ tıklayıp uygun onay kutusunu seçerek veya seçimini kaldırarak gösterilip gizlenebilir. Şu anda sütunların sırası değiştirilemez. Bir sütunun genişliği, o sütun başlığı ile sağındaki arasındaki çizgi fareyle tutularak ayarlanabilir. </para>
+
+<formalpara
+><title
+>Hayır.</title>
+<para
+>her zaman isteğe bağlı olan işlem numarası </para>
+</formalpara>
+
+<formalpara
+><title
+>Girdi</title>
+<para
+>işlemin deftere girildiği tarih olan Giriş Tarihi. </para>
+</formalpara>
+
+<formalpara
+><title
+>Alacaklı</title>
+<para
+>para verdiğiniz veya para aldığınız kişi veya kuruluş. </para>
+</formalpara>
+
+<formalpara
+><title
+>M</title>
+<para
+>Mutabakat Durumu. Değer boş, temizlendi için <quote
+>C</quote
+> veya mutabık için <quote
+>R</quote
+> olabilir. Bu terimlerin anlamı <link linkend="details.ledgers.cleared"
+>aşağıda</link
+> daha ayrıntılı ele alınmıştır. </para>
+</formalpara>
+	
+<para
+>Bir işlem girildikten sonra işlem listesinde görüntülenir. İşlem özelliklerini değiştirebilir, hatta doğrudan listede yeni işlemler oluşturabilirsiniz. İşlem listesinde işlemlerin varsayılan sırası, en son işlem en altta olacak biçimde işlem tarihine göredir. İşlem listesinin başlığına sol tıklamak, işlemlerin sıralama düzenini değiştirebileceğiniz bir iletişim kutusu açar. Varsayılan sıralama düzenini değiştirme yönergeleri için <link linkend="details.settings"
+>&kmymoney; Ayarları</link
+> bölümündeki <link linkend="details.settings.register.sorting"
+>Sıralama sekmesi</link
+> kısmına bakın. </para>
+
+<para
+>Sıralama düzenini değiştirmenin özel durumlarda yararlı olabileceğini; ancak birçok sıralama düzeni için, özellikle işlem gönderim tarihi ilk sıralama anahtarı değilse bakiye sütununun pek anlamlı olmayacağını ve neredeyse kesinlikle bankanın veya kurumun herhangi bir hesap özetinin veya görüntüsünün bakiyesiyle eşleşmeyeceğini unutmayın. Karışıklığı en aza indirmek için böyle durumlarda bakiye sütunu tüm değerleri <quote
+>---</quote
+> olarak gösterir ve tarihe bağlı başlıklar (&eg; çevrim içi bakiye veya mutabakat) gösterilmez. </para>
+
+<para
+>Önceki &kmymoney; sürümlerinde sıralama düzenini değiştirmek için bir sütun başlığına sağ tıklamanız gerekiyordu. Artık sağ tıklamak isteğe bağlı sütunların görüntülenmesini açıp kapatmanızı sağlar; sıralama düzenini değiştirmek için sol tıklamanız gerekir. </para>
+
+<para
+>&kmymoney;, işlem listesinin altında üç değer görüntüler: </para>
+
+<formalpara
+><title
+>Son mutabakat</title>
+<para
+>Bu, bu hesabın mutabakatını yaptığınız en son tarihtir. Mutabakat, birçok hesap için önemli bir süreçtir ve <link linkend="details.reconcile"
+>kendi bölümünde</link
+> açıklanmıştır. </para>
+</formalpara>
+
+<formalpara
+><title
+>Temizlendi</title>
+<para
+>Bu, bu hesaptaki temizlenmiş ve mutabık kılınmış tüm işlemlerin toplamıdır. İşlemlerin temizlendi ve mutabık durumlarıyla ilgili daha çok bilgi için <link linkend="details.ledgers.cleared"
+>bu kısma</link
+> bakın. </para>
+</formalpara>
+
+<formalpara
+><title
+>Bakiye</title>
+<para
+>&kmymoney;, hesaptaki tüm işlemlerin toplamı olan geçerli hesap bakiyesini burada görüntüler. Ancak işlem listesinde birden çok işlem seçerseniz bu, seçili işlemlerin toplamını görüntüleyecek biçimde değişir. Hiçbir işlem seçili olmadığında veya yalnızca bir işlem seçiliyken bakiyeye geri döner. </para>
+</formalpara>
+</sect2>
+
+<sect2 id="details.ledgers.view.filter"
+><title
+>Süzgeç Alanı</title>
+
+<para
+>Önceki &kmymoney; sürümlerinde süzgeç alanı işlem listesinin üzerindeydi ve her zaman görüntülenirdi. Artık gösterildiğinde listenin altındadır. Normalde gizlidir; ancak <keycombo
+>&Ctrl;<keycap
+>F</keycap
+> </keycombo
+> yazılarak görüntülenebilir. Süzgeç alanının solunda bir <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-dialog-close.svg" format="SVG" depth="1em"/> </imageobject
+></inlinemediaobject
+></guiicon
+> iletişim kutusu kapatma simgesi vardır. Buna tıklamak, uygulanan süzgeçleri temizler ve süzgeç alanını gizler. </para>
+
+<screenshot>
+  <screeninfo
+>defterler görünümü süzgeç alanı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="ledger_filter.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>defterler görünümü süzgeç alanı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Görüntülendiğinde süzgeç alanının büyük bölümü bir metin giriş kutusudur. Buraya yazmak, &kmymoney; uygulamasının yalnızca kutuya yazılan metni içeren işlemleri görüntülemesini sağlar. Belirtilen metin, görüntülenen hesabın işlemlerinin herhangi bir alanında olabilir. Metin giriş kutusunun sağ ucundaki <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="edit-clear.svg" format="SVG" depth="1em"/></imageobject
+> </inlinemediaobject
+> </guiicon
+> metni temizle simgesine tıklamak, girilmiş metni temizler. </para>
+
+<para
+>Metin girişinin sağında bir durum süzgeci açılır listesi vardır. Varsayılan değer, listeye süzgeç uygulamayan <guilabel
+>Herhangi bir durum</guilabel
+> değeridir. <guilabel
+>İmlenmeyen</guilabel
+> ve <guilabel
+>Temizlendi</guilabel
+> seçenekleri daha önce açıklanmıştır. <guilabel
+>Mutabık değil</guilabel
+>, yukarıdaki grupların her ikisindeki işlemleri de içerir. Şu anda <guilabel
+>Mutabık</guilabel
+> işlemler için özel bir süzgeç yoktur. </para>
+
+<para
+><guilabel
+>İçe Aktarılan</guilabel
+>, içe aktarılmamış bir işlemle eşleştirilmiş olsalar bile içe aktarılmış işlemleri seçer. <guilabel
+>Eşleşen</guilabel
+>, içe aktarma sürecinin bir parçası olarak &kmymoney; tarafından veya kullanıcı tarafından elle eşleştirilmiş işlemleri seçer. Ancak böyle bir işlemde <guilabel
+>Kabul Et</guilabel
+> düğmesine tıkladıktan sonra işlem artık bu süzgeç tarafından seçilmez. </para>
+
+<para
+><guilabel
+>Hatalı</guilabel
+>, &kmymoney; uygulamasının bir sorun algıladığı işlemleri seçer. Bunlar çoğunlukla <link linkend="details.ledgers.split"
+>dengelenmemiş işlemlerdir</link
+>; kategori atanmamış içe aktarılan işlemlerde durum çoğunlukla budur. </para>
+
+<para
+><guilabel
+>Planlı</guilabel
+>, yaklaşan <link linkend="details.schedules"
+>Planlı İşlemleri</link
+> seçer. Bunlar kolaylık olsun diye İşlem Listesi’nde görüntülenir; ancak henüz deftere gerçekten girilmemiştir. Bunlardan birine sağ tıkladığınızda görüntülenen bağlam menüsü <guimenu
+>Planlı işlem seçenekleri</guimenu
+>dir; bu, olağan işlemler için görüntülenen <guimenu
+>İşlem seçenekleri</guimenu
+> menüsüyle aynı değildir. </para>
+</sect2>
+
+<sect2
+><title
+>İşlem Formu</title>
+<para
+>İşlem formunun Defterler Görünümü’nde görüntülenip görüntülenmeyeceği, yapılandırma ayarlarınıza ve görüntülenen hesabın türüne bağlıdır. Varsa tek bir işlemin tüm ayrıntıları için alanlar içerir. Aşağıdaki kısımlarda daha ayrıntılı açıklanmıştır. </para>
+
+<para
+>Görüntülendiğinde işlem formu, seçili işlemin salt okunur bir görüntüsüdür. Her zaman İşlemler Görünümü’nün altında, görüntüleniyorsa süzgeç alanının altındadır. Üzerindeki her şeyden, formun yüksekliğini değiştirmek için yukarı veya aşağı sürüklenebilen bir bölücü çubukla ayrılır. En alta sürüklenirse form gizlenir; ancak bu yolla ayarlanan form yüksekliği kalıcı değildir ve &kmymoney; yeniden başlatıldığında varsayılanına döner. İşlem formunun kendisi gibi bölücü de yalnızca formu gösterecek uygun yapılandırma etkinleştirildiğinde kullanılabilir. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.ledger.transactions"
+><title
+>İşlemleri Girme ve Düzenleme</title>
+<para
+>İşlem formu görüntülensin veya görüntülenmesin, işlemler artık doğrudan işlem listesinde girilir ve düzenlenir. </para>
+
+<para
+>Girdi alanındaki alanlar, işlem listesindeki alanlarla eşleşir. Ek alanlar arasında işlemle ilgili daha ayrıntılı bir açıklama veya bilgi için Not alanı ve kategori seçimi bulunur. Böl düğmesi, <link linkend="details.ledgers.split"
+>işlemi</link
+> birden çok kategoriye bölmenizi sağlar. </para>
+
+<screenshot>
+  <screeninfo
+>defterler görünümünde doğrudan işlem girişi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="transactionform-off.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>defterler görünümünde doğrudan işlem girişi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Deftere yeni bir işlem girmek için defter listesinin altındaki boş girdiye tıklayabilir, <keycombo
+>&Ctrl;&Ins;</keycombo
+> düğmelerine basabilir veya <menuchoice
+> <guimenu
+>İşlem</guimenu
+> <guimenuitem
+>Yeni İşlem…</guimenuitem
+> </menuchoice
+> menü ögesini seçebilirsiniz. Var olan bir işlemi düzenlemek için listede gezinmek üzere &Up; ve &Down; ok düğmelerini kullanın. &Enter; düğmesine bastıktan veya bir girdiye çift tıkladıktan sonra işlem listesi, işlemi girmek veya düzenlemek için gereken alanları görüntüler. </para>
+
+<para
+>İşlem girişi alanının yerleşiminin &kmymoney; 5.2’de gözden geçirildiğini unutmayın. Yeni bir işlemin mevduat mı, para çekme mi yoksa havale mi olduğu, tutar ve kategori alanlarına girdiğiniz verilerle belirlenir. Belirli bir sekmeyi açıkça seçmeniz veya Alıcı: ya da Gönderen: belirtmeniz gerekmez. </para>
+
+<para
+>Alanlar arasında ilerlemek için &Tab; düğmesine basın; bitirdiğinizde değişiklikleri kaydetmek için &Enter;, iptal etmek için &Esc; düğmesine basın. </para>
+
+<para
+><guilabel
+>Alanlar arasında hareket etmek için Giriş düğmesini kullan</guilabel
+> seçeneği seçiliyse &Enter; düğmesi, verileri kaydettiği son giriş alanı dışında tıpkı &Tab; düğmesi gibi sonraki alana geçer. </para>
+<sect2
+><title
+>İşlemin Alanları</title>
+<para
+>Bilgileri, kullanılabilir alanlarla ilgili aşağıdaki notlardan yararlanarak girin. Birçok alanda <quote
+>otomatik tamamlama</quote
+>nın açık olduğunu unutmayın. Yani yazmaya başladığınızda &kmymoney;, girmeye başladığınız karakterlerle eşleşen seçenekler sunar. Eşleşen içeriği seçmek için girdiye tıklamanız veya uygun klavye düğmelerine basmanız yeterlidir. Girdi listelenmiyorsa yeni değeri eklemek için içeriği yazmayı tamamlayın. İçeriği bir daha yazdığınızda &kmymoney;, ilk karakterleri girmeye başlarken onu sizin için bulur. </para>
+
+<para
+>Bir işlem için görüntülenen gerçek alanların hesap türüne bağlı olduğunu da unutmayın. Örneğin <link linkend="details.investments.ledger"
+> yatırım hesabı işlemleri</link
+>; etkinlik türü, menkul kıymet ve yatırıma özgü diğer ögeler için alanlar içerir. </para>
+
+<sect3
+><title
+>Ödeyen/Alacaklı</title>
+<para
+>Bu, paranın kimden geldiği veya kime gittiğidir. Alacaklı yeni bir girdiyse &kmymoney;, bunu Alacaklılar listesine eklemek isteyip istemediğinizi sorar. Adres, telefon numarası ve hesap numarası gibi alacaklı veya ödeyenle ilgili diğer bilgiler ve notlar Alacaklılar Görünümü’nde güncellenebilir. </para>
+</sect3>
+
+<sect3
+><title
+>Kategori</title>
+<para
+>Bu, muhasebe ve raporlama amaçları için bir gelir veya gider kategorisi belirtir ve belirli işlemleri gruplandırmanızı sağlar. Kategorinin adını ilgili alana yazın. Girdiğiniz kategori yoksa &kmymoney;, yeni bir tane oluşturmak isteyip istemediğinizi sorar. <guilabel
+>Evet</guilabel
+> düğmesini seçerseniz &kmymoney;; genel, hiyerarşi ve vergi özelliklerine dayanarak kategorinin daha ayrıntılı tanımlanmasını sağlayan bir iletişim kutusu açar. </para>
+
+<para
+>Havale işlemlerinde diğer hesabı Kategori alanında seçersiniz. </para>
+
+<para
+>İşlemin bölümlerini farklı kategorilerle ilişkilendirmek istiyorsanız &kmymoney; bu gereksinimi karşılayabilir. Örneğin 50 birimlik bir nakit çekmenin 10’unu yiyeceğe, 20’sini biraya harcamış ve 20’sini nakit olarak tutmuş olabilirsiniz. Bu durumda işleme üç kategori atanır: Yiyecek, Bira ve Nakit. Bunu yapmak için aşağıda daha ayrıntılı açıklanan <link linkend="details.ledgers.split"
+>Bölünmüş İşlemler</link
+> özelliğini kullanmanız gerekir. </para>
+
+<para
+>Bu alanın nasıl kullanılacağıyla ilgili bazı ek bilgiler için <link linkend="reference.widgets.category"
+>&kmymoney; alanları</link
+> özel bölümüne bakın. </para>
+</sect3>
+
+<sect3
+><title
+>Künyeler</title>
+<para
+>Künyeler kategorilere benzer ve kategorilerden bağımsız bir görünüm sağlamak için kullanılabilir. Tanımladığınız gereksinimlere göre bir kategori içindeki işlemleri gruplandırma olanağı sağlarlar. Bu gereksinim bir kişi, yer veya şeyin ayrıntılarına göre tanımlanabilir. Örneğin her farklı otomobil gideri türü için bir kategoriniz, her araç için de bir künyeniz olabilir. Kategorilerde olduğu gibi, açılır listeden seçim yapabilir veya yeni bir künye adı yazabilirsiniz; o adla yeni bir künye oluşturmak isteyip istemediğiniz sorulur. &kmymoney;, Künye alanında tek bir işlem için birden çok künye girilmesine izin verir. Ayrıca tek bir bölmeye de künye girebilirsiniz. </para>
+</sect3>
+
+<sect3
+><title
+>Not</title>
+<para
+>İşlemin ek ayrıntılarını kaydetmek isterseniz tek veya çok satırlı bir not girilebilir. </para>
+</sect3>
+
+<sect3
+><title
+>Numara</title>
+<para
+>Gerekirse işlem numarası girilebilir. Çek numarası alanının defter listesinde istenirse görünür veya görünmez yapılabileceğini unutmayın. Bu, Defter ayarları iletişim kutusunda yapılandırılır. Bu alan çoğunlukla bir carî hesaptaki çek numarası için kullanılsa da herhangi bir hesap türünde, işlemlerinizi numaralandırmak istediğiniz herhangi bir biçimde kullanılabilir. </para>
+</sect3>
+
+<sect3
+><title
+>Tarih</title>
+<para
+>İşlemin ne zaman gerçekleştiğini belirtmek için işlem tarihi girilmelidir. Tarih girişini daha hızlı ve kolay yapmak için tarih alanının nasıl kullanılabileceğiyle ilgili daha çok bilgi için <link linkend="reference.widgets"
+>&kmymoney; alanları</link
+> özel bölümüne bakın. Carî hesaplardaki ve kredi kartı hesaplarındaki işlemler için gerçek tarihi (çeki yazdığınız veya alışverişi yaptığınız tarih) mi yoksa banka veya kredi kartı şirketinin bildirdiği gönderim tarihini mi kullanacağınız size kalmıştır. Örneğin gerçek tarihi kullanmak, alışverişi ne zaman yaptığınızı izlemenize yardımcı olabilir; ancak hesap özeti veya bankadan indirilen veriler büyük olasılıkla gönderim tarihini kullanır. &kmymoney;, işlemin deftere girildiği tarihi kendiliğinden saklar; ancak bu, defter listesinde isteğe bağlı olarak görüntülenen farklı bir alandadır. </para>
+
+<para
+>İşlemin deftere gerçekten girildiği tarih olan Giriş Tarihi’ni açıkça giremeyeceğinizi unutmayın. Bu her zaman &kmymoney; tarafından ayarlanır. </para>
+</sect3>
+
+<sect3
+><title
+>Tutar</title>
+<para
+>Son olarak işlem tutarını <guilabel
+>Ödeme</guilabel
+> veya <guilabel
+>Mevduat</guilabel
+> alanına girin. Alanın sağındaki simgeye tıklayarak, alana % karakterini girerek veya <emphasis
+>12 + 3</emphasis
+> gibi bir formülde + - * / matematik simgelerinden herhangi birini girerek basit bir hesap makinesinin görüntülenebileceğini unutmayın. Artı imi girildiğinde hesap makinesi açılır. Herhangi bir hesaplamanın yalnızca son sonucunun, işlemin ödeme veya mevduat tutarı olarak kaydedileceğini unutmayın. </para>
+
+<para
+>Tüm alanların yeterince doldurulduğundan memnun olduğunuzda <guibutton
+>Gir</guibutton
+> düğmesine tıklayın. Tüm verileri girmeyi bitirmeden yanlışlıkla <guibutton
+>Gir</guibutton
+> düğmesine basar veya tıklarsanız verileri girmeyi sürdürmek için <guibutton
+>Düzenle</guibutton
+> düğmesine tıklayın. </para>
+</sect3>
+</sect2>
+</sect1>
+
+<sect1 id="details.ledger.transactionform"
+><title
+>İşlem Formu</title>
+<screenshot>
+  <screeninfo
+>defterler görünümü işlem formu</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="transactionform.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>defterler görünümü işlem formu</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Önceki &kmymoney; sürümlerinde işlem formunda veri girmek veya düzenlemek olanaklıydı. 5.2 sürümünden itibaren işlem formu, işlem listesinde seçili işlemin, olasılıkla yukarıdaki listede görüntülenenden daha çok ayrıntı gösteren salt okunur bir görüntüsüdür. </para>
+</sect1>
+
+<sect1 id="details.ledgers.split"
+><title
+>Bölünmüş İşlemler</title>
+<para
+>Bölünmüş işlem özelliği, bir işlemi, örneğin bir mağazada tek alışverişte alınan farklı türde ögeleri temsil eden birden çok kategoriye ayırmanızı sağlar. </para>
+
+<para
+>Bir işlem her zaman bir veya daha çok bölme içerir. Her bölme, tek bir hesaba giren veya hesaptan çıkan parayı temsil eder. Çoğu zaman bir işlem, biri paranın geldiği, diğeri paranın gittiği hesap için olmak üzere tam olarak iki bölme içerir. <quote
+>Bölünmüş İşlem</quote
+> terimi, aslında üç veya daha çok bölme olduğunda, yani işlemin bir tarafı daha da bölünerek birden çok bölmeye ayrıldığında kullanılır. Bu, çoğunlukla para tipik bir banka hesabına girdiğinde veya hesaptan çıktığında ancak birden çok kategoriye paylaştırıldığında yapılır. </para>
+
+<para
+>Bir işlemde yalnızca bir bölme varsa neredeyse her zaman <quote
+>dengelenmemiş</quote
+> olduğu söylenir; bu, paranın bir yerden geldiği ancak hiçbir yere gitmediği (veya tersi) anlamına gelir. Böyle işlemler genellikle defterde kırmızı görüntülenerek imlenir. Tek bölmeli geçerli işlemler genellikle yatırım hesaplarındadır: hisse ekleme, kaldırma veya bölme. Diğer durum, bankaların bazen ürettiği, işlem tutarının 0 olduğu durumdur. </para>
+
+<para
+>Bölünmüş bir işlem girmek için toplam tutarı girerek yeni bir işlem oluşturun. Ardından bir kategori seçmek yerine <guilabel
+>Kategori</guilabel
+> alanının sağındaki <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="split_icon.svg" format="SVG" depth="1em"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> böl simgesine tıklayın. Hâlihazırda bir kategori seçtiyseniz o, bölme düzenleyicisindeki ilk girdi olur. </para
+> 
+
+<para
+>Bu, her bölmenin kategorisini, notunu ve ödeme veya mevduatını gösteren Bölme Düzenleyicisi’ni görüntüler. Bölmelerin toplamını, işlemin tutarını ve ikisi arasındaki farkı da gösterir. </para
+> 
+ 
+<screenshot>
+  <screeninfo
+>bölme düzenleyicisi, atanmamış tutarlı bölme</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="split_unassigned.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>bölme düzenleyicisi, atanmamış tutarlı bölme</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Yeni bir bölme veya alt işlem girmek için <guibutton
+>Yeni</guibutton
+> düğmesine tıklayın, <keycombo action="simul"
+>&Ctrl;&Ins;</keycombo
+> düğmelerine basın veya boş bir satıra çift tıklayın. Var olan bir satıra çift tıklamak bölmeyi düzenlemenizi sağlar. Bu, satırı bir bölme girebileceğiniz veya düzenleyebileceğiniz bir forma genişletir. </para
+> 
+
+<screenshot>
+  <screeninfo
+>bölünmüş işlem düzenleme formu</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="single_split.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>bölünmüş işlem düzenleme formu</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Burada kategoriyi ve tutarı, ayrıca isteğe bağlı olarak alacaklıyı, notu ve künyeleri belirtirsiniz. Bölme düzenleyicisine girmeden önce işleme bir alacaklı ve not girilmişse bunların ilk bölmeye ekleneceğini unutmayın. Her bölme için özel bir not girmek çoğu zaman mantıklıdır. Bu, alacaklı için de yapılabilir; ancak onu işlem için yalnızca bir kez girmek daha mantıklı olabilir. Bölmeyi kaydetmek için <guibutton
+>Gir</guibutton
+>, iptal etmek için <guibutton
+>İptal</guibutton
+> düğmesine basın. </para
+> 
+ 
+<para
+>Bir bölme girildikten sonra bölme düzenleyicisinin altı, toplam işlemin ne kadarının hâlâ atanmamış olduğunu gösterir. Tüm bölmeleri girdikten sonra işlemin tümünü kaydetmek için <guibutton
+>Tamam</guibutton
+> düğmesine basın. Hâlâ atanmamış bir tutar varsa bölmeleri düzenlemeye dönmeniz, toplam işlem tutarını değiştirmeniz veya işlemin bir bölümünü atanmamış bırakmanız istenir. Aynısı, bölmelerin toplamının işlem tutarından büyük olduğu, fazla atanmış tutar durumunda da geçerlidir. </para>
+
+<para
+><quote
+>Atanmamış</quote
+> veya <quote
+>Fazla atanmış</quote
+> bir tutarı yeniden dağıtmak için ayarlanacak bölmeyi seçin ve <guibutton
+>Farkı Uygula</guibutton
+> düğmesine tıklayın. Daha önce <quote
+>Atanmamış</quote
+> gösteriliyorsa ve sıfırdan farklıysa o tutar, seçili satır ögesinin değerine eklenir. Daha önce <quote
+>Fazla atanmış</quote
+> gösteriliyorsa ve sıfırdan farklıysa o tutar, seçili satır ögesinin değerinden çıkarılır. Sonuç olarak <quote
+>Atanmamış</quote
+> veya <quote
+>Fazla atanmış</quote
+> tutar sıfır olur ve işlem başarıyla kaydedilebilir. </para>
+
+<screenshot>
+  <screeninfo
+>defterde bölünmüş işlem</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="split_transaction.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>defterde bölünmüş işlem</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>İşlem formundaki veya işlem listesindeki kategori alanının artık her bölme girdisindeki kategorilerin virgülle ayrılmış bir listesini görüntülediğini unutmayın. </para
+> 
+</sect1>
+
+<sect1 id="details.ledger.actions"
+><title
+>Diğer İşlem Eylemleri</title>
+
+<sect2 id="details.ledger.edit"
+><title
+>İşlemleri Düzenleme</title>
+<para
+>Bir işlemi düzenlemek için liste görünümünde ona çift tıklayın, girdiye sağ tıklayıp açılır menüden <guimenuitem
+>Düzenle</guimenuitem
+> ögesini seçin veya işlem vurgulanmışken &Enter; düğmesine basın. </para>
+</sect2>
+
+<sect2 id="details.ledger.delete"
+><title
+>İşlemleri Silme</title>
+<para
+>Bir işlemi silmek için liste görünümünde ona sağ tıklayıp görünen açılır menüden <guimenuitem
+>Sil</guimenuitem
+> ögesini seçin veya işlem formunda <guibutton
+>Sil</guibutton
+> düğmesine tıklayın. </para>
+</sect2>
+
+<sect2 id="details.ledgers.match"
+><title
+>İşlemleri Eşleştirme</title>
+<para
+>Genel olarak QIF, CSV, OFX veya HBCI aracılığıyla işlem içe aktardığınızda &kmymoney;, onları var olan işlemlerle kendiliğinden eşleştirmeyi dener. Bu, hem planlı işlem olarak oluşturulan hem de bankanızdan veya kredi kartınızdan içe aktarılan işlemler için yararlı olabilir. Tarihlerdeki farklılıklara izin vermek için 4 günlük bir varsayılan ayar vardır; bu ayar <guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>KMyMoney Uygulamasını Yapılandır…</guimenuitem
+> Defter bölümü, <link linkend="details.settings.register.import"
+>İçe Aktar sekmesinde</link
+> değiştirilebilir. Bu yolla eşleştirilen işlemler defterde bir <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="link.svg" format="SVG" depth="1em"/></imageobject
+></inlinemediaobject
+></guiicon
+> simgesiyle belirtilir ve içe aktarma tamamlandığında bunları gözden geçirip kabul etmeli veya eşleşmelerini kaldırmalısınız. </para>
+
+<para
+>İçe aktarılan bir işlemin, eşleşmesi gerekirken var olan bir işlemle kendiliğinden eşleştirilmediğini görürseniz onları elle eşleştirebilirsiniz. Aynı etkiyi yapıyor gibi görünseler de iki işlemi elle eşleştirmek ile yalnızca birini silmek arasında fark olduğunu unutmayın. Özellikle içe aktarılan işlemi silmemek önemlidir; yoksa işlemlerinizi bir daha içe aktardığınızda silinen işlemin yeniden göründüğünü fark edersiniz. Bunun nedeni, OFX ve HBCI gibi modern içe aktarma biçimlerinin işlemleri tanımlamak için bir <quote
+>İşlem Kimliği</quote
+> kullanmasıdır. İçe aktarılan işlemi sildiğinizde işlem kimliği de onunla gider; bu nedenle içe aktarıcının, bu işlemin hâlihazırda içe aktarıldığını bilmesinin yolu yoktur. CSV ve QIF içe aktarımları için &kmymoney;, her işleme aynı amaca hizmet etmesi amaçlanan bir tanımlayıcı oluşturur. </para
+> 
+
+<para
+>Böyle olursa çözüm, elle eşleştirme arayüzünü kullanarak &kmymoney; uygulamasına işlemlerin aynı olduğunu söylemektir. Bu, içe aktarılan bir işlemi elle girilmiş (içe aktarılmamış) bir işlemle eşleştirmenizi sağlar. Bunu yapmak için eşleştirilecek işlemlerden birine tıklayarak onu seçin, ardından <keycap
+>&Ctrl;</keycap
+> düğmesini basılı tutarken diğerine tıklayarak onu da seçin ve bağlam menüsünden <guimenuitem
+>Eşleştir</guimenuitem
+> ögesini seçin. Bu, iki işlemi eşleştirip birleştirir. Eşleştirmenin çalışması için her iki işlemin değerleri aynı olmalıdır; ancak tarihler, yukarıda açıklandığı gibi ayarlarda belirtilen aralık kadar farklı olabilir. </para
+> 
+
+<screenshot>
+  <screeninfo
+>İşlem eşleştirme iletişim kutusu</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="match_transaction.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>İşlem eşleştirme iletişim kutusu</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>İki işlemde kesinlikle aynı olması gereken tek alan değer olduğundan diğer alanların değerleri farklı olabilir. İki alacaklı birebir aynı olmasa da içe aktarma süreci tarafından eşleştirilmiş olmaları gerektiğini unutmayın. <guilabel
+>Eşleştir</guilabel
+> ögesini seçtiğinizde bir <guilabel
+>İşlemleri Eşleştir</guilabel
+> iletişim kutusu görürsünüz. Bu iletişim kutusu, eşleştirilen işlemdeki diğer alanların kaynağı olarak iki işlemden hangisinin kullanılacağını seçmenizi sağlar. İşlemlerden biri içe aktarılmışsa diğer tüm alanlar içe aktarılmamış işlemden alınsa bile eşleştirilen işlemde her zaman onun tarihinin kullanılacağını unutmayın. İletişim kutusu, farklı olan alanların kaynağı olarak hangisinin kullanılacağı bakımından işlemleri yer değiştirme seçeneği de sunar. </para
+> 
+
+<para
+>Eşleştirme iletişim kutusunun durumundan memnunsanız <guibutton
+>Tamam</guibutton
+> düğmesine tıklayın. İşlem artık defterde eşleştirilmiş işlem olarak görüntülenir. Ardından <guimenu
+>İşlem</guimenu
+> <guimenuitem
+>Kabul Et</guimenuitem
+> ögesine tıklayabilir veya eşleştirilmiş işleme sağ tıklayıp bağlam menüsünden <guibutton
+>Kabul Et</guibutton
+> ögesini seçebilirsiniz. </para>
+
+<para
+>Doğrudan veya indirilmiş bir dosyayı içe aktararak çevrim içi hesap özetleri içe aktarılırken &kmymoney;, alacaklının adına ve işlemin tutarına dayanarak elinden gelen en iyi eşleştirmeyi yapar. Geçersiz bir eşleşme olursa eşleştirilmiş bir işlemin eşleşmesi kaldırılabilir. </para>
+
+<note>
+  <para
+>Eşleştirme arayüzü, her ikisi de içe aktarılmış iki işlemi eşleştirmenize izin vermez. Benzer biçimde, her ikisi de elle girilmiş iki işlemin eşleştirilmesine de izin vermez. </para>
+</note>
+</sect2>
+</sect1>
+
+<sect1 id="details.ledgers.cleared"
+><title
+>Bir İşlemin Durumunu Anlama</title>
+<para
+>Bu el kitabının sonraki bir bölümü <link linkend="details.reconcile"
+>mutabakatı</link
+> daha ayrıntılı ele alır. Şimdilik yalnızca bir işlemin üç durumdan birinde olabileceğini bilmek önemlidir: imlenmemiş (boş), temizlendi (C) veya mutabık (R). Bir işlem girildiğinde durumu, &kmymoney; yapılandırma iletişim kutusunun <quote
+>Defter</quote
+> bölümündeki <quote
+>Veri girişi</quote
+> sekmesinde belirtilen değere ayarlanır; varsayılan <quote
+>imlenmemiş</quote
+>tir. Banka işlemi kaydettiğinde kullanıcı onu temizlendi olarak imleyebilir ve böylece (C) durumuna getirebilir. Bunların, daha önce <link linkend="details.ledgers.view.filter"
+>Defter Süzgeci</link
+> için açıklanan durumların yalnızca bir alt kümesi olduğunu unutmayın. </para>
+
+<screenshot>
+  <screeninfo
+>bir işlemin durumunu anlama</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="cleared_state.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>bir işlemin durumunu anlama</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bankadan bir hesap özeti aldığınızda temizlenen tüm işlemler özette bulunmalıdır. Hesabınızın mutabakatını yaptığınızda, Temizlendi olarak imlenen işlemler ile özette listelenen işlemlerin aynı olduğunu ve başlangıç bakiyesi ile temizlenen işlemlerin toplamının özetin bitiş bakiyesine eşit olduğunu doğrularsınız. Durum buysa “mutabakatı bitirebilirsiniz”; bu, mutabakat tarihinden önceki tüm temizlendi (C) işlemlerin durumunu mutabık (R) olarak değiştirir. </para>
+
+<para
+>En az bir bölmesi mutabık (R) olarak imlenmiş bir işlemi düzenlemeye çalışırsanız uyarılırsınız. Bunun neden önemli olduğu, Mutabakat bölümünde daha ayrıntılı ele alınmıştır. </para>
+</sect1>
+
+<sect1 id="details.ledgers.settings"
+><title
+>İşlem Ayarlarını Değiştirme</title>
+<para
+>Defterler Görünümü’nün işlemlerle ilgili görünüşünü ve davranışını değiştiren birkaç seçenek vardır. Bu ayarlar, menü çubuğundan <guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>&kmymoney; Uygulamasını Yapılandır</guimenuitem
+> ögesi ve soldaki listeden <guiicon
+><inlinemediaobject
+><imageobject
+> <imagedata fileref="ledgers_view.png" format="PNG"/></imageobject
+> </inlinemediaobject
+></guiicon
+> defter simgesi seçilerek bulunur. </para
+> 
+
+<para
+>Ayarların çoğu kendi kendini açıklar. Yukarıda bağlantı verilen bölümde ayarların her biri için daha ayrıntılı bir açıklama vardır. Bu ayarların bazılarından hâlihazırda söz edilmiştir; ancak anlaşılırlık için birkaçı aşağıda kısaca açıklanmıştır. </para>
+
+<formalpara
+><title
+>İşlem biçimini göster</title>
+<para
+>Bu ayar, Ayarlar iletişim kutusunun Görüntü sekmesindedir: Defterler Görünümü’nün altındaki işlem formunu gizlemek için açıp kapatın. İşlem formu artık İşlem Listesi’nde seçili işlem için yalnızca bir görüntüleme alanıdır. Tüm işlem girişleri ve düzenlemeleri artık doğrudan listede yapılır. </para>
+</formalpara>
+
+<para
+>Bu görseller, işlem formuna kıyasla doğrudan işlem girişinin nasıl göründüğünü gösterir. </para>
+
+<para
+>İşlem formu:</para>
+
+<screenshot>
+  <screeninfo
+>işlem formu</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="transactionform.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlem formu</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Doğrudan girilen işlemler:</para>
+
+<screenshot>
+  <screeninfo
+>deftere doğrudan girilen işlemler</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="transactionform-off.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>deftere doğrudan girilen işlem</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<formalpara
+><title
+>Farklı bir işlem/bölme seçerken değişiklikleri koru</title>
+<para
+>İşlem listesinde veya bölme düzenleyicisinde sonraki satır seçildiğinde değişiklikler korunur; varsayılan davranışta ise değişiklikleri kaydetmek için yeşil onay imine basmanız gerekir. </para>
+</formalpara>
+</sect1>
+
+<sect1 id="details.ledgers.other"
+><title
+>Diğer İşlem Özellikleri</title>
+<para
+>Listedeki herhangi bir işleme sağ tıklanarak erişilen <guimenu
+>İşlem seçenekleri</guimenu
+> menüsünde ek seçenekler bulunur. </para>
+
+<screenshot>
+  <screeninfo
+>işlem seçenekleri alt menüsü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="ledger_more.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>işlem seçenekleri alt menüsü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Seçenekler arasında işlemdeki alacaklı için Alacaklılar Görünümü’ne atlama, işlemdeki başka bir hesap için Defterler Görünümü’ne atlama, bu işleme dayalı bir plan oluşturma ve mutabık veya temizlendi durumunu değiştirme bulunur. </para>
+
+<para
+>Hesap bilgilerini Defterler Görünümü’nden düzenlemek için menü çubuğundan <guimenu
+>Hesap</guimenu
+> menüsünü seçin. <guimenuitem
+>Hesabı Düzenle…</guimenuitem
+> menü ögesinden hesap ayrıntılarını değiştirebilirsiniz. Ayrıca işlemleri resmî bir banka hesap özeti veya kredi kartı bildirimiyle eşleştirmenizi sağlayan Mutabakat menüsünü açan bir menü ögesi de vardır. </para>
+</sect1>
+</chapter>

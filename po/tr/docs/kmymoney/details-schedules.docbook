@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.schedules">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Roger.Lum; &Roger.Lum.mail; </author>
+    <author
+>&Michael.T.Edwardes; &Michael.T.Edwardes.mail; </author>
+    <author
+>&Michael.Carpino; &Michael.Carpino.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Planlar</title>
+
+<sect1 id="details.schedules.intro"
+><title
+>Giriş</title>
+<para
+>Planlar, belirtilen bir dönem boyunca bir veya daha çok kez gerçekleşen işlemler hakkında bilgi tutar. </para>
+
+<para
+>Bazen planlı işlem veya yinelenen işlem de denen plan, düzenli olarak gerçekleşen bir işlem hakkında bilgi kaydetmenin bir yolunu sağlar. Mevduat, havale, para çekme ve kredi işlemlerini planlayabilirsiniz. Planlarda, bir kez veya belirli sayıda gün, hafta, yarım ay, ay veya yılda bir gerçekleşen işlemler dâhil, çok esneklik vardır. </para>
+
+<para
+>İster size yapılan ister sizin başkasına yaptığınız ödemeler olsun, bu işlemlerin düzenli olarak gerçekleştiğini bildiğinizden, olayın bir daha ne zaman gerçekleşeceğini basitçe ve kolayca anımsamak üzere yinelenen ayrıntılar hakkında bilgi kaydetmek için bir plan oluşturabilirsiniz. </para>
+
+<para
+>Planlar, hesaplarınıza düzenli olarak giren veya çıkan parayı yansıtmak için oluşturulabilir. Yaygın kullanımlar arasında maaşlar, vergiler, sigorta, kredi kartı ödemeleri, aidatlar, faiz, krediler, ipotek ve kiralar bulunur. Böyle bir ödemeyi planlamak, beklenen gelecekteki malî konuları etkili biçimde yönetebilmeniz için yararlı bir anımsatıcı sağlar. </para>
+
+<para
+>Bir plan iki ana bölümden oluşur: işlem verileri ve zamanlama verileri. Zamanlama verileri planın gerçekleşmesini, &ie; işlemin deftere ne zaman ve nasıl girileceğini kaydeder. İşlem verileri; Ödeme yöntemi, Hesap, Alacaklı/Ödeyen, Kategori, Künyeler, Not, Vade tarihi, Tutar ve Durum seçenekleri dâhil, işlemle ilgili olağan ayrıntıları kaydeder. Bunların yanı sıra işlemin ne zaman işleneceğine göre ek seçenekler de belirleyebilirsiniz. </para>
+</sect1>
+
+<sect1 id="details.schedules.type"
+><title
+>Plan Türleri</title>
+<para
+>&kmymoney; içinde dört farklı plan türü vardır: </para>
+
+<formalpara
+><title
+>Mevduatlar</title>
+<para
+>Bu planlar maaş, ikramiye veya faiz geliri gibi hesabınıza giren para içindir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Faturalar/Para Çekmeler</title>
+<para
+>Bunlar üyelik, fatura, vergi ödemesi veya araç tescili gibi hesabınızdan çıkan para içindir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Havale</title>
+<para
+>Bunlar, carî hesabınızdan kredi kartı ödemesi yapmak gibi bir hesaptan çıkıp başka bir hesaba giren para içindir. </para>
+</formalpara>
+
+<formalpara
+><title
+>Krediler</title>
+<para
+>Bunlar, bir <link linkend="details.loans"
+>kredi hesabı</link
+> oluşturduğunuzda oluşturulan özel bir plan türüdür. </para>
+</formalpara>
+</sect1>
+
+<sect1 id="details.schedules.view"
+><title
+>Planlar Görünümü</title>
+<para
+>Görünüm seçicisinde <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="schedule_view.png" format="PNG"/></imageobject
+> </inlinemediaobject
+> </guiicon
+> Planlı İşlemler simgesine tıklayarak Planlar Görünümü’nü açın. </para>
+
+<screenshot>
+  <screeninfo
+>planlar görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="scheduleview.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>planlar görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+	
+<para
+>Planlar Görünümü, üzerinde bir <guibutton
+>Yeni Plan…</guibutton
+> düğmesi ve bir <guilabel
+>Süzgeç</guilabel
+> metin kutusu bulunan tek bir görüntüleme alanından oluşur. </para>
+	
+<para
+>Yeni bir plan oluşturmak için <guibutton
+>Yeni Plan…</guibutton
+> düğmesine tıklayın. &kmymoney;; mevduat, havale veya fatura/para çekme planı oluşturmak için kullanılabilen yeni plan iletişim kutusunu görüntüler. Kredi planları, bu kılavuzun <link linkend="details.loans"
+>Krediler</link
+> bölümünde açıklandığı gibi farklı işlenir. </para>
+</sect1>
+
+<sect1 id="details.schedules.new"
+><title
+>Yeni Plan İletişim Kutusu</title>
+<screenshot>
+  <screeninfo
+>yeni plan iletişim kutusu</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="newsched_numbered.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>yeni plan iletişim kutusu</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+	
+<para
+>Plan ve işlem ayrıntılarını soran bir Yeni Plan iletişim kutusu gösterilir. İstenen veriler şunları içerir: </para>
+
+<orderedlist numeration="upperalpha">
+  <listitem
+><para
+>Plan adı</para
+></listitem>
+  <listitem
+><para
+>Sonraki Vade Tarihi</para
+></listitem>
+  <listitem
+><para
+>Sıklık</para
+></listitem>
+  <listitem
+><para
+>Ödeme Yöntemi</para
+></listitem>
+  <listitem
+><para
+>Tutar</para
+></listitem>
+  <listitem
+><para
+>Diğer işlem ayrıntıları</para
+></listitem>
+  <listitem
+><para
+>Plan seçenekleri</para
+></listitem>
+</orderedlist>
+
+<sect2
+><title
+>Plan Adı, Sıklık ve Ödeme Bilgilerini Doldurma</title>
+<para
+>Planın adını ve sonraki gerçekleşme tarihini ilgili alanlara girin. Ad, planın Planlar Görünümü’nde ve diğer görüntülerde nasıl etiketleneceğini belirler. Sıklık alanını ve açılır listesini kullanarak planın ne sıklıkta gerçekleşeceğini belirtin. Açılır liste <quote
+>Bir kez</quote
+> olarak ayarlanmışsa Sıklık alanı devre dışı kalır. Aksi takdirde açılır liste bir zaman aralığı belirtir ve işlem, o aralığın her <emphasis
+>Sıklık</emphasis
+> kadar gerçekleşmesinde yapılır. 6 × “haftalık”, 3 × “iki haftada bir” veya 2 × “üç haftada bir” gibi, bazı aralıkların birden çok yolla belirtilebileceğini unutmayın. Ayda iki kez gibi aralığın kesirlerini belirtemezsiniz; 1 × “yarım ayda bir” gibi daha kısa bir aralık kullanmanız gerekir. </para>
+
+<para
+>Tutar işlemden işleme değişiyorsa aşağıdaki <guilabel
+>Seçenekler</guilabel
+> alanında <guilabel
+>Her ödeme için değiştiğinden, tutar tahminidir</guilabel
+> onay kutusunu işaretlediğinizden emin olun; deftere girilirken doğru tutar size sorulur. Tutar, <guilabel
+>Ödeme</guilabel
+> veya <guilabel
+>Mevduat</guilabel
+> alanına pozitif bir sayı olarak girilir. Bu alandaki diğer zorunlu alanlar Hesap ve Kategori’dir. <guilabel
+>Durum</guilabel
+> açılır listesi, &kmymoney; işlemi deftere girdiğinde işlemin durumunu belirtir. Bu bölümde kalan alanlar isteğe bağlıdır. </para>
+</sect2>
+
+<sect2
+><title
+>Plan Seçenekleri Bölümünü Değiştirme</title>
+<para
+><guilabel
+>Bu plan işlem yapılmayan bir güne denk gelirse:</guilabel
+> açılır listesi, işlem yapılmayan günlerin nasıl ele alınacağını seçmenizi sağlar. İşlem yapılmayan günler, <link linkend="details.settings.schedules.calendar"
+>ilgili yapılandırma seçeneğinde</link
+> belirtilen bölge için &kmymoney; tarafından bilinen hafta sonlarını ve tatilleri içerir. Plan işlem yapılmayan bir güne denk gelirse <guilabel
+>Tarihi değiştirme</guilabel
+>, <guilabel
+>Tarihi bir önceki işlem günü ile değiştir</guilabel
+> veya <guilabel
+>Tarihi bir sonraki işlem günü ile değiştir</guilabel
+> seçeneklerinden birini seçebilirsiniz. Bu seçenek, gerçek dünyadaki bazı iş süreçlerini taklit etmek için sunulmuştur. </para>
+
+<para
+><guilabel
+>Her ödeme için değiştiğinden, tutar tahminidir</guilabel
+> onay kutusu, &kmymoney; uygulamasının o tutarı deftere kendiliğinden mi gireceğini yoksa planın vadesi geldiğinde gerçek tutarı size mi soracağını seçmenizi sağlar. </para>
+
+<para
+><guilabel
+>Kategori tutarını değiştirme; ancak işlemin döviz kurunu değiştir</guilabel
+> onay kutusu, plan farklı para birimlerinde bir hesap ve bir kategori içeriyorsa kullanılabilir. Seçilmezse işlem deftere girilirken belirtilen tutar kullanılır. Kutuyu işaretlemek, &kmymoney; uygulamasına tutarın kategorinin para biriminde belirtildiğini söyler. İşlem deftere girilirken diğer değeri veya dönüşüm oranını yine de doğrulamanız gerekir. </para>
+
+<para
+><guilabel
+>Bu planı her zaman ayın son gününde işle</guilabel
+> onay kutusu, düzensiz ay sonu tarihlerinin planlanmasını sağlar. </para>
+
+<para
+><guilabel
+>Zamanı geldiğinde kayıt yerine bu planı kendiliğinden gir</guilabel
+> onay kutusu, &kmymoney; uygulamasına işlemi insan müdahalesi olmadan doğru tarihte deftere girmesini söyler. Aksi takdirde işlemin girilme vadesi geldiğinde &kmymoney;, girilmesini istediğinizi doğrulamanızı isteyen bir iletişim kutusu açar. Bu davranış yapılandırılabilir ve daha çok bilgi <link linkend="details.settings.schedules"
+>Ayarlar</link
+> bölümünde bulunabilir. </para>
+
+<para
+>Planın süresiz sürmeyeceğini biliyorsanız <guilabel
+>Bu plan yakın zamanda sonlanacak</guilabel
+> ögesini işaretleyin; ardından <guilabel
+>Kalan işlem sayısı</guilabel
+> veya <guilabel
+>Son işlemin tarihi</guilabel
+> girebilirsiniz. </para>
+
+<para
+>Gerekli tüm bilgileri girdiğinizde sürdürmek için <guibutton
+>Tamam</guibutton
+> düğmesine tıklayın. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.schedules.edit"
+><title
+>Planları Düzenleme</title>
+<para
+>Bir planı düzenlemek için girdiyi listede seçin, ardından sağ tıklayıp bağlam menüsünde <guimenuitem
+>Planlı İşlemi Düzenle</guimenuitem
+> ögesini seçin. Bu, gerekli verileri güncelleyebileceğiniz, <guilabel
+>Yeni Planlı İşlem</guilabel
+> iletişim kutusuna benzer bir iletişim kutusu açar. </para>
+</sect1>
+
+<sect1 id="details.schedules.delete"
+><title
+>Planları Silme</title>
+<para
+>Bir planı silmek için girdiyi listede seçin, ardından sağ tıklayıp bağlam menüsünde <guimenuitem
+>Planlı İşlemi Sil</guimenuitem
+> ögesini seçin. </para>
+<warning
+><para
+>&kmymoney; içindeki birçok eylem geri alınabilse de bunun plan silme için geçerli olmadığını unutmayın. Bir planı siler ve bunu yapmak istemediğinizi fark ederseniz onu sıfırdan yeniden oluşturmanız gerekir. </para
+></warning>
+</sect1>
+
+<sect1 id="details.schedules.duplicate"
+><title
+>Planları Çoğaltma</title>
+<para
+>Bir planı çoğaltmak için girdiyi listede seçin, ardından sağ tıklayıp bağlam menüsünde <guimenuitem
+>Planlı İşlemi Çoğalt</guimenuitem
+> ögesini seçin. </para>
+</sect1>
+
+<sect1 id="details.schedules.entering"
+><title
+>Planlı İşlemleri Girme</title>
+<para
+>Planlı bir işlemi girmek, planda belirtilen ayrıntıları kullanarak uygun defterde gerçekten bir işlem oluşturmak anlamına gelir. Planlı işlemler üç farklı yoldan biriyle girilebilir: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Elle, Planlar Görünümü’ndeki girdiye sağ tıklayıp bağlam menüsünde <guilabel
+>Sonraki İşlemi Gir</guilabel
+> ögesini seçerek. </para>
+  </listitem>
+
+  <listitem>
+    <para
+>&kmymoney;, başlangıçta sizin etkileşiminizle veya etkileşiminiz olmadan onları girebilir. </para>
+  </listitem>
+  <listitem>
+    <para
+>&kmymoney;, çevrim içi bankacılık sırasında veya bir banka hesap özeti içe aktardığınızda sizin etkileşiminizle onları girebilir. </para>
+  </listitem>
+</itemizedlist>
+
+<sect2
+><title
+>Girilecek İşlemi Doğrulama</title>
+<para
+>Birinci ve üçüncü yöntemler, (olasılıkla süreçle ilgili bir bilgilendirme penceresi görüntüledikten sonra) bir <guilabel
+>Planlı işlem gir</guilabel
+> iletişim kutusu görüntüler. Bu iletişim kutusu, planı oluşturduğunuzda girilen gerekli bilgileri doğrulamanızı veya güncellemenizi ister. </para>
+
+<screenshot>
+  <screeninfo
+>Planlı işlem gir</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="enterschedule.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>planlı işlem gir</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu bilgiler değiştirilebilir ve değişiklikler planın yalnızca bu gerçekleşmesine veya sonraki tüm işlemlere uygulanabilir. Tüm verilerin doğru olduğunu denetledikten sonra <guibutton
+>Tamam</guibutton
+> düğmesine tıklamak, işlemi deftere ekler ve planın sonraki vade tarihini sonraki gerçekleşmeye günceller. İşlem verilerinden herhangi birini değiştirdiyseniz neleri değiştirdiğinize ilişkin başka bir doğrulama görüntülenir ve değişiklikleri kabul veya reddetmek için size son bir şans verilir. </para>
+
+<screenshot>
+  <screeninfo
+>elle işlem değişikliklerini doğrula</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="confirm_enter.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>elle işlem değişikliklerini doğrula</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Sunulan bilgilerle ne yapmak istediğinizi seçin ve <guibutton
+>Tamam</guibutton
+> veya <guibutton
+>İptal</guibutton
+> düğmesine tıklayın. </para>
+</sect2>
+
+<sect2
+><title
+>Planlı İşlemleri &kmymoney; Uygulamasının Girmesini Sağlama</title>
+<para
+>Alternatif olarak &kmymoney;, başlangıçta hangi planların vadesinin geldiğini denetleyebilir ve plan ayarlanırken uygun seçenek işaretlenmişse onları sizin için girebilir. </para>
+
+<para
+>Seçenek işaretlenmemişse &kmymoney;, daha önce sözü edilen iletişim kutusunu açar ve orada belirtilen adımları izleyebilirsiniz. Tutar bir tahminse &kmymoney;, gerçek tutarı girebilmeniz için de iletişim kutusunu açar. </para>
+
+<para
+>Ayarlar iletişim kutusundaki seçeneğin işaretini kaldırarak &kmymoney; uygulamasının başlangıçta hangi işlemlerin planlandığını denetlememesini de sağlayabilirsiniz; vadesi geçmiş veya vadesi “bugün” olan işlemler, elle girmeniz için Ana Sayfa Görünümü’nde gösterilir. </para>
+</sect2>
+</sect1>
+</chapter>
+

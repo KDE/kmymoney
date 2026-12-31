@@ -1,0 +1,1345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.settings">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Roger.Lum; &Roger.Lum.mail; </author>
+    <author
+>&Michael.Carpino; &Michael.Carpino.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>&kmymoney; Ayarları</title>
+
+<para
+>Bu bölümde açıklanan ayarlar &kmymoney; uygulamasının davranışını değiştirir; onu kendinize özgü malî işlerinizin gereksinimlerini karşılayacak biçimde özelleştirmenizi, görünüşünü ve kullanımını kişiliğinize uyacak biçimde değiştirmenizi sağlar. Bu ayarlar <menuchoice
+> <guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>&kmymoney; Uygulamasını Yapılandır…</guimenuitem
+> </menuchoice
+> menü ögesi aracılığıyla veya <keycombo action="simul"
+>&Ctrl; &Shift;<keycap
+>,</keycap
+></keycombo
+> klavye kısayolu kullanılarak değiştirilebilir. Değişikliklerin etkili olması için <guibutton
+>Uygula</guibutton
+> düğmesine tıklanmalıdır. </para>
+
+<para
+><guilabel
+>Yapılandır</guilabel
+> veya ayarlar iletişim kutusunun solunda, her biri programın belirli bir alanını temsil eden simgelerin ve etiketlerin bir listesi vardır. Bu simgelerden birine tıkladığınızda iletişim kutusunun sağ bölümü, programın o alanını yapılandırmak için çoğu zaman birkaç sekmeye bölünmüş denetimler görüntüler. </para>
+
+<sect1 id="details.settings.general"
+><title
+>Genel</title>
+
+<sect2 id="details.settings.general.global"
+><title
+>Genel Sekmesi</title>
+<screenshot>
+  <screeninfo
+>KMyMoney yapılandırması, genel, genel sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="config_general_global.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>KMyMoney yapılandırması, genel, genel sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<!-- FIXME: I would prefer a more consistent hierarchy and use of levels here, such
+     as with using sectX and variablelist.  For now, I minimize layout changes. -->
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Kendiliğinden Kaydetme Seçenekleri</guilabel
+></term>
+    <listitem>
+      <para
+>Otomatik kayıt dosyası, veri dosyanızın yalnızca bir kopyasıdır. Bunların temel amacı, yapılandırma ayarlarına göre kendiliğinden oluşturulmaları, böylece herhangi bir eylemde bulunmayı anımsamanız gerekmemesidir. Oluşturulan tüm otomatik kayıt dosyaları, açık olan veri dosyasıyla aynı dizinde bulunur. </para>
+
+      <para
+><guilabel
+>Belirli aralıklarla kendiliğinden kaydet</guilabel
+> kutusunu işaretlemek, &kmymoney; uygulamasına dosyanızı <guilabel
+>dakika</guilabel
+> alanıyla tanımlanan aralıkta kendiliğinden kaydetmesini söyler. Varsayılan değer 10 dakikadır. Bu ayarı 0 (bir işlem girildikten hemen sonra otomatik kaydet) ile 60 dakika arasında değiştirebilirsiniz. </para>
+
+      <para
+><guilabel
+>Dosya değiştirilmişse kapatırken kendiliğinden kaydet</guilabel
+> kutusunu işaretlemek, &kmymoney; uygulamasına program kapatıldığında, yalnızca değişiklik yapılmışsa dosyanızı kendiliğinden kaydetmesini söyler. Programı kapatırken &kmymoney; dosyanızı yedekleme seçeneğiniz de vardır. </para>
+
+      <para
+><guilabel
+>Saklanacak yedek sayısı</guilabel
+>, 0 (Kapalı) ile 20 arasında ayarlanabilir. Otomatik kayıt dosyaları, ana dosyayla aynı klasörde depolanır. Veri dosyanız MyFinances.kmy ise oluşturulan otomatik kayıt dosyasının adı MyFinances.kmy.1~ olur. Var olan otomatik kayıt dosyalarının numarası, belirtilen sayıya kadar 1 artırılır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Malî Yıl</guilabel
+></term>
+    <listitem>
+      <para
+>&kmymoney;, takvim yılından farklı bir malî yıl belirtmenizi sağlar. Bunu yapmak için malî yılınızın başladığı günü ve ayı girin. Bu değer, bütçeler ve bazı raporlar için kullanılır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Dış Programlar</guilabel
+></term>
+    <listitem>
+      <para
+>Bu ayar &kmymoney; uygulamasının çalışmasını doğrudan etkilemez; ancak gelişmiş bir hesap makinesi gibi herhangi bir dış izlenceyi başlatmanın kullanışlı bir yolunu sağlar. İlk adım, seçtiğiniz programın tam yolunu <guilabel
+>Hesap makinesi</guilabel
+> metin kutusuna girmektir. </para>
+
+      <para
+>Şu anda hesap makinesini veya ayarladığınız herhangi bir dış programı başlatacak doğrudan bir menü ögesi yoktur. Programı başlatmanın iki yolu vardır. </para>
+
+      <para
+>Birincisi, <guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>Araç Çubuklarını Yapılandır…</guimenuitem
+> menü ögesini kullanarak <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-accessories-calculator.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> Hesap makinesi simgesini araç çubuğuna yerleştirebilirsiniz. Ardından araç çubuğunda o simgeye tıkladığınızda &kmymoney;, seçili uygulamayı başlatır. </para>
+
+      <para
+>İkincisi, <guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>Kısayolları Yapılandır…</guimenuitem
+> menü ögesini kullanarak özel bir klavye kısayolu ayarlayabilirsiniz. (Girdi, o listede &kmymoney;/Hesap makinesi altındadır.) Ardından uygulamayı başlatmak için bu kısayolu kullanabilirsiniz. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="details.settings.general.views"
+><title
+>Görünümler Sekmesi</title>
+<screenshot>
+  <screeninfo
+>KMyMoney yapılandırması, genel, görünümler sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="config_general_views.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>KMyMoney yapılandırması, genel, görünümler sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Başlangıç sayfası seçenekleri</guilabel
+></term>
+    <listitem>
+      <para
+>Bu seçenek, &kmymoney; başladığında Ana Sayfa Görünümü’yle mi (<guilabel
+>Ana sayfayla başla</guilabel
+>) yoksa program son kapatıldığında görüntülenen görünümle mi (<guilabel
+>Son seçili görünümle başla</guilabel
+>) başlanacağını belirtir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><guilabel
+>&kmymoney; görünümünün türü</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, Görünüm Seçicisi için üç yerleşimden birini seçmenizi sağlar. <guilabel
+>Liste</guilabel
+> veya <guilabel
+>Ağaç</guilabel
+> görünümünü seçerseniz simgeler ve etiketleri pencerenin sol tarafında bulunur. Liste görünümü, her görünümün adının üzerinde daha büyük simgeler görüntüler; Ağaç görünümünde ise adların solunda daha küçük simgeler vardır. <guilabel
+>Sekmeli</guilabel
+> görünümü, simgeleri ve etiketleri pencerenin üstünde sekmelere yerleştirir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term>
+      <guilabel
+>Defterler Görünümü ile Yatırımlar Görünümü’nün hesap seçimini eşzamanla </guilabel>
+    </term>
+    <listitem>
+      <para
+>Bu seçenek seçilirse Defterler Görünümü’nde ve Yatırımlar Görünümü’nde görüntülenen hesaplar eşzamanlanır; yani görünümlerden birinde görüntülenen hesabı değiştirip diğer görünüme geçerseniz aynı hesabın bilgileri görüntülenir. Bu, bu iki görünüm arasında dolaşmanın verimliliğini artırır. Seçilmezse bu görünümlerden herhangi birini seçmek, diğer görünümde seçili hesaptan bağımsız olarak o görünümde daha önce seçilmiş aynı hesabı gösterir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="details.settings.general.filter"
+><title
+>Süzgeç Sekmesi</title>
+<screenshot>
+  <screeninfo
+>KMyMoney yapılandırması, genel, süzgeç sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="config_general_filter.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>KMyMoney yapılandırması, genel, süzgeç sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Hesaplar/Kategoriler</term>
+    <listitem>
+      <para
+><guilabel
+>Kullanılmayan kategorileri gösterme</guilabel
+> kutusunu işaretlemek, kullanılmayan kategorileri Kategoriler Görünümü’nde gizler. Gizli bir kategori, bir işlem gerektirirse yine de kullanılabilir. Gizli bir kategori deftere yazıldığında kullanılabilir duruma gelir. </para>
+
+      <para
+>Özkaynak hesapları, bir yatırım hesabında tutulan tek tek hisseleri veya yatırımları izlemek için kullanılır. Bunlar, diğer hesapların açılış bakiyelerini içeren hesapları kapsayan en üst düzeydeki <emphasis
+>Özkaynak</emphasis
+> hesap grubuyla karıştırılmamalıdır. Varsayılan olarak özkaynak hesapları Hesaplar Görünümü’nde gizlidir. <guilabel
+>Özkaynak hesaplarını göster</guilabel
+> kutusunu işaretlemek, özkaynak hesaplarını Hesaplar Görünümü’nde görüntüler. </para>
+
+      <para
+>Varsayılan olarak kategoriler Hesaplar Görünümü’nde gizlidir. <guilabel
+>Hesaplar listesi görünümünde kategorileri göster</guilabel
+> ögesini işaretlemek, kategorileri Hesaplar Görünümü’nde görüntüler. </para>
+
+      <para
+><guilabel
+>Sıfır bakiyeli özkaynakları gösterme</guilabel
+> kutusunu işaretlemek, bakiyesi sıfır olan özkaynak hesaplarının Hesaplar Görünümü’nde görünmesini önler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry
+> 
+    <term
+>Planlar</term>
+    <listitem>
+      <para
+><guilabel
+>Bitmiş planları gösterme</guilabel
+> kutusunu işaretlemek, bitmiş tüm planların Planlı İşlemler Görünümü’nde görünmesini önler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>İşlemler</term>
+    <listitem>
+      <para
+><guilabel
+>Bundan daha önceki işlemleri gösterme</guilabel
+> alanındaki tarihten önceki işlemler Defterler Görünümü’nde görüntülenmez. Verileriniz uzun yılların işlemlerini içeriyorsa bu yararlı olabilir; bunu bir veya iki yıl öncesine ayarlamak eski işlemleri gizler. </para>
+      
+      <para
+>Bu seçeneği 1 Ocak 1900 (varsayılan değer) olarak ayarlamak, bazı tarihlerin yanlışlıkla çok geçmişte olması olasılığına karşı tarihle ilgili veri içe aktarma sorunlarında hata ayıklamanın iyi bir yoludur. </para>
+
+      <para
+><guilabel
+>Mutabık kılınan işlemleri gösterme</guilabel
+> kutusunu işaretlemek, işlemleri mutabakat durumuna göre süzer. <emphasis
+>Mutabık</emphasis
+> olarak imlenen işlemler Defterler Görünümü’nde gösterilmez. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="details.settings.general.support"
+><title
+>Destek Sekmesi</title>
+<screenshot>
+  <screeninfo
+>KMyMoney yapılandırması, genel bölümü, destek sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="config_general_support.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>KMyMoney yapılandırması, genel bölümü, destek sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Günlükleme</term>
+    <listitem>
+      <para
+>&kmymoney;, veri içe aktarırken bir günlük dosyası oluşturabilir. Bu, sorun giderme için yararlı olabilir; ancak dikkatli olmak önemlidir. İletişim kutusunda da belirtildiği gibi bu günlük dosyaları, kullanıcı adları ve düz metin parolalar gibi hassas veriler içerebilir. </para>
+
+      <para
+>Günlük tutulması için günlüklerin oluşturulacağı dizinin yolunu <guilabel
+>Günlük yolu</guilabel
+> alanında belirtin. Alanın sağındaki <guibutton
+>...</guibutton
+> düğmesine tıklayıp dosya seçici iletişim kutusunu kullanarak seçilen dizine de gidebilirsiniz. </para>
+
+      <para
+><guilabel
+>İçe aktarılmış hesap özetlerini günlükle</guilabel
+> kutusunu işaretlerseniz &kmymoney; her veri içe aktardığında belirtilen dizine <quote
+> <literal
+>kmm-statement-</literal
+>yyyy-aa-gg<literal
+>T</literal
+>ss-dd-ss.sss<literal
+>.txt</literal
+> </quote
+> adında bir dosya kaydeder. Bu dosya, az önce içe aktarılan tüm verileri içeren bir &XML; dosyasıdır. </para>
+
+      <para
+><guilabel
+>OFX işlemlerini günlükle</guilabel
+> kutusunu işaretlerseniz &kmymoney; işlem verilerini almak için her <link linkend="details.impexp.ofxdirectconnect"
+>OFX doğrudan bağlantısı</link
+> kullandığında uzak OFX sunucusuyla olan tüm etkileşimlerini günlüğe kaydeder. Bunları, belirtilen dizindeki <literal
+>ofxlog.txt</literal
+> adlı bir dosyanın sonuna ekler. Yukarıda belirtildiği gibi bu dosyanın hesap ve kullanıcı adları ile düz metin parolalar içermesi olasıdır. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+</sect1>
+
+<sect1 id="details.settings.home"
+><title
+>Ana Sayfa</title>
+
+<sect2
+><title
+>Ana Sayfa Görüntüleme Bölümleri</title>
+<screenshot>
+  <screeninfo
+>KMyMoney yapılandırması, ana sayfa görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="config_home.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>KMyMoney yapılandırması, ana sayfa görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bu seçenekler, <link linkend="firsttime.mainwindow"
+>Ana Sayfa Görünümü</link
+>’nün (Ana Sayfa veya Ana Pencere de denir) orada hangi bilgilerin hangi sırayla görüntüleneceğini seçerek görünüşünü özelleştirmenizi sağlar. Seçili bölümler, ilgili <guibutton
+>Yukarı</guibutton
+> veya <guibutton
+>Aşağı</guibutton
+> düğmesine tıklanarak yeniden sıralanabilir. Uygun girdi işaretli olsa bile boş olacak bir bölüm görünmeyebilir. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Varlıklar ve Yükümlülükler</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, solda varlık hesaplarının, sağda yükümlülük hesaplarının bir listesini görüntüler. Bunlar ve Ana Sayfa’daki diğer hesap listeleri, aksi belirtilmedikçe alfabetik olarak sıralanır. <link linkend="reference.menus.view"
+>Tüm hesapları göster</link
+> seçilmediyse normalde yalnızca açık hesaplar listelenir. </para>
+
+      <para
+>Bunun ve Ana Sayfa Görünümü’ndeki diğer hesap listelerinin görüntüsü; hesap adını, son mutabakat tarihini ve geçerli bakiyeyi içerir. Ayrıca bu pencerenin aşağısındaki <guilabel
+>Hesap Bilgi Ekranı</guilabel
+> bölümünde yapılandırıldığı gibi başka sütunlar da görüntülenebilir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Planlı Ödemeler</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, <link linkend="details.schedules"
+>planlı işlemlerin</link
+> yaklaşan gerçekleşmelerini; vadesi geçmiş, vadesi bugün olan ve vadesi gelecekte olanları ayırt ederek görüntüler. Tarihi, plan adını, hesabı, ödeme tutarını ve ödemeden sonraki hesap bakiyesini gösterir. Varsayılan olarak en çok altı işlem gösterir. Altı tane görüntüleniyorsa 30 gün öncesine kadar daha çoğunu göstermek için seçebileceğiniz bir bağlantı bulunur. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Sık kullanılan hesaplar</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, <guimenu
+>Hesap</guimenu
+> <guimenuitem
+>Hesabı Düzenle…</guimenuitem
+> yapılandırma iletişim kutusunda sık kullanılan hesap olarak belirlenmiş hesapları görüntüler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Ödeme Hesapları</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, tüm ödeme hesaplarını görüntüler; bunlar gelirin yatırılabileceği ve/veya faturaların ödenebileceği tüm hesapları içerir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Sık Kullanılan Raporlar</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, raporun <link linkend="details.reports.config"
+>yapılandırma iletişim kutusunda</link
+> sık kullanılan olarak belirlenmiş tüm raporların bir listesini görüntüler. Liste, raporların sık kullanılanlara eklendiği tarihe göre sıralanır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Ön Görü (Plan)</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, Ön Görü Görünümü’nün <link linkend="details.forecast.summary"
+>Özet Sekmesi</link
+>’ne benzer biçimde varlık ve yükümlülük hesapları için bir ön görü görüntüler. Görüntünün ayrıntıları <link linkend="details.forecast.configure"
+>Ön Görü Yapılandırması</link
+> iletişim kutusuyla denetlenebilir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Net Değer Ön Görüsü</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, sonraki 90 gün için ön görülen net değerinizin bir grafiğini görüntüler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Bütçe</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, <link linkend="details.budgets"
+>tanımlı bütçeleriniz</link
+> için geçerli ayın özetini ve aşımlarını görüntüler. Bütçe tanımlanmadıysa bütçe veya aşım olmadan geçerli ayın gerçekleşen harcamalarını görüntüler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Nakit Akışı</guilabel
+></term>
+    <listitem>
+      <para
+>Bu, geçerli ay için bir Nakit Akışı Özeti çözümlemesi görüntüler.</para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2
+><title
+>Ana Sayfa/Özet Sayfası Ölçeklemesi</title>
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Yakınlaştırma çarpanı</guilabel
+></term>
+    <listitem>
+      <para
+>Bu seçenek, Ana Sayfa Görünümü’nü kullanıcı tercihine göre sığdırmak için yazı tipi boyutunun yüzde olarak seçilmesini sağlar. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Fare tekerleği ile elle olarak değiştirilirse programdan çıkarken yakınlaştırma çarpanını anımsa</guilabel
+></term>
+    <listitem>
+      <para
+>Bunu seçmek, Ana Sayfa’da fare tekerleğini kullanarak değiştirdiyseniz yazı tipi boyutu tercihinizi kaydeder. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="details.settings.home.acctinfo"
+><title
+>Hesap Bilgi Ekranı</title>
+<para
+>Bu seçenekler, Ana Sayfa Görünümü’ndeki hesap listelerinde hangi bilgilerin bulunacağını özelleştirmenizi sağlar. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Hesap sınırı bilgisini göster</guilabel
+></term>
+    <listitem>
+      <para
+><link linkend="details.accounts.edit"
+>Hesap Düzenleme</link
+> iletişim kutusunda ayarlanan hesap sınırını görüntüler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Eşlenmiş çevrim içi hesapların bakiye durumunu göster</guilabel
+></term>
+    <listitem>
+      <para
+>Eşlenmiş hesapların ve işlemleri içe aktarılmış hesapların bakiye durumunu gösterir. Durum, hesap adından önceki sütunda bir simgeyle belirtilir. Seçili görüntü temasına bağlı olarak burada açıklanan renklerin sizde farklı olabileceğini unutmayın. <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-dialog-ok.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> yeşil onay imi, çevrim içi bakiye ile yerel bakiyenin aynı olduğunu belirtir. <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-dialog-cancel.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> kırmızı uyarı imi, yerel dosya ile çevrim içi bakiye arasında bir uyuşmazlık olduğunu belirtir. <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-mail-receive.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> yeşil oklu posta kutusu, yerel dosyada en son çevrim içi güncellemeden daha yeni işlemler olduğunu belirtir. Bu, kullanıcıyı çevrim içi güncelleme yapması için uyarır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Hesap başına imlenmemiş işlemlerin sayısını göster [!M]</guilabel
+></term>
+    <listitem>
+      <para
+>Hesap adından sonra, hesaptaki imlenmemiş işlemlerin sayısını gösteren bir sütun ekler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Hesap başına temizlenmiş işlemlerin sayısını göster [C]</guilabel
+></term>
+    <listitem>
+      <para
+>Hesabın temizlenmiş işlemlerinin sayısını gösteren bir sütun ekler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Hesap başına mutabık kılınmamış (imlenmemiş + temizlenmiş) geçirmeyi göster [!R]</guilabel
+></term>
+    <listitem>
+      <para
+>Hesabın mutabık kılınmamış işlemlerinin sayısını, &ie; imlenmemiş ve temizlenmiş tüm işlemlerin toplamını gösteren bir sütun ekler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Son mutabık kalma tarihini göster</guilabel
+></term>
+    <listitem>
+      <para
+>Hesabın son mutabakat tarihini gösteren ek bir sütun ekler. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+</sect1>
+
+<sect1 id="details.settings.register"
+><title
+>Defter</title>
+<para
+>Bu bölümdeki ayarlar ve seçenekler, Defterler Görünümü’nde görüntülenen işlem defterinin değiştirilmesini sağlar. </para>
+
+<sect2 id="details.settings.register.display"
+><title
+>Görüntü Sekmesi</title>
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Defterde bir ızgara göster</guilabel
+></term>
+    <listitem>
+      <para
+>Bu seçeneği seçmek, Defterler Görünümü’nde ızgara çizgileri görüntüler. Bu, ayrı işlemleri ve bileşenlerini görselleştirmeyi kolaylaştırabilecek ek bir görüntüleme seçeneğidir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><guilabel
+>İşlem biçimini göster</guilabel
+></term>
+    <listitem>
+      <para
+>Bu seçeneği seçmek, defterin altında <link linkend="details.ledger.transactionform"
+>işlem formunu</link
+> görüntüler; işlemleri orada girer veya düzenlersiniz. İşlem formu görüntülenmiyorsa bir işlemi defterin içinde düzenlersiniz. Bu seçenek etkinken defterde, devre dışı olduğu duruma göre daha az işlem görünür. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Planlanan tarihli vadesi geçmiş planları görüntüle</guilabel
+></term>
+    <listitem>
+      <para
+>Gelecek tarihli planlı işlemler, ilgili hesap için Defterler Görünümü’nde gösterilir. Tarih geçip planlı bir işlemin vadesi geçtiğinde, bu seçenek seçili değilse işlem artık defterde gösterilmez. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Defter Girdisi Ayrıntıları</guilabel
+></term>
+    <listitem>
+      <formalpara>
+        <title
+><guilabel
+>Tüm defter girdilerini tam ayrıntısıyla göster</guilabel
+></title>
+        <para
+>Bu seçeneği seçmek, defterin görüntülenen tüm işlemler için tüm bilgileri göstermesini sağlar; Ayrıntı sütununda Kategori, Künyeler ve Not için ayrı satırlar bulunur. Seçilmezse Kategori, Künyeler ve Not görüntülenmez. Bu, <link linkend="reference.menus.settings.transactiondetail"
+>İşlem Ayrıntısını Göster</link
+> menü seçeneğini seçmekle aynı etkiyi yapar. </para>
+      </formalpara>
+
+      <formalpara id="details.settings.register.lens">
+        <title
+><guilabel
+>Defter merceğini kullan</guilabel
+></title>
+        <para
+>Bu seçeneği seçmek, <guilabel
+>Tüm defter girdilerini tam ayrıntısıyla göster</guilabel
+> seçili olmasa bile seçili işlemin tüm ayrıntı satırlarını görüntüler. </para>
+      </formalpara>
+
+      <formalpara
+><title
+>Defterde tüm bölme ayrıntılarını göster</title>
+      <para
+>Bu seçeneği seçmek, bölünmüş işlemler hakkında daha çok ayrıntı gösterir. </para>
+      </formalpara>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Bilgi Başlıkları</guilabel
+></term>
+    <listitem>
+      <formalpara>
+        <title
+><guilabel
+>İşlemler arasındaki grup başlıklarını göster</guilabel
+></title>
+        <para
+>Bu seçeneği seçmek, defterde grup başlıkları görüntüler. Bunlar Geçen ay, Geçen hafta, Bu ay, Son mutabakat, Gelecek hafta ve Gelecek ay gibi dönemleri veya kilometre taşlarını belirtir. </para>
+      </formalpara>
+
+      <formalpara>
+        <title>
+          <guilabel
+>Önceki ve geçerli malî yıl için başlığı göster</guilabel>
+        </title>
+        <para
+>Bu seçeneği seçmek, defterde geçerli ve önceki malî yıl için grup başlıkları görüntüler. </para>
+      </formalpara>
+
+      <formalpara>
+        <title
+><guilabel
+>Mutabakat grup başlıkları</guilabel
+></title>
+        <para
+>Bu açılır liste, mutabakatlar için grup başlıklarının görüntülenmesini denetler. <guilabel
+>Mutabakat girdilerini gösterme</guilabel
+> seçilirse mutabakatlar için grup başlığı gösterilmez. <guilabel
+>Defterde tarih ve bakiye ile son mutabakat girdisini göster</guilabel
+> seçilirse yalnızca en son mutabakat bir grup başlığıyla belirtilir. <guilabel
+>Defterde tarih ve bakiye ile tüm mutabakat girdilerini göster</guilabel
+> seçilirse önceki tüm mutabakatlar için bir grup başlığı gösterilir. </para>
+      </formalpara>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="details.settings.register.sorting"
+><title
+>Sıralama Sekmesi</title>
+<para
+>Bu üç bölüm, Defterler Görünümü’ndeki işlemlerin varsayılan sıralama düzenini ayarlamanızı sağlar. Tüm durumlarda sağdaki liste, o görünümün sıralama düzeninin bir parçası olarak seçilmiş alanları, soldaki liste ise sıralama için kullanılabilen ancak henüz seçilmemiş tüm alanları gösterir. Bir ögeye göre sıralamak için onu seçin (tek fare tıklaması) ve iki liste arasındaki sağ oka tıklayın. Alanların göreli sırasını, birini seçip listenin sağındaki yukarı ve aşağı oklarla listedeki konumunu ayarlayarak değiştirebilirsiniz. Herhangi bir ögeye çift tıklayarak artan ve azalan sıralama arasında geçiş yapabilirsiniz. </para>
+
+<para
+>Sıralama için kullanılabilen alanlar üç bölüm için de aynıdır: Tutar, Kategori, Giriş sırası (iç işlem kimliği değil, işlemin oluşturulduğu tarih), Numara, Alacaklı, Gönderim tarihi, Mutabakat durumu, Mutabakat tarihi, Menkul kıymet ve Tür. </para>
+
+<sect3 id="details.settings.register.sorting.normal"
+><title
+>Olağan Görünüm Alt Sekmesi</title>
+<para
+>Bu sekme, olağan Defterler Görünümü’nün varsayılan sıralama düzenini denetler. </para>
+</sect3>
+
+<sect3 id="details.settings.register.sorting.reconciliation"
+><title
+>Mutabakat Görünümü Alt Sekmesi</title>
+<para
+>Bu sekme, Mutabakat Görünümü’ndeyken defterin varsayılan sıralama düzenini denetler. Bu, <link linkend="details.reconcile"
+>Mutabakat</link
+> süreci sırasında gösterilen işlemlerin görüntüsüdür. </para>
+</sect3>
+
+<sect3 id="details.settings.register.sorting.search"
+><title
+>Arama Görünümü Alt Sekmesi</title>
+<para
+>Bu sekme, <link linkend="details.search"
+>Arama görünümü</link
+>’ndeyken defterin varsayılan sıralama düzenini denetler. </para>
+</sect3>
+</sect2>
+
+<sect2 id="details.settings.register.dataentry"
+><title
+>Veri Girişi Sekmesi</title>
+<para
+>Bu seçenekler, yeni işlem oluşturma sürecini etkiler.</para>
+
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Çek numarasını kendiliğinden artır</guilabel
+></term>
+    <listitem>
+      <para
+>Bunu etkinleştirmek, yeni bir çek işlemi girildiğinde çek numarasını kendiliğinden artırır. İster defter merceğini ister işlem formunu kullanın aynı etkiyi yapar. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term>
+      <guilabel
+>Farklı bir işlem/bölme seçerken değişiklikleri koru</guilabel>
+    </term>
+    <listitem>
+      <para
+>Etkinleştirildiğinde farklı bir işlem veya bölme seçmek, geçerli işlemde yapılan düzenlemeleri kaydeder. Devre dışı bırakıldığında farklı bir işlem bölmesi seçmek, değişiklikleri kaydedip kaydetmeyeceğinizi sorar. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Alanlar arasında hareket etmek için Giriş düğmesini kullan</guilabel
+></term>
+    <listitem>
+      <para
+>Etkinleştirildiğinde &Enter; düğmesine basmak odağı işlemin sonraki alanına geçirir. Son alandayken işlem kaydedilir. Devre dışı bırakıldığında alanlar arasında &Tab; düğmesi veya fare kullanılarak dolaşılır. &Enter; düğmesine basmak, hangi alan odakta olursa olsun işlemi kaydeder. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Başlangıçtan adları eşleştir</guilabel
+></term>
+    <listitem>
+      <para
+>Bu seçenek, <link linkend="details.payees.details.matching"
+>alacaklı eşleştirmeyi</link
+> denetler. Etkinleştirildiğinde alacaklı adları her zaman baştan eşleştirilir. Devre dışı bırakıldığında herhangi bir alt dizge eşleştirilir. Ayrıca etkinleştirildiğinde Alacaklılar Görünümü’nün Eşleştirme sekmesinde ek eşleştirme seçenekleri belirlenebilir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <!-- FIXME:   missing description of Automatic reconciliation -->
+    <term
+><guilabel
+>Kendiliğinden mutabakat</guilabel
+></term>
+    <listitem>
+      <para
+>Bu seçeneğin belgelendirilmesi gerekiyor. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Tarih alanı içindeki başlangıç imleç konumu</guilabel
+></term>
+    <listitem>
+      <para
+>Bir işlemin tarih alanına geçtiğinizde (bir işlem oluşturarak veya düzenleyerek ya da &Tab; veya &Enter; kullanarak) bu açılır liste, imlecin tarihin Gün, Ay veya Yıl bölümlerinden hangisinde başlayacağını belirler. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Varsayılan uzlaştırma durumu</guilabel
+></term>
+    <listitem>
+      <para
+>Bu açılır liste, yeni işlemler için varsayılan mutabakat durumunu seçmenizi sağlar: Mutabık değil, Temizlendi veya Mutabık. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Kendiliğinden Doldur</guilabel
+></term>
+    <listitem>
+      <para
+>Bu seçenek, otomatik doldurma için istenen davranışı seçmenizi sağlar. Bu, aynı alacaklının önceki işlemlerinden, varsa hangilerinin görüntüleneceğini ve bu işlemlerden, varsa hangilerinin yeni işlemin ayrıntılarını kendiliğinden doldurmak için kullanılacağını denetler. </para>
+
+      <itemizedlist>
+        <listitem>
+          <para
+>Kendiliğinden doldurma yapma</para>
+          <para
+>Bu, otomatik doldurmayı kapatır; yeni işlemin tüm ayrıntılarını elle girmeniz gerekir. </para>
+        </listitem>
+        
+        <listitem>
+          <para
+>Tutar aşağıda belirtilen yüzden daha az farklılık gösteriyorsa aynı işlem</para>
+          <para
+>Bu seçenek seçiliyken yeni bir işlem girdiğinizde &kmymoney;, aynı alacaklı ve hesap için önceki işlemlerin bir listesini görüntüler. Önceki bir işlemin tutarı, girdiğiniz tutara yeterince yakınsa eşleşme sayılır ve o önceki işlemin ayrıntıları, yeni işlemin ayrıntılarını kendiliğinden doldurmak için kullanılır. <quote
+>Yeterince yakın</quote
+>, <guilabel
+>Tutarın şundan daha az farklı olması durumunda aynı işlem</guilabel
+> yanındaki kutuda belirtilen yüzde içinde demektir ve %​0 ile %​100 arasında olabilir. Yüzde 0 ise alacaklı ve hesap için önceki tüm işlemler görüntülenir ve otomatik doldurma için kullanmak üzere bunlardan birine tıklayarak onu seçebilirsiniz. </para>
+        </listitem>
+
+        <listitem>
+          <para
+>Alacaklı için önceden en sık kullanılan işlemle</para>
+          <para
+>Bu seçenek seçiliyken yeni bir işlem girdiğinizde &kmymoney;, tüm işlem ayrıntılarını seçili alacaklı için daha önce en sık kullanılan işleme göre doldurur. </para>
+        </listitem>
+      </itemizedlist>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Önceki işlemden gelen notları kullan</guilabel
+></term>
+    <listitem>
+      <para
+>Seçildiğinde önceki girilen işlemin notu, yeni işlemin notu olarak kendiliğinden girilir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="details.settings.register.import"
+><title
+>İçe Aktarma Sekmesi</title>
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>İşlemi şu kadar gün içinde eşleştir</guilabel
+></term>
+    <listitem>
+      <para
+>Eşleşen işlemleri, içe aktarılan işlemin tarihinden, 0 ile 99 arasında ayarlanabilen belirtilen gün sayısı kadar önceki ve sonraki aralıkta arar. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Yeni alacaklının varsayılan kategorisini sor</guilabel
+></term>
+    <listitem>
+      <para
+>Bu seçenek seçilirse içe aktarma sırasında yeni bir alacaklı algılandığında kullanıcıdan alacaklı için varsayılan kategori istenir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+</sect1>
+
+<sect1 id="details.settings.schedules"
+><title
+>Planlı İşlemler</title>
+<para
+>Bu seçenekler, <link linkend="details.schedules"
+>Planlı İşlemler</link
+>’in davranışını değiştirmenizi sağlar. </para>
+
+<sect2
+><title
+>Başlangıç Seçenekleri</title>
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Başlangıçta planları denetle</guilabel
+></term>
+    <listitem>
+      <para
+>&kmymoney; başlangıcında planların denetlenmesini etkinleştirir. Planlı bir işlem, ayarlanan plan ölçütleriyle eşleşirse &kmymoney;, işlemin ele alınmasını gerektiren bir bildirim üretir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term>
+      <guilabel
+>İşlemleri bu kadar gün önceden gir</guilabel>
+    </term>
+    <listitem>
+      <para
+>Planlı bir işlemin kaç gün önceden girilmesi gerektiğini belirtin. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2 id="details.settings.schedules.calendar"
+><title
+>İşleme Günleri</title>
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Bölgenin tatil takvimini kullan</guilabel
+></term>
+    <listitem>
+      <para
+>Gereksinimlerinize en uygun dünya bölgesini seçin.</para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2
+><title
+>Gruplandırılmamış Öge</title>
+<!-- FIXME: This is a good example of problems with the current mix of sectX and variablelist.  Without a title, this
+     sect has inadequate spacing above.  so it looks part of the previous group, but the actual title doesn't match the
+     lack of title in the actual config dialog.  I'm open to suggestions on how to deal with this.  Not using sect2 for
+     boxes might help, but would be a lot of effort.  Perhaps just adding a box and title to the config dialog?-->
+<literallayout
+>
+</literallayout>
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Defterdeki planların ön izleneceği gün sayısı</guilabel
+></term>
+    <listitem>
+      <para
+>Planlı işlemlerin defterde kaç gün önceden görüneceğini belirtin. Defterde görüntülenen gelecekteki planlı işlemleri, onlara sağ tıklayarak girebilir veya atlayabilirsiniz. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+</sect1>
+
+<sect1 id="details.settings.onlinequote"
+><title
+>Çevrim İçi Kurlar</title>
+<para
+>Bu ayarlar, fiyatların farklı çevrim içi kaynaklardan nasıl alınacağını belirler. Bunlar arasında hisse senedi, tahvil ve diğer menkul kıymet fiyatlarının yanı sıra değerli maden fiyatları ve para birimi dönüşümü bulunur. </para>
+
+<para
+>Bu bölüm, &kmymoney; için çevrim içi fiyat kaynaklarını değiştirmenizi sağlar. Genel olarak bu gelişmiş bir özelliktir ve yalnızca teknik olarak en yetkin kullanıcılar tarafından denenmelidir. </para>
+
+<para
+>Daha çok ayrıntı için lütfen <link linkend="details.investments.onlinequotes"
+>Çevrim İçi Fiyatlar</link
+> bölümüne bakın. </para>
+
+<note>
+  <para
+>Çevrim içi fiyat kaynaklarının ilk listesi ve yapılandırması, &kmymoney; veri dosyanızı ilk oluşturduğunda ayarlanır. Ek ön tanımlı fiyat kaynakları ve var olanların güncellemeleri, bu iletişim kutusundaki <guibutton
+>Kur</guibutton
+> düğmesine tıklanarak kurulabilir. Fiyat kaynağı tanımlarının elle düzenlenmesi yalnızca özel kaynaklar oluşturmak veya var olanları değiştirmek için gereklidir. Çevrim içi bir kaynak, &kmymoney; uygulamasının onu geçerli bir kaynak olarak kullanmayı sürdürebilmesi için bu ayarlarda değişiklik gerektiren bir değişiklik yaparsa kullanıcının, önerilen <link linkend="firsttime.contact"
+>destek seçeneklerinden</link
+> birinde yayımlanan yönergelere göre bu iletişim kutusunu kullanarak gerekli değişiklikleri yapması gerekir. </para>
+</note>
+</sect1>
+
+<sect1 id="details.settings.colors"
+><title
+>Renkler</title>
+<para
+>Bu bölüm, &kmymoney; içinde kullanılan renkleri özelleştirmenizi sağlar. <guilabel
+>Özel Renkler</guilabel
+> işaretlenmemişse varsayılan renkler kullanılır. </para>
+
+<para
+>Renkleri özelleştirmek için <guilabel
+>Özel Renkler</guilabel
+> onay kutusunu işaretleyin. Ardından renk düğmesine tıklayıp renk seçim paletini açarak renklerden herhangi birini değiştirebilirsiniz. Bu, renk seçiminde sınırsız seçenek sunar. Tanımlı bir temel renk seçebilir, görüntülenen renk paletinin herhangi bir yerine tıklayarak bir renk alabilir, &HTML; ile tanımlanmış bir renk girebilir veya Ton, Doygunluk, Değer, Kırmızı, Yeşil ve Mavi değerlerini belirtebilirsiniz. </para>
+</sect1>
+
+<sect1 id="details.settings.fonts"
+><title
+>Yazı Tipleri</title>
+<para
+>Bu bölüm, hücre veya başlık alanlarında kullanılan yazı tiplerini değiştirmenizi sağlar. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Sistem yazı tiplerini kullan</guilabel
+></term>
+    <listitem>
+      <para
+>Sistem yazı tiplerini kullanmak için bunu seçin. Bu seçeneğin seçimini kaldırmak, istediğiniz yazı tiplerini seçmenizi sağlar. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Hücre yazı tipi</guilabel
+></term>
+    <listitem>
+      <para
+>Defterlerin her hücresinde kullanılacak özel yazı tipini belirtin.</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+><guilabel
+>Başlık yazı tipi</guilabel
+></term>
+    <listitem>
+      <para
+>Defterdeki her görünümün başlıkları için kullanılacak özel yazı tipini belirtin. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="details.settings.icons"
+><title
+>Simgeler</title>
+<para
+>Bu seçenek, görüntülenecek simgelerin seçilmesini sağlar. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+><guilabel
+>Kişisel Simge Ayarları</guilabel
+></term>
+    <listitem>
+      <para
+>Açılır liste, kullanılabilen simge temalarının bir seçkisini sunar. Kurulu işletim sistemine veya &Linux; dağıtımına bağlı olarak indirip kullanmak için ek simgeler bulunabilir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="details.settings.plugins"
+><title
+>Eklentiler</title>
+<para
+>Bu bölüm, kullanılabilir eklentiler hakkında bilgi sağlar ve bazılarının davranışını değiştirmenize olanak verir. Görüntülenen eklenti listesinin, &kmymoney; başlatıldığında hangi eklentilerin bulunduğuna bağlı olduğunu unutmayın. Eklentinin uygulamanın bir parçası olarak derlenmiş veya ayrı bir paket olarak eklenmiş olması fark etmez. </para>
+  
+<screenshot>
+  <screeninfo
+>KMyMoney yapılandırması, eklentiler</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="configure_plugins.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>KMyMoney yapılandırması, eklentiler</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Her eklenti, eklenti adının ve simgesinin solundaki onay kutusunun durumuna göre etkinleştirilebilir veya devre dışı bırakılabilir. Ayrıca sağda her eklenti için, eklenti sürümünü ve yazarlarını gösteren bir <guibutton
+>Bilgi</guibutton
+> &infoicon; düğmesi vardır. Bazı eklentilerin yapılandırılması ve kullanımıyla ilgili daha çok bilgi, bilgi düğmesinin hemen solundaki &configicon; <guibutton
+>Yapılandır</guibutton
+> düğmesine tıklanarak bulunabilir. </para>
+
+<para
+>Yakın zamana kadar yapılandırma gerektiren yalnızca bir eklenti vardı: çek yazdırma eklentisi. Artık bu sayfadan çağrılan yapılandırma sayfaları olan birkaç eklenti vardır. Bunlar aşağıdaki kısımlarda listelenmiştir. Ancak birçoğunun bu belgede daha önce açıklandığını unutmayın. </para>
+
+<sect2 id="details.settings.plugins.printchecks"
+><title
+>Çek Yazdırma Eklentisi</title>
+<para
+>Çek yazdırmak için, &kmymoney; kaynağıyla birlikte gelen ve her zaman etkin olması gereken bir eklenti vardır. Seçili bir işlemin verilerine göre, yerleşimi bir &HTML; şablonuyla denetlenen bir çek yazdırmayı sağlar. Önceden basılmış çeklerinize uygun bir şablon kullanmanız gerekir. Varsayılan, yerleşik bir şablon sağlanmıştır. Özel bir şablon da seçebilirsiniz. Bunu yapmak için <guilabel
+>Çek Yazdırma</guilabel
+> yapılandırma iletişim kutusunu görüntülemek üzere &configicon; <guibutton
+>Yapılandır</guibutton
+> düğmesine tıklayın. Üstte, özel şablon kullanmak için kutuyu işaretleyebilirsiniz. Bunun sağında, alternatif bir şablon dosyası seçmek için dosya seçiciyi açan bir düğme vardır. </para>
+
+<para
+>Şablon dosyası; işlemdeki ve geçerli hesap ile kurumdaki alanlara başvurmak ve bunların çekte nereye yazdırılacağını göstermek için belirli dizgelerin kullanıldığı bir &HTML; dosyasıdır. &kmymoney;, varsayılan, yerleşik bir şablonla birlikte gelir. <ulink url="https://invent.kde.org/office/kmymoney/-/blob/master/kmymoney/plugins/checkprinting/templates/"
+>Bu adreste</ulink
+> varsayılan şablonun HTML kaynak dosyasını ve bazı ek şablonları bulabilirsiniz. Bunlardan birini kullanabilmeli veya birini gereksinimlerinize uyacak biçimde değiştirebilmelisiniz. HTML standardının yalnızca bir <emphasis
+>alt kümesinin</emphasis
+> desteklendiğini unutmayın; bununla ilgili ayrıntılı belgeler <ulink url="https://doc.qt.io/qt-5/richtext-html-subset.html"
+>burada</ulink
+> bulunabilir. </para>
+
+<!-- FIXME: do we want to actually include these checkwriting variables here, and if
+           so, with how much detail? -->
+<!-- info from source code on substitution variables.  Future exercise to list/describe them here.
+    // data about the user
+    checkHTML.replace("$OWNER_NAME", file->user().name());
+    checkHTML.replace("$OWNER_ADDRESS", file->user().address());
+    checkHTML.replace("$OWNER_CITY", file->user().city());
+    checkHTML.replace("$OWNER_STATE", file->user().state());
+
+    // data about the account's institution
+    checkHTML.replace("$INSTITUTION_NAME", institution.name());
+    checkHTML.replace("$INSTITUTION_STREET", institution.street());
+    checkHTML.replace("$INSTITUTION_TELEPHONE", institution.telephone());
+    checkHTML.replace("$INSTITUTION_TOWN", institution.town());
+    checkHTML.replace("$INSTITUTION_CITY", institution.city());
+    checkHTML.replace("$INSTITUTION_POSTCODE", institution.postcode());
+    checkHTML.replace("$INSTITUTION_MANAGER", institution.manager());
+
+    // data about the transaction
+    checkHTML.replace("$DATE", KGlobal::locale()->formatDate(QDate::currentDate(), KLocale::LongDate));
+    checkHTML.replace("$CHECK_NUMBER", (*it).split().number());
+    checkHTML.replace("$PAYEE_NAME", file->payee((*it).split().payeeId()).name());
+    checkHTML.replace("$PAYEE_ADDRESS", file->payee((*it).split().payeeId()).address());
+    checkHTML.replace("$PAYEE_CITY", file->payee((*it).split().payeeId()).city());
+    checkHTML.replace("$PAYEE_POSTCODE", file->payee((*it).split().payeeId()).postcode());
+    checkHTML.replace("$PAYEE_STATE", file->payee((*it).split().payeeId()).state());
+    checkHTML.replace("$AMOUNT_STRING", converter.convert((*it).split().shares().abs()));
+    checkHTML.replace("$AMOUNT_DECIMAL", MyMoneyUtils::formatMoney((*it).split().shares().abs(), currency));
+    checkHTML.replace("$MEMO", (*it).split().memo());
+-->
+</sect2>
+
+<sect2 id="details.settings.plugins.csvimporter"
+><title
+>CSV İçe Aktarıcısı</title>
+<para
+>CSV İçe Aktarıcısı eklentisini yapılandırmanın bazı yönleri daha önce <link linkend="details.settings.plugins.csvimporter"
+>burada</link
+> ele alınmıştır. Ancak burada çağrılabilen bir iletişim kutusu da vardır. </para>
+
+<screenshot>
+  <screeninfo
+>CSV içe aktarıcısı eklentisini yapılandır</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="config_plugins_csvimporter.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>CSV içe aktarıcısı eklentisini yapılandır</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<sect3
+><title
+>Kendiliğinden Algılama</title>
+<para
+>Alan ayırıcısını, ondalık sembolünü ve tarih biçimini eklentinin kendiliğinden algılamasına izin vermek genellikle en iyisidir. Ancak uygun kutunun işaretini kaldırarak bu ögelerin her biri için bu davranışı devre dışı bırakmak olanaklıdır. </para>
+
+<para
+>Bazı durumlarda içe aktarılacak bir CSV dosyası, dosyanın ilk satırlarında bir yerde hesabın adını içerir. Bankacılık ve yatırım içe aktarımları için ayrı ayrı uygun kutuyu işaretleyerek eklentinin bunu kendiliğinden aramasını isteyebilirsiniz. </para>
+</sect3>
+
+<sect3
+><title
+>QIF Dışa Aktarma Profili</title>
+<para
+>Şu anda QIF dışa aktarıcısı eklentisini doğrudan kullanmak daha iyi olsa da CSV İçe Aktarıcısı’nın bir QIF dosyası dışa aktarmasını sağlamak hâlâ olanaklıdır. Bu durumda kullanılacak varsayılan QIF dışa aktarma profilini seçmek için bu açılır listeyi kullanabilirsiniz. </para>
+</sect3>
+</sect2>
+
+<sect2 id="details.settings.plugins.forecast"
+><title
+>Ön Görü Görünümü</title>
+<para
+>Bu, <link linkend="details.forecast"
+>Ön Görü bölümünün</link
+> <link linkend="details.forecast.configure"
+>Ön Görüyü Yapılandırma</link
+> kısmında açıklanmıştır. </para>
+</sect2>
+
+<sect2
+><title
+>iCalendar</title>
+<para
+>&kmymoney;, <quote
+>iCalendar</quote
+> biçiminde bir dosya dışa aktarabilir; böylece planlı işlemlerinizi &korganizer; veya başka bir takvim programına aktarabilir ve planlı işlemlerin size anımsatılmasını sağlayabilirsiniz. Dosyanın gerçekten dışa aktarılması <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guisubmenu
+>Dışa Aktar</guisubmenu
+> <guimenuitem
+>iCalendar için Planlar</guimenuitem
+> </menuchoice
+> menü ögesiyle yapılır. </para>
+
+<screenshot>
+  <screeninfo
+>iCalendar dışa aktarımını yapılandır</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="config_plugins_ical.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>iCalendar dışa aktarımını yapılandır</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Dışa aktarılan dosya, her planlı işlem için bir etkinlik içerir. Takvimin etkinlikler için anımsatıcı gösterip göstermeyeceğini, kaç anımsatıcı olacağını ve anımsatıcıların etkinliklerden ne kadar önce oluşturulacağını yapılandıran denetimler vardır; ancak bunların şu anda oluşturulan dosyaya bir etkisi yok gibi görünmektedir. </para>
+
+<para
+>İletişim kutusundaki son alan, dışa aktarılan dosyanın varsayılan adını ve yolunu belirtmenizi sağlar. Her zamanki gibi tam yolu yazabilir veya sağdaki dosya seçici simgesine tıklayıp bir dosya seçici iletişim kutusu açabilirsiniz. Şu anda dosya kaydetme iletişim kutusunun varsayılanı burada belirtilen klasördür; ancak dışa aktarma sırasında gerçek dosya adını yine de girmeniz gerekir. </para>
+</sect2>
+
+<!-- FIXME: There is some overlap between here and the Reference/Settings section.
+            There should be better coordination between the two areas.  -->
+<sect2 id="details.settings.plugins.kbanking"
+><title
+>K Bankacılık</title>
+
+<para
+>Bu eklenti, kendisi de açık kaynaklı bir proje olan <ulink url="https://www.aquamaniac.de/rdm/"
+>AqBanking</ulink
+>’i kullanarak HBCI/FinTS, OFX ve PayPal çevrim içi bankacılık desteği ekler. Bankalarla iletişim için kullanılan HBCI/FinTS yalnızca Almanya’da kullanılır. </para>
+
+<para
+>Bu eklentinin yapılandırılması bu iletişim kutusu aracılığıyla değil, <link linkend="reference.menus.settings.help"
+> <guimenu
+>Ayarlar</guimenu
+> <guisubmenu
+>AqBanking’i Yapılandır…</guisubmenu
+> </link
+> menü ögesiyle yapılır ve daha çok bilgi oradadır. </para>
+</sect2>
+
+<sect2
+><title
+>QIF Dışa Aktarıcısı, QIF İçe Aktarıcısı</title>
+<para
+>Bunlar <link linkend="details.impexp.qif.profile"
+>QIF Profilleri</link
+> bölümünde açıklanmıştır. O bölümde belirtildiği gibi, QIF içe ve dışa aktarımı ayrı eklentiler olarak gerçekleştirilmiştir; ikisi de aynı profil kümesini kullanır. </para>
+</sect2>
+
+<sect2 id="details.settings.plugins.reports"
+><title
+>Rapor Görünümü</title>
+<para
+>Bu, <link linkend="details.reports"
+>Raporlar</link
+>’ı görüntülerken kullanılacak bazı varsayılan değerleri yapılandırabileceğiniz bir iletişim kutusu sağlar. Ayrıntılar, diğer <link linkend="details.reports.config.plugin"
+>Rapor Yapılandırması</link
+> ayarlarıyla birlikte açıklanmıştır. </para>
+</sect2>
+
+<sect2
+><title
+>XML Depolama</title>
+<para
+>Verilerinizin varsayılan depolanma biçimi, <link linkend="details.formats"
+>Dosya Biçimleri</link
+> bölümünde açıklanan &XML; biçimidir. Verilerinizi okuyan ve kaydeden kod bir eklenti olarak gerçekleştirildiğinden bu depolamanın bazı yönlerini denetleyen yapılandırma iletişim kutusu, yukarıda bağlantı verilen bölümde açıklansa da genel KMyMoney yapılandırmasının Eklentiler bölümü aracılığıyla erişilir. </para>
+</sect2>
+</sect1>
+</chapter>

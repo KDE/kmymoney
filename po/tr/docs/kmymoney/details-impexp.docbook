@@ -1,0 +1,1135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.impexp">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Ace.Jones; &Ace.Jones.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail;</author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>İçe ve Dışa Aktarma</title>
+
+<sect1 id="details.impexp.gnucash">
+<sect1info>
+  <author
+>&Tony.Bloomfield; &Tony.Bloomfield.mail;</author>
+  <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail;</author>
+</sect1info>
+<title
+>&gnucash; İçe Aktarıcısı</title>
+
+<sect2
+><title
+>&gnucash; Dosyaları</title>
+<para
+>&kmymoney; &gnucash; içe aktarıcısının, &gnucash; 1.8 ve 2.0 sürümleri tarafından üretilen standart (&XML;) dosyaları doğrudan okuyabildiği bilinmektedir. Daha yeni sürümlerin dosyaları da sorunsuz içe aktarılmalıdır. Bunu doğrulayan yakın tarihli, resmî bir sınama yoktur; ancak geliştiricilerin posta listesinde (&devlist;), &gnucash; 5.3 dosyasının başarıyla içe aktarıldığına ilişkin bir rapor vardır. Bununla birlikte özellikle aşağıdakiler desteklenmez: </para>
+
+<itemizedlist>
+  <listitem
+><para
+>veri tabanı (Postgres) verilerini içe aktarma</para
+></listitem>
+  <listitem
+><para
+>“multi-book” dosyalarını içe aktarma</para
+></listitem>
+  <listitem
+><para
+>var olan bir &kmymoney; dosyasına içe aktarma</para
+></listitem>
+  <listitem
+><para
+>küçük işletmelere özgü özellikleri (çalışanlar, faturalar &etc;) içe aktarma</para
+></listitem>
+  <listitem
+><para
+>&gnucash; dosyalarına dışa aktarma.</para
+></listitem>
+</itemizedlist>
+
+<para
+>İçe aktarma büyük olasılıkla yalnızca geçerli bir dosya verilirse doğru çalışır. Dosyayı kaydedip &kmymoney; içine aktarmayı denemeden önce &gnucash; uygulamasının <menuchoice
+><guimenu
+>Eylemler</guimenu
+><guimenuitem
+>Check &amp; Repair All</guimenuitem
+></menuchoice
+> menü ögesinin çalıştırılması önerilir. </para>
+
+<para
+>Dosyalar, komut satırında dosya adı belirtilerek (<command
+>kmymoney &lt;path to file&gt;</command
+>) veya &kmymoney; içindeki <menuchoice
+> <shortcut
+> <keycombo
+>&Ctrl;<keycap
+>O</keycap
+> </keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+><guimenuitem
+>Aç</guimenuitem
+> </menuchoice
+> veya <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guisubmenu
+>İçe Aktar</guisubmenu
+> </menuchoice
+> menü ögeleri aracılığıyla açılabilir. </para>
+
+<para
+>İki ürün arasındaki benzerlik, günlük verilerin çoğunun kolayca içe aktarılabileceği anlamına gelir. Ancak farklılıkların olduğu bazı alanlar vardır ve bunlarla ilgilenmek için çeşitli seçenekler sağlanmıştır. Aşağıdaki kısımlar bu farkların bazılarını açıklar; verilerinizi ilgilendiren farkları anlamak daha sorunsuz bir içe aktarma sağlayacaktır. </para>
+</sect2>
+
+<sect2
+><title
+>Benzerlikler, Farklar ve Terimler</title>
+
+<sect3
+><title
+>Küçük İşletme Kullanımı</title>
+<para
+>&kmymoney; uygulamasının bir <emphasis
+>kişisel</emphasis
+> finans yöneticisi olduğu ve bu nedenle vergi tabloları, bordro ve lot izleme gibi &gnucash; işletme özelliklerinden hiçbirini doğrudan desteklemediği unutulmamalıdır. Bir dosyada bulunan borç veya alacak hesapları, sırasıyla yükümlülük veya varlık hesabı olarak içe aktarılır. </para>
+</sect3>
+
+<sect3
+><title
+>Hesaplar</title>
+
+<sect4
+><title
+>Hesap Türleri</title>
+<para
+>Her iki üründe de dosyadaki en üst yapı düzeyi hesaptır. &kmymoney; beş ana hesap türünü destekler: Varlık, Yükümlülük, Gelir, Gider ve Hisse. Bunların her birinin, &eg; Carî, Kredi Kartı &etc; gibi çeşitli alt türleri olabilir. &kmymoney;, bu beş türün her biri için “standart” bir hesap içerir ve diğer tüm hesaplar bunlardan birinin altında tutulur. &kmymoney;, hesap türleri arasında &gnucash; uygulamasından daha çok tutarlılık (veya bakış açınıza göre daha az esneklik) uygular ve içe aktarıcı, algıladığı tutarsızlıkları düzeltir. Bu, biraz farklı bir hesap yapısına yol açabilir; ancak bu yapı, makul ölçüde, içe aktarma tamamlandıktan sonra düzeltilebilir. </para>
+</sect4>
+
+<sect4
+><title
+>Kategoriler</title>
+<para
+>&kmymoney;, gelir veya gider türündeki bir hesabı belirtmek için kategori terimini kullanır. &gnucash; uygulamasının aksine, bunlar <quote
+>defter</quote
+> hesabı sayılmaz ve işlemlerin doğrudan kategorilere girilmesi desteklenmez. Kategorilere paylaştırma, işlemler diğer hesap türlerinde girilirken veya düzenlenirken yapılır. </para>
+</sect4>
+
+<sect4
+><title
+>Yapı ve Yer Tutucular</title>
+<para
+>&gnucash;, yer tutucu hesapların kullanımını destekler. Bunlar aslında hiçbir işlem girilemeyen, yalnızca salt okunur hesaplardır; ancak bir klasör yapısındaki klasörlere benzer biçimde diğer hesaplar için kapsayıcı işlevi görürler. &kmymoney; bu özelliği bu biçimiyle desteklemese de bir üst/alt hesap ilişkisi sağlar; bu nedenle içe aktarıcı, boş hesaplar oluşturarak yer tutucuları taklit eder. </para>
+</sect4>
+
+<sect4
+><title
+>Hesap Türü Eşlemesi</title>
+<informaltable frame='all'>
+<tgroup cols='2' align='left' colsep='1' rowsep='1'>
+<thead>
+  <row>
+    <entry
+>&gnucash; türü</entry
+><entry
+>&kmymoney; türü</entry>
+  </row>
+</thead>
+<tbody>
+  <row>
+    <entry
+><literal
+>BANK</literal
+></entry
+><entry
+><literal
+>Checking</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>CHECKING</literal
+></entry
+><entry
+><literal
+>Checking</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>SAVINGS</literal
+></entry
+><entry
+><literal
+>Savings</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>ASSET</literal
+></entry
+><entry
+><literal
+>Asset</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>CASH</literal
+></entry
+><entry
+><literal
+>Cash</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>CURRENCY</literal
+></entry
+><entry
+><literal
+>Cash</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>MONEYMRKT</literal
+></entry
+><entry
+><literal
+>MoneyMarket</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>STOCK</literal
+></entry
+><entry
+><literal
+>Stock</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>MUTUAL</literal
+></entry
+><entry
+><literal
+>Stock</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>EQUITY</literal
+></entry
+><entry
+><literal
+>Equity</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>LIABILITY</literal
+></entry
+><entry
+><literal
+>Liability</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>CREDIT</literal
+></entry
+><entry
+><literal
+>CreditCard</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>INCOME</literal
+></entry
+><entry
+><literal
+>Income</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>EXPENSE</literal
+></entry
+><entry
+><literal
+>Expense</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>RECEIVABLE</literal
+></entry
+><entry
+><literal
+>Asset</literal
+></entry>
+  </row>
+  <row>
+    <entry
+><literal
+>PAYABLE</literal
+></entry
+><entry
+><literal
+>Liability</literal
+></entry>
+  </row>
+</tbody>
+</tgroup>
+</informaltable>
+</sect4>
+</sect3>
+
+<sect3
+><title
+>İşlemler ve Bölmeler</title>
+
+<sect4
+><title
+>Dengelenmiş İşlemler</title>
+<para
+>Her iki programda da veriler, her biri genellikle iki veya daha çok bölme girdisinden oluşan işlemler biçiminde girilir. Aslında geçerli &gnucash; işlemleri her zaman en az iki bölme içerir ve &gnucash; uygulamasının çift girişli muhasebe standardına uymak için bunların parasal olarak dengede olması (&ie; toplamlarının sıfır olması) gerekir. &kmymoney; bu standardı özendirir ancak zorunlu kılmaz; yine de içe aktarılan, dengede olmayan her işlem Defterler Görünümü’nde sorunlu olarak imlenir. </para>
+</sect4>
+
+<sect4
+><title
+>Alacaklılar</title>
+<para
+>&kmymoney;, tüm işlemlerin bir alacaklısı (hem alacaklıları hem de ödeyenleri kapsayan genel bir terim) olmasını yeğler ve &gnucash; uygulamasının aksine bu alacaklıların bir listesini tutar. Alacaklı adları, içe aktarıcı tarafından &gnucash; işleminin Açıklama alanından oluşturulur. </para>
+</sect4>
+
+<sect4
+><title
+>Havaleler</title>
+<para
+>&kmymoney;, bir kategori içermeyen, yalnızca varlık ve/veya yükümlülük hesapları arasında para aktaran bir işlemi tanımlamak için havale terimini kullanır. </para>
+</sect4>
+
+<sect4
+><title
+>Mutabakat</title>
+<para
+>&kmymoney;, &gnucash; uygulamasındakine benzer bir hesap mutabakatı işlevi sağlar ve ilgili işlem durumu içe aktarılır. </para>
+</sect4>
+</sect3>
+
+<sect3
+><title
+>Emtialar</title>
+<para
+>&gnucash;, hem para birimlerini hem de para birimi olmayan varlıkları kapsamak için emtia terimini kullanır. &kmymoney; içinde bunlar ayrı işlenir. </para>
+
+<sect4
+><title
+>Para Birimleri</title>
+<para
+>&kmymoney;, tüm yabancı <link linkend="details.currencies"
+>para birimi</link
+> türleri için yerleşik destek içerir. &kmymoney;, kullanıcının yeni hesaplar için varsayılan para birimi olan bir temel para birimi belirtmesini de gerektirir. İçe aktarıcı en olası temel para birimini belirlemeyi dener; ancak bu seçim, bir alternatif yeğlenerek reddedilebilir. </para>
+
+<note>
+  <para
+>&kmymoney; şu anda, yerini avronun aldığı para birimleri dışında, “tedavülden kalkmış” para birimlerindeki hesapları desteklememektedir. Şimdilik içe aktarmadan önce bu tür hesapları &gnucash; dosyanızdan kaldırmanız gerekecektir. Gelecekteki bir sürümde bu durumu iyileştirmeyi umuyoruz. </para>
+</note>
+</sect4>
+
+<sect4 id="gncsecurities"
+><title
+>Menkul Kıymetler ve Yatırımlar</title>
+<para
+>Para birimi olmayan varlıklara (tipik olarak hisse senetleri ve tahviller) &kmymoney; içinde menkul kıymet denir ve iki ürün arasındaki temel farkı bunlar oluşturur; &kmymoney;, menkul kıymet cinsinden her hesabın bir yatırım hesabının altında olmasını gerektirir. Bu, <link linkend="details.investments"
+>Yatırımlar</link
+> bölümünde daha ayrıntılı açıklanmıştır. Kullanıcılar böyle bir ilişki kurmuş olabilse de &gnucash; bunun için tanımlı bir yapı dayatmaz; bu nedenle içe aktarıcı onu algılayamaz ve kendiliğinden dönüştüremez. Bu yüzden üç seçenek sunulur: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Her menkul kıymet için, menkul kıymetle aynı adda ayrı bir yatırım hesabı oluştur</para>
+  </listitem>
+
+  <listitem>
+    <para
+>Tüm menkul kıymet hesapları için <quote
+>üst</quote
+> işlevi görecek tek bir yatırım hesabı oluştur</para>
+  </listitem>
+
+  <listitem>
+    <para
+>Birkaç yatırım hesabı oluştur ve menkul kıymetleri kullanıcının yönlendirdiği gibi onlara ata.</para>
+  </listitem>
+</itemizedlist>
+
+<para
+>Her durumda bu seçeneklerden hangisinin uygun olduğu tümüyle kullanıcının gereksinimlerine ve tercihlerine bağlıdır. Bazı durumlarda içe aktarmadan sonra hesapların elle yeniden yapılandırılması gerekebilir. </para>
+</sect4>
+
+<sect4
+><title
+>Fiyatlar ve Döviz Kurları</title>
+<para
+>&gnucash; Fiyat Düzenleyicisi’nde görüntülenen menkul kıymet fiyatları ve döviz kurları içe aktarılır. Ayrıca menkul kıymetler ve birden çok para birimi içeren tüm işlemlerden fiyat ve kur girdileri oluşturulur. </para>
+</sect4>
+
+<sect4 id="details.impexp.gncquotes"
+><title
+>Çevrim İçi Kurlar</title>
+<para
+>&gnucash;, çevrim içi fiyat ve döviz kuru almak için <literal
+>Finance::Quote</literal
+> adlı Perl tabanlı bir paket kullanır. Yeni &kmymoney; sürümleri, hisse senedi fiyatlarını almak için bu paketi destekler ve &gnucash; verileri içe aktarılırken varsayılan olarak bu kullanılır. Ancak <link linkend="details.investments.onlinequotes"
+>çevrim içi fiyatlar</link
+> bölümünde daha ayrıntılı ele alınan, &kmymoney; tarafından kullanılan yerel yönteme dönüştürmeyi seçebilirsiniz. </para>
+
+<para
+>Bunu yapmayı seçerseniz aşağıdaki iletişim kutusu, çevrim içi fiyatların gerekli olduğu her hesap için <quote
+>yerel</quote
+> bir &kmymoney; fiyat kaynağının veya kullanıcı tanımlı bir kaynağın seçilmesini sağlar. Ancak hisse senedi (borsa) sembolü değiştirilmeden içe aktarılır. Bu sembol iki pakette neredeyse kesinlikle farklı olacağından içe aktarma süreci tamamlandıktan sonra elle düzenlenmesi gerekir. Gelecekteki döviz kuru güncellemeleri <literal
+>Finance::Quote</literal
+> kullanmaz ve her zaman yerel alma yöntemini kullanır. </para>
+
+<screenshot>
+  <screeninfo
+>GnuCash içe aktarma fiyat kaynağı seçimi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="gnucash-select_price_source.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>GnuCash içe aktarma fiyat kaynağı seçimi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect4>
+</sect3>
+
+<sect3 id="gncschedules"
+><title
+>Planlı İşlemler</title>
+<para
+>&kmymoney;, &gnucash; uygulamasındaki şablon işlemler ile onların gerçekleşme sıklığı arasındaki ayrımı korumaz. Aynı şablon farklı planlarda kullanılıyorsa işlem verileri yinelenir; ancak bunun büyük bir önemi olması olası değildir. </para>
+
+<sect4
+><title
+>Planlı İşlem Türleri</title>
+<para
+>&kmymoney;, tüm planlı işlemleri üç türden biri olarak sınıflandırır: Faturalar, Mevduatlar veya Havaleler. &gnucash; böyle bir ayrım yapmadığından içe aktarıcı, sınıflandırmayı hesaplardan ve para hareketlerinin yönünden belirlemeyi dener. Bazı durumlarda yanlış varsayımlar yapılabilir; bunların elle düzeltilmesi gerekir. </para>
+</sect4>
+
+<sect4
+><title
+>Şüpheli Planlı İşlemler</title>
+<para
+>&gnucash; planlı işlemlerinin bazı özellikleri &kmymoney; içinde yoktur; bu nedenle içe aktarıcı, verileri dönüştürürken her durumda makul bir uzlaşıya varmaya çalışır. Bu işlemler şüpheli olarak imlenir ve kullanıcıya onları içe aktarma süreci sırasında doğrudan düzenleme seçeneği sunulur. Buna yol açabilecek durumlara örnekler şunlardır: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>&gnucash; içinde desteklenen bazı sıklık aralıkları şu anda &kmymoney; içinde yoktur</para>
+  </listitem>
+
+  <listitem>
+    <para
+>&kmymoney;, tutar alanlarında formül ve değişken kullanımını desteklemez</para>
+  </listitem>
+
+  <listitem>
+    <para
+>içe aktarma için henüz belirlenmemiş karmaşık durumlar</para>
+  </listitem>
+</itemizedlist>
+
+<para
+>Tüm çabalara karşın, söz konusu seçeneklerin çokluğu nedeniyle bir planlı işlem &kmymoney; içinde onulmaz bir hataya neden olabilir. Bu tür bir sorun ortaya çıkıyor görünüyorsa içe aktarıcı, tüm şüpheli planlı işlemleri bırakma seçeneği sunar. </para>
+</sect4>
+</sect3>
+
+<sect3
+><title
+>Raporlar</title>
+<para
+>&kmymoney;, <link linkend="details.reports"
+>Raporlar</link
+> bölümünde daha ayrıntılı açıklanan kapsamlı bir yapılandırılabilir rapor seçkisi sağlar. Ancak bunlar, &gnucash; içindeki raporlarla tam olarak örtüşmeyebilir. </para>
+</sect3>
+</sect2>
+
+<sect2 id="details.impexp.gncoptions"
+><title
+>İçe Aktarıcı Seçeneklerini Belirleme</title>
+<screenshot>
+  <screeninfo
+>GnuCash içe aktarma seçenekleri</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="gnucash-import_options.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>GnuCash içe aktarma seçenekleri</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<sect3
+><title
+>Yatırım Yönetimi</title>
+<para
+>Yukarıdaki <link linkend="gncsecurities"
+>“Menkul Kıymetler ve Yatırımlar”</link
+> bölümüne bakın. </para>
+</sect3>
+
+<sect3
+><title
+>Çevrim İçi Kurlar</title>
+<para
+>Gelecekteki çevrim içi fiyatlar için yerel yöntemi kullanmak istiyorsanız bunu kapatın. Daha çok ayrıntı için yukarıdaki <link linkend="details.impexp.gncquotes"
+>“Çevrim İçi Fiyatlar”</link
+> bölümüne bakın. </para>
+</sect3>
+
+<sect3
+><title
+>Planlı İşlemler</title>
+<para
+>Yukarıdaki <link linkend="gncschedules"
+>“Planlı İşlemler”</link
+> bölümüne bakın. </para>
+</sect3>
+
+<sect3
+><title
+>Kod Çözme Seçenekleri</title>
+<para
+>Ana diliniz “Latin” dillerinde (&ie; genellikle Batı Avrupa) kullanılanlardan farklı harf veya simgelerle yazılıyorsa bunlar &gnucash; dosyanızda özel bir biçimde temsil edilir (<quote
+>kodlanır</quote
+>). Bu karakterler ekranınızda doğru görüntülenmiyorsa kodlarının çözülmesi gerekir. Şu anda hangi kod çözme biçiminin kullanılması gerektiğini doğru algılamak çoğu zaman olanaklı değildir; bu nedenle listeden bir girdi seçerek bu seçeneği elle ayarlamanız gerekebilir. Genel olarak listedeki ilk öge, yereliniz (&ie; işletim sisteminiz kurulurken yerel olarak seçilen ülke ve dil) için uygun sayılandır; bu nedenle önce o denenmelidir. İçe aktarma süreci &gnucash; dosyanızın üzerine yazmadığından bu seçimleri özgürce deneyebilirsiniz. </para>
+</sect3>
+
+<sect3
+><title
+>İşlem Notları Seçeneği</title>
+<para
+>Bazı kullanım koşullarında, bölünmemiş &gnucash; işlemleri, normalde kullanıcıya görünmeyen, artık ve çoğu zaman yanlış not verileri içerebilir. Ancak görüntüleme farkları nedeniyle bu veriler &kmymoney; içine aktarıldığında görünür duruma gelebilir. Çoğunlukla bu işlemlerin, işlemin gerçek amacını açıklayan bir Notlar alanı olur. Bu seçenek seçilirse, varsa bu notlar, gereksiz not verilerinin yerine geçmek üzere kullanılır. </para>
+</sect3>
+
+<sect3
+><title
+>Hata Ayıklama Seçenekleri</title>
+<para
+>Bunların yalnızca içe aktarma sorunları olduğunda kullanılması gerekir. Böyle sorunlar yaşıyorsanız onları &devlist; adresindeki geliştirici posta listesine de bildirmelisiniz. Bu seçeneklerin ürettiği izlemelerin gizli nitelikte veriler içerebileceğini ve herkese açılacaklarsa <guilabel
+>Veriyi anonimleştir</guilabel
+> seçeneğinin kullanılması gerektiğini unutmayın. </para>
+</sect3>
+</sect2>
+
+<sect2
+><title
+>İçe Aktarma Raporu</title>
+<para
+>İçe aktarıcı, işlemenin sonunda, işlenen farklı varlıkların sayısını ve karşılaşılan hataları veya anormallikleri gösteren bir rapor üretir. Bu rapor ekranda görüntülenir ve sonradan gözden geçirilmek üzere bir dosyaya kaydedilebilir. Tam bir rapor aşağıdaki bölümleri içerebilir: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Kayıt sayıları</para>
+  </listitem>
+
+  <listitem>
+    <para
+>Hesap türlerindeki tutarsızlıklar ve yapılan eylemler</para>
+  </listitem>
+
+  <listitem>
+    <para
+>Şüpheli planlı işlemlerin ayrıntıları</para>
+  </listitem>
+</itemizedlist>
+
+<screenshot>
+  <screeninfo
+>GnuCash içe aktarıcısı raporu</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="gnucash-report.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>GnuCash içe aktarıcısı raporu</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect2>
+</sect1>
+
+<sect1 id="details.impexp.qifimp">
+<sect1info>
+  <author
+>&Thomas.Baumgart; &Thomas.Baumgart.mail;</author>
+  <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail;</author>
+</sect1info>
+<title
+>QIF İçe Aktarıcısı</title>
+
+<sect2
+><title
+>QIF Biçimi Zararlı Sayılır</title>
+<para
+>Genel olarak QIF biçiminden olabildiğince kaçınılmalıdır. Birçok nedenle malî verileri taşımak için kötü bir seçimdir. QIF, başka şeylerin yanı sıra şu sorunlardan muzdariptir: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Standart biçim eksikliği: Aynı programın farklı sürümleri, aynı ögeye farklı anlamlar yükler.</para>
+  </listitem>
+
+  <listitem>
+    <para
+>İşlem tanımlayıcısı eksikliği: Her işlemle ilişkili bir kimlik numarası olmadığından yinelenen işlemleri eşleştirmek en iyi olasılıkla rastgeledir.</para>
+  </listitem>
+
+  <listitem>
+    <para
+>İfade gücü eksikliği: Dil bilgisi gerçekten basittir ve günümüzün malî ortamında bulunan malî bilgilerin derinliğini yansıtamaz.</para>
+  </listitem>
+</itemizedlist>
+
+<para
+>Intuit’in <application
+>Quicken</application
+> 2005 ile QIF girdisini desteklemeyi tümüyle bırakmasının nedeni genel olarak budur. Verileri OFX gibi başka bir yolla alma seçeneğiniz varsa her zaman o seçeneği yeğleyin. </para>
+</sect2>
+
+<sect2
+><title
+>QIF Dosyası Nasıl İçe Aktarılır?</title>
+<para
+>Bir QIF dosyasını içe aktarmak için önce geçerli bir &kmymoney; dosyasının açık olduğundan emin olun, ardından <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guisubmenu
+>İçe Aktar</guisubmenu
+> <guimenuitem
+>QIF…</guimenuitem
+> </menuchoice
+> menü ögesini seçin. </para>
+	
+<screenshot>
+  <screeninfo
+>QIF içe aktarıcısı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="qifopen.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>QIF içe aktarıcısı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Açılan iletişim kutusu QIF dosya adını sorar; dosyanın tam yolunu yazabilir veya <guibutton
+>Göz At</guibutton
+> düğmesine tıklayarak dosyayı bulabilirsiniz. </para>
+
+<para
+>&kmymoney; uygulamasının, bir banka hesap özeti dosyasını içe aktarmakla başka bir uygulamadan dışa aktarılmış geçmiş verileri içeren bir dosyayı içe aktarmayı birbirinden ayırdığını unutmayın. Banka hesap özeti dosyası, tek bir hesap özetiyle ilgili tüm verileri içermek zorunda değildir; yalnızca bir veya birkaç işlem içerebilir. Varsayılan, bir banka hesap özeti dosyasını içe aktarmaktır. Önceki kişisel finans yöneticisi uygulamanızdan veri aktarıyorsanız uygun seçeneği seçin. </para>
+
+<para
+>Ardından içe aktarma için bir QIF profili seçmeniz gerekir. QIF dosyası için evrensel bir standart biçim olmadığından farklı üreticiler biçimi kendilerine göre yorumlamış ve kendi inceliklerini eklemiştir. QIF profili, &kmymoney; uygulamasının dosyanızın kendine özgü yönlerini bilmesini sağlar. Genel olarak varsayılan QIF profili çoğu QIF dosyasıyla çalışmalıdır. Bazı durumlarda değiştirilmiş bir QIF profili kullanmak gerekebilir. Bu konuda daha çok ayrıntı için <link linkend="details.impexp.qif.profile"
+> sonraki kısma</link
+> bakın. </para>
+
+<para
+>QIF dosyasını içe aktarmak için <guibutton
+>İçe Aktar</guibutton
+> düğmesine tıklayın. </para>
+
+<para
+>&kmymoney;, tarihleri ve sayıları temsil etmek için kullanılan biçimleri belirlemek üzere dosyayı taramaya başlar. Bir tarih biçimini kesin olarak belirleyemezse &kmymoney;, kullanıcıdan olası tarih biçimleri listesinden birini seçmesini ister. </para>
+
+<para
+>Ardından &kmymoney;, verileri içe aktarır ve alacaklı bilgileri, hesap ve kategori kayıtları ve hisse senedi fiyat bilgileri gibi gerekli tüm nesneleri oluşturur. Yinelenen işlemlerden kaçınmak için olabildiğince var olan işlemler, içe aktarılan bilgilerle eşleştirilir. İçe aktarma süreci boyunca bir ilerleme çubuğu gösterilir ve güncellenir. </para>
+
+<para
+>&kmymoney; içe aktarılacak hesabın adını algılayamazsa kullanıcıdan verilerin aktarılacağı hesabı seçmesi istenir. Hesap dosyanızda henüz yoksa <guibutton
+>Oluştur</guibutton
+> düğmesine tıklanarak yeni bir hesap oluşturulabilir. </para>
+
+<para
+>İçe aktarmanın sonunda &kmymoney;, bir hesap özeti içe aktarma istatistikleri penceresi gösterir. </para>
+
+<screenshot>
+  <screeninfo
+>QIF içe aktarma hesap özeti istatistikleri</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="qif_report.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>QIF içe aktarma hesap özeti istatistikleri</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>İçe aktarmadan sonra içe aktarılan tüm işlemler Defterler Görünümü’nde sarı arka planla gösterilir. &kmymoney;, içe aktarılan bir işlemi hâlihazırda var olan bir işlemle eşleştirebildiyse arka plan açık yeşil gösterilir. </para>
+
+<note>
+<para
+>İçe aktarılan ve eşleştirilen işlemleri imlemek için kullanılan renkler özelleştirilebilir ve sizin ortamınızda farklı olabilir. </para>
+</note>
+
+<para
+>Sonraki adım, içe aktarılan verileri doğrulamak ve içe aktarılan tüm işlemleri kabul etmektir. Bu genel bir süreçtir ve diğer kaynaklardan yapılan içe aktarmalar için de geçerlidir. <link linkend="details.ledgers.match"
+>Eşleştirilen işlemler</link
+> için olan sürece benzer. İçe aktarılan tüm işlemler defterde bir <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-imported.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> içe aktarıldı simgesiyle imlenir. İşlemi <quote
+>kabul ettiğinizde</quote
+> artık içe aktarılmış olarak imlenmez. </para>
+</sect2>
+
+<sect2
+><title
+>İşlem Eşleştirme</title>
+<para
+>Daha önce belirtildiği gibi, QIF biçiminin başlıca kusurlarından biri, her işlem için benzersiz bir tanımlayıcının olmamasıdır. Bu nedenle bir QIF dosyasını içe aktarırsanız ve işlemlerin bazıları hâlihazırda defterinizdeyse yinelenen işlemler oluşabilir. &kmymoney;, hâlihazırda elinizde olanlara benzeyen işlemleri arayarak bunu aşmaya çalışır. Aynı işleme benzeyen bir şey bulursa görünürdeki yinelenen işlemi eşleştirir. </para>
+
+<para
+>Çok benzeyen ama aslında farklı işlemleriniz varsa bu bir sorun olabilir. Bu durumda o işlemlerin eşleşmesini sonradan Defterler Görünümü’nde kaldırabilirsiniz. </para>
+</sect2>
+
+<sect2 id="details.impexp.qif.filter"
+><title
+>İçe Aktarma Süzgeci Yazma</title>
+<para
+>Bazen virgülle ayrılmış değerler (CSV) gibi özel bir biçimde veya durumunuza özgü başka bir biçimde verileriniz olabilir. &kmymoney;, 4.6 sürümünden itibaren bir CSV İçe Aktarıcısı eklentisi içerir; ancak bir QIF içe aktarma süzgeci kullanarak başka dosya türlerini de &kmymoney; içine aktarabilirsiniz. Süzgeç; özel dosyanızı girdi olarak alıp çıktı olarak bir QIF dosyası üreten, sizin yazdığınız özel bir programdır. Bu bir kabuk betiği, bir perl betiği, C/C++ ile yazılmış derlenmiş bir program veya sistemin çalıştırabildiği, düşleyebileceğiniz başka herhangi bir şey olabilir. Süzgeç, girdi dosyası stdin olarak verilerek çalıştırılır ve stdout’un, gerçek QIF içe aktarıcısına geçirilecek geçerli bir QIF dosyası olduğu varsayılır. </para>
+
+<para
+>Bir süzgeç kullanmak için sık kullandığınız QIF profilini düzenleyin veya yeni bir tane oluşturun (QIF profilleriyle ilgili ayrıntılar için sonraki kısma bakın) ve Süzgeç sekmesini seçin. <guilabel
+>Girdi süzgeci konumu</guilabel
+> alanına süzgeç programınızın tam yolunu girin veya alanın yanındaki göz at simgesine tıklayıp <guilabel
+>Dosya Aç…</guilabel
+> iletişim kutusunda süzgece gidin. Ardından bu profili kullanarak her QIF içe aktardığınızda, içe aktarmak için seçtiğiniz dosya önce süzgecinizden geçirilir. Süzgeç konumu alanının, süzgeç programının veya betiğinin tam yolunu içerdiğini; ancak programın komut satırı parametrelerini de içerebileceğini unutmayın. </para>
+
+<para
+>Ardından, girdi dosyasını seçtiğiniz <guilabel
+>Dosya Aç…</guilabel
+> iletişim kutusunda belirli dosya türünüz için bir süzgeç olmasını istiyorsanız <guilabel
+>Girdi süzgeci dosya türü</guilabel
+> alanına (<quote
+>*.abc,*.xyz</quote
+> gibi) virgülle ayrılmış bir dosya süzgeci listesi girin. Yukarıdaki örnekte, bu profili kullanarak içe aktarmak için bir dosya açtığınızda yalnızca abc veya xyz ile biten dosyaları görürsünüz. Alanı boş bırakırsanız ad süzme yapılmaz ve tüm dosyaları görürsünüz. </para>
+
+<para
+>Sık karşılaşılan bir sorun, virgülle ayrılmış değerlerden oluşan bir listeyi QIF dosyasına dönüştürmektir. &kmymoney; CSV İçe Aktarıcısı eklentisi eklenmeden önce bu, <command
+>awk</command
+> aracı için tam bir ders kitabı örneği olurdu. Yalnızca içe aktarma süzgeci sürecinin nasıl çalıştığını göstermek için bu örneği burada hâlâ kullanıyoruz. İçeriği aşağıdaki iki satır olan <filename
+>csv2qif.awk</filename
+> adında bir betik oluşturun: </para>
+
+<programlisting
+>BEGIN { FS=&quot;,&quot;; print &quot;!Type:Bank&quot; }
+
+    { print &quot;D&quot;$1; print &quot;T&quot;$2; print &quot;N&quot;$3; print &quot;P&quot;$4; print &quot;M&quot;$5; print &quot;^&quot; }
+</programlisting>
+
+<para
+>Ardından QIF anahtarlarını (D,T,N,P,M) CSV verilerinizdeki sütunların sırasıyla eşleşecek biçimde değiştirin. Girdi süzgecini <userinput
+>awk -f csv2qif.awk</userinput
+> olarak ayarlayın. </para>
+
+<para
+>Bazen QIF dosyalarının kodlamasında başka bir sorun ortaya çıkar. &kmymoney;, dosyaların UTF8 ile kodlanmış olmasını bekler. Dosyanız başka bir şeyle kodlanmışsa onu UTF8’e dönüştürmek yararlı olabilir. Örneğin iso-8859-1’den dönüştürmek için girdi süzgecini <userinput
+>recode iso-8859-1..utf-8</userinput
+> olarak ayarlarsınız. </para>
+</sect2>
+
+<sect2
+><title
+>Özel &kmymoney; QIF Uzantıları</title>
+<para
+>Daha önce belirtildiği gibi, QIF biçiminin başlıca kusurlarından biri, her işlem için benzersiz bir tanımlayıcının olmamasıdır. Kendi QIF dosyası oluşturucunuzu (veya yukarıda açıklandığı gibi süzgecinizi) yazıyorsanız bu sorunu aşabilirsiniz. &kmymoney;, “#” alanını destekler. İçe aktarıcı bunu benzersiz bir işlem kimliği olarak yorumlar ve işlem hâlihazırda sistemdeyse kaydı göz ardı eder. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.impexp.qif.profile"
+><title
+>QIF Profilleri</title>
+<para
+>Var olan bir QIF profilini düzenlemek veya yeni bir tane oluşturmak için ana menüden <menuchoice
+> <shortcut
+> <keycombo
+>&Ctrl;&Shift;<keycap
+>,</keycap
+> </keycombo
+> </shortcut
+> <guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>&kmymoney; Uygulamasını Yapılandır…</guimenuitem
+> </menuchoice
+> ögesini seçerek, sol panelin altındaki <inlinemediaobject
+> <imageobject
+> <imagedata fileref="preferences-plugin.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> <guilabel
+>Eklentiler</guilabel
+> ögesine tıklayarak ve <quote
+>QIF İçe Aktarıcısı</quote
+> girdisindeki &configicon; Yapılandır düğmesine tıklayarak QIF İçe Aktarıcısı iletişim kutusunu açın. </para>
+
+<para
+>QIF İçe Aktarıcısı ve QIF Dışa Aktarıcısı ayrı eklentiler olarak gerçekleştirildiğinden Eklentiler yapılandırma iletişim kutusunda her biri için ayrı girdiler olduğunu unutmayın. Hangisini yapılandırırsanız yapılandırın aynı Profil Düzenleyicisi iletişim kutusu açılır. </para>
+
+<screenshot>
+  <screeninfo
+>QIF profil düzenleyicisi genel sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="qifimport-qifprofileeditor.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>QIF profil düzenleyicisi genel sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Solda, Profil seçicisi var olan tüm QIF profillerinin bir listesini görüntüler; yapılandırmasını düzenlemek için birini seçin. Yeni bir profil oluşturmak için <guibutton
+>Yeni</guibutton
+> düğmesine basın. Var olan bir profili Profil seçicisinde seçip <guibutton
+>Yeniden Adlandır</guibutton
+> düğmesine tıklayarak yeniden adlandırabilir, <guibutton
+>Sil</guibutton
+> düğmesiyle silebilirsiniz. <guibutton
+>Sıfırla</guibutton
+> düğmesine tıklamak, görüntülenmekte olan profilin tüm alanlarını varsayılan değerlerine sıfırlar. </para>
+
+<para
+>İletişim kutusunun sağ alanında dört sekme vardır. </para>
+
+<para
+><quote
+>Genel</quote
+> sekmesi; süzgecin bir açıklaması için bir alan, &kmymoney; uygulamasının süzgecin ürettiği QIF dosyasında belirli alanların nasıl görünmesini beklemesi gerektiğini belirten birkaç alan ve yinelenenlerden kaçınmak için benzer işlemleri eşleştirmeyi deneyip denemeyeceğini &kmymoney; uygulamasına bildiren bir onay kutusu içerir. </para>
+
+<screenshot>
+  <screeninfo
+>QIF profil düzenleyicisi süzgeç sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="qifimport-qifprofilefilter.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>QIF profil düzenleyicisi süzgeç sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+><quote
+>Süzgeç</quote
+> sekmesi, hem <link linkend="details.impexp.qif.filter"
+>önceki kısımda</link
+> açıklandığı gibi bir içe aktarma süzgecinin hem de benzer biçimde çalışan ancak bir veri dosyası yazılırken uygulanan bir çıktı süzgecinin konumunu belirtmenizi sağlar. Yazılacak dosya için dosya iletişim kutusunda süzme gerekmediğinden <guilabel
+>Girdi süzgeci dosya türü</guilabel
+> çıktı süzgeci için geçerli değildir. </para>
+
+<screenshot>
+  <screeninfo
+>QIF profil düzenleyicisi tarih sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="qifimport-qifprofiledate.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>QIF profil düzenleyicisi tarih sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>&kmymoney; genellikle gerçek verileri inceleyerek tarih biçimini belirleyebildiğinden <quote
+>Tarih</quote
+> sekmesi öncelikle QIF dışa aktarımı için geçerlidir. Birincil amacı, tarih bölümlerinin sırasını ve onları ayıran sınırlandırıcıyı belirtmektir. </para>
+
+<para
+>QIF biçimi standartlaştırılmadığından iki basamaklı yıllar kullanıldığında hangi yüzyılın kastedildiğini bilmek olanaksızdır. İki basamaklı yıllar içeren QIF dosyalarında varsayılan bir yüzyıl vardır ve girdinin DİĞER yüzyılda olduğunu belirtmek için yıl ayırıcısı olarak kesme işareti kullanılır. Ancak varsayılanın hangi yüzyıl olduğu standartlaştırılmadığından <guilabel
+>Kesme işareti kullanımı</guilabel
+> alanı bu amaçla kullanılır ve yıl ayırıcısı olarak kesme işareti kullanıldığında kastedilen yüzyılı belirtir. Örneğin kesme işareti biçimini “2000-2099” olarak ayarlarsınız; böylece kesme işareti içeren tarihler &gt; 2000 yılı olarak yorumlanır. Bu durumda kesme işareti içermeyen tarihler 1900’lü yıllarda sayılır. </para>
+
+<screenshot>
+  <screeninfo
+>QIF profil düzenleyicisi tutarlar sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="qifimport-qifprofileamount.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>QIF profil düzenleyicisi tutarlar sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+><quote
+>Tutarlar</quote
+> sekmesi, QIF dışa aktarımında kullanılacak ondalık sembolünü ve binlik ayırıcısını belirtmek için kullanılır. Ancak bunları, QIF dosyasında tutar içerebilecek her satır için belirtmeniz gerekir. Bu ayarları değiştirmek için görüntünün üst bölümündeki satırlardan birine tıklayın, ardından kullanılacak karakterleri ayarlamak için aşağıdaki açılır listeleri kullanın. </para>
+</sect1>
+
+<sect1 id="details.impexp.qifexp"
+><title
+>QIF Dışa Aktarıcısı</title>
+<para
+>Hesaplarınızdan birini bir QIF dosyasına aktarmak için <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guisubmenu
+>Dışa Aktar</guisubmenu
+> <guimenuitem
+>QIF…</guimenuitem
+> </menuchoice
+> menü ögesini seçin. Dışa aktarılacak tek hesap, aktarılacağı dosya ve kullanılacak QIF profili size sorulur. </para>
+
+<note>
+  <para
+>QIF Dışa Aktarıcısı, yatırım hesaplarının dışa aktarımını işlemez. Çalışıyor gibi görünebilir ve bir çıktı dosyası üretir; ancak o dosya gerçek veri içermez.</para>
+</note>
+
+<screenshot>
+  <screeninfo
+>QIF dışa aktarıcısı</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="qifimport-export.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>QIF dışa aktarıcısı</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>QIF Dışa Aktarıcısı, QIF profillerini QIF İçe Aktarıcısına benzer biçimde kullanır; ancak profildeki bilgileri okunan dosyayı yorumlamak için değil, yazılan QIF dosyasını biçimlendirmek için kullanır. İçe aktarıcıda olduğu gibi, özel yazılmış bir süzgeç programı kullanabilirsiniz. QIF profil düzenleyicisinin Süzgeç sekmesinde çıktı süzgeci için ayrı bir alan vardır; böylece hem içe hem de dışa aktarma için aynı QIF profilini kullanabilir, ancak iki süreç için ayrı süzgeçler kullanabilirsiniz. </para>
+</sect1>
+
+<sect1 id="details.impexp.ofx">
+<sect1info>
+  <author
+>&Ace.Jones; &Ace.Jones.mail;</author>
+  <author
+>&Thomas.Baumgart; &Thomas.Baumgart.mail;</author>
+  <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail;</author>
+</sect1info>
+<title
+>OFX İçe Aktarıcısı</title>
+
+<para
+>OFX içe aktarıcısı, &kmymoney; uygulamasının eklenti olarak yazılan ilk bileşenlerinden biriydi. O sıralarda kaynak koda yalnızca birkaç eklenti katılmıştı ve bunlar &Linux; dağıtımları için yapılan sürümlerde her zaman yer almıyordu; bu nedenle bazen kullanıcıların eklentileri kendilerinin derleyebilmesi gerekiyordu. Artık bu nadiren böyledir; ancak daha çok bilgi için <link linkend="makingmostof.plugins"
+>Eklentiler</link
+> bölümüne bakın. Şu anda &kmymoney; uygulamasının çekirdek bölümleri sayılan özelliklerin birçoğu eklenti olarak gerçekleştirilmiştir; bu nedenle bu el kitabında o özellikler ele alınırken bu her zaman belirtilmez. Ayrıca Ayarlar bölümündeki <link linkend="details.settings.plugins"
+>Eklentiler</link
+> kısmına bakın. </para>
+
+<sect2
+><title
+>OFX Nedir?</title>
+<para
+><acronym
+>OFX</acronym
+>, <quote
+>Open Financial Exchange</quote
+> (Açık Malî Değiş Tokuş) ifadesinin kısaltmasıdır. <ulink url="https://financialdataexchange.org/ofx/"
+>OFX Work Group web sitesine</ulink
+> göre <quote
+>Open Financial Exchange, malî verileri değiş tokuş etmek ve malî kurumlar ile malî uygulamalar arasında malî işlemler gerçekleştirmek üzere istemci-sunucu sistemleri ve bulut tabanlı API’ler için açık bir standarttır.</quote
+> Belirtim, malî verilerin hem dosyayla hem de doğrudan değiş tokuşla aktarılması için biçimler tanımlar. Ek tarihsel bilgiler <ulink url="https://en.wikipedia.org/wiki/Open_Financial_Exchange"
+>Wikipedia sayfasında</ulink
+> bulunabilir. </para>
+
+<para
+>OFX standardı QIF’ten çok daha tam ve sağlam olsa da herhangi bir kurumun kullandığı gerçeklemeye bağlı olarak yine de değişkeler vardır. OFX dosyalarının uzantısı <quote
+>OFX</quote
+> veya <quote
+>QFX</quote
+> (büyük veya küçük harf) olabilir; bu, içerikte belirli bir fark olduğu anlamına gelmez. Belirtim başlangıçta SGML’ye dayanıyordu; daha yeni sürümler &XML; tabanlıdır. Bu nedenle dosyalar herhangi bir metin düzenleyicide okunabilir; ancak boşluklar içerik açısından önemli olmadığından bazı gerçeklemeler hiç boşluk kullanmaz ve bu, bir insanın okumasını çok zorlaştırır. </para>
+
+<para
+>Ayrıca standart ek veri türleri için hükümler içerse de &kmymoney; yalnızca işlem verilerini ve hesapların geçerli bakiyesi gibi bazı ek verileri içe aktarabilir. </para>
+
+<para
+>Ortadan kaybolmuş görünse de eskiden <ulink url="https:/ofxhome.com/"
+>OFX Home</ulink
+> adresinde, OFX destekleyen malî kurumların bir dizinini tutan, iyi bilgiler içeren başka bir site vardı. Bu, <link linkend="details.impexp.ofxdirectconnect"
+>OFX doğrudan bağlantısını</link
+> kurarken sorun yaşadığınızda çoğu zaman yararlıydı. OFX sorunlarını tartışmak için bir forumları da vardı. Alan adı hâlâ kayıtlı olduğundan sitenin gelecekte yeniden ortaya çıkması olasılığına karşı bu başvuruyu bırakıyoruz. </para>
+</sect2>
+
+<sect2
+><title
+>OFX Verilerini İçe Aktarma</title>
+<para
+>OFX standardı, malî verilerin düzenlenmesini ve biçimlendirilmesini tanımlar; ancak bu veriler sıradan bir dosya olarak veya iki bilgisayar arasında bir veri akışı olarak bulunabilir. OFX verilerini almanın en kolay yolu, onları bankanızdan veya başka bir malî kurumunuzdan OFX dosyası olarak indirmektir. Çoğu durumda, bankanın web sitesinde oturum açtığınızda işlemlerinizi görüntüleyen sayfada o verileri indirmek için bir düğme veya bağlantı bulunur. Burada OFX veya QFX yazabilir veya verileri Quicken veya Web Connect için isteyebilirsiniz (bu terimle ilgili daha çok bilgi için aşağıya bakın). İşlem türüne göre süzmenin yanı sıra indirilecek işlemlerin tarih erimini belirtme seçeneğiniz de vardır (ancak bu bazen kullanılabilir hesap özetlerine karşılık gelen dönemlerle kısıtlıdır). </para>
+
+<para
+>Bir OFX dosyası indirdiyseniz onu içe aktarmanın en temel yolu, menü çubuğundan içe aktarıcıyı seçmektir; <menuchoice
+> <guimenu
+>Dosya</guimenu
+> <guisubmenu
+>İçe Aktar</guisubmenu
+> <guimenuitem
+>OFX…</guimenuitem
+> </menuchoice
+> menü ögesini seçin. OFX, İçe Aktar altında görünmüyorsa OFX İçe Aktarıcısı eklentisi doğru kurulmamıştır veya etkin değildir. Lütfen önceki kısma bakın. </para>
+
+<para
+>İçe aktarıcının yapacağı ilk şey, işlemlerin hangi hesaba aktarılacağını size sormaktır. Dosya birden çok hesabın işlemlerini içeriyorsa bu soru size birden çok kez sorulur. </para>
+
+<para
+>İçe aktarmadan sonra işlemlerinizin bazıları defterde sarı bir üçgen üzerinde ünlem imiyle gösterilebilir. Bunun nedeni, onlara bir kategori atanması gerekmesidir. İçe aktarıcı, geçmiş işlem geçmişinize dayanarak kendiliğinden bir kategori atayamamıştır. Kategori atamak için her işlemi defterde düzenleyebilirsiniz; im kaldırılır. </para>
+
+<para
+>Bu kısım <quote
+>yerel</quote
+> OFX içe aktarıcısını açıklar. OFX dosyaları AqBanking İçe Aktarıcısı eklentisi kullanılarak da içe aktarılabilir. İki içe aktarıcı biraz farklı davranır ve iki farklı geliştirici tarafından yazılmış ve desteklenmektedir. </para>
+</sect2>
+
+<sect2
+><title
+>Yatırımları İçe Aktarma</title>
+<para
+>Yatırım işlemleri içeren bir dosyayı içe aktarıyorsanız bu yatırımların önce &kmymoney; dosyanızda bulunması gerektiğini lütfen unutmayın. Eşleştirme için işlem sembolü kullanılır; bu nedenle lütfen &kmymoney; içindeki sembolün, içe aktardığınız dosyadakiyle tam olarak aynı olduğundan emin olun. </para>
+</sect2>
+
+<sect2 id="details.impexp.webconnect"
+><title
+>Web Connect</title>
+<para
+>Bir OFX dosyasını içe aktarmanın, yukarıda açıklandığı gibi dosyayı açıkça indirmekten daha kolay bir yolu, Web Connect’i ayarlamaktır. Bankanızın web sitesini ziyaret edin ve verilerinizi OFX dosyası olarak indirme düğmesine veya bağlantısına tıklayın. (Bazı kurumlar yalnızca eş değer olan QFX’i listeler.) Tarayıcınız, dosyayı kaydetmek mi istediğinizi yoksa dosyayı açmak için hangi programı kullanmak istediğinizi sormalıdır. Tarayıcınıza &kmymoney; uygulamasını gösterin. Uygulama, indirilen OFX dosyasını doğrudan o anda açık olan veya en son açtığınız &kmymoney; dosyasına aktarır. Masaüstü ortamınızın dosya ilişkilendirmelerini de değiştirebilir ve dosya tarayıcınızda bir OFX dosyasına tıkladığınızda sistemin &kmymoney; uygulamasını kendiliğinden açmasını sağlayabilirsiniz. </para>
+
+<para
+>OFX dosyasını başka bir &kmymoney; veri dosyasına aktarmanız gerekiyorsa önce o dosyayı &kmymoney; içinde açın, ardından bankanızın web sitesini ziyaret edin. </para>
+</sect2>
+
+<sect2 id="details.impexp.ofxdirectconnect"
+><title
+>Direct Connect</title>
+<para
+>&kmymoney;, OFX Direct Connect’i de destekler. Bu, bankanızın desteklemesi koşuluyla &kmymoney; uygulamasının işlemleri indirmek için doğrudan bankanızla iletişime geçebilmesini sağlar. </para>
+
+<para
+>Lütfen dikkat: Her banka OFX Direct Connect’i desteklemez; destekleyenler de çoğunlukla üçüncü tarafların sağladığı ve desteklediği yazılımları kullanır ve bu üçüncü taraflar çoğunlukla yalnızca belirli, ticarî malî yönetim yazılımlarının kullanıcılarına müşteri desteği verir. Hiçbir banka &kmymoney; uygulamasını doğrudan desteklemez; bu nedenle onlara doğrudan <application
+>MS Money</application
+> veya <application
+>Quicken</application
+> üzerinden bankacılık yapmak istediğinizi söylemeniz gerekebilir. Ayrıca yukarıda sözü edilen OFX Work Group web sitesi şunu da söyler: <quote
+>Dahası API, değiş tokuşun doğrudan veya veri toplama hizmeti sağlayıcıları gibi bir aracı üzerinden kolaylaştırılmasına olanak verir.</quote
+> Kullanıcılar, bu tür toplama hizmeti sağlayıcılarını kullanmaya geçen bankaların, ticarî uygulamalardan birini kullanmıyorsanız destek sağlama olasılığının daha da düşük olduğunu bildirmiştir. </para>
+
+<para
+>Ayrıca bankanız olağan web sitesinden ayrı bir kayıt gerektirebilir, size ayrı bir parola veya PIN verebilir, hatta bu hizmet için ayrı bir ücret alabilir. </para>
+
+<para
+>Direct Connect sizin için çalışırsa son işlemleri tek bir düğmeye basarak indirip kayıtlarınızı güncellemenizi sağlar. İlk denemenizde çalışmazsa sorununuza kolay bir çözüm bulabilirsiniz veya çok araştırma yapmanız gerekebilir; belirli bir durumda çalışacağının güvencesi yoktur. Ancak lütfen bunların hiçbirini denememek için bir neden saymayın. </para>
+
+<para
+>İlk adım, işlemlerini indirmek istediğiniz her hesabı yapılandırmaktır. Hesaplar görünümüne gidin, yapılandırmak istediğiniz hesaba sağ tıklayın ve <guimenuitem
+>Çevrim İçi Hesapla Eşleştir…</guimenuitem
+> ögesini seçin. Hesap Defterler Görünümü’nde açıksa bu, <guimenu
+>Hesaplar</guimenu
+> menüsünden de kullanılabilir. Sisteminizde birden çok çevrim içi bankacılık eklentisi kuruluysa hangisinin kullanılacağı size sorulur. İç OFX yöntemi için <guimenuitem
+>&kmymoney; OFX</guimenuitem
+> ögesini seçin. İnternet’ten bir banka listesi indirilir ve bir sihirbaz; banka seçme, kullanıcı adınızı ve parolanızı girme ve bir hesap seçme sürecinde size yol gösterir. Bankanızın listelenmediğini görürseniz yine de elle yapılandırma seçeneğini kullanmak olanaklı olabilir. Bankanız gerekli parametreleri sağlayabilir veya onları bulmak için biraz araştırma yapmanız gerekebilir. </para>
+
+<note>
+  <para
+>Yukarıda ima edildiği gibi, özellikle çoğu kurumdaki gerçeklemeler hata iletilerinde yeterli ayrıntı vermediğinden OFX Direct Connect’i ayarlamak bazen zorlu olabilir. Dikkat edilmesi gereken belirli bir konu, birçok kurumun bu yöntemi kullanarak çevrim içi ilk eriştiğinizde parolanızı değiştirmenizi istemesidir. Ne yazık ki şu anda &kmymoney; uygulamasının kullandığı kitaplıkta (libofx) parolayı etkileşimli olarak değiştirmenin bir yolu yoktur. Bazı durumlarda kurumdaki bir teknik destek görevlisinin parolayı sizin için değiştirmesini sağlamak olanaklıdır. Bu kısmı daha ayrıntılı sorun giderme bilgileriyle genişletebilene kadar, bunu çalıştırmakta zorlanıyorsanız &devlist; adresindeki geliştirici posta listesinden veya diğer <link linkend="firsttime.contact"
+> destek kanallarından</link
+> birinden yardım isteyebilirsiniz. </para>
+</note>
+
+<para
+>Çevrim içi bankacılıkla ayarlanmış bir hesabınız olduğunda o hesabın defterine gidin ve <menuchoice
+><guimenu
+>Hesap</guimenu
+><guimenuitem
+>Hesabı Güncelle…</guimenuitem
+></menuchoice
+> ögesini seçin. Bu, bankanıza bağlanır ve son işlemlerinizi indirir. Alınacak işlemlerin gerçek tarih erimini nasıl yapılandırabileceğinizi görmek için sonraki kısma bakın. </para>
+
+<note>
+  <para
+>Eski &kmymoney; sürümlerinde alacaklı adı her zaman OFX verilerindeki <literal
+>PAYEEID</literal
+> alanından alınırdı. 4.6 sürümünden itibaren alacaklı adı, OFX işlemindeki <literal
+>PAYEEID</literal
+>, <literal
+>NAME</literal
+> veya <literal
+>MEMO</literal
+> alanlarından birine dayanabilir. Sonraki kısım, bu özelliği ve diğer bazı OFX doğrudan bağlantı ayarlarını nasıl yapılandırabileceğinizi gösterir. </para>
+</note>
+</sect2>
+
+<sect2 id="details.impexp.ofxsettings"
+><title
+>OFX İçe Aktarma Ayrıntılarını Yapılandırma</title>
+<para
+>Bu, daha önce <link linkend="details.accounts.edit"
+>hesap ayrıntılarını düzenleme</link
+> bölümünde açıklanmıştır. </para>
+</sect2>
+
+<sect2
+><title
+>OFX Dosyası Dışa Aktarma</title>
+<para
+>Verilerinizi OFX dosyası olarak dışa aktarmak şu anda olanaklı değildir. Bu alanda katkıda bulunmak istiyorsanız ayrıntılar için lütfen libofx geliştirme takımıyla iletişime geçin. </para>
+</sect2>
+</sect1
+>&details-impexp-csv; &details-impexp-woob; </chapter>

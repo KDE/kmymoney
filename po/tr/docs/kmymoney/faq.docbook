@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="faq">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024–12–01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Sorular ve Yanıtlar</title>
+
+<para
+>Bu bölüm, özellikle yeni &kmymoney; kullanıcılarında sık sık karışıklığa neden olan bir dizi konuyu ele alır. &kmymoney; uygulamasının anlamadığınız bir şey yaptığını (veya bazen istediğiniz bir şeyi yapmadığını) görürseniz posta listelerinden birinde yardım istemeden önce lütfen bu listeyi denetleyin. Sorununuzdan burada söz edilmiyorsa <link linkend="firsttime.contact"
+>yardım alma</link
+> bölümüne başvurun. </para>
+
+<qandaset>
+
+<qandadiv
+><title
+>Kurulum ve Başlatma Soruları</title>
+
+<qandaentry>
+  <question>
+    <para
+>&kmymoney; uygulamasını başlatmaya çalıştığımda çöküyor.</para>
+  </question>
+  <answer>
+    <para
+>&kmymoney; uygulamasının olağan biçimde başlamak yerine çökmesinin veya hata vermesinin birçok nedeni olabilir. Bazen bir hata iletisi gösterilir; gösterilmezse konsola yararlı bir bilgi yazılıp yazılmadığını görmek için &kmymoney; uygulamasını komut satırından çalıştırabilirsiniz. &Linux; üzerinde bu, bir kabukta “kmymoney” yazmak demektir. &macOS; da benzer olmalıdır. &Windows; üzerinde &kmymoney; yürütülebilir dosyasının tam yolunu yazmanız gerekir. </para>
+    <para
+>Bu, sorunun nedenini göstermezse sorunun yazılımda mı yoksa verilerinizde mi olduğunu belirlemeniz gerekir. Bunu yapmak için &kmymoney; uygulamasını veri dosyanızı açmadan <link linkend="firsttime.launch"
+>başlatmanız</link
+> gerekir. Uygulama başlıyor ancak veri dosyanızı yüklemeye çalıştığınızda çöküyorsa dosyanızın daha eski bir kopyasını yüklemeyi deneyin. (Yedek almıştınız, değil mi?) </para>
+    <para
+>&kmymoney;, bir veri dosyası yüklemeyi denemeden başlangıçta çöküyorsa kurulumunuzda bir sorun olabilir. <link linkend="firsttime.contact"
+>Yardım alma</link
+> bölümüne bakın. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>&kmymoney; X/&ubuntu; masaüstümde çalışır mı? &kmymoney; tam bir &kde; masaüstü olmadan çalışır mı? </para>
+  </question>
+  <answer>
+    <para
+>Evet, &kmymoney; tam bir &kde; masaüstü olmadan çalışır; ancak önce temel &kde; kitaplıklarını kurmanız gerekir. Bunu yapmanın en kolay yolu, bu gereksinimleri kendiliğinden halleden dağıtımınızın paket yönetim sistemini kullanmaktır. Kaynaktan kuracaksanız büyük olasılıkla bu kitaplıkların geliştirme sürümlerine gereksiniminiz olur. </para>
+  </answer>
+</qandaentry>
+</qandadiv>
+
+<qandadiv
+><title
+>Yapılandırma Soruları</title>
+
+<qandaentry>
+  <question>
+    <para
+>Malî yılın başlangıcını vergi yılıma veya muhasebe yılıma uyacak biçimde değiştirebilir miyim? </para>
+  </question>
+  <answer>
+   <para
+>Evet, yılın başlangıcını <guilabel
+>&kmymoney; Uygulamasını Yapılandır</guilabel
+> iletişim kutusunun <link linkend="details.settings.general.global"
+>Genel seçenekler</link
+> bölümünde kolayca ayarlayabilirsiniz.</para>
+  </answer>
+</qandaentry>
+</qandadiv>
+
+<qandadiv
+><title
+>Hesap ve İşlem Soruları</title>
+
+<qandaentry>
+  <question>
+    <para
+>Neden bir işlemi düzenleyemiyorum?</para>
+  </question>
+  <answer>
+    <para
+>Tarihi, bulunduğu hesabın açılış tarihinden önce olan bir işlemde değişiklik yapamazsınız. Bunun en yaygın nedeni, bir hesabın tüm verilerini içe aktarmaktır. İçe aktarma dosyası hesap için bir açılış tarihi içermiyorsa &kmymoney;, geçerli tarihi kullanır. Bunu düzeltmenin yolu, hesabı düzenleyip <link linkend="details.accounts.edit"
+>açılış tarihini</link
+> o hesaptaki tüm işlemlerden önce olacak biçimde değiştirmektir. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Neden bir işlem kırmızı gösteriliyor ve bu renkten nasıl kurtulabilirim? </para>
+  </question>
+  <answer>
+    <para
+>Tutarın herhangi bir bölümü bir kategoriye atanmamışsa işlem kırmızı gösterilir. Buna çoğunlukla bir QIF veya OFX dosyasını içe aktarmak veya hesap özeti verilerini çevrim içi indirmek neden olur. Yapmanız gereken tek şey, işlemi, tutarının tümü kategorilere atanacak biçimde değiştirmektir. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Neden bir hesaba açılış bakiyesi ekleyemiyorum?</para>
+  </question>
+  <answer>
+    <para
+>Hesap oluştururken bir açılış bakiyesi verirseniz bu, hesabın ilk işlemi olarak gösterilir. Vermezseniz işlem orada bulunmaz ve özel bir işlem türü olduğundan onu bir mevduat veya para çekme gibi öylece ekleyemezsiniz. Ancak onu sonradan <link linkend="details.accounts.edit"
+>hesabı düzenleyerek</link
+> ekleyebilirsiniz. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Hesap oluştururken yanlış türü kullandım ve şimdi değiştirmeme izin vermiyor. Hesabı düzenleyebiliyorum; ancak hesap türü açılır listesi ya devre dışı ya da olası tüm türleri listelemiyor. </para>
+  </question>
+  <answer>
+    <para
+>Hesap türünü carî, tasarruf ve nakit arasında kolayca değiştirebilirsiniz. Ancak &kmymoney; uygulamasının hesap bilgilerini depolama biçimi nedeniyle hesap türünde başka değişikliklere izin verilmez. Bunu aşmanın yolu, <link linkend="details.accounts.create"
+>doğru türde yeni bir hesap oluşturmak</link
+>, tüm işlemleri eski hesaptan yeni hesaba taşımak ve ardından <link linkend="details.accounts.delete"
+> eski hesabı silmektir.</link
+> </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>%​0 faizli bir kredim var; ancak Yeni Kredi Sihirbazı’nda bu değeri kullanmama izin vermeyen bir hata alıyorum. </para>
+  </question>
+  <answer>
+    <para
+>Yeni kredi sihirbazının iç hesaplamaları %​0 faiz oranına izin vermez. Bu durumu ele almanın en iyi yolu, kredi tutarı kadar başlangıç bakiyesi olan <link linkend="details.accounts.create.account"
+>basit bir yükümlülük hesabı oluşturmak</link
+> ve ardından gerekli ödemeler için <link linkend="details.schedules.new"
+>bir plan oluşturmaktır</link
+>.</para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Neden defterde tüm işlemlerimi görmüyorum?</para>
+  </question>
+  <answer>
+    <para
+>Bir hesabın Defterler Görünümü’nde hangi işlemlerin görüntüleneceğini denetleyen birkaç ayar vardır. Önce <link linkend="details.ledgers.view.filter"
+>defter süzgeç alanını</link
+> denetleyin. Arama kutusuna bir şey yazılmışsa yalnızca o metni içeren işlemler gösterilir. Durum açılır listesi <quote
+>Herhangi bir durum</quote
+> dışında bir değere değiştirilmişse yalnızca seçili türdeki işlemler gösterilir. Ayrıca &kmymoney; ayarları iletişim kutusundaki <link linkend="details.settings.general.filter"
+>süzgeç seçenekleri</link
+> bölümünde iki önemli ayar vardır. <guilabel
+>Bundan daha önceki işlemleri gösterme</guilabel
+> alanı ayarlanmışsa defterde yalnızca o tarihteki veya sonrasındaki işlemler gösterilir. <guilabel
+>Mutabık kılınan işlemleri gösterme</guilabel
+> kutusu işaretliyse mutabık işlemler gösterilmez. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Bir alacaklının adını yanlış yazdım ve tüm işlemlerde değiştirmek istiyorum. Genel bir arama/değiştirme var mı? </para>
+  </question>
+  <answer>
+    <para
+>&kmymoney; içinde genel bir bul ve değiştir işlevi yoktur. Yine de bir alacaklının adını değiştirmek kolaydır: Alacaklılar Görünümü’nü seçin ve değiştirmek istediğiniz adın girdisini bulun. Alacaklıya &RMB; ile tıklayın, bağlam menüsünden <guimenuitem
+>Alacaklıyı Yeniden Adlandır</guimenuitem
+> ögesini seçin ve yeni adı girin. İşlemler yalnızca alacaklı kaydına bir başvuru kullandığından artık tüm işlemler yeni adı gösterir. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Neden bir hesabı silemiyorum?</para>
+  </question>
+  <answer>
+    <para
+>Bir hesabı silebilmek için &kmymoney; içinde ona başka başvuru olmamalıdır. Bu, o hesaptaki tüm işlemleri silmeniz veya başka bir hesaba taşımanız gerektiği anlamına gelir. Hesabı hâlâ silemiyorsanız o hesaba başvuran ve defterde görünmeyebilen planlı işlemler olabilir. Gelecekteki işlemleri ve planın kendisini silmeniz veya onları farklı bir hesaba geçirmeniz gerekir. </para>
+  </answer>
+</qandaentry>
+</qandadiv>
+
+<qandadiv
+><title
+>İçe ve Dışa Aktarma Soruları</title>
+
+<qandaentry>
+  <question>
+    <para
+>OFX parametreleri hakkında daha çok bilgiyi nerede bulurum?</para>
+  </question>
+  <answer>
+    <para
+>Web’de belirli soruları aratmak bazen yararlı sonuçlar verebilir; ancak size daha çok bilgi verebilecek bir site daha vardır: <ulink url="https://www.ofxhome.com/"
+>OFX Home</ulink
+>. </para>
+    <!-- <ulink url="https://ofxblog.wordpress.com/"
+>OFX Blog</ulink
+> -->
+  </answer>
+</qandaentry>
+</qandadiv>
+
+<qandadiv
+><title
+>Çeşitli Sorular</title>
+
+<qandaentry>
+  <question>
+    <para
+>Neden “benim” dilim için bir çeviri yok?</para>
+  </question>
+  <answer>
+    <para
+>&kmymoney;, dil için &kde; ayarlarını kullanır; bu nedenle önce bölge ve dil ayarlarınızın doğru olduğundan emin olun. Doğruysa en olası neden, henüz kimsenin çevirmeyi önermemiş olmasıdır. &kde;/&Qt; tabanlı uygulamaları çevirmek çok basittir ve programlama becerisi gerektirmez. &kmymoney; uygulamasını kendi dilinize çevirmek isterseniz lütfen ilgili <ulink url="https://l10n.kde.org/teams-list.php"
+>takım posta listesine</ulink
+> bir ileti gönderin. Listede dilinizi bulamaz veya takım üyeleriyle iletişim kuramazsanız lütfen doğrudan <ulink url="mailto:kde-i18n-doc@kde.org"
+>&kde; çeviri posta listesine</ulink
+> yazın (<ulink url="https://mail.kde.org/mailman/listinfo/kde-i18n-doc"
+>abonelik</ulink
+> gerekir); biri size &kmymoney; için kolayca nasıl çeviri sağlayabileceğinizin ayrıntılarını verecektir. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Sürüm numarası neden 1.0.5’ten 4.5’e atladı ve KMyMoney2’ye ne oldu? </para>
+  </question>
+  <answer>
+    <para
+>KMyMoney2 kullanımı, projenin &kde; 1’den &kde; 2’ye geçtiği dönemden kalan tarihsel bir mirastı. Her yeni &kde; sürümünde adı değiştirmekten kaçınmak için &kmymoney; adında kalmaya karar verdik. </para>
+    <para
+>&kmymoney; uygulamasının yeterince kararlı sayılan ilk sürümü, &kde; 3 altında çalışmasına karşın 1.0 olarak etiketlendi. Proje &kde; ile daha yakından uyumlu duruma geldikçe aynı ana sürüm numarasını kullanmaya karar verdik. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Bir hatayı nasıl bildirebilirim? Yeni bir özelliği nasıl isteyebilirim?</para>
+  </question>
+  <answer>
+    <para
+>Geliştiriciler geri bildiriminizi özendirir. <link linkend="firsttime.contact"
+>Geliştiricilerle İletişim/Hata Bildirme</link
+> bölümüne bakın. </para>
+  </answer>
+</qandaentry>
+
+<qandaentry>
+  <question>
+    <para
+>Neden bazı planlı işlemleri veya defterin bir bölümünü veya … yazdırmanın kolay bir yolu yok? </para>
+ </question>
+  <answer>
+    <para
+><link linkend="details.reports.avail"
+>Raporlar</link
+> bölümüne bakın. Raporların birçoğu, defterden veya diğer ekranlardan doğrudan yapamayacağınız şeyleri yazdırmanın kolay bir yolunu gerçekten sağlar.</para>
+  </answer>
+</qandaentry>
+</qandadiv>
+</qandaset>
+</chapter>

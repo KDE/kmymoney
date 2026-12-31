@@ -1281,7 +1281,7 @@
 ></term>
     <listitem>
       <para
->Öntanımlı olarak, &kmymoney; tarafından kullanılan dil, sistem genelindeki konum veya yerel ayarlara bağlıdır. Bu, dili değiştirmenize ve birincil dile çevrilmemiş metinler için kullanılan bir yedek dil belirlemenize olanak tanır. </para>
+>Varsayılan olarak, &kmymoney; tarafından kullanılan dil, sistem genelindeki konum veya yerel ayarlara bağlıdır. Bu, dili değiştirmenize ve birincil dile çevrilmemiş metinler için kullanılan bir yedek dil belirlemenize olanak tanır. </para>
     </listitem>
   </varlistentry>
 

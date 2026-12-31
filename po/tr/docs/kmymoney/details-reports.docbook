@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.reports">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Ace.Jones; &Ace.Jones.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Raporlar</title>
+
+<para
+>Raporlar Görünümü sekmeli bir görüntüdür. <guilabel
+>Raporlar</guilabel
+> sekmesi her zaman görüntülenir ve kullanılabilir tüm raporları, aşağıda listelenip açıklanan başlıklar altında gruplandırılmış olarak listeler. Her başlığın altındaki raporları genişletmek veya daraltmak için <quote
+>
+></quote
+> imine tıklayabilirsiniz. Açtığınız her rapor, o raporun adıyla etiketlenmiş ek bir sekmede görüntülenir. </para>
+
+<para
+>Rapor listesi her zaman önce grup adına (numarasına) sonra rapor adına göre sıralanır. <quote
+>Raporlar</quote
+> başlığına tıklamak sıralama düzenini tersine çevirir. Ad yerine rapor yorumuna göre sıralamak için <quote
+>Yorum</quote
+> başlığına da tıklayabilirsiniz. Raporun adı ve yorumu, <link linkend="details.reports.config"
+>Rapor Yapılandırması</link
+> iletişim kutusunun <guilabel
+>Genel</guilabel
+> sekmesinde ayarlanabilir veya düzenlenebilir. </para>
+
+<sect1 id="details.reports.avail"
+><title
+>Kullanılabilir Raporlar</title>
+<screenshot>
+  <screeninfo
+>raporlar görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reports_view_list.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>raporlar görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+ 
+
+<sect2
+><title
+>Gelirler ve Giderler</title>
+<para
+>Bu bölümdeki raporlar gelir ve giderlerinizi geçerli ay, geçerli yılın her ayı veya her yıl için gösterir. Elbette tüm raporun süresi ve her sütunun kapsadığı süre istediğiniz gibi yapılandırılabilir. Çeşitli grafikler ve pasta grafikleri de üretilebilir. </para>
+</sect2>
+
+<sect2
+><title
+>Net Değer</title>
+<para
+>Burada net değerinizi şu anda, geçerli yılın her ayında veya geçmişinizin her yılında gösteren raporlar vardır. Ayrıca 7 günlük Nakit Akışı Ön Görüsü ve Net Değer Grafiği bulunur. Belirli bir andaki tüm hesaplarınızın bakiyelerini almak için de raporlar vardır. </para>
+</sect2>
+
+<sect2 id="details.reports.transaction"
+><title
+>İşlemler</title>
+<para
+>Bu bölüm, tek tek işlemleri listeleyen raporlar içerir. Hesap defterinizi belirli bir dönem için yazdırmanın en iyi yolu budur. Yazdırılan işlemler, uygun rapor seçilerek istediğiniz gibi gruplandırılabilir; örneğin: <itemizedlist>
+    <listitem
+><para
+>Hesaba göre</para
+></listitem>
+    <listitem
+><para
+>Kategoriye göre</para
+></listitem>
+    <listitem
+><para
+>Aya veya haftaya göre</para
+></listitem>
+    <listitem
+><para
+>Alacaklıya göre</para
+></listitem>
+    <listitem
+><para
+>Mutabakat durumuna göre</para
+></listitem>
+    <listitem
+><para
+>Künyeye göre</para
+></listitem>
+  </itemizedlist>
+</para>
+</sect2>
+
+<sect2
+><title
+>Nakit Akışı</title>
+<para
+>Nakit Akışı raporu bir işlem raporuna benzer; ancak varsayılanı geçerli ay olan belirtilen dönem için nakit akışıyla ilgili tüm işlemleri görüntüler. </para>
+</sect2>
+
+<sect2
+><title
+>Yatırımlar</title>
+<para
+>Bu raporlar yatırımlarınızı izlemenize yardımcı olur. Yalnızca yatırım hesaplarını içerirler. Şu kısmi listede gösterildiği gibi çeşitli sunum süzgeçleri ve biçemleri vardır: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Yatırım işlemleri: Bir işlem raporuna benzer; ancak hisse fiyatlarını ve niceliklerini de içerir. </para>
+  </listitem>
+  <listitem>
+    <para
+>Hesaba göre yatırım varlıkları: Her hesap için geçerli hisseleri, fiyatları ve değerleri gösterir.</para>
+  </listitem>
+  <listitem>
+    <para
+>Türe göre yatırım varlıkları: Önceki raporla aynıdır; ancak hesapları türe göre (Hisse Senedi, Yatırım Fonu &etc;) düzenler.</para>
+  </listitem>
+  <listitem>
+    <para
+>Hesaba göre yatırım başarımı: Herhangi bir dönemdeki yıllıklandırılmış başarımı gösterir. Bu, hesaba giren ve hesaptan çıkan tüm paranın nakit akışı çözümlemesini yapar. Sonuç olarak yatırımlarınızın ne kadar iyi gittiğinin çok doğru bir resmidir.</para>
+  </listitem>
+  <listitem>
+    <para
+>Türe göre yatırım başarımı: Önceki raporla aynıdır; ancak hesapları türe göre (Hisse Senedi, Yatırım Fonu &etc;) düzenler.</para>
+  </listitem>
+</itemizedlist>
+
+<para
+>Yatırım fiyatları ve yatırım değeri için de grafikler vardır. </para>
+</sect2>
+
+<sect2
+><title
+>Vergiler</title>
+<para
+>Vergi raporları tıpkı işlem raporları gibidir; ek olarak yalnızca vergiyle ilgili kategoriler katılır. Bu, belirli kategorileri vergiyle ilgili olarak imlemenizi ve yılın sonunda bu kategorilerin tüm işlemlerini tek bir yerde görmek için büyük bir rapor almanızı sağlar. İşlemler kategoriye veya alacaklıya göre ve son malî yıl için listelenebilir. </para>
+</sect2>
+
+<sect2
+><title
+>Bütçeleme</title>
+<para
+>Bütçeleme raporları net değer raporlarına benzer; ancak belirli bir yılın bütçesini görüntüleyebilir, hatta aynı dönemin gerçekleşen gelir ve giderleriyle karşılaştırabilir. </para>
+</sect2>
+
+<sect2
+><title
+>Ön Görü</title>
+<para
+>Ön görü raporları tıpkı net değer raporları gibidir; ancak bilgileri ön görü bilgilerini görüntülemek için kullanır. Bilgileri çeşitli düzeylerde ve seçtiğiniz zaman aralığı için görüntüleyebilirsiniz. </para>
+</sect2>
+
+<sect2
+><title
+>Bilgi</title>
+<para
+>Bu raporlar; hesaplar, krediler ve planlar hakkında işlem dışı bilgiler görüntüler. </para>
+</sect2>
+
+<sect2
+><title
+>Çizelgeler</title>
+<para
+><link linkend="details.reports.charts"
+>Grafikler</link
+> etkinse bu bölüm, varsayılan olarak grafik görüntüleyecek biçimde imlenmiş tüm raporları listeler. Bunlar diğer bölümlerden birinde de listelenir; ancak kolay başvurabilmeniz için burada toplanmıştır. </para>
+</sect2>
+
+<sect2
+><title
+>Sık Kullanılan Raporlar</title>
+<para
+>Bu bölüm, rapor yapılandırma iletişim kutusunda sık kullanılan olarak imlediğiniz tüm raporları listeler. Bunlar diğer bölümlerden birinde de listelenmeyi sürdürür; ancak kolay başvurabilmeniz için burada toplanmıştır. Sık kullanılan raporlar, daha da kolay başvuru için Ana Sayfa Görünümü’ne de katılabilir. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.reports.working"
+><title
+>Raporlarla Çalışma</title>
+<para
+>Her raporda yapabileceğiniz bir dizi eylem vardır. Bunların bazılarına, rapor listesinde rapor adına sağ tıklandığında açılan <guilabel
+>Rapor Seçenekleri</guilabel
+> bağlam menüsünden erişebilirsiniz. Alternatif olarak, bir raporu çalıştırdığınızda görünümün üstünde bunların her birini çağıran düğmeler bulunur: </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Grafik: Yalnızca rapor grafik görüntüleyebiliyorsa bulunur. Bu seçeneğe tıklamak rapor ile grafik arasında geçiş yapar. </para>
+  </listitem>
+  <listitem>
+    <para
+>Raporu yapılandır: Bu raporun özelliklerini değiştirir. Raporu istediğiniz gibi özelleştirebilir ve gelecekte kullanmak üzere kaydedebilirsiniz. Daha çok ayrıntı için sonraki kısma bakın.</para>
+  </listitem>
+  <listitem>
+    <para
+>Yeni rapor: Seçili rapora dayalı yeni, özelleştirilmiş bir rapor oluşturur.</para>
+  </listitem>
+  <listitem>
+    <para
+>Raporu dışa aktar: Raporlar &HTML; veya CSV biçiminde dışa aktarılabilir veya kaydedilebilir. &HTML;, raporun görüntülenen biçimlendirmesini korumak içindir. CSV ise raporun altındaki verileri dışa aktarır.</para>
+  </listitem>
+  <listitem>
+    <para
+>Raporu sil: Özelleştirilmiş raporlar silinebilir. &kmymoney; ile gelen varsayılan raporlar silinemez.</para>
+  </listitem>
+  <listitem>
+    <para
+><guilabel
+>Raporu Kapat</guilabel
+> düğmesi 5.2’de kaldırılmıştır. Geçerli rapor sekmesini kapatmak için sekmede rapor adının sağındaki küçük <guilabel
+>x</guilabel
+> imine tıklayın. </para>
+  </listitem>
+</itemizedlist>
+</sect1>
+
+<sect1 id="details.reports.config"
+><title
+>Raporları Yapılandırma</title>
+
+<sect2
+><title
+>Özel Raporlarla Çalışma</title>
+<para
+>Varsayılan raporları yapılandırabilir veya <guilabel
+>Yeni Rapor</guilabel
+> ögesini seçip yeni raporu yapılandırarak onlardan kendi raporlarınızı oluşturabilirsiniz. <guilabel
+>Raporu Yapılandır</guilabel
+> düğmesine tıkladığınızda <guilabel
+>Rapor Yapılandırması</guilabel
+> iletişim kutusunun Rapor sekmesi sunulur. Başlangıçta yeni rapor, eski raporla aynı adı taşır ve sonuna <quote
+>(Özelleştirilmiş)</quote
+> eklenir. Adı istediğiniz gibi değiştirebilirsiniz. Hatta özel raporlarınıza varsayılan bir raporla veya başka bir özel raporla aynı adı verebilirsiniz. Raporları daha iyi ayırt etmek için Yorum alanını kullanabilirsiniz. </para>
+
+<para
+>Rapor Yapılandırması iletişim kutusunda, her biri bir dizi alt sekme içeren bir <guilabel
+>Rapor</guilabel
+> sekmesi ve bir <guilabel
+>Süzgeç</guilabel
+> sekmesi vardır. Her alt sekme, raporun farklı yönlerini yapılandırma seçeneklerini görüntüler. Belirli alt sekmelerin ve içlerindeki seçeneklerin, yapılandırılan raporla ilgili değilse görünmeyebileceğini unutmayın. </para>
+</sect2>
+
+<sect2 id="details.reports.config.report"
+><title
+>Rapor Sekmesi</title>
+<para
+>Burada raporla ilgili genel bilgileri yapılandırır ve hangi verilerin nasıl sunulacağıyla ilgili ayrıntıları denetlersiniz. </para>
+
+<sect3 id="details.reports.config.general"
+><title
+>Genel Alt Sekmesi</title>
+<screenshot>
+  <screeninfo
+>rapor yapılandırması rapor sekmesi genel alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reports_configuration_general.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>rapor yapılandırması rapor sekmesi genel alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Burada raporun temel özelliklerini ayarlarsınız. <itemizedlist>
+    <listitem>
+      <para
+>Rapor adı: Bu rapor için ad seçin veya düzenleyin.</para>
+    </listitem>
+    <listitem>
+      <para
+>Yorum: Bu raporun ayrıntılarını anımsamanıza ve adı başka bir raporla aynıysa onu tanımanıza yardımcı olacak bir yorum girin.</para>
+    </listitem>
+    <listitem>
+      <para
+>Değerleri temel para birimine dönüştür: Rapordaki tüm değerleri temel para biriminize dönüştürmek için bu seçeneği seçin. Değerleri özgün para birimlerinde görmek istiyorsanız işaretlemeden bırakın. Para birimleri dönüştürülmezse ara toplamlar gösterilmez.</para>
+    </listitem>
+    <listitem>
+      <para
+>Sık kullanılan rapor olarak imle: Bu raporun Ana Sayfa Görünümü’nde ve <guilabel
+>Sık Kullanılan Raporlar</guilabel
+> grubunda görünmesi için bunu işaretleyin.</para>
+    </listitem>
+    <listitem>
+      <para
+>Fiyat sıfırsa değeri atla: Bu seçenek yalnızca, diğer tüm raporlar gibi bakiye değil fiyat gösteren yatırım raporları için kullanılır. Bu seçenek seçilirse fiyatlar yalnızca o tarih için gerçek bir fiyat varsa katılır; aksi takdirde 0 gösterilir. Grafikte değer atlanır. Bu seçenek kapalıysa bir dönem için var olan son fiyat gösterilir. Açıksa tabloda <quote
+>0</quote
+> gösterilir, grafikte ise eksik değerler için doğrusal ara değerleme yapılır. </para>
+    </listitem>
+  </itemizedlist>
+</para>
+</sect3>
+
+<sect3 id="details.reports.config.rowscolumns"
+><title
+>Satırlar/Sütunlar Alt Sekmesi</title>
+<para
+>Burada raporun satırlarının ve sütunlarının nasıl seçilip düzenleneceğini yapılandırırsınız. Bu sekme, yapılandırdığınız raporun biçemine bağlı olarak farklı yapılandırma seçenekleri sunar. </para>
+
+<screenshot>
+  <screeninfo
+>rapor yapılandırması rapor sekmesi satırlar/sütunlar alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reports_configuration_rowscolumns.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>rapor yapılandırması rapor sekmesi satırlar/sütunlar alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Gelir/gider ve net değer raporları için: <itemizedlist>
+    <listitem>
+      <para
+>Bütçeler: Tanımlı <link linkend="details.budgets"
+>bütçeniz</link
+> varsa birini seçebilir, ayrıca bütçe ile gerçekleşen tutarlar arasındaki farkların bir dönemden sonrakine aktarılıp aktarılmayacağını belirleyebilirsiniz</para>
+    </listitem>
+    <listitem>
+      <para
+>Toplamlar: Toplam tutarlar için bir satır ve/veya sütun görüntülenip görüntülenmeyeceğini seçin.</para>
+    </listitem>
+    <listitem>
+      <para
+>Satırlar: Raporun gelir ve gidere (kategoriler) mi yoksa varlık ve yükümlülük hesaplarına mı dayanacağını seçin.</para>
+    </listitem>
+    <listitem>
+      <para
+>Ayrıntı: Bu rapor için gereken ayrıntı düzeyini seçin.</para>
+      
+      <para
+>Aşağıdaki ayrıntı düzeyleri kullanılabilir: <itemizedlist>
+        <listitem
+><para
+>Tümü: Her kategoriyi veya hesabı göster.</para
+></listitem>
+        <listitem
+><para
+>Üst düzey: Yalnızca en üst düzeydeki kategorileri veya hesapları göster ve alttaki kategorilerin veya hesapların toplamlarını bu değerlerde topla.</para
+></listitem>
+        <listitem
+><para
+>Gruplar: Yalnızca gelir ve giderin veya varlık ve yükümlülüklerin toplamlarını göster.</para
+></listitem>
+        <listitem
+><para
+>Toplamlar: Yalnızca genel toplamları göster.</para
+></listitem>
+      </itemizedlist>
+      </para>
+    </listitem>
+
+    <listitem>
+      <para
+>Ayrıca planlı ve/veya havale işlemlerinin ve kullanılmayan hesapların veya kategorilerin katılıp katılmayacağını belirtebilirsiniz.</para>
+    </listitem>
+  </itemizedlist>
+</para>
+
+<para
+>İşlem raporları için: <itemizedlist>
+    <listitem>
+      <para
+>Şuna göre düzenle: Bu rapordaki işlemlerin nasıl gruplandırılacağını seçin.</para>
+    </listitem>
+    <listitem>
+      <para
+>Sütunları göster: Raporda hangi sütunların gösterileceğini seçin. Tarih ve işlem tutarı her zaman gösterilir.</para>
+    </listitem>
+    <listitem>
+      <para
+>Yalnızca vergi kategorilerini kat: Yalnızca vergiyle ilgili olarak imlenmiş kategorileri göster.</para>
+    </listitem>
+    <listitem>
+      <para
+>Yalnızca yatırım hesaplarını kat: Yalnızca yatırım hesaplarının işlemlerini göster.</para>
+    </listitem>
+    <listitem>
+      <para
+>Yalnızca kredi hesaplarını kat: Yalnızca kredi hesaplarının işlemlerini göster.</para>
+    </listitem>
+    <listitem>
+      <para
+>Havaleleri kat: Bu işaretlenmezse havale işlemleri işlem raporlarına katılmaz</para>
+    </listitem>
+    <listitem>
+      <para
+>Bölünmüş işlem ayrıntılarını gizle: Bu seçenek kullanılabilir olduğunda bölünmüş bir işlemin yalnızca toplam tutarının görüntüleneceğini belirtmenizi sağlar.</para>
+    </listitem>
+    <listitem>
+      <para
+>Toplamları gizle: Bunu seçmek, toplam satırlarının hesaplanmasını ve görüntülenmesini önler</para>
+    </listitem>
+  </itemizedlist>
+</para>
+</sect3>
+</sect2>
+
+<sect2 id="details.reports.config.chart"
+><title
+>Grafik Alt Sekmesi</title
+><para
+>Bu alt sekme, raporun grafik olarak görüntülendiğinde nasıl görüneceğini yapılandırmanızı sağlar. Grafik işlevlerinin daha ayrıntılı açıklaması için <link linkend="details.reports.charts"
+>Grafikler ve Çizelgeler</link
+> bölümüne bakın. </para>
+
+<screenshot>
+  <screeninfo
+>rapor yapılandırması rapor sekmesi grafik alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reports_configuration_chart.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>rapor yapılandırması rapor sekmesi grafik alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<itemizedlist>
+  <listitem>
+    <para
+>Grafik türü: İstenen grafiğin görsel biçimi.</para>
+  </listitem>
+  <listitem>
+    <para
+>Izgara çizgilerini göster: Grafiğe yatay ve dikey ızgara çizgilerinin yazdırılıp yazdırılmayacağı.</para>
+  </listitem>
+  <listitem>
+    <para
+>Değerleri grafik üzerine çiz: Seçilen veri noktaları için veri değerlerinin grafiğin üzerine yazdırılıp yazdırılmayacağı.</para>
+  </listitem>
+  <listitem>
+    <para
+>Grafiği varsayılan olarak göster: Bu raporun açıldığında önce grafik olarak görüntülenip görüntülenmeyeceği.</para>
+  </listitem>
+  <listitem>
+    <para
+>Logaritmik dikey eksen: normalde dikey eksen doğrusaldır.</para>
+  </listitem>
+  <listitem>
+    <para
+>Giderleri aşağı doğru çiz: normalde hem gelir hem de giderler yukarı doğru çizilir.</para>
+  </listitem>
+  <listitem>
+    <para
+>Çizgi genişliği: Grafikteki veri çizgilerinin piksel olarak belirtilen genişliği.</para>
+  </listitem>
+</itemizedlist>
+</sect2>
+
+<sect2 id="details.reports.config.range"
+><title
+>Erim Alt Sekmesi</title>
+<para
+>Erim alt sekmesinde, görüntülenen verilerin sınırlarını ve alt bölümlerini denetlemek için <guilabel
+>Tarih Erimi</guilabel
+> ve <guilabel
+>Tarih Erimi</guilabel
+> olmak üzere iki bölüm vardır. Bunun yalnızca görüntülemeyi denetlediğini unutmayın; &kmymoney; uygulamasının raporu oluşturmak için kullandığı verileri denetlemek için <link linkend="details.reports.config.report"
+>Süzgeç sekmesi</link
+> bölümüne bakın. </para>
+
+<screenshot>
+  <screeninfo
+>rapor yapılandırması rapor sekmesi erim alt sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reports_configuration_range.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>rapor yapılandırması rapor sekmesi erim alt sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<sect3
+><title
+>Tarih Erimi</title>
+<para
+><guilabel
+>Erim</guilabel
+> açılır listesinden açıklayıcı değerlerden birini seçmek, <guilabel
+>Başlangıç tarihi</guilabel
+> ve <guilabel
+>Bitiş tarihi</guilabel
+> tarih alanlarının değerlerini kendiliğinden ayarlar. Bu tarihlerden birini veya ikisini de geçersiz kılabilirsiniz; bu durumda ilk açılır liste <quote
+>Kullanıcı tanımlı</quote
+> gösterir. </para>
+
+<para
+><guilabel
+>Çevrimler</guilabel
+> açılır listesi, grafiğin tarih eksenindeki imlerin yerleşimini denetler. </para>
+</sect3>
+
+<sect3
+><title
+>Tarih Erimi</title>
+<para
+>Bu, dikey veri eksenindeki sınırları, imleri ve etiketleri denetlemenizi sağlar. <guilabel
+>Erim</guilabel
+> açılır listesinin varsayılan değeri <quote
+>Otomatik</quote
+>tir ve diğer alanlar için makul değerleri &kmymoney; uygulamasının seçmesini sağlar. <quote
+>Kullanıcı tanımlı</quote
+> seçerseniz diğer tüm alanları belirtmeniz gerekir. <guilabel
+>Başlangıç tarihi</guilabel
+> ve <guilabel
+>Bitiş tarihi</guilabel
+>, eksenin alt ve üst sınırlarını ayarlar. <guilabel
+>Majör çevrim uzunluğu</guilabel
+> ve <guilabel
+>Minör çevrim uzunluğu</guilabel
+>, eksen boyunca büyük ve küçük imlerin konumunu denetler. <guilabel
+>Etiket kesinliği</guilabel
+>, eksen boyunca görüntülenen sayılarda kullanılan ondalık basamak sayısını denetler. </para>
+</sect3>
+</sect2>
+
+<sect2
+><title
+>Süzgeç Sekmesi</title>
+<para
+>Süzgeç sekmesinde, &kmymoney; uygulamasının raporu hazırlamak için kullandığı verileri süzmek veya sınırlamak için kullanılabilen birkaç alt sekme vardır. Bunlar, işlem aramayı denetlemek için kullanılan alt sekmelerin aynısıdır. Bu sekmelerle ilgili ayrıntılar için lütfen <link linkend="details.search"
+>İşlem Arama</link
+> bölümüne bakın.</para>
+</sect2>
+
+<sect2 id="details.reports.config.plugin"
+><title
+>Rapor Eklentisi Yapılandırması</title>
+<para
+>Raporlar, perde arkasında aslında &kmymoney; içinde bir eklenti olarak gerçekleştirilmiştir ve <link linkend="details.settings.plugins.reports"
+>Rapor Görünümü Eklentisi Yapılandırması</link
+> iletişim kutusu aracılığıyla yapılandırılabilecek bazı ögeler vardır. </para>
+
+<screenshot>
+  <screeninfo
+>rapor eklentisi yapılandırması</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="reports_configuration_plugin.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>rapor eklentisi yapılandırması</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+><guilabel
+>En çok gösterilecek açıklama ögeleri sayısı</guilabel
+>, bir raporun grafik veya çizelge görüntüsünün göstergesinde listelenecek öge sayısını sınırlar. Göstergenin aksi takdirde ana görüntüyü bastıracağı kadar çok öge varsa bu yararlı olabilir. </para>
+
+<para
+><guilabel
+>Grafik çizgisi genişliği</guilabel
+>, bir raporun grafik görüntüsündeki çizgilerin piksel olarak varsayılan genişliğidir. </para>
+
+<para
+><guilabel
+>Grafik paleti</guilabel
+>, bir raporun grafik ve çizelge görüntülerinde kullanılan renk dizisi için seçenekler sunar. </para>
+
+<para
+>Raporların grafik ve çizelge görüntüleri HTML kullanılarak gösterildiğinden <guilabel
+>Varsayılan CSS dosyası</guilabel
+>, bu görüntüleri özelleştirmek için bir CSS dosyası sağlamanıza olanak verir. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.reports.charts"
+><title
+>Grafikler ve Çizelgeler</title>
+
+<sect2
+><title
+>Grafik Olarak Görüntüleme</title>
+<para
+>Birçok rapor hem metin hem de grafik biçiminde görüntülenebilir. Her iki durumda da aynı rapor yapılandırma parametreleri kullanılır. Rapor Görünümü’nün üstündeki <guibutton
+>Grafik</guibutton
+> veya <guibutton
+>Rapor</guibutton
+> düğmesine basarak metin ve grafik biçimleri arasında kolayca geçiş yapabilirsiniz. </para>
+
+<para
+>Lütfen bir grafikte görüntülemeyi seçtiğiniz veri miktarına dikkat edin. Dikkatli olmazsanız hem metin hem de grafik biçimleri için aynı yapılandırmanın kullanılması, bir grafiği görsel olarak karmaşık, çirkin ve bilgi vermeyen bir duruma getirebilir. &kmymoney;, grafiklerinizi okunabilir ve yararlı tutmanız için sizi zorlamaz! Ayrıca pek çok şey katılırsa bazı raporların hesaplanıp görüntülenmesinin uzun süreceğini unutmayın. </para>
+</sect2>
+
+<sect2
+><title
+>Kullanılabilir Grafik Türleri</title>
+
+<sect3
+><title
+>Çizgi Grafiği</title>
+<para
+>Çizgi grafiği, en basit grafik biçimlerinden biridir. Her dizi için bir çizgi bulunur. Dizi genellikle tek bir hesabın veya kategorinin zaman içindeki verileridir; daha çok ayrıntı için aşağıya bakın. Zaman dönemleri alt eksen boyunca uzanır, para birimi değerleri ise sol eksen boyuncadır. </para>
+
+<para
+>Her çizginin ayrıntı düzeyi, grafik yapılandırmasının <link linkend="details.reports.config.rowscolumns"
+>Satırlar/Sütunlar</link
+> alt sekmesinde denetlenir. <quote
+>Üst Düzey</quote
+> ayrıntı düzeyini seçerseniz en üstteki hesapların veya kategorilerin her biri için, altındaki tüm hesapların veya kategorilerin toplamını gösteren bir çizgi bulunur. <quote
+>Gruplar</quote
+> seçerseniz bunun yerine diğer ayarlara bağlı olarak gelir, gider, varlık veya yükümlülüklerin her biri için bir çizgi gösterilir. </para>
+</sect3>
+
+<sect3
+><title
+>Çubuk Grafiği</title>
+<para
+>Çubuk grafiği, her zaman diliminde her dizi için bir çubuk bulunması dışında tıpkı çizgi grafiği gibi çalışır. </para>
+</sect3>
+
+<sect3
+><title
+>Pasta Grafiği</title>
+<para
+>Pasta grafiği, kullanılabilen en basit grafik türüdür. Değerleri zaman içinde göstermek yerine yalnızca bir zaman diliminin verilerini gösterir. Bu grafik, seçili raporun yalnızca toplamlar sütunundaki verileri gösterir. Raporunuz, değerleri temel para birimine DÖNÜŞTÜRMEYECEK biçimde yapılandırılmışsa toplamlar sütunu olmaz; bu durumda bu rapor yararlı değildir. </para>
+</sect3>
+
+<sect3
+><title
+>Halka Grafiği</title>
+<para
+>Halka grafiği, rapordaki her zaman dilimi için bir <quote
+>halka</quote
+> bulunması dışında pasta grafiğine çok benzer. </para>
+</sect3>
+</sect2>
+</sect1>
+</chapter>

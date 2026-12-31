@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.budgets">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Colin.Wright; &Colin.Wright.mail; </author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+
+<title
+>Bütçeler</title>
+
+<sect1 id="details.budgets.define"
+><title
+>Bütçe Nedir?</title>
+<para
+>Bütçe, bir dönem için beklenen gelir ve giderlerin kategorilere ayrılmış listesidir. </para>
+
+<para
+>&kmymoney; bütçe olanağı, yıllık bütçeler oluşturmanızı sağlar. Herhangi bir yıl için birden çok bütçe oluşturulabilir. Tanımladığınız herhangi bir gelir veya gider kategorisi için aylık bütçe değerleri ayarlarsınız. Değerler, döneme bağlı olarak üç biçimde ayarlanabilir: </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Aylık</term>
+    <listitem
+><para
+>(Varsayılan) Bütçedeki her aya uygulanan tek bir değer belirtin</para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Yıllık</term>
+    <listitem
+><para
+>Bütçedeki aylara eşit olarak bölünecek tek bir değer belirtin</para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Bireysel</term>
+    <listitem>
+      <para
+>Her ay için ayrı değerler belirtin.</para>
+      <para
+>Bu, yıl boyunca düzensiz dağılan gelir ve giderler için kullanılır.</para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>&kmymoney;, gerçekleşen gelir ve giderleri girilen bütçelerle karşılaştıran bir dizi rapor sağlar. Bunlar <link linkend="budget.details.reports"
+>başka bir bölümde</link
+> daha ayrıntılı açıklanmıştır. </para>
+</sect1>
+
+<sect1 id="details.budgets.create"
+><title
+>Bütçeleriniz</title>
+<para
+>Bütçelerinize, &kmymoney; penceresinin sol tarafındaki Görünüm Seçicisi’nde ilgili simgeye tıklayarak görüntüleyebileceğiniz <guilabel
+>Bütçeler Görünümü</guilabel
+>’nden erişebilirsiniz. </para>
+
+<para
+>Bütçeler Görünümü’nde iki ana bölüm vardır. Solda, oluşturduğunuz bütçelerin bir listesi bulunur. Onun üzerinde bütçe oluşturma, yeniden adlandırma ve silme düğmeleri vardır. Sağda üç bölüm bulunur. En üstte Kategoriler Listesi yer alır. En altta, solda seçili bütçede, yukarıdaki Kategoriler Listesi’nde seçili kategoriye atanan tutarlar görüntülenir. Bu iki alanın arasında bütçeyi yönetmek için bazı ek denetimler vardır. </para>
+
+<sect2
+><title
+>Bütçeleri Görüntüleme, Oluşturma, Yeniden Adlandırma ve Silme</title>
+<para
+>Bütçeler Görünümü’nün sol bölümü, geçerli &kmymoney; dosyasındaki bütçelerin listesini görüntüler. Henüz bütçe oluşturulmadıysa liste boştur. Bütçe listesinin iki sütunu vardır: </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Ad</term>
+    <listitem>
+      <para
+>Bütçenin adı</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Yıl</term>
+    <listitem>
+      <para
+>Bütçenin malî yılı. Malî yılın başlangıç ayının ve gününün <link linkend="details.settings.general.global"
+>&kmymoney; Uygulamasını Yapılandır iletişim kutusunda</link
+> belirtilebileceğini unutmayın. Bir bütçenin malî yılını değiştirmek için yıla çift tıklayın. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>Seçili bütçenin değerleri sağda görüntülenir. Farklı bir bütçe seçmek için soldaki listede bütçe adına tıklayabilirsiniz. Alternatif olarak, liste odaktayken &Up; ve &Down; düğmelerini kullanarak farklı bir bütçe seçebilirsiniz. Bir bütçede değişiklik yapıp ardından farklı bir bütçe seçerseniz &kmymoney;, değişiklikleri kaydetmek mi yoksa atmak mı istediğinizi sorar. </para>
+
+<para
+>Bütçe listesinin üzerinde üç düğme vardır. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Yeni</term>
+    <listitem>
+      <para
+>Yeni, boş bir bütçe oluşturur. Yeni bütçenin varsayılan adı “Bütçe &lt;yıl&gt;” biçimindedir; burada &lt;yıl&gt;, geçerli malî yıldır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Yeniden Adlandır</term>
+    <listitem>
+      <para
+>Seçili bütçenin adını düzenler. Bütçe adını, listedeki ada çift tıklayarak da düzenleyebilirsiniz. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Sil</term>
+    <listitem>
+      <para
+>Seçili bütçeyi siler.</para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>Bir bütçeye sağ tıklanarak erişilen <guilabel
+>Bütçe Seçenekleri</guilabel
+> bağlam menüsünde ek seçenekler bulunur. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Yeni Bütçe</term>
+    <listitem>
+      <para
+>Yeni, boş bir bütçe oluşturur.</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Bütçeyi Yeniden Adlandır</term>
+    <listitem>
+      <para
+>Seçili bütçeyi yeniden adlandırır.</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Bütçeyi Sil</term>
+    <listitem>
+      <para
+>Seçili bütçeyi siler.</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Bütçeyi Kopyala</term>
+    <listitem>
+      <para
+>Seçili bütçenin bir kopyasını oluşturur. Yeni bütçenin adı “&lt;bütçe&gt; kopyası” olur; burada &lt;bütçe&gt;, kopyalanan bütçenin adıdır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Ön görü temelli bütçe</term>
+    <listitem>
+      <para
+>Bütçe tutarlarını &kmymoney; ön görü değerlerindeki verilere göre doldurur. Daha çok bilgi için <link linkend="details.forecast.define"
+>Ön Görüler</link
+> bölümüne bakın. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2
+><title
+>Kategoriler Listesi</title>
+<para
+>Kategoriler Listesi, gelir ve gider hesaplarının listesini görüntüler. (&kmymoney; içinde kategorilerin özel bir hesap türü olarak işlendiğini anımsayın.) &kmymoney; uygulamasının başka yerlerinde olduğu gibi liste bir ağaç yapısında düzenlenmiştir. Bir kategori içindeki alt kategorileri göstermek veya gizlemek için liste genişletilebilir veya daraltılabilir. Kategoriler Listesi’nin bir dizi sütunu vardır: </para>
+
+<para
+>Ad sütunu dışındaki tüm sütunlar, herhangi bir sütun başlığına sağ tıklanıp sütun adının yanındaki onay kutusu işaretlenerek veya işareti kaldırılarak gösterilebilir veya gizlenebilir. Her sütunun anlamıyla ilgili daha çok ayrıntı için <link linkend="details.categories.view"
+>Kategoriler Görünümü</link
+> bölümüne bakın. Aşağıda yalnızca bütçelerle özellikle ilgili sütunlar listelenmiştir; ancak tüm kategori sütunları görüntülenebilir. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Ad</term>
+    <listitem>
+      <para
+>Hesap (kategori) adı</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Tür</term>
+    <listitem>
+      <para
+>Kategori türü (gelir veya gider)</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Bakiye</term>
+    <listitem>
+      <para
+>Hesabın geçerli bakiyesi. Kategori yabancı bir para biriminde tanımlanmadıkça bu, kategoriler için boştur. Tanımlanmışsa Bakiye, kategorinin tanımlı para birimindeki değerini gösterir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Toplam Değer</term>
+    <listitem>
+      <para
+>Bütçedeki toplam yıllık değer. Bir kategorinin alt kategorileri varsa ve kategorinin alt kategori listesi daraltılmışsa görüntülenen değer, kategorinin ve tüm alt kategorilerinin değerlerinin toplamıdır. Bir kategori yabancı bir para biriminde tanımlanmışsa Toplam Değer, değeri temel para biriminde gösterir. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+<para
+>Kategoriler Listesi’nin altında birkaç denetim vardır. <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-gtk-floppy.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> <guibutton
+>Güncelle</guibutton
+> ve <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-edit-undo.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> <guibutton
+>Sıfırla</guibutton
+> düğmeleri aşağıda ayrıntılı açıklanmıştır. <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-zoom-out.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+></guiicon
+> daralt ve <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="icon-zoom-in.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+></guiicon
+> genişlet düğmeleri, Kategoriler Listesi’nin tümünü daraltır veya genişletir. </para>
+
+<para
+>Kategoriler Listesi iki yolla süzülebilir. <guilabel
+>Kullanılmayan bütçe kategorilerini gizle</guilabel
+> onay kutusunu işaretlemek, seçili bütçede kendisine veya herhangi bir alt kategorisine değer atanmamış kategorileri gizler. Bunun sağında etiketsiz bir metin kutusu vardır. Yalnızca bu kutuya yazılanı içeren kategoriler listelenir; ancak onların üst kategorileri de listelenir. </para>
+
+<para
+><guilabel
+>Kullanılmayan bütçe kategorilerini gizle</guilabel
+> ögesini veya süzgeç değerini değiştirmenin, görüntülenen kategori listesini büyük olasılıkla değiştireceğini unutmayın. Geçerli ayarlarla görüntülenmesi gereken tüm kategorileri görmek için listeyi yeniden genişletmeniz gerekebilir. </para>
+</sect2>
+
+<sect2
+><title
+>Atamalar</title>
+<para
+>Atamalar alanı, Kategoriler Listesi’nde seçili kategorinin değerlerini gösterir. </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Hesap</term>
+    <listitem>
+      <para
+>Seçili kategorinin adı. Kategori bir alt kategoriyse tam adı Kategori:Alt kategori biçiminde görüntülenir. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Toplam</term>
+    <listitem>
+      <para
+>Kategoriye atanan toplam yıllık değer.</para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Alt hesapları içer</term>
+    <listitem>
+      <para
+>Bu işaretlenirse raporlar, kategoriye ait alt kategorilerdeki gerçekleşen gelir veya giderleri alt kategori yerine kategori altında gösterir. </para>
+
+      <para
+>Bir alt kategorinin bütçede tanımlı bir değeri varsa gelir ve giderler alt kategori altında gösterilir. </para>
+
+      <para
+>Kategoriler Listesi’nde seçili kategorinin alt kategorileri daraltılmışsa Toplam Değer, tüm alt kategorilerinin toplam değerlerini gösterse de bu kutu işaretlenmedikçe veya kategoriye açıkça bir tutar atanmadıkça Atamalar alanındaki tutarlar yine de 0 gösterebilir. </para>
+
+      <para
+>Genel olarak ya bu kutuyu işaretleyip değerleri alt kategorilere değil kategoriye atarsınız ya da kutuyu işaretlemeyip değerleri kategoriye değil alt kategorilere atarsınız. Bu kutu işaretlendiğinde alt kategorilere atanmış tutarlar varsa bunlar kategoride toplanır. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Temizle</term>
+    <listitem>
+      <para
+>Bu düğmeye tıklamak, bütçelenen kategori değerini veya değerlerini sıfırlar. </para>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Dönem</term>
+    <listitem>
+      <para
+>Bu radyo düğmeleri, değerin uygulanacağı dönemi seçmenizi sağlar. </para>
+
+      <variablelist>
+	<varlistentry>
+	  <term
+>Aylık</term>
+	  <listitem>
+	    <para
+>Ay başına tutarı belirten tek bir değer girilir. Varsayılan ayar budur. </para>
+	  </listitem>
+	</varlistentry>
+
+	<varlistentry>
+	  <term
+>Yıllık</term>
+	  <listitem>
+	    <para
+>Yıl başına tutarı belirten tek bir değer girilir.</para>
+	  </listitem>
+	</varlistentry>
+
+	<varlistentry>
+	  <term
+>Bireysel</term>
+	  <listitem>
+	    <para
+>Değerler her takvim ayı için belirtilir. Bu, gider veya gelir yıl boyunca düzensiz dağıldığında kullanılır. </para>
+	  </listitem>
+	</varlistentry>
+      </variablelist>
+
+      <para
+>Hâlihazırda bir veya daha çok değer belirtilmişse ve dönem değiştirilirse &kmymoney;, yeni değerleri atamak için geçerli toplam yıllık değerin kullanılıp kullanılmayacağını sorar. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect2>
+
+<sect2
+><title
+>Güncelle ve Eski Hâline Döndür</title>
+<para
+>Bir bütçenin değerleri ilk değiştirildiğinde <guibutton
+>Güncelle</guibutton
+> ve <guibutton
+>Eski Hâline Döndür</guibutton
+> düğmeleri etkinleşir. Bütçede birden çok değişiklik yapılabilir. <guibutton
+>Güncelle</guibutton
+> düğmesine basmak değişiklikleri depolar ve bu düğmeleri devre dışı bırakır. </para>
+
+<para
+><guibutton
+>Kaydet</guibutton
+> düğmesi, yalnızca <guibutton
+>Güncelle</guibutton
+> düğmesi kullanılarak depolanmış değişiklikleri kaydeder. Dolayısıyla bir bütçeyi değiştirmiş ancak değişiklikleri henüz depolamamışsanız <guibutton
+>Kaydet</guibutton
+> düğmesi, değiştirilen bütçeyi etkilemez ve <guibutton
+>Güncelle</guibutton
+> ile <guibutton
+>Eski Haline Döndür</guibutton
+> düğmeleri etkin kalır. </para>
+
+<para
+>Eski hâline döndürme, son güncellemeden bu yana bütçede yapılan değişiklikleri geri alır ve <guibutton
+>Güncelle</guibutton
+> ile <guibutton
+>Eski Hâline Döndür</guibutton
+> düğmelerini devre dışı bırakır. </para>
+</sect2>
+</sect1>
+
+<sect1 id="budget.details.reports"
+><title
+>Bütçe Raporları</title>
+<para
+>&kmymoney;, gerçekleşen gelir ve giderleri bir bütçeyle karşılaştırmak için bir dizi rapor sağlar. Bunlar Raporlar’da “Bütçeleme” altında listelenir. İki tür bütçe raporu vardır: </para>
+
+<variablelist>
+  <varlistentry>
+    <term
+>Yalnızca bütçe</term>
+    <listitem
+><para
+>Bu raporlar bir bütçenin değerlerini görüntüler.</para>
+      <variablelist>
+        <varlistentry>
+          <term
+>Aylık Bütçe</term
+> 
+          <listitem>
+            <para
+>Bir bütçenin aylık değerlerini görüntüler.</para>
+          </listitem
+></varlistentry>
+        <varlistentry>
+          <term
+>Yıllık Bütçe</term
+> 
+          <listitem>
+            <para
+>Bir bütçenin aylık değerlerini yıllık toplamla birlikte görüntüler. </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </listitem>
+  </varlistentry>
+
+  <varlistentry>
+    <term
+>Bütçeye karşı gerçekleşen</term>
+    <listitem>
+      <para
+>Bu raporlar, bir bütçenin değerlerini gerçekleşen gelir ve giderlerle karşılaştırır. Her bütçe raporunda Bütçe, Gerçekleşen ve Fark sütunlarını bulabilirsiniz. Raporlar, gösterdikleri dönem bakımından birbirinden farklıdır. </para>
+      <variablelist>
+        <varlistentry>
+          <term
+>Bu Yıl Bütçeye Karşı Gerçekleşen</term
+> 
+          <listitem>
+            <para
+>Yıl başından bugüne kadar</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term
+>Bu Yıl Bütçeye Karşı Gerçekleşen (Aya Kadar)</term
+> 
+          <listitem>
+            <para
+>Yıl başından önceki ayın son gününe kadar </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term
+>Aylık Bütçelenene Karşı Gerçekleşen</term
+> 
+          <listitem>
+            <para
+>Yıl başından geçerli ayın son gününe kadar </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term
+>Yıllık Bütçelenene Karşı Gerçekleşen</term
+> 
+          <listitem>
+            <para
+>1 Ocak’tan 31 Aralık’a kadar</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term
+>Yıllık Bütçelenene Karşı Gerçekleşen (Grafik)</term
+> 
+          <listitem>
+            <para
+>Önceki raporla aynıdır; ancak varsayılan olarak grafiği gösterir </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+
+      <para
+>Bu raporlar, diğer seçeneklerin yanı sıra tarih aralığı ve bütçe değiştirilerek özel raporlar oluşturmak için bir temel sağlar. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</sect1>
+</chapter>

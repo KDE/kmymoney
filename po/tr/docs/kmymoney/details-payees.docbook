@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter id="details.payees">
+<chapterinfo>
+  <authorgroup>
+    <author
+>&Roger.Lum; &Roger.Lum.mail; </author>
+    <author
+>&Ace.Jones; &Ace.Jones.mail; </author>
+    <author
+>&Michael.Carpino; &Michael.Carpino.mail;</author>
+    <author
+>&Jack.H.Ostroff; &Jack.H.Ostroff.mail; </author>
+  </authorgroup>
+  <date
+>2024‒12‒01</date>
+  <releaseinfo
+>5.2.0</releaseinfo>
+</chapterinfo>
+<title
+>Alacaklılar</title>
+
+<para
+>Alacaklılar, para verdiğiniz kişileri veya kuruluşları temsil eder. Ödeyenler ise para aldığınız kişi veya kuruluşlardır. &kmymoney; içinde aynı biçimde işlenirler ve yalnızca paranın hareket yönüyle ayırt edilirler. Tek bir kişinin veya kuruluşun hem alacaklı hem de ödeyen olması olanaklıdır. Buna örnek, size maaş ödeyen ancak iş yerindeki kafeteryada öğle yemeği yediğinizde sizin para ödeyebileceğiniz işvereninizdir. Bu işlem türlerinin ikisi için aynı alacaklıyı kullanmak veya onları ayrı izlemek istiyorsanız ayrı bir alacaklı ve ödeyen oluşturmak tümüyle size kalmıştır. </para>
+
+<sect1 id="details.payees.view"
+><title
+>Alacaklılar Görünümü</title>
+
+<para
+>Alacaklılar Görünümü, işlemlerde yer alan tüm alacaklılar ve ödeyenler hakkında ayrıntılı bilgi sağlar. &kmymoney;, var olan tüm işlemlerdeki alacaklılar ve ödeyenler hakkındaki bilgileri depolar. Bu, tam adı yazmak zorunda kalmak yerine bir listeden alacaklı seçmeyi olanaklı kılar ve yanlış yazma veya yanlış ad girme olasılığını da azaltır. </para>
+
+<screenshot>
+  <screeninfo
+>alacaklılar görünümü</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="payeeview.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>alacaklılar görünümü</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Künyeler Görünümü gibi Alacaklılar Görünümü de iki ana alana ayrılmıştır: solda alacaklılar ve ödeyenler listesi, sağda ayrıntı alanı. </para>
+
+<para
+>Alacaklılar Görünümü iki ana alana ayrılmıştır: solda alacaklılar ve ödeyenler listesi, sağda ayrıntı alanı. <guilabel
+>Alacaklılarınız</guilabel
+> bölümü; alacaklı eklemeyi, silmeyi, yeniden adlandırmayı ve birleştirmeyi sağlar. Ayrıntı alanında, listede seçili alacaklının işlemlerini, adresini, eşleştirme bilgilerini, varsayılan kategorisini ve hesap numaralarını gösteren birkaç sekme vardır. Ayrıca bir işlemin not alanındaki alacaklıya özgü içerik ile yerel dosya yolları veya uzak URL’ler arasında bağlantılar oluşturulabilir ve yönetilebilir. </para>
+
+<para
+>Ayrıntı alanında birkaç sekme vardır: İşlemler, Adres, Eşleştirme, Varsayılan Kategori, Hesap Numaraları ve Bağlantı Eşleştirme. Bunların her biri aşağıdaki kısımlarda açıklanmıştır. </para>
+
+<sect2
+><title
+>Alacaklı veya Ödeyen Ekleme</title>
+<para
+>Bir alacaklı veya ödeyen eklemek için <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="list-add-user.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+>Yeni Alacaklı düğmesine tıklayın. Bu, <quote
+>Yeni Alacaklı</quote
+> adında yeni bir alacaklı oluşturur. Ayrıca var olan herhangi bir alacaklıya sağ tıklayıp <guimenuitem
+>Alacaklı Ekle</guimenuitem
+> ögesini seçebilirsiniz. </para>
+</sect2>
+
+<sect2
+><title
+>Alacaklıyı veya Ödeyeni Yeniden Adlandırma</title>
+<para
+>Bir alacaklıyı veya ödeyeni yeniden adlandırmak için alacaklıyı seçin (ada sol tıklayın) ve <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="user-group-properties.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+>Alacaklıyı Yeniden Adlandır düğmesine tıklayın. Ada çift tıklayabilir veya sağ tıklayıp <guimenuitem
+>Alacaklıyı Yeniden Adlandır</guimenuitem
+> ögesini de seçebilirsiniz. Ad düzenlenebilir duruma gelir. Adı değiştirmek, göründüğü tüm işlemlerdeki adı etkiler. </para>
+</sect2>
+
+<sect2
+><title
+>Alacaklıyı veya Ödeyeni Silme</title>
+<para
+>Bir alacaklıyı veya ödeyeni kaldırmak için onu seçip <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="list-remove-user.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> Alacaklıyı Sil düğmesine tıklayın veya ada sağ tıklayıp <guimenuitem
+>Alacaklıyı Sil</guimenuitem
+> ögesini seçin. Alacaklının işlemleri varsa onları farklı bir alacaklıya yeniden atamanızı sağlayan bir iletişim kutusu ve silinen adı yeni alacaklının eşleştirme listesine ekleyecek bir onay kutusu sunulur. </para>
+</sect2>
+
+<sect2 id="details.payees.merging"
+><title
+>Alacaklıları Birleştirme</title>
+<para
+>İki alacaklıyı birleştirmek için birini seçin (ada sol tıklayın), ardından diğerini seçin (<keycombo
+>&Ctrl;<mousebutton
+>sol tıklama</mousebutton
+></keycombo
+>). Ardından <guiicon
+> <inlinemediaobject
+> <imageobject
+> <imagedata fileref="merge.svg" format="SVG"/> </imageobject
+> </inlinemediaobject
+> </guiicon
+> Alacaklıları Birleştir düğmesine tıklayabilir veya seçili alacaklılardan birine sağ tıklayıp <guilabel
+>Alacaklıları Birleştir</guilabel
+> ögesini seçebilirsiniz. Seçili alacaklıları gerçekten birleştirmek isteyip istemediğinizi soran bir açılır pencere çıkar. <guibutton
+>Evet</guibutton
+> düğmesine tıklarsanız birleştirilen veriler için alacaklının adını belirteceğiniz başka bir açılır pencere çıkar. Birleştirmek için seçtiğiniz alacaklıların (aslında ikiden çok seçebilirsiniz) adlarını içeren bir açılır liste bulunur; tümüyle yeni bir ad yazmanıza da izin verilir. Birleştirilen alacaklıların adlarını yeni alacaklının eşleştirme listesine ekleyecek bir onay kutusu da vardır. </para>
+</sect2>
+</sect1>
+
+<sect1 id="details.payees.transactionhistory"
+><title
+>Bir Alacaklının İşlemlerini Görüntüleme</title>
+<para
+>Belirli bir alacaklıyla ilişkili tüm işlemleri görüntülemek için alacaklıyı listeden, ayrıntı alanından da <guilabel
+>İşlemler</guilabel
+> sekmesini seçin. Belirli bir işleme çift tıklamak, o işlemi ilgili hesap bağlamında düzenlemenizi sağlar. Bir işleme sağ tıklamak, o işlem seçili olarak doğrudan ilgili hesabın defterine gitme yeteneği dâhil uygun eylemleri içeren bir bağlam menüsü açar. </para>
+
+<screenshot>
+  <screeninfo
+>alacaklılar görünümü işlem sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="payee_history.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>alacaklılar görünümü işlem sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect1>
+  
+<sect1 id="details.payees.details"
+><title
+>Ek Alacaklı Ayrıntıları</title>
+
+<sect2
+><title
+>Alacaklının Kişisel Bilgileri</title>
+<para
+>Belirli bir alacaklıyla ilişkili kişisel bilgileri görüntülemek ve düzenlemek için alacaklıyı listeden seçin ve Adres sekmesini seçin. Buna kişisel bilgi desek de alacaklı bir şirket veya başka bir kuruluş olduğunda da geçerlidir. Adres bilgilerinin yanı sıra seçili alacaklıyla ilgili telefon numarası, e-posta adresi ve notlar da depolayabilirsiniz. Bu bilgileri değiştirmek için doğrudan ayrıntı alanını düzenleyin ve bitirdiğinizde <guibutton
+>Güncelle</guibutton
+> düğmesine basın. </para>
+
+<screenshot>
+  <screeninfo
+>alacaklılar görünümü kişisel bilgiler sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="payee_info.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>alacaklılar görünümü kişisel bilgiler sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+</sect2>
+
+<sect2 id="details.payees.details.matching"
+><title
+>İşlem Eşleştirme Ayarları</title>
+
+<sect3
+><title
+>Genel Görünüm</title>
+<para
+>&kmymoney;, içe aktarılan işlemlere uygun alacaklıyı kendiliğinden atayabilir. Bu, bankanızdan işlem içe aktarırken alacaklı adında gereksiz ek karakterler olduğunda veya daha kötüsü alacaklı adları değiştiğinde kullanışlı olabilir. İşlemleri belirli bir alacaklıyla eşleştirebilme yeteneği, defterde ve raporlarda alacaklıların tutarlı adlandırılmasına yardımcı olur. </para>
+
+<para
+>Örneğin aylık ipotek ödemenizin bankanızdan bir ay <quote
+>SUN TRUST BANK, MAPLE VALLEY, GA 111506</quote
+>, sonraki ay ise <quote
+>SUN TRUST BANK MAPLE VALLEY, GA 121606</quote
+> olarak geldiğini varsayalım. Bu işlemlerin ikisinin de <quote
+>Sun Trust</quote
+> alacaklınıza atanmasını istersiniz. Bu durumda işlem eşleştirme özelliği tam size göredir! </para>
+</sect3>
+
+<sect3
+><title
+>Alacaklı Eşleştirmeyi Ayarlama</title>
+<screenshot>
+  <screeninfo
+>alacaklılar görünümü eşleştirme sekmesi</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="payee_match.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+      <phrase
+>alacaklılar görünümü eşleştirme sekmesi</phrase>
+    </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Eşleştirme sekmesinde, bu alacaklı için içe aktarılan işlemlerin eşleştirme ayarlarını yapabilirsiniz. <guilabel
+>Eşleşme yöntemi</guilabel
+> açılır listesinden dört seçenekten birini seçebilirsiniz. </para>
+
+<itemizedlist>
+  <listitem>
+    <para
+><emphasis
+>Eşleştirme yok</emphasis
+>: Bu, bu alacaklı için eşleştirme özelliğini devre dışı bırakır. Tüm alacaklılar için varsayılan ayar budur. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><emphasis
+>Alacaklı adını eşleştir (kısmi)</emphasis
+>: Bu, özelliği alacaklının kısmi ad eşleşmesine göre etkinleştirir ve eşleştirme anahtarı olarak alacaklı adının kendisini kullanır. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><emphasis
+>Alacaklı adını eşleştir (tam)</emphasis
+>: Bu, özelliği alacaklının tam eşleşmesine göre etkinleştirir. Bu yöntemi, iş yeri adı aynı ancak konumları farklı olan alacaklıları izlemek istediğinizde kullanabilirsiniz. </para>
+  </listitem>
+
+  <listitem>
+    <para
+><emphasis
+>Aşağıda listelenen bir adla eşleştir</emphasis
+>: Bu, bir alacaklı için birden çok farklı veya isteğe bağlı ada göre eşleştirmeyi etkinleştirir. Bu eşleştirme yeteneğini, farklı iş yeri adları olan belirli bir alacaklınız olduğunda ancak bu adlardan herhangi biriyle tanımlanan tüm içe aktarılan işlemlerin &kmymoney; içindeki tek bir alacaklıyla ilişkilendirilmesini istediğinizde kullanırsınız. </para>
+    <para
+>Bu yöntemin başka bir kullanımı, ayrı izlemek isteyecek kadar sık kullandığınız bir iki market dışındaki tüm marketleri gruplandırmak üzere “Diğer marketler” için bir alacaklı istemenizdir. Farklı mağazaların her birinin adını eşleştirme listesine girersiniz; hepsi aynı alacaklıyla eşleştirilir. </para>
+  </listitem>
+</itemizedlist>
+
+<para
+>Bu seçeneklerin herhangi birinde, <guilabel
+>BÜYÜK/küçük Harf Yok Say</guilabel
+> ögesini işaretleyip işaretlememenize bağlı olarak alacaklı adının yazılışında büyük/küçük harf duyarlılığının yok sayılıp sayılmayacağını seçebilirsiniz. </para>
+</sect3>
+
+<sect3
+><title
+>İşlemleri İçe Aktarma</title>
+<para
+>Ayarladığınız eşleştirme anahtarları, bir dosyadan veya çevrim içi kaynaktan QIF, CSV, OFX veya AqBanking kullanarak işlem içe aktardığınızda dikkate alınır. Alacaklılarınızdan birinin eşleştirme anahtarı, içe aktarılan işlemin alacaklısının herhangi bir yerinde bulunursa listenizdeki ilgili alacaklı o işleme atanır. Dolayısıyla <quote
+>Sun Trust</quote
+> eşleştirme anahtarı, <quote
+>SUN TRUST BANK MAPLE VALLEY,GA</quote
+> ve hatta <quote
+>MORGEN SUN TRUST&amp;LOAN</quote
+> ile eşleşir. Bu nedenle eşleştirme anahtarlarınızı dikkatle seçin. </para>
+
+<note>
+  <para
+>Bir işlemin alacaklısı birden çok eşleştirme anahtarıyla eşleşirse davranış tanımsızdır. &kmymoney;, eşleşen alacaklılardan birini rastgele seçer. </para>
+</note>
+
+</sect3>
+</sect2>
+</sect1>
+
+<sect1 id="details.payees.linkmatching"
+><title
+>Bağlantı Eşleştirmeyi Yönetme</title>
+
+<para
+>Bu sekme, örneğin faturaları veya diğer belgeleri erişilebilir kılmak üzere bir işlemin not alanının bir bölümünü uzak veya yerel bir URL’ye bağlamak için kullanılabilir. </para>
+
+<para
+>Sekme, bir dizgi ve bir URL şablonu için girdi alanları içerir. Belirtilen dizgi, bu alacaklıyla ilişkili işlemlerin not alanına uygulanan bir düzenli ifade olarak işlenir ve elde edilen metin, URL şablonunda belirlenen konumlara eklenir. <screenshot>
+  <screeninfo
+>Bağlantı eşleştirme sekmesi</screeninfo>
+    <mediaobject>
+      <imageobject>
+        <imagedata fileref="payee_link-matching.png" format="PNG"/>
+      </imageobject>
+    </mediaobject>
+</screenshot>
+</para>
+
+<para
+>Elde edilen URL, ilgili işlemler için genel defterde (“Ayrıntı” sütununa bakın) ve not giriş alanının sol altındaki ayrıntı görünümünde bağlantı olarak görüntülenir. </para>
+
+<screenshot>
+  <screeninfo
+>Bağlantıyı genel defterde göster</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="payee_link-matching-ledger.png" format="PNG"/>
+    </imageobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Bağlantıya, bir işlemin bağlam menüsündeki “URL Aç” menü ögesi veya bir klavye kısayolu aracılığıyla da erişilebilir. </para>
+<screenshot>
+  <screeninfo
+>İşlem bağlam menüsünü göster</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="payee_link-matching-open-url.png" format="PNG"/>
+    </imageobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>İlişkili klavye kısayolu <link linkend="reference.menus.settings.help"
+>Ayarlar ve Yardım Menüsü</link
+>’nde yapılandırılabilir. </para>
+<screenshot>
+  <screeninfo
+>URL açmak için klavye kısayolunu göster</screeninfo>
+  <mediaobject>
+    <imageobject>
+      <imagedata fileref="shortcut-payee-open-url.png" format="PNG"/>
+    </imageobject>
+  </mediaobject>
+</screenshot>
+
+<sect2 id="details.payees.linkmatching.pattern"
+><title
+>İpuçları</title>
+<para
+>Perl uyumlu düzenli ifadelerle eşleşmesi gereken bulunan dizgiler, URL şablonunda desteklenen yer tutucuların yerine eklenir. Basit örnekler şunlardır: <itemizedlist>
+    <listitem
+><para
+>\d+\b — bir veya daha çok basamak ve ardından bir sözcük sınırı.</para
+></listitem>
+    <listitem
+><para
+>\d{2,4}\b — 2 ile 4 arası basamak ve ardından bir sözcük sınırı</para
+></listitem>
+    <listitem
+><para
+>\d{3}-d{6}\b — 3 basamak, ardından bir kısa çizgi ve 6 basamak, ardından bir sözcük sınırı</para
+></listitem>
+  </itemizedlist>
+</para>
+
+<para
+>Desteklenen yer tutucular şunlardır: <itemizedlist
+> <listitem
+><para
+>%1 — bulunan ilk ifade</para
+></listitem
+> <listitem
+><para
+>%2 — bulunan ikinci ifade (isteğe bağlı)</para
+></listitem
+> </itemizedlist
+> Birbirinden bağımsız iki dizgi kullanılırken dizgideki tek tek ifadeler ayraçlarla ayrılır, &eg; <code
+>(..)...(..)</code
+>. </para>
+
+<para
+>Ayrıca URL şablonunda ön tanımlı değişkenler kullanılabilir. Şu anda desteklenen değişkenler şunlardır: <itemizedlist
+> <listitem
+> <para
+>%year — ilgili işlemin tarihindeki yıl</para>
+    </listitem>
+  </itemizedlist>
+</para>
+</sect2>
+</sect1>
+</chapter>
