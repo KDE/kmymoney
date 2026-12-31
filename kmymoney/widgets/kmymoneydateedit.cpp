@@ -399,20 +399,85 @@ public:
         };
 
         if (keyEvent->text().length() > 0) {
-            const auto ch(keyEvent->text().at(0));
+            QDate date;
+            const auto key = keyEvent->key();
 
-            // prevent two delimiters in a row and simply
-            // fake an overwrite and select the next section
-            if (isValidDelimiter(ch)) {
-                if (isDelimiterAtPos(pos)) {
-                    selectNextPart(sectionByCursorPos());
-                    dropKey = true;
+            switch (key) {
+            case Qt::Key_Colon:
+            case Qt::Key_Semicolon:
+                if (q->isValid()) {
+                    adjustDate(-1, QDateEdit::YearSection);
                 }
-            } else if (ch.toLower() == QLatin1Char('t')) {
+                break;
+
+            case Qt::Key_QuoteDbl:
+            case Qt::Key_Apostrophe:
+                if (q->isValid()) {
+                    adjustDate(1, QDateEdit::YearSection);
+                }
+                break;
+
+            case Qt::Key_Plus:
+            case Qt::Key_Minus:
+            case Qt::Key_Equal:
+                if (q->isValid()) {
+                    adjustDate(key != Qt::Key_Minus ? 1 : -1, QDateEdit::DaySection);
+                }
+                break;
+
+            case Qt::Key_M:
+                date = fixupDate();
+                if (date.isValid()) {
+                    setDate(QDate(date.year(), date.month(), 1));
+                    selectSection(QDateEdit::MonthSection);
+                }
+                break;
+
+            case Qt::Key_H:
+                date = fixupDate();
+                if (date.isValid()) {
+                    setDate(QDate(date.year(), date.month(), date.daysInMonth()));
+                    selectSection(QDateEdit::MonthSection);
+                }
+                break;
+
+            case Qt::Key_Y:
+                date = fixupDate();
+                if (date.isValid()) {
+                    setDate(QDate(date.year(), 1, 1));
+                    selectSection(QDateEdit::YearSection);
+                }
+                break;
+
+            case Qt::Key_R:
+                date = fixupDate();
+                if (date.isValid()) {
+                    setDate(QDate(date.year(), 12, 31));
+                    selectSection(QDateEdit::YearSection);
+                }
+                break;
+
+            case Qt::Key_T:
                 setDate(QDate::currentDate());
                 Q_EMIT q->dateValidityChanged(QDate::currentDate());
                 selectSection(m_settings->initialSection);
-                dropKey = true;
+                break;
+
+            default:
+                // prevent two delimiters in a row and simply
+                // fake an overwrite and select the next section
+                const auto ch(keyEvent->text().at(0));
+                if (isValidDelimiter(ch)) {
+                    if (isDelimiterAtPos(pos)) {
+                        selectNextPart(sectionByCursorPos());
+                        dropKey = true;
+                    }
+                } else if (ch.toLower() == QLatin1Char('t')) {
+                    setDate(QDate::currentDate());
+                    Q_EMIT q->dateValidityChanged(QDate::currentDate());
+                    selectSection(m_settings->initialSection);
+                    dropKey = true;
+                }
             }
         }
 
@@ -616,19 +681,14 @@ void KMyMoneyDateEdit::keyPressEvent(QKeyEvent* keyEvent)
         }
     }
 
+    const QDate oldDate = d->fixupDate();
+    date = oldDate;
+
     switch (key) {
     case Qt::Key_Down:
     case Qt::Key_Up:
         if (isValid()) {
             d->adjustDate(key == Qt::Key_Up ? 1 : -1, d->sectionByCursorPos());
-        }
-        break;
-
-    case Qt::Key_Plus:
-    case Qt::Key_Minus:
-    case Qt::Key_Equal:
-        if (isValid()) {
-            d->adjustDate(key != Qt::Key_Minus ? 1 : -1, QDateEdit::DaySection);
         }
         break;
 
@@ -646,30 +706,13 @@ void KMyMoneyDateEdit::keyPressEvent(QKeyEvent* keyEvent)
         }
         break;
 
-    case Qt::Key_Colon:
-    case Qt::Key_Semicolon:
-        if (isValid()) {
-            d->adjustDate(-1, QDateEdit::YearSection);
-        }
-        break;
-
-    case Qt::Key_QuoteDbl:
-    case Qt::Key_Apostrophe:
-        if (isValid()) {
-            d->adjustDate(1, QDateEdit::YearSection);
-        }
-        break;
-
     case Qt::Key_PageDown:
-        date = d->fixupDate();
         break;
     case Qt::Key_PageUp:
-        date = d->fixupDate();
         break;
 
     case Qt::Key_Enter:
     case Qt::Key_Return:
-        date = d->fixupDate();
         if (!date.isValid()) {
             KMessageBox::error(this, i18nc("@info", "The date you entered is invalid"));
             keyEvent->accept();
@@ -700,44 +743,6 @@ void KMyMoneyDateEdit::keyPressEvent(QKeyEvent* keyEvent)
         QComboBox::keyPressEvent(keyEvent);
         break;
 
-    case Qt::Key_M:
-        date = d->fixupDate();
-        if (date.isValid()) {
-            setDate(QDate(date.year(), date.month(), 1));
-            d->selectSection(QDateEdit::MonthSection);
-        }
-        break;
-
-    case Qt::Key_H:
-        date = d->fixupDate();
-        if (date.isValid()) {
-            setDate(QDate(date.year(), date.month(), date.daysInMonth()));
-            d->selectSection(QDateEdit::MonthSection);
-        }
-        break;
-
-    case Qt::Key_Y:
-        date = d->fixupDate();
-        if (date.isValid()) {
-            setDate(QDate(date.year(), 1, 1));
-            d->selectSection(QDateEdit::YearSection);
-        }
-        break;
-
-    case Qt::Key_R:
-        date = d->fixupDate();
-        if (date.isValid()) {
-            setDate(QDate(date.year(), 12, 31));
-            d->selectSection(QDateEdit::YearSection);
-        }
-        break;
-
-    case Qt::Key_T:
-        d->setDate(QDate::currentDate());
-        Q_EMIT dateValidityChanged(QDate::currentDate());
-        d->selectSection(d->m_settings->initialSection);
-        break;
-
     default:
         d->processKeyPress(keyEvent);
         break;
@@ -746,6 +751,11 @@ void KMyMoneyDateEdit::keyPressEvent(QKeyEvent* keyEvent)
         d->m_lastKeyPressWasEscape = true;
         QComboBox::keyPressEvent(keyEvent);
         break;
+    }
+
+    date = d->fixupDate();
+    if (date != oldDate) {
+        Q_EMIT dateValidityChanged(date);
     }
 }
 
@@ -793,9 +803,15 @@ void KMyMoneyDateEdit::inputMethodEvent(QInputMethodEvent* event)
     if (!lineEdit()->isReadOnly() && event->preeditString().isEmpty() && event->replacementLength() == 0 && event->commitString().length() == 1) {
         const auto ch = event->commitString().at(0);
         const int key = ch.unicode();
+        const auto oldDate = d->fixupDate();
 
         QKeyEvent keyEvent(QEvent::KeyPress, key, Qt::NoModifier, event->commitString());
         d->processKeyPress(&keyEvent);
+
+        const auto date = d->fixupDate();
+        if (date != oldDate) {
+            Q_EMIT dateValidityChanged(date);
+        }
         event->accept();
         return;
     }
