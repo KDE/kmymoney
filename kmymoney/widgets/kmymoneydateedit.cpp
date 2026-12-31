@@ -171,6 +171,8 @@ public:
                 ++partIndex;
             } else if (!m_invalidDelims.contains(ch) && (partIndex < parts.size())) {
                 parts[partIndex].append(ch);
+            } else if (m_invalidDelims.contains(ch)) {
+                continue;
             } else {
                 parts.clear();
                 break;
