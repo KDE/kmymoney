@@ -497,6 +497,12 @@ public:
 
     MyMoneyAccount account(int cnt = 1) const;
     MyMoneyAccount transferAccount() const;
+
+    /**
+     * Returns the date when @a transactions occurrences are executed
+     * after the latest payment (@sa lastPayment()). In case lastPayment()
+     * is invalid takes startDate() as the first payment.
+     */
     QDate dateAfter(int transactions) const;
 
     bool isOverdue() const;

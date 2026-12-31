@@ -112,7 +112,7 @@ void MyMoneyScheduleTest::testAddHalfMonths()
     s.setStartDate(QDate(2007, 1, 1));
     s.setOccurrence(Schedule::Occurrence::EveryHalfMonth);
     s.setNextDueDate(s.startDate());
-    s.setLastPayment(s.startDate());
+    s.setLastPayment(QDate());
 
     QString format("yyyy-MM-dd");
     QCOMPARE(s.nextPayment(s.nextDueDate()).toString(format), QLatin1String("2007-01-16"));
@@ -1177,7 +1177,7 @@ void MyMoneyScheduleTest::testNextPaymentWithSimpleOccurrence()
     s.setOccurrencePeriod(Schedule::Occurrence::EveryFourWeeks);
     s.setOccurrenceMultiplier(1);
     s.setNextDueDate(s.startDate());
-    s.setLastPayment(s.startDate());
+    s.setLastPayment(QDate());
 
     QCOMPARE(s.nextPayment(s.nextDueDate()), QDate(2026, 2, 2));
     QCOMPARE(s.dateAfter(3), QDate(2026, 3, 2));
@@ -1187,7 +1187,7 @@ void MyMoneyScheduleTest::testNextPaymentWithSimpleOccurrence()
     c.setStartDate(QDate(2026, 1, 5));
     c.setOccurrence(Schedule::Occurrence::EveryFourWeeks);
     c.setNextDueDate(c.startDate());
-    c.setLastPayment(c.startDate());
+    c.setLastPayment(QDate());
     QCOMPARE(c.occurrence(), Schedule::Occurrence::Weekly);
     QCOMPARE(c.occurrenceMultiplier(), 4);
     QCOMPARE(s.nextPayment(s.nextDueDate()), c.nextPayment(c.nextDueDate()));
@@ -1201,5 +1201,21 @@ void MyMoneyScheduleTest::testNextPaymentWithSimpleOccurrence()
     m.setNextDueDate(m.startDate());
     m.setLastPayment(m.startDate());
     QCOMPARE(m.nextPayment(m.nextDueDate()), QDate(2026, 3, 15));
-    QCOMPARE(m.dateAfter(3), QDate(2026, 5, 15));
+    QCOMPARE(m.dateAfter(2), QDate(2026, 5, 15));
+}
+
+void MyMoneyScheduleTest::testNumberOfPaymentsRemaining()
+{
+    MyMoneySchedule s;
+    s.setStartDate(QDate(2025, 12, 31));
+    s.setOccurrencePeriod(Schedule::Occurrence::Yearly);
+    s.setOccurrenceMultiplier(1);
+    s.setNextDueDate(s.startDate());
+    // no payments made
+    s.setLastPayment(QDate());
+    QCOMPARE(s.dateAfter(10), QDate(2034, 12, 31));
+
+    // two payments made
+    s.setLastPayment(QDate(2026, 12, 31));
+    QCOMPARE(s.dateAfter(8), QDate(2034, 12, 31));
 }
