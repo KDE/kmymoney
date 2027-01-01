@@ -57,9 +57,10 @@
   </CURRENCIES>
   <PRICES/>
   <REPORTS>
-    <REPORT id="R000001" type="querytable 1.15" group="Transactions" name="Collections" comment="Custom Report" convertcurrency="1" favorite="0" skipZero="0" datelock="yeartodate" rowtype="payee" querycolumns="" tax="0" propBudgetDiff="0" investments="0" loans="0" hidetransactions="0" showcolumntotals="1" detail="all" includestransfers="0">
+    <REPORT id="R000001" type="querytable 1.15" group="Transactions" name="Collections" comment="Custom Report" convertcurrency="1" favorite="0" skipZero="0" datelock="userdefined" rowtype="payee" querycolumns="" tax="0" propBudgetDiff="0" investments="0" loans="0" hidetransactions="0" showcolumntotals="1" detail="all" includestransfers="0">
       <TYPE type="payments"/>
       <ACCOUNT id="A000002"/>
+      <DATES from="2026-01-01" to="2026-12-31"/>
     </REPORT>
   </REPORTS>
   <BUDGETS/>

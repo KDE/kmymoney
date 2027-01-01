@@ -80,8 +80,9 @@
   </CURRENCIES>
   <PRICES/>
   <REPORTS>
-    <REPORT id="R000001" type="querytable 1.15" group="Transactions" name="Transaction by payee (Customised)" comment="Demonstrates bug 511104" convertcurrency="1" favorite="1" skipZero="0" datelock="yeartodate" rowtype="payee" querycolumns="number,category,tag" tax="0" propBudgetDiff="0" investments="0" loans="0" hidetransactions="0" showcolumntotals="1" detail="all" includestransfers="0">
+    <REPORT id="R000001" type="querytable 1.15" group="Transactions" name="Transaction by payee (Customised)" comment="Demonstrates bug 511104" convertcurrency="1" favorite="1" skipZero="0" datelock="userdefined" rowtype="payee" querycolumns="number,category,tag" tax="0" propBudgetDiff="0" investments="0" loans="0" hidetransactions="0" showcolumntotals="1" detail="all" includestransfers="0">
       <TAG id="G000001"/>
+      <DATES from="2026-01-01" to="2026-12-31"/>
     </REPORT>
   </REPORTS>
   <BUDGETS/>
