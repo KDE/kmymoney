@@ -3,6 +3,7 @@
         "Authors": [
             {
                 "Name": "Roger Collin",
+                "Name[ar]": "روجر كولين",
                 "Name[ca]": "Roger Collin",
                 "Name[cs]": "Roger Collin",
                 "Name[es]": "Roger Collin",
@@ -17,6 +18,7 @@
             }
         ],
         "Description": "Adds an interactive Financial Dashboard to the KMyMoney Home page",
+        "Description[ar]": "يضيف لوحة معلومات مالية تفاعلية إلى صفحة KMyMoney الرئيسة",
         "Description[ca]": "Afegeix un quadre de comandament financer interactiu a la pàgina d'inici del KMyMoney",
         "Description[cs]": "Přidá interaktivní finanční přehled na úvodní stránku programu KMyMoney",
         "Description[es]": "Añade un tablero financiero interactivo a la página de inicio de KMyMoney",
@@ -32,6 +34,7 @@
         "Icon": "view-financial-summary",
         "License": "GPL",
         "Name": "Financial Dashboard",
+        "Name[ar]": "لوحة المعلومات المالية",
         "Name[ca]": "Quadre de comandament financer",
         "Name[cs]": "Finanční přehled",
         "Name[es]": "Tablero financiero",
