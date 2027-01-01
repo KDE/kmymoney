@@ -76,8 +76,10 @@ public:
             ui->m_roundingMethod->setCurrentIndex(0);
         else
             ui->m_roundingMethod->setCurrentIndex(ui->m_roundingMethod->findData(security.roundingMethod()));
-        ui->m_fraction->setValue(MyMoneyMoney(security.smallestAccountFraction(), 1));
-        ui->m_pricePrecision->setValue(security.pricePrecision());
+        const int defaultFraction = security.id().isEmpty() ? 1000 : security.smallestAccountFraction();
+        const int defaultPrecision = security.id().isEmpty() ? 8 : security.pricePrecision();
+        ui->m_fraction->setValue(MyMoneyMoney(defaultFraction, 1));
+        ui->m_pricePrecision->setValue(defaultPrecision);
         ui->m_tradingCurrencyEdit->setSecurity(tradingCurrency);
 
         ui->m_investmentIdentification->setText(security.value("kmm-security-id"));
@@ -151,7 +153,8 @@ KInvestmentDetailsWizardPage::KInvestmentDetailsWizardPage(QWidget* parent)
     d->ui->setupUi(this);
     d->ui->m_messageWidget->hide();
     d->ui->m_fraction->setPrecision(0);
-    d->ui->m_fraction->setValue(MyMoneyMoney(100, 1));
+    d->ui->m_fraction->setValue(MyMoneyMoney(1000, 1));
+    d->ui->m_pricePrecision->setValue(8);
     KMyMoneyMoneyValidator* fractionValidator = new KMyMoneyMoneyValidator(1, 100000, 0, this);
     d->ui->m_fraction->setValidator(fractionValidator);
 
