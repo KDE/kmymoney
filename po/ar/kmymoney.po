@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:59+0000\n"
-"PO-Revision-Date: 2026-12-24 10:24+0400\n"
+"POT-Creation-Date: 2027-01-01 01:02+0000\n"
+"PO-Revision-Date: 2026-12-31 10:22+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -8606,282 +8606,282 @@ msgstr "الفضة"
 msgid "Opening Balances"
 msgstr "الأرصدة الافتتاحية"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:905
+#: kmymoney/mymoney/mymoneyschedule.cpp:911
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Once"
 msgstr "مرة واحدة"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:907
+#: kmymoney/mymoney/mymoneyschedule.cpp:913
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Daily"
 msgstr "يوميًا"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:909
+#: kmymoney/mymoney/mymoneyschedule.cpp:915
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Weekly"
 msgstr "أسبوعيًا"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:911
+#: kmymoney/mymoney/mymoneyschedule.cpp:917
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Fortnightly"
 msgstr "نصف شهريًّا"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:913
-#: kmymoney/mymoney/mymoneyschedule.cpp:963
+#: kmymoney/mymoney/mymoneyschedule.cpp:919
+#: kmymoney/mymoney/mymoneyschedule.cpp:969
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every other week"
 msgstr "كل أسبوعين"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:915
+#: kmymoney/mymoney/mymoneyschedule.cpp:921
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every half month"
 msgstr "كل نصف شهر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:917
-#: kmymoney/mymoney/mymoneyschedule.cpp:966
+#: kmymoney/mymoney/mymoneyschedule.cpp:923
+#: kmymoney/mymoney/mymoneyschedule.cpp:972
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every three weeks"
 msgstr "كل ثلاثة أسابيع"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:919
-#: kmymoney/mymoney/mymoneyschedule.cpp:969
+#: kmymoney/mymoney/mymoneyschedule.cpp:925
+#: kmymoney/mymoney/mymoneyschedule.cpp:975
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every four weeks"
 msgstr "كل أربعة أسابيع"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:921
-#: kmymoney/mymoney/mymoneyschedule.cpp:954
+#: kmymoney/mymoney/mymoneyschedule.cpp:927
+#: kmymoney/mymoney/mymoneyschedule.cpp:960
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every thirty days"
 msgstr "كل ثلاثين يومًا"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:923
+#: kmymoney/mymoney/mymoneyschedule.cpp:929
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Monthly"
 msgstr "شهريًا"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:925
-#: kmymoney/mymoney/mymoneyschedule.cpp:972
+#: kmymoney/mymoney/mymoneyschedule.cpp:931
+#: kmymoney/mymoney/mymoneyschedule.cpp:978
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every eight weeks"
 msgstr "كل ثمانية أسابيع"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:927
-#: kmymoney/mymoney/mymoneyschedule.cpp:984
+#: kmymoney/mymoney/mymoneyschedule.cpp:933
+#: kmymoney/mymoney/mymoneyschedule.cpp:990
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every two months"
 msgstr "كل شهرين"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:929
-#: kmymoney/mymoney/mymoneyschedule.cpp:987
+#: kmymoney/mymoney/mymoneyschedule.cpp:935
+#: kmymoney/mymoney/mymoneyschedule.cpp:993
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every three months"
 msgstr "كل ثلاثة أشهر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:931
+#: kmymoney/mymoney/mymoneyschedule.cpp:937
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Quarterly"
 msgstr "فصليًا"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:933
-#: kmymoney/mymoney/mymoneyschedule.cpp:990
+#: kmymoney/mymoney/mymoneyschedule.cpp:939
+#: kmymoney/mymoney/mymoneyschedule.cpp:996
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every four months"
 msgstr "كل أربعة أشهر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:935
-#: kmymoney/mymoney/mymoneyschedule.cpp:993
+#: kmymoney/mymoney/mymoneyschedule.cpp:941
+#: kmymoney/mymoney/mymoneyschedule.cpp:999
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Twice yearly"
 msgstr "مرتان سنويًّا"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:937
+#: kmymoney/mymoney/mymoneyschedule.cpp:943
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Yearly"
 msgstr "سنويًا"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:939
-#: kmymoney/mymoney/mymoneyschedule.cpp:1002
+#: kmymoney/mymoney/mymoneyschedule.cpp:945
+#: kmymoney/mymoney/mymoneyschedule.cpp:1008
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every other year"
 msgstr "كل سنتين"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:940
+#: kmymoney/mymoney/mymoneyschedule.cpp:946
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Any"
 msgstr "أي"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:949
+#: kmymoney/mymoney/mymoneyschedule.cpp:955
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "%1 times"
 msgstr "%1 من المرات"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:957
+#: kmymoney/mymoney/mymoneyschedule.cpp:963
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every %1 days"
 msgstr "كل %1 يوم"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:975
+#: kmymoney/mymoney/mymoneyschedule.cpp:981
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every %1 weeks"
 msgstr "كل %1 أسبوع"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:979
+#: kmymoney/mymoney/mymoneyschedule.cpp:985
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every %1 half months"
 msgstr "كل %1 نصف شهر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:996
+#: kmymoney/mymoney/mymoneyschedule.cpp:1002
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every %1 months"
 msgstr "كل %1 شهر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1005
+#: kmymoney/mymoney/mymoneyschedule.cpp:1011
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every %1 years"
 msgstr "كل %1 سنة"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1015
+#: kmymoney/mymoney/mymoneyschedule.cpp:1021
 msgctxt "Schedule occurrence period"
 msgid "Any"
 msgstr "أي"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1018
+#: kmymoney/mymoney/mymoneyschedule.cpp:1024
 msgctxt "Schedule occurrence period"
 msgid "Once"
 msgstr "مرة واحدة"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1020
+#: kmymoney/mymoney/mymoneyschedule.cpp:1026
 msgctxt "Schedule occurrence period"
 msgid "Day"
 msgstr "يوم"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1022
+#: kmymoney/mymoney/mymoneyschedule.cpp:1028
 msgctxt "Schedule occurrence period"
 msgid "Week"
 msgstr "أسبوع"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1024
+#: kmymoney/mymoney/mymoneyschedule.cpp:1030
 msgctxt "Schedule occurrence period"
 msgid "Half-month"
 msgstr "نصف شهر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1026
+#: kmymoney/mymoney/mymoneyschedule.cpp:1032
 msgctxt "Schedule occurrence period"
 msgid "Month"
 msgstr "شهر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1028
+#: kmymoney/mymoney/mymoneyschedule.cpp:1034
 msgctxt "Schedule occurrence period"
 msgid "Year"
 msgstr "سنة"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1038
+#: kmymoney/mymoney/mymoneyschedule.cpp:1044
 msgctxt "Scheduled transaction type"
 msgid "Bill"
 msgstr "فاتورة"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1041
+#: kmymoney/mymoney/mymoneyschedule.cpp:1047
 msgctxt "Scheduled transaction type"
 msgid "Deposit"
 msgstr "وديعة"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1044
+#: kmymoney/mymoney/mymoneyschedule.cpp:1050
 msgctxt "Scheduled transaction type"
 msgid "Transfer"
 msgstr "حوّالة"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1047
+#: kmymoney/mymoney/mymoneyschedule.cpp:1053
 msgctxt "Scheduled transaction type"
 msgid "Loan payment"
 msgstr "سداد قرض"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1051
+#: kmymoney/mymoney/mymoneyschedule.cpp:1057
 msgctxt "Scheduled transaction type"
 msgid "Unknown"
 msgstr "مجهول"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1060
+#: kmymoney/mymoney/mymoneyschedule.cpp:1066
 msgctxt "Scheduled Transaction payment type"
 msgid "Direct debit"
 msgstr "تسجيل مدين مباشر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1063
+#: kmymoney/mymoney/mymoneyschedule.cpp:1069
 msgctxt "Scheduled Transaction payment type"
 msgid "Direct deposit"
 msgstr "إيداع مباشر"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1066
+#: kmymoney/mymoney/mymoneyschedule.cpp:1072
 msgctxt "Scheduled Transaction payment type"
 msgid "Manual deposit"
 msgstr "إيداع يدوي"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1069
+#: kmymoney/mymoney/mymoneyschedule.cpp:1075
 msgctxt "Scheduled Transaction payment type"
 msgid "Other"
 msgstr "أخرى"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1072
+#: kmymoney/mymoney/mymoneyschedule.cpp:1078
 msgctxt "Scheduled Transaction payment type"
 msgid "Write check"
 msgstr "صكّ مكتوب"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1075
+#: kmymoney/mymoney/mymoneyschedule.cpp:1081
 msgctxt "Scheduled Transaction payment type"
 msgid "Standing order"
 msgstr "طلب مستديم"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1078
+#: kmymoney/mymoney/mymoneyschedule.cpp:1084
 msgctxt "Scheduled Transaction payment type"
 msgid "Bank transfer"
 msgstr "حوّالة مصرفية"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1081
+#: kmymoney/mymoney/mymoneyschedule.cpp:1087
 msgctxt "Scheduled Transaction payment type"
 msgid "Any (Error)"
 msgstr "أي (خطأ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, weekendOptionCombo)
-#: kmymoney/mymoney/mymoneyschedule.cpp:1093
+#: kmymoney/mymoney/mymoneyschedule.cpp:1099
 #: kmymoney/views/keditscheduledlg.ui:164
 #, kde-format
 msgid "Change the date to the previous processing day"
 msgstr "غيّر التّاريخ إلى يوم المعالجة السّابق"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, weekendOptionCombo)
-#: kmymoney/mymoney/mymoneyschedule.cpp:1096
+#: kmymoney/mymoney/mymoneyschedule.cpp:1102
 #: kmymoney/views/keditscheduledlg.ui:169
 #, kde-format
 msgid "Change the date to the next processing day"
 msgstr "غيّر التّاريخ إلى يوم المعالجة التّالي"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, weekendOptionCombo)
-#: kmymoney/mymoney/mymoneyschedule.cpp:1099
+#: kmymoney/mymoney/mymoneyschedule.cpp:1105
 #: kmymoney/views/keditscheduledlg.ui:159
 #, kde-format
 msgid "Do not change the date"
@@ -15984,36 +15984,30 @@ msgid "Name"
 msgstr "الاسم"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "Investment action"
-#| msgid "Withdrawal"
+#, kde-format
 msgid "Withdrawal"
-msgstr "سحب"
+msgstr "السحب"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Liability accounts"
+#, kde-format
 msgid "Asset and liability accounts"
-msgstr "حسابات الخصوم"
+msgstr "حسابات الأصول والخصوم"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Income and Expenses"
+#, kde-format
 msgid "Income and expense categories"
-msgstr "الإيرادات والمصروفات"
+msgstr "فئات الإيرادات والمصروفات"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
-#, fuzzy, kde-format
-#| msgid "Financial framework"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Financial Dashboard"
-msgstr "إطار عمل مالي"
+msgstr "لوحة المعلومات المالية"
 
 # فرّق بين combobox وغيره
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
-#, fuzzy, kde-format
-#| msgid "Asset"
+#, kde-format
 msgid "Assets"
 msgstr "الأصول"
 
@@ -16027,8 +16021,7 @@ msgstr "مجموع الأصول"
 # فرّق بين combobox وغيره
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1101
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1361
-#, fuzzy, kde-format
-#| msgid "Liability"
+#, kde-format
 msgid "Liabilities"
 msgstr "الخصوم"
 
@@ -16055,101 +16048,89 @@ msgid "Expenses"
 msgstr "المصروفات"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
-#, fuzzy, kde-format
-#| msgid "Loading transactions..."
+#, kde-format
 msgid "No matching transactions."
-msgstr "يحمّل المعاملات..."
+msgstr "لا توجد معاملات مطابقة."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
-#, fuzzy, kde-format
-#| msgctxt "Go to previous page of the wizard"
-#| msgid "&Back"
+#, kde-format
 msgid "Back"
-msgstr "ال&سابق"
+msgstr "رجوع"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Assets & Liabilities"
+#, kde-format
 msgid "Assets, Liabilities & Net Worth"
-msgstr "الأصول والخصوم"
+msgstr "الأصول والخصوم وصافي الثروة"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
-#, fuzzy, kde-format
-#| msgid "Income & Expenses"
+#, kde-format
 msgid "Income vs Expenses"
-msgstr "الإيرادات والمصروفات"
+msgstr "الإيرادات مقابل المصروفات"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
 #, kde-format
 msgid "Top 10 Withdrawals — Last 30 Days"
-msgstr ""
+msgstr "أكبر 10 عمليات سحب — آخر 30 يومًا"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
-#, fuzzy, kde-format
-#| msgid "Net Worth By Year"
+#, kde-format
 msgid "Net Worth — 10 Years"
-msgstr "صافي الثروة حسب السنة"
+msgstr "صافي الثروة — 10 سنوات"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
-#, fuzzy, kde-format
-#| msgid "Balance: %1"
+#, kde-format
 msgid "Balance (%1)"
-msgstr "الرصيد: %1"
+msgstr "الرصيد (%1)"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Month"
 msgstr "الشهر الحالي"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
-#, fuzzy, kde-format
-#| msgid "Current year"
+#, kde-format
 msgid "Current Year"
 msgstr "السنة الحالية"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Net Worth"
-msgstr "الشهر الحالي"
+msgstr "صافي الثروة الحالي"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth history"
-msgstr "صافي الثروة اليوم"
+msgstr "سجل صافي الثروة"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
 #, kde-format
 msgid "Current month and current year chart will appear here."
-msgstr ""
+msgstr "سيظهر هنا مخطط الشهر الحالي والسنة الحالية."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
 #, kde-format
 msgid "Largest-withdrawal bars will appear here."
-msgstr ""
+msgstr "ستظهر هنا أشرطة أكبر عمليات السحب."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
 #, kde-format
 msgid "Historical net-worth chart will appear here."
-msgstr ""
+msgstr "سيظهر هنا مخطط صافي الثروة التاريخي."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
 #, kde-format
 msgid "Native report data is unavailable or could not be reconciled."
-msgstr ""
+msgstr "بيانات التقرير الأصلية غير متاحة أو تعذّرت مطابقتها."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
-#, fuzzy, kde-format
-#| msgid "Enable reports plugin to see this chart."
+#, kde-format
 msgid "Enable the Reports plugin to display this panel."
-msgstr "شغّل ملحقة التقارير لرؤية هذا الرسم البياني."
+msgstr "فعّل ملحق التقارير لعرض هذه اللوحة."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
 #, kde-format
 msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
-msgstr ""
+msgstr "المبالغ السالبة هي عكوسات صافية. تُظهر أطوال الأشرطة المبالغ المطلقة."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
 #, kde-format
@@ -16160,11 +16141,21 @@ msgid_plural ""
 "Withdrawal ranking may be incomplete: %1 expense transactions omitted "
 "because an exchange rate is unavailable."
 msgstr[0] ""
+"قد يكون ترتيب السحب غير مكتمل: أُسقطت معاملات مصروفات لأن سعر الصرف غير متاح."
 msgstr[1] ""
+"قد يكون ترتيب السحب غير مكتمل: أُسقطت معاملة مصروفات واحدة لأن سعر الصرف غير "
+"متاح."
 msgstr[2] ""
+"قد يكون ترتيب السحب غير مكتمل: أُسقطت معاملتا مصروفات لأن سعر الصرف غير متاح."
 msgstr[3] ""
+"قد يكون ترتيب السحب غير مكتمل: أُسقطت %1 معاملات مصروفات لأن سعر الصرف غير "
+"متاح."
 msgstr[4] ""
+"قد يكون ترتيب السحب غير مكتمل: أُسقطت %1 معاملة مصروفات لأن سعر الصرف غير "
+"متاح."
 msgstr[5] ""
+"قد يكون ترتيب السحب غير مكتمل: أُسقطت %1 معاملة مصروفات لأن سعر الصرف غير "
+"متاح."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
@@ -18071,10 +18062,9 @@ msgid "Reports"
 msgstr "التقارير"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth History"
-msgstr "صافي الثروة اليوم"
+msgstr "سجل صافي الثروة"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:254
 #: kmymoney/plugins/views/reports/reportsview.cpp:295
@@ -23220,8 +23210,8 @@ msgstr "استخدم هذا الزر لتخطّي المعاملة"
 msgid "&Close"
 msgstr "أ&غلق"
 
-#: kmymoney/widgets/kmymoneydateedit.cpp:555
-#: kmymoney/widgets/kmymoneydateedit.cpp:674
+#: kmymoney/widgets/kmymoneydateedit.cpp:622
+#: kmymoney/widgets/kmymoneydateedit.cpp:719
 #, kde-format
 msgctxt "@info"
 msgid "The date you entered is invalid"

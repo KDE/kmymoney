@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:59+0000\n"
+"POT-Creation-Date: 2027-01-01 01:02+0000\n"
 "PO-Revision-Date: 2020-05-02 10:27+0300\n"
 "Last-Translator: Marek Laane <qiilaq69@gmail.com>\n"
 "Language-Team: Estonian <kde-et@lists.linux.ee>\n"
@@ -8797,137 +8797,137 @@ msgstr "Hõbe"
 msgid "Opening Balances"
 msgstr "Algsaldod"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:905
+#: kmymoney/mymoney/mymoneyschedule.cpp:911
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Once"
 msgstr "Üks kord"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:907
+#: kmymoney/mymoney/mymoneyschedule.cpp:913
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Daily"
 msgstr "Iga päev"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:909
+#: kmymoney/mymoney/mymoneyschedule.cpp:915
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Weekly"
 msgstr "Iga nädal"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:911
+#: kmymoney/mymoney/mymoneyschedule.cpp:917
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Fortnightly"
 msgstr "Kaks korda kuus"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:913
-#: kmymoney/mymoney/mymoneyschedule.cpp:963
+#: kmymoney/mymoney/mymoneyschedule.cpp:919
+#: kmymoney/mymoney/mymoneyschedule.cpp:969
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every other week"
 msgstr "Iga teine nädal"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:915
+#: kmymoney/mymoney/mymoneyschedule.cpp:921
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every half month"
 msgstr "Iga poole kuu järel"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:917
-#: kmymoney/mymoney/mymoneyschedule.cpp:966
+#: kmymoney/mymoney/mymoneyschedule.cpp:923
+#: kmymoney/mymoney/mymoneyschedule.cpp:972
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every three weeks"
 msgstr "Iga kolmas nädal"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:919
-#: kmymoney/mymoney/mymoneyschedule.cpp:969
+#: kmymoney/mymoney/mymoneyschedule.cpp:925
+#: kmymoney/mymoney/mymoneyschedule.cpp:975
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every four weeks"
 msgstr "Iga neljas nädal"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:921
-#: kmymoney/mymoney/mymoneyschedule.cpp:954
+#: kmymoney/mymoney/mymoneyschedule.cpp:927
+#: kmymoney/mymoney/mymoneyschedule.cpp:960
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every thirty days"
 msgstr "Iga 30 päeva järel"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:923
+#: kmymoney/mymoney/mymoneyschedule.cpp:929
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Monthly"
 msgstr "Iga kuu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:925
-#: kmymoney/mymoney/mymoneyschedule.cpp:972
+#: kmymoney/mymoney/mymoneyschedule.cpp:931
+#: kmymoney/mymoney/mymoneyschedule.cpp:978
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every eight weeks"
 msgstr "Iga kaheksas nädal"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:927
-#: kmymoney/mymoney/mymoneyschedule.cpp:984
+#: kmymoney/mymoney/mymoneyschedule.cpp:933
+#: kmymoney/mymoney/mymoneyschedule.cpp:990
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every two months"
 msgstr "Iga teine kuu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:929
-#: kmymoney/mymoney/mymoneyschedule.cpp:987
+#: kmymoney/mymoney/mymoneyschedule.cpp:935
+#: kmymoney/mymoney/mymoneyschedule.cpp:993
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every three months"
 msgstr "Iga kolmas kuu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:931
+#: kmymoney/mymoney/mymoneyschedule.cpp:937
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Quarterly"
 msgstr "Iga kvartal"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:933
-#: kmymoney/mymoney/mymoneyschedule.cpp:990
+#: kmymoney/mymoney/mymoneyschedule.cpp:939
+#: kmymoney/mymoney/mymoneyschedule.cpp:996
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every four months"
 msgstr "Iga neljas kuu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:935
-#: kmymoney/mymoney/mymoneyschedule.cpp:993
+#: kmymoney/mymoney/mymoneyschedule.cpp:941
+#: kmymoney/mymoney/mymoneyschedule.cpp:999
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Twice yearly"
 msgstr "Iga poole aasta järel"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:937
+#: kmymoney/mymoney/mymoneyschedule.cpp:943
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Yearly"
 msgstr "Iga aasta"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:939
-#: kmymoney/mymoney/mymoneyschedule.cpp:1002
+#: kmymoney/mymoney/mymoneyschedule.cpp:945
+#: kmymoney/mymoney/mymoneyschedule.cpp:1008
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Every other year"
 msgstr "Iga teine aasta"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:940
+#: kmymoney/mymoney/mymoneyschedule.cpp:946
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "Any"
 msgstr "Suvaline"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:949
+#: kmymoney/mymoney/mymoneyschedule.cpp:955
 #, kde-format
 msgctxt "Frequency of schedule"
 msgid "%1 times"
 msgstr ""
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:957
+#: kmymoney/mymoney/mymoneyschedule.cpp:963
 #, fuzzy, kde-format
 #| msgctxt "Frequency of schedule"
 #| msgid "Every thirty days"
@@ -8935,7 +8935,7 @@ msgctxt "Frequency of schedule"
 msgid "Every %1 days"
 msgstr "Iga 30 päeva järel"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:975
+#: kmymoney/mymoney/mymoneyschedule.cpp:981
 #, fuzzy, kde-format
 #| msgctxt "Frequency of schedule"
 #| msgid "Every four weeks"
@@ -8943,7 +8943,7 @@ msgctxt "Frequency of schedule"
 msgid "Every %1 weeks"
 msgstr "Iga neljas nädal"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:979
+#: kmymoney/mymoney/mymoneyschedule.cpp:985
 #, fuzzy, kde-format
 #| msgctxt "Frequency of schedule"
 #| msgid "Every half month"
@@ -8951,7 +8951,7 @@ msgctxt "Frequency of schedule"
 msgid "Every %1 half months"
 msgstr "Iga poole kuu järel"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:996
+#: kmymoney/mymoney/mymoneyschedule.cpp:1002
 #, fuzzy, kde-format
 #| msgctxt "Frequency of schedule"
 #| msgid "Every two months"
@@ -8959,7 +8959,7 @@ msgctxt "Frequency of schedule"
 msgid "Every %1 months"
 msgstr "Iga teine kuu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1005
+#: kmymoney/mymoney/mymoneyschedule.cpp:1011
 #, fuzzy, kde-format
 #| msgctxt "Frequency of schedule"
 #| msgid "Every other year"
@@ -8967,122 +8967,122 @@ msgctxt "Frequency of schedule"
 msgid "Every %1 years"
 msgstr "Iga teine aasta"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1015
+#: kmymoney/mymoney/mymoneyschedule.cpp:1021
 msgctxt "Schedule occurrence period"
 msgid "Any"
 msgstr "Suvaline"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1018
+#: kmymoney/mymoney/mymoneyschedule.cpp:1024
 msgctxt "Schedule occurrence period"
 msgid "Once"
 msgstr "Üks kord"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1020
+#: kmymoney/mymoney/mymoneyschedule.cpp:1026
 msgctxt "Schedule occurrence period"
 msgid "Day"
 msgstr "Päev"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1022
+#: kmymoney/mymoney/mymoneyschedule.cpp:1028
 msgctxt "Schedule occurrence period"
 msgid "Week"
 msgstr "Nädal"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1024
+#: kmymoney/mymoney/mymoneyschedule.cpp:1030
 msgctxt "Schedule occurrence period"
 msgid "Half-month"
 msgstr "Poolkuu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1026
+#: kmymoney/mymoney/mymoneyschedule.cpp:1032
 msgctxt "Schedule occurrence period"
 msgid "Month"
 msgstr "Kuu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1028
+#: kmymoney/mymoney/mymoneyschedule.cpp:1034
 msgctxt "Schedule occurrence period"
 msgid "Year"
 msgstr "Aasta"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1038
+#: kmymoney/mymoney/mymoneyschedule.cpp:1044
 msgctxt "Scheduled transaction type"
 msgid "Bill"
 msgstr "Arve"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1041
+#: kmymoney/mymoney/mymoneyschedule.cpp:1047
 msgctxt "Scheduled transaction type"
 msgid "Deposit"
 msgstr "Laekumine"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1044
+#: kmymoney/mymoney/mymoneyschedule.cpp:1050
 msgctxt "Scheduled transaction type"
 msgid "Transfer"
 msgstr "Ülekanne"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1047
+#: kmymoney/mymoney/mymoneyschedule.cpp:1053
 msgctxt "Scheduled transaction type"
 msgid "Loan payment"
 msgstr "Laenumakse"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1051
+#: kmymoney/mymoney/mymoneyschedule.cpp:1057
 msgctxt "Scheduled transaction type"
 msgid "Unknown"
 msgstr "Tundmatu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1060
+#: kmymoney/mymoney/mymoneyschedule.cpp:1066
 msgctxt "Scheduled Transaction payment type"
 msgid "Direct debit"
 msgstr "Otsekorraldus"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1063
+#: kmymoney/mymoney/mymoneyschedule.cpp:1069
 msgctxt "Scheduled Transaction payment type"
 msgid "Direct deposit"
 msgstr "Otselaekumine"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1066
+#: kmymoney/mymoney/mymoneyschedule.cpp:1072
 msgctxt "Scheduled Transaction payment type"
 msgid "Manual deposit"
 msgstr "Käsitsilaekumine"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1069
+#: kmymoney/mymoney/mymoneyschedule.cpp:1075
 msgctxt "Scheduled Transaction payment type"
 msgid "Other"
 msgstr "Muu"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1072
+#: kmymoney/mymoney/mymoneyschedule.cpp:1078
 msgctxt "Scheduled Transaction payment type"
 msgid "Write check"
 msgstr "Tšekk"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1075
+#: kmymoney/mymoney/mymoneyschedule.cpp:1081
 msgctxt "Scheduled Transaction payment type"
 msgid "Standing order"
 msgstr "Püsikorraldus"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1078
+#: kmymoney/mymoney/mymoneyschedule.cpp:1084
 msgctxt "Scheduled Transaction payment type"
 msgid "Bank transfer"
 msgstr "Pangaülekanne"
 
-#: kmymoney/mymoney/mymoneyschedule.cpp:1081
+#: kmymoney/mymoney/mymoneyschedule.cpp:1087
 msgctxt "Scheduled Transaction payment type"
 msgid "Any (Error)"
 msgstr "Suvaline (viga)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, weekendOptionCombo)
-#: kmymoney/mymoney/mymoneyschedule.cpp:1093
+#: kmymoney/mymoney/mymoneyschedule.cpp:1099
 #: kmymoney/views/keditscheduledlg.ui:164
 #, kde-format
 msgid "Change the date to the previous processing day"
 msgstr "Kuupäevaks pannakse eelmine pangapäev"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, weekendOptionCombo)
-#: kmymoney/mymoney/mymoneyschedule.cpp:1096
+#: kmymoney/mymoney/mymoneyschedule.cpp:1102
 #: kmymoney/views/keditscheduledlg.ui:169
 #, kde-format
 msgid "Change the date to the next processing day"
 msgstr "Kuupäevaks pannakse järgmine pangapäev"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, weekendOptionCombo)
-#: kmymoney/mymoney/mymoneyschedule.cpp:1099
+#: kmymoney/mymoney/mymoneyschedule.cpp:1105
 #: kmymoney/views/keditscheduledlg.ui:159
 #, kde-format
 msgid "Do not change the date"
@@ -23781,8 +23781,8 @@ msgstr "Selle nupuga saab tehingu vahele jätta"
 msgid "&Close"
 msgstr "&Sulge"
 
-#: kmymoney/widgets/kmymoneydateedit.cpp:555
-#: kmymoney/widgets/kmymoneydateedit.cpp:674
+#: kmymoney/widgets/kmymoneydateedit.cpp:622
+#: kmymoney/widgets/kmymoneydateedit.cpp:719
 #, kde-format
 msgctxt "@info"
 msgid "The date you entered is invalid"
