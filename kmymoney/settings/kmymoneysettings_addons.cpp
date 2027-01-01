@@ -7,6 +7,7 @@
 // QT Includes
 
 #include <QFontDatabase>
+#include <QGuiApplication>
 #include <QRegularExpression>
 
 // ----------------------------------------------------------------------------
@@ -39,6 +40,13 @@ QFont KMyMoneySettings::listHeaderFontEx()
 
 QColor KMyMoneySettings::schemeColor(const SchemeColor color)
 {
+    // if call in a headless application as in kmmreport-export, simply
+    // return an invalid color which does not cause to try to upcast a
+    // QCoreApplication to a QGuiApplication in KColorSchemeManagerPrivate::contrastPreference()
+    if (!qobject_cast<QGuiApplication*>(QCoreApplication::instance())) {
+        return QColor();
+    }
+
     switch (color) {
     case SchemeColor::ListBackground1:
         return KColorScheme(QPalette::Active, KColorScheme::View).background(KColorScheme::NormalBackground).color();
