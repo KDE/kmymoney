@@ -12,6 +12,7 @@
                 "Name[lv]": "Roger Collin",
                 "Name[nl]": "Roger Collin",
                 "Name[pt_BR]": "Roger Collin",
+                "Name[ru]": "Roger Collin",
                 "Name[sl]": "Roger Collin",
                 "Name[tr]": "Roger Collin",
                 "Name[uk]": "Roger Collin"
@@ -27,6 +28,7 @@
         "Description[lv]": "Pievieno KMyMoney sākumlapai interaktīvu finanšu informācijas paneli",
         "Description[nl]": "Voegt een interactief financieel dashboard toe aan de KMyMoney-startpagina",
         "Description[pt_BR]": "Adiciona um painel financeiro interativo à página inicial do KMyMoney",
+        "Description[ru]": "Добавляет на домашнюю страницу KMyMoney интерактивную финансовую сводку",
         "Description[sl]": "Na domačo stran programa KMyMoney doda interaktivno finančno nadzorno ploščo.",
         "Description[tr]": "KMyMoney ana sayfasına, etkileşimli bir finansal gösterge tablosu ekleyin",
         "Description[uk]": "Додає інтерактивну фінансову панель приладів на домашню сторінку KMyMoney",
@@ -43,6 +45,7 @@
         "Name[lv]": "Finanšu informācijas panelis",
         "Name[nl]": "Financieel dashboard",
         "Name[pt_BR]": "Painel financeiro",
+        "Name[ru]": "Финансовая сводка",
         "Name[sl]": "Finančna nadzorna plošča",
         "Name[tr]": "Finansal Gösterge Tablosu",
         "Name[uk]": "Фінансова панель приладів",
