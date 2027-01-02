@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 01:02+0000\n"
+"POT-Creation-Date: 2027-01-02 01:00+0000\n"
 "PO-Revision-Date: 2026-03-01 12:31+0100\n"
 "Last-Translator: Kjetil Sorlund <translate@sorlund.no>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -2573,20 +2573,20 @@ msgid "Delete"
 msgstr "Slett"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:180
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:159
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:162
 #, kde-format
 msgctxt "default price mode"
 msgid "(default)"
 msgstr "(standard)"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:181
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:160
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:163
 #, kde-format
 msgid "Price per share"
 msgstr "Pris per aksje"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:182
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:161
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:164
 #, kde-format
 msgid "Total for all shares"
 msgstr "Totalt for alle aksjer"
@@ -25430,49 +25430,49 @@ msgstr "Bruker"
 msgid "Unable to create account: %1"
 msgstr "Kan ikke legge til konto: %1"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:198
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:201
 #, kde-format
 msgctxt "Rounding method"
 msgid "HalfUp"
 msgstr "Oppover"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:199
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:202
 #, kde-format
 msgctxt "Rounding method"
 msgid "HalfDown"
 msgstr "Nedover"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:200
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:203
 #, kde-format
 msgctxt "Rounding method"
 msgid "Round"
 msgstr "Avrund"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:201
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:204
 #, kde-format
 msgctxt "Rounding method"
 msgid "Ceil"
 msgstr "Oppover"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:202
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:205
 #, kde-format
 msgctxt "Rounding method"
 msgid "Floor"
 msgstr "Nedover"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:203
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:206
 #, kde-format
 msgctxt "Rounding method"
 msgid "Truncate"
 msgstr "Avkortet"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:204
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:207
 #, kde-format
 msgctxt "Rounding method"
 msgid "Promote"
 msgstr "Promoter"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:247
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:250
 #, kde-format
 msgctxt "@info Warning that security is used in multiple accounts"
 msgid ""

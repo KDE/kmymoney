@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ro\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 01:02+0000\n"
+"POT-Creation-Date: 2027-01-02 01:00+0000\n"
 "PO-Revision-Date: 2026-01-28 21:52+0000\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: Romanian <kde-i18n-ro@kde.org>\n"
@@ -2656,20 +2656,20 @@ msgid "Delete"
 msgstr "Șterge"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:180
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:159
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:162
 #, kde-format
 msgctxt "default price mode"
 msgid "(default)"
 msgstr "(implicit)"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:181
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:160
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:163
 #, kde-format
 msgid "Price per share"
 msgstr "Preț pe acțiune"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:182
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:161
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:164
 #, kde-format
 msgid "Total for all shares"
 msgstr "Totalul tuturor acțiunilor"
@@ -26782,13 +26782,13 @@ msgstr "Utilizator"
 msgid "Unable to create account: %1"
 msgstr "Nu s-a putut crea contul: %1"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:198
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:201
 #, kde-format
 msgctxt "Rounding method"
 msgid "HalfUp"
 msgstr ""
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:199
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:202
 #, fuzzy, kde-format
 #| msgctxt "@action move item down"
 #| msgid "Down"
@@ -26796,7 +26796,7 @@ msgctxt "Rounding method"
 msgid "HalfDown"
 msgstr "Jos"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:200
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:203
 #, fuzzy, kde-format
 #| msgid ""
 #| "Found:\n"
@@ -26807,31 +26807,31 @@ msgstr ""
 "Au fost găsite:\n"
 "\n"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:201
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:204
 #, kde-format
 msgctxt "Rounding method"
 msgid "Ceil"
 msgstr ""
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:202
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:205
 #, kde-format
 msgctxt "Rounding method"
 msgid "Floor"
 msgstr ""
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:203
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:206
 #, kde-format
 msgctxt "Rounding method"
 msgid "Truncate"
 msgstr ""
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:204
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:207
 #, kde-format
 msgctxt "Rounding method"
 msgid "Promote"
 msgstr ""
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:247
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:250
 #, kde-format
 msgctxt "@info Warning that security is used in multiple accounts"
 msgid ""

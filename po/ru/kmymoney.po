@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kmymoney\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 01:02+0000\n"
-"PO-Revision-Date: 2026-12-23 07:49+0200\n"
+"POT-Creation-Date: 2027-01-02 01:00+0000\n"
+"PO-Revision-Date: 2027-01-01 07:44+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -2604,20 +2604,20 @@ msgid "Delete"
 msgstr "Удалить"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:180
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:159
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:162
 #, kde-format
 msgctxt "default price mode"
 msgid "(default)"
 msgstr "(по умолчанию)"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:181
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:160
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:163
 #, kde-format
 msgid "Price per share"
 msgstr "Цена за акцию"
 
 #: kmymoney/dialogs/knewaccountdlg.cpp:182
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:161
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:164
 #, kde-format
 msgid "Total for all shares"
 msgstr "Итого"
@@ -16090,30 +16090,25 @@ msgid "Name"
 msgstr "Название"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "Investment action"
-#| msgid "Withdrawal"
+#, kde-format
 msgid "Withdrawal"
 msgstr "Снятие со счёта"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Liability accounts"
+#, kde-format
 msgid "Asset and liability accounts"
-msgstr "Пассивные счета"
+msgstr "Активные и пассивные счета"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:620
-#, fuzzy, kde-format
-#| msgid "Income and Expenses"
+#, kde-format
 msgid "Income and expense categories"
-msgstr "Доходы и расходы"
+msgstr "Статьи доходов и расходов"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:852
-#, fuzzy, kde-format
-#| msgid "Financial framework"
+#, kde-format
 msgctxt "@title Home page section"
 msgid "Financial Dashboard"
-msgstr "Финансовая инфраструктура"
+msgstr "Финансовая сводка"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1095
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1356
@@ -16157,101 +16152,91 @@ msgid "Expenses"
 msgstr "Расходы"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1268
-#, fuzzy, kde-format
-#| msgid "Loading transactions..."
+#, kde-format
 msgid "No matching transactions."
-msgstr "Загрузка операций..."
+msgstr "Нет подходящих операций."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1274
-#, fuzzy, kde-format
-#| msgctxt "Go to previous page of the wizard"
-#| msgid "&Back"
+#, kde-format
 msgid "Back"
-msgstr "&Назад"
+msgstr "Назад"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1340
-#, fuzzy, kde-format
-#| msgid "Assets & Liabilities"
+#, kde-format
 msgid "Assets, Liabilities & Net Worth"
-msgstr "Активные и пассивные счета"
+msgstr "Активы, пассивы и чистый капитал"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1341
-#, fuzzy, kde-format
-#| msgid "Income & Expenses"
+#, kde-format
 msgid "Income vs Expenses"
 msgstr "Доходы и расходы"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1342
 #, kde-format
 msgid "Top 10 Withdrawals — Last 30 Days"
-msgstr ""
+msgstr "10 крупнейших снятий со счетов за последние 30 дней"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1343
-#, fuzzy, kde-format
-#| msgid "Net Worth By Year"
+#, kde-format
 msgid "Net Worth — 10 Years"
-msgstr "Чистый капитал по годам"
+msgstr "Чистый капитал за 10 лет"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1344
-#, fuzzy, kde-format
-#| msgid "Balance: %1"
+#, kde-format
 msgid "Balance (%1)"
-msgstr "Баланс: %1"
+msgstr "Баланс (%1)"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1347
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Month"
 msgstr "Текущий месяц"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1348
-#, fuzzy, kde-format
-#| msgid "Current year"
+#, kde-format
 msgid "Current Year"
 msgstr "Текущий год"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1349
-#, fuzzy, kde-format
-#| msgid "Current month"
+#, kde-format
 msgid "Current Net Worth"
-msgstr "Текущий месяц"
+msgstr "Текущий чистый капитал"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1350
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth history"
-msgstr "Чистый капитал на сегодня"
+msgstr "История чистого капитала"
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1422
 #, kde-format
 msgid "Current month and current year chart will appear here."
-msgstr ""
+msgstr "Здесь появится диаграмма за текущий месяц и текущий год."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1428
 #, kde-format
 msgid "Largest-withdrawal bars will appear here."
-msgstr ""
+msgstr "Здесь появятся столбцы крупнейших снятий со счетов."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1434
 #, kde-format
 msgid "Historical net-worth chart will appear here."
-msgstr ""
+msgstr "Здесь появится диаграмма истории чистого капитала."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1438
 #, kde-format
 msgid "Native report data is unavailable or could not be reconciled."
-msgstr ""
+msgstr "Данные отчётов KMyMoney недоступны, или их не удалось согласовать."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1439
-#, fuzzy, kde-format
-#| msgid "Enable reports plugin to see this chart."
+#, kde-format
 msgid "Enable the Reports plugin to display this panel."
-msgstr "Включить модуль создания отчётов для просмотра диаграммы."
+msgstr "Для просмотра этой панели включите модуль отчётов."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1454
 #, kde-format
 msgid "Negative amounts are net reversals. Bar lengths show absolute amounts."
 msgstr ""
+"Отрицательные суммы означают, что возвраты превысили сами операции. Длина "
+"столбцов показывает суммы без учёта знака."
 
 #: kmymoney/plugins/views/financialdashboard/financialdashboard.cpp:1524
 #, kde-format
@@ -16262,9 +16247,17 @@ msgid_plural ""
 "Withdrawal ranking may be incomplete: %1 expense transactions omitted "
 "because an exchange rate is unavailable."
 msgstr[0] ""
+"Список снятий может быть неполным: из-за отсутствия курса обмена не учтена "
+"%1 расходная операция."
 msgstr[1] ""
+"Список снятий может быть неполным: из-за отсутствия курса обмена не учтены "
+"%1 расходные операции."
 msgstr[2] ""
+"Список снятий может быть неполным: из-за отсутствия курса обмена не учтены "
+"%1 расходных операций."
 msgstr[3] ""
+"Список снятий может быть неполным: из-за отсутствия курса обмена не учтена "
+"одна расходная операция."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_forecastButton)
 #: kmymoney/plugins/views/forecast/forecastview.cpp:53
@@ -18170,10 +18163,9 @@ msgid "Reports"
 msgstr "Отчёты"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:96
-#, fuzzy, kde-format
-#| msgid "Net Worth Today"
+#, kde-format
 msgid "Net Worth History"
-msgstr "Чистый капитал на сегодня"
+msgstr "История чистого капитала"
 
 #: kmymoney/plugins/views/reports/reportsview.cpp:254
 #: kmymoney/plugins/views/reports/reportsview.cpp:295
@@ -25573,49 +25565,49 @@ msgstr "Пользователь"
 msgid "Unable to create account: %1"
 msgstr "Невозможно создать счёт: %1"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:198
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:201
 #, kde-format
 msgctxt "Rounding method"
 msgid "HalfUp"
 msgstr "Вверх при половине"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:199
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:202
 #, kde-format
 msgctxt "Rounding method"
 msgid "HalfDown"
 msgstr "Вниз при половине"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:200
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:203
 #, kde-format
 msgctxt "Rounding method"
 msgid "Round"
 msgstr "Округлить"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:201
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:204
 #, kde-format
 msgctxt "Rounding method"
 msgid "Ceil"
 msgstr "Максимум"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:202
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:205
 #, kde-format
 msgctxt "Rounding method"
 msgid "Floor"
 msgstr "Минимум"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:203
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:206
 #, kde-format
 msgctxt "Rounding method"
 msgid "Truncate"
 msgstr "Понизить"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:204
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:207
 #, kde-format
 msgctxt "Rounding method"
 msgid "Promote"
 msgstr "Повысить"
 
-#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:247
+#: kmymoney/wizards/newinvestmentwizard/kinvestmentdetailswizardpage.cpp:250
 #, kde-format
 msgctxt "@info Warning that security is used in multiple accounts"
 msgid ""
